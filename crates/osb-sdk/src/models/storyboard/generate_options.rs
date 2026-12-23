@@ -141,6 +141,14 @@ pub struct GenerateOptions {
     /// Generate concurrently with multiple threads (default `true`).
     #[serde(rename = "multithreaded", skip_serializing_if = "Option::is_none")]
     pub multithreaded: Option<bool>,
+    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+    #[serde(
+        rename = "occlusion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub occlusion: Option<Option<Box<models::OcclusionOptions>>>,
     /// Time offsets applied to the generated commands.
     #[serde(rename = "offsets", skip_serializing_if = "Option::is_none")]
     pub offsets: Option<Vec<models::CommandOffset>>,
@@ -208,6 +216,7 @@ impl GenerateOptions {
             max_gpu_vram_mb: None,
             max_memory_mb: None,
             multithreaded: None,
+            occlusion: None,
             offsets: None,
             projection: None,
             projection_depth_fade: None,

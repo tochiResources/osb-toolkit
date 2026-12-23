@@ -33,6 +33,21 @@ inline std::string request_json(const AdapterRegisterOptions& value) {
     return body;
 }
 
+inline std::string request_json(const AeBuildAepOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.options) add("options", json(*value.options));
+    if (value.plan) add("plan", json(*value.plan));
+    if (value.storyboard) add("storyboard", json(*value.storyboard));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const AeDocumentParseOptions& value) {
     std::string body = "{";
     bool first = true;

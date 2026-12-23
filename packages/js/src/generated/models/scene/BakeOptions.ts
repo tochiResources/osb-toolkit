@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { OcclusionOptions } from './OcclusionOptions';
+import {
+    OcclusionOptionsFromJSON,
+    OcclusionOptionsFromJSONTyped,
+    OcclusionOptionsToJSON,
+    OcclusionOptionsToJSONTyped,
+} from './OcclusionOptions';
 
 /**
  * Bake options.
@@ -48,6 +55,10 @@ export interface BakeOptions {
      * Bake with multiple threads.
      */
     multithreaded?: boolean | null;
+    /**
+     * Occlusion culling / hidden-surface removal options.
+     */
+    occlusion?: OcclusionOptions | null;
     /**
      * Bake start time.
      */
@@ -97,6 +108,7 @@ export function BakeOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'depthSort': json['depthSort'] === undefined ? undefined : json['depthSort'] === null ? null : json['depthSort'],
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'multithreaded': json['multithreaded'] === undefined ? undefined : json['multithreaded'] === null ? null : json['multithreaded'],
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
         'tolerance1d': json['tolerance1d'] === undefined ? undefined : json['tolerance1d'] === null ? null : json['tolerance1d'],
@@ -128,6 +140,7 @@ export function BakeOptionsToJSONTyped(value?: BakeOptions | null, ignoreDiscrim
         'depthSort': value['depthSort'],
         'endTime': value['endTime'],
         'multithreaded': value['multithreaded'],
+        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
         'startTime': value['startTime'],
         'timeStep': value['timeStep'],
         'tolerance1d': value['tolerance1d'],

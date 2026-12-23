@@ -20,6 +20,7 @@ export const categories = [
   'curve',
   'diagnostics',
   'easing',
+  'effects',
   'image',
   'interop',
   'io',
@@ -139,6 +140,30 @@ const tagCategories: Record<string, Category> = {
   StoryboardObjectGenerator: 'storyboard',
   StoryboardObjectScene2d: 'scene',
   StoryboardObjectScene3d: 'scene',
+  EffectLayer: 'storyboard',
+  EffectLayer2d: 'storyboard',
+  EffectLayer3d: 'storyboard',
+  ThreeDChannelEffects: 'effects',
+  AudioEffects: 'effects',
+  BlurSharpenEffects: 'effects',
+  ChannelEffects: 'effects',
+  ColorCorrectionEffects: 'effects',
+  DistortEffects: 'effects',
+  ExpressionControlsEffects: 'effects',
+  GenerateEffects: 'effects',
+  ImmersiveVideoEffects: 'effects',
+  KeyingEffects: 'effects',
+  MatteEffects: 'effects',
+  NoiseGrainEffects: 'effects',
+  ObsoleteEffects: 'effects',
+  PaintEffects: 'effects',
+  PerspectiveEffects: 'effects',
+  SimulationEffects: 'effects',
+  StylizeEffects: 'effects',
+  TextEffects: 'effects',
+  TimeEffects: 'effects',
+  TransitionEffects: 'effects',
+  UtilityEffects: 'effects',
 };
 
 /** The semantic category folder for a contract tag. */
@@ -236,6 +261,8 @@ const modelRules: [RegExp, Category][] = [
   [/^Sprite/, 'storyboard'],
   [/^Animation(?:2d|3d)?/, 'storyboard'],
   [/^Sample/, 'storyboard'],
+  [/^(?:Effect|EffectsResult|EffectLayer(?:2d|3d)?|EffectLayer[A-Za-z0-9]*Request|Create[A-Za-z0-9]*Request)$/, 'effects'],
+  [/^(?:Occlusion(?:Method|Options)|ResolvedOcclusion)/, 'scene'],
 ];
 
 /** The semantic category folder for a raw OpenAPI model schema. */

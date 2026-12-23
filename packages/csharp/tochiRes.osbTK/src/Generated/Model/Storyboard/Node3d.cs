@@ -84,6 +84,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="drawBelowParent">Whether this object draws below its parent sprite..</param>
         /// <param name="edgeOverlap">Minimum visible edge height for Line3dEx..</param>
         /// <param name="edgeSprite">Optional Line3dEx edge sprite path..</param>
+        /// <param name="effects">The effects applied to this node and its descendants (inherited from an effect layer or configured directly)..</param>
         /// <param name="enableEndCap">Whether the Line3dEx end cap is enabled..</param>
         /// <param name="enableStartCap">Whether the Line3dEx start cap is enabled..</param>
         /// <param name="end">The line end point..</param>
@@ -133,7 +134,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="was3d">Whether this node was authored as 3D (used by sorter strategies)..</param>
         /// <param name="withinComposition">Whether this object belongs to a composition group..</param>
         /// <param name="zDepth">Painter&#39;s-algorithm depth keyframes..</param>
-        public Node3d(List<ActiveSpan> activeSpans = default, bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3d> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool dofDisabled = default, int dofLevel = default, List<DOFSpriteInfo> dofSprites = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFace> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, bool lodDisabled = default, int lodLevel = default, List<LODSpriteInfo> lodSprites = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe4> orientation = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, LegacyAxis? rotationMode = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2d scene2d = default, double? sortIndex = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3d timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
+        public Node3d(List<ActiveSpan> activeSpans = default, bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3d> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool dofDisabled = default, int dofLevel = default, List<DOFSpriteInfo> dofSprites = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, List<Effect> effects = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFace> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, bool lodDisabled = default, int lodLevel = default, List<LODSpriteInfo> lodSprites = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe4> orientation = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, LegacyAxis? rotationMode = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2d scene2d = default, double? sortIndex = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3d timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
         {
             this.ActiveSpans = activeSpans;
             this.Additive = additive;
@@ -149,6 +150,7 @@ namespace tochiRes.osbTK.Model
             this.DrawBelowParent = drawBelowParent;
             this.EdgeOverlap = edgeOverlap;
             this.EdgeSprite = edgeSprite;
+            this.Effects = effects;
             this.EnableEndCap = enableEndCap;
             this.EnableStartCap = enableStartCap;
             this.End = end;
@@ -297,6 +299,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Optional Line3dEx edge sprite path.</value>
         [DataMember(Name = "edgeSprite", EmitDefaultValue = true)]
         public string EdgeSprite { get; set; }
+
+        /// <summary>
+        /// The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
+        /// </summary>
+        /// <value>The effects applied to this node and its descendants (inherited from an effect layer or configured directly).</value>
+        [DataMember(Name = "effects", EmitDefaultValue = false)]
+        public List<Effect> Effects { get; set; }
 
         /// <summary>
         /// Whether the Line3dEx end cap is enabled.
@@ -665,6 +674,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  DrawBelowParent: ").Append(DrawBelowParent).Append("\n");
             sb.Append("  EdgeOverlap: ").Append(EdgeOverlap).Append("\n");
             sb.Append("  EdgeSprite: ").Append(EdgeSprite).Append("\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
             sb.Append("  EnableEndCap: ").Append(EnableEndCap).Append("\n");
             sb.Append("  EnableStartCap: ").Append(EnableStartCap).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");

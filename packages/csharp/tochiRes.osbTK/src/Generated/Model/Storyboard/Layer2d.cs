@@ -49,12 +49,14 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Layer2d" /> class.
         /// </summary>
+        /// <param name="effects">The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects)..</param>
         /// <param name="layer">The storyboard layer handle. (required).</param>
         /// <param name="name">The layer name..</param>
         /// <param name="osbLayer">The osu! layer the layer&#39;s objects are written to..</param>
-        public Layer2d(int layer = default, string name = default, OsbLayer? osbLayer = default)
+        public Layer2d(List<Effect> effects = default, int layer = default, string name = default, OsbLayer? osbLayer = default)
         {
             this.Layer = layer;
+            this.Effects = effects;
             this.Name = name;
             this.OsbLayer = osbLayer;
         }
@@ -67,6 +69,13 @@ namespace tochiRes.osbTK.Model
         {
             this.Layer = Layer;
         }
+
+        /// <summary>
+        /// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <value>The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).</value>
+        [DataMember(Name = "effects", EmitDefaultValue = false)]
+        public List<Effect> Effects { get; set; }
 
         /// <summary>
         /// The storyboard layer handle.
@@ -90,6 +99,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Layer2d {\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  OsbLayer: ").Append(OsbLayer).Append("\n");

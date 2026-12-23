@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.storyboard.node3d_info import Node3dInfo
 from osbtk.models.storyboard.object3d_info import Object3dInfo
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.storyboard.transform_timeline3d import TransformTimeline3d
@@ -46,6 +47,7 @@ class Camera3dInfo(Node3dInfo):
     kind: Optional[Camera3dKind] = Field(default=None, description="The projection kind.")
     near_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The near clip plane.", alias="nearClip")
     near_fade: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The near fade distance.", alias="nearFade")
+    occlusion: Optional[OcclusionOptions] = Field(default=None, description="Occlusion culling / hidden-surface removal options for this camera.")
     resolution: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The output resolution `[width, height]`.")
     roll: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The camera roll in radians.")
     target: Optional[Vector3] = Field(default=None, description="The camera target.")
@@ -53,7 +55,7 @@ class Camera3dInfo(Node3dInfo):
     up: Optional[Vector3] = Field(default=None, description="The camera up vector.")
     vertical_fov: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The vertical field of view in degrees.", alias="verticalFov")
     view_height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The orthographic view height.", alias="viewHeight")
-    __properties: ClassVar[List[str]] = ["children", "commandSplitThreshold", "dofDisabled", "exclude", "index", "layer", "lodDisabled", "name", "dimensions", "endTime", "loopCount", "opacity", "orientation", "origin", "pivot", "position", "rotation", "rotationX", "rotationY", "rotationZ", "scale", "sortIndex", "sorter", "startTime", "texturePath", "triggerCount", "zDepth", "cameraIndex", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "kind", "nearClip", "nearFade", "resolution", "roll", "target", "timeline", "up", "verticalFov", "viewHeight"]
+    __properties: ClassVar[List[str]] = ["children", "commandSplitThreshold", "dofDisabled", "exclude", "index", "layer", "lodDisabled", "name", "dimensions", "endTime", "loopCount", "opacity", "orientation", "origin", "pivot", "position", "rotation", "rotationX", "rotationY", "rotationZ", "scale", "sortIndex", "sorter", "startTime", "texturePath", "triggerCount", "zDepth", "cameraIndex", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "kind", "nearClip", "nearFade", "occlusion", "resolution", "roll", "target", "timeline", "up", "verticalFov", "viewHeight"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -120,6 +122,9 @@ class Camera3dInfo(Node3dInfo):
         # override the default output from pydantic by calling `to_dict()` of scale
         if self.scale:
             _dict['scale'] = self.scale.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of occlusion
+        if self.occlusion:
+            _dict['occlusion'] = self.occlusion.to_dict()
         # override the default output from pydantic by calling `to_dict()` of target
         if self.target:
             _dict['target'] = self.target.to_dict()
@@ -163,6 +168,11 @@ class Camera3dInfo(Node3dInfo):
         # and model_fields_set contains the field
         if self.kind is None and "kind" in self.model_fields_set:
             _dict['kind'] = None
+
+        # set to None if occlusion (nullable) is None
+        # and model_fields_set contains the field
+        if self.occlusion is None and "occlusion" in self.model_fields_set:
+            _dict['occlusion'] = None
 
         # set to None if resolution (nullable) is None
         # and model_fields_set contains the field
@@ -223,6 +233,7 @@ class Camera3dInfo(Node3dInfo):
             "kind": obj.get("kind"),
             "nearClip": obj.get("nearClip"),
             "nearFade": obj.get("nearFade"),
+            "occlusion": OcclusionOptions.from_dict(obj["occlusion"]) if obj.get("occlusion") is not None else None,
             "resolution": obj.get("resolution"),
             "roll": obj.get("roll"),
             "target": Vector3.from_dict(obj["target"]) if obj.get("target") is not None else None,

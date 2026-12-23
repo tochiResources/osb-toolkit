@@ -7,6 +7,7 @@ from osbtk.client._base.runtime.storyboard.sprite2d import Sprite2d as Sprite2dB
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
+from osbtk.models.effects.effect import Effect
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.api.storyboard.mesh2d_configure_request import Mesh2dConfigureRequest
 from osbtk.models.storyboard.mesh2d_info import Mesh2dInfo

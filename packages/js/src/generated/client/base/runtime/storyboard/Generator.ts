@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { GeneratorAPI } from '../../../../api/storyboard/GeneratorAPI';
 import type { ActiveItemResult } from '../../../../models/api/timeline/ActiveItemResult';
@@ -151,7 +152,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`activeContext: unsupported arguments`);
               })();
-        return this.api.activeContext(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.activeContext(options));
     }
 
     /**
@@ -205,7 +206,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`activeTimeline: unsupported arguments`);
               })();
-        return this.api.activeTimeline(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.activeTimeline(options));
     }
 
     /**
@@ -240,7 +241,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`addDependency: unsupported arguments`);
               })();
-        this.api.addDependency(options);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.addDependency(options));
     }
 
     /**
@@ -283,7 +284,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`applyGenerate: unsupported arguments`);
               })();
-        this.api.applyGenerate(options);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.applyGenerate(options));
     }
 
     /**
@@ -329,7 +330,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`assignDifficulty: unsupported arguments`);
               })();
-        return this.api.assignDifficulty(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.assignDifficulty(options));
     }
 
     /**
@@ -375,7 +376,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`assignMapset: unsupported arguments`);
               })();
-        return this.api.assignMapset(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.assignMapset(options));
     }
 
     /**
@@ -419,7 +420,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`beatDurationAt: unsupported arguments`);
               })();
-        return this.api.beatDurationAt(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.beatDurationAt(options)).value;
     }
 
     /**
@@ -490,7 +491,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`bpmAt: unsupported arguments`);
               })();
-        return this.api.bpmAt(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.bpmAt(options)).value;
     }
 
     /**
@@ -562,7 +563,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureContext: unsupported arguments`);
               })();
-        return this.api.configureContext(options as unknown as Parameters<GeneratorAPI['configureContext']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureContext(options as unknown as Parameters<GeneratorAPI['configureContext']>[0]));
     }
 
     /**
@@ -628,7 +629,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSampling: unsupported arguments`);
               })();
-        return this.api.configureSampling(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSampling(options));
     }
 
     /**
@@ -707,7 +708,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSamplingColor: unsupported arguments`);
               })();
-        return this.api.configureSamplingColor(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSamplingColor(options));
     }
 
     /**
@@ -786,7 +787,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSamplingFade: unsupported arguments`);
               })();
-        return this.api.configureSamplingFade(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSamplingFade(options));
     }
 
     /**
@@ -865,7 +866,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSamplingMove: unsupported arguments`);
               })();
-        return this.api.configureSamplingMove(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSamplingMove(options));
     }
 
     /**
@@ -944,7 +945,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSamplingMoveX: unsupported arguments`);
               })();
-        return this.api.configureSamplingMoveX(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSamplingMoveX(options));
     }
 
     /**
@@ -1023,7 +1024,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSamplingMoveY: unsupported arguments`);
               })();
-        return this.api.configureSamplingMoveY(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSamplingMoveY(options));
     }
 
     /**
@@ -1102,7 +1103,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSamplingRotate: unsupported arguments`);
               })();
-        return this.api.configureSamplingRotate(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSamplingRotate(options));
     }
 
     /**
@@ -1181,7 +1182,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSamplingScale: unsupported arguments`);
               })();
-        return this.api.configureSamplingScale(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSamplingScale(options));
     }
 
     /**
@@ -1260,7 +1261,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`configureSamplingScaleVec: unsupported arguments`);
               })();
-        return this.api.configureSamplingScaleVec(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configureSamplingScaleVec(options));
     }
 
     /**
@@ -1304,7 +1305,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`controlPointAt: unsupported arguments`);
               })();
-        return this.api.controlPointAt(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.controlPointAt(options));
     }
 
     /**
@@ -1377,7 +1378,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createBeatmap: unsupported arguments`);
               })();
-        const value = this.api.createBeatmap(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createBeatmap(options));
         return this.createValueClient('Beatmap', value) as Beatmap;
     }
 
@@ -1432,7 +1433,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createCamera2d: unsupported arguments`);
               })();
-        const value = this.api.createCamera2d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createCamera2d(options));
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
 
@@ -1454,7 +1455,7 @@ export abstract class Generator implements Disposable {
      * Create an empty 3D camera value for use in a world.
      *
      * @param index An optional camera selection index.
-     * @param options The remaining options (`kind`, `name`).
+     * @param options The remaining options (`kind`, `name`, `occlusion`).
      *
      * @returns A new 3D camera value
      */
@@ -1487,7 +1488,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createCamera3d: unsupported arguments`);
               })();
-        const value = this.api.createCamera3d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createCamera3d(options));
         return this.createValueClient('Camera3d', value) as Camera3d;
     }
 
@@ -1546,7 +1547,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createCommandLoop: unsupported arguments`);
               })();
-        return this.api.createCommandLoop(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createCommandLoop(options));
     }
 
     /**
@@ -1592,7 +1593,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createCommandOffset: unsupported arguments`);
               })();
-        return this.api.createCommandOffset(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createCommandOffset(options));
     }
 
     /**
@@ -1646,7 +1647,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createControlPoint: unsupported arguments`);
               })();
-        const value = this.api.createControlPoint(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createControlPoint(options));
         return this.createValueClient('ControlPoint', value) as ControlPoint;
     }
 
@@ -1693,7 +1694,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createEasingIntensity: unsupported arguments`);
               })();
-        return this.api.createEasingIntensity(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createEasingIntensity(options));
     }
 
     /**
@@ -1747,7 +1748,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createGenerateFilter: unsupported arguments`);
               })();
-        return this.api.createGenerateFilter(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createGenerateFilter(options));
     }
 
     /**
@@ -1778,7 +1779,7 @@ export abstract class Generator implements Disposable {
      *
      * @param sampling The command sampling, from `Generator.createSampling`.
      * @param timeStep The sample step in milliseconds for baked objects.
-     * @param options The remaining options (`adobeDiskCache`, `adobeDiskCacheDirectories`, `adobeDiskCacheDirectory`, `animationScale`, `backend`, `cache`, `cacheDirectories`, `cpuCores`, `diskCache`, `easingBake`, `easingIntensities`, `exclude`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `include`, `loops`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `multithreaded`, `offsets`, `projection`, `projectionDepthFade`, `projectionWarp`, `spriteScale`).
+     * @param options The remaining options (`adobeDiskCache`, `adobeDiskCacheDirectories`, `adobeDiskCacheDirectory`, `animationScale`, `backend`, `cache`, `cacheDirectories`, `cpuCores`, `diskCache`, `easingBake`, `easingIntensities`, `exclude`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `include`, `loops`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `multithreaded`, `occlusion`, `offsets`, `projection`, `projectionDepthFade`, `projectionWarp`, `spriteScale`).
      *
      * @returns The generate options
      */
@@ -1813,7 +1814,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createGenerateOptions: unsupported arguments`);
               })();
-        return this.api.createGenerateOptions(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createGenerateOptions(options));
     }
 
     /**
@@ -1946,14 +1947,14 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createNode2d: unsupported arguments`);
               })();
-        const value = this.api.createNode2d((() => {
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createNode2d((() => {
             const layerValue = (options as Node2dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node2dCreateOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GeneratorAPI['createNode2d']>[0];
             }
             return options as unknown as Parameters<GeneratorAPI['createNode2d']>[0];
-        })());
+        })()));
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -2008,14 +2009,14 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createNode3d: unsupported arguments`);
               })();
-        const value = this.api.createNode3d((() => {
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createNode3d((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node3dCreateOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GeneratorAPI['createNode3d']>[0];
             }
             return options as unknown as Parameters<GeneratorAPI['createNode3d']>[0];
-        })());
+        })()));
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -2070,14 +2071,14 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createObject2d: unsupported arguments`);
               })();
-        const value = this.api.createObject2d((() => {
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createObject2d((() => {
             const layerValue = (options as Node2dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node2dCreateOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GeneratorAPI['createObject2d']>[0];
             }
             return options as unknown as Parameters<GeneratorAPI['createObject2d']>[0];
-        })());
+        })()));
         return this.createValueClient('Object2d', value) as Object2d;
     }
 
@@ -2132,14 +2133,14 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createObject3d: unsupported arguments`);
               })();
-        const value = this.api.createObject3d((() => {
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createObject3d((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node3dCreateOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GeneratorAPI['createObject3d']>[0];
             }
             return options as unknown as Parameters<GeneratorAPI['createObject3d']>[0];
-        })());
+        })()));
         return this.createValueClient('Object3d', value) as Object3d;
     }
 
@@ -2206,7 +2207,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSampling: unsupported arguments`);
               })();
-        return this.api.createSampling(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSampling(options));
     }
 
     /**
@@ -2285,7 +2286,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSamplingColor: unsupported arguments`);
               })();
-        return this.api.createSamplingColor(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSamplingColor(options));
     }
 
     /**
@@ -2364,7 +2365,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSamplingFade: unsupported arguments`);
               })();
-        return this.api.createSamplingFade(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSamplingFade(options));
     }
 
     /**
@@ -2443,7 +2444,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSamplingMove: unsupported arguments`);
               })();
-        return this.api.createSamplingMove(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSamplingMove(options));
     }
 
     /**
@@ -2522,7 +2523,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSamplingMoveX: unsupported arguments`);
               })();
-        return this.api.createSamplingMoveX(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSamplingMoveX(options));
     }
 
     /**
@@ -2601,7 +2602,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSamplingMoveY: unsupported arguments`);
               })();
-        return this.api.createSamplingMoveY(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSamplingMoveY(options));
     }
 
     /**
@@ -2680,7 +2681,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSamplingRotate: unsupported arguments`);
               })();
-        return this.api.createSamplingRotate(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSamplingRotate(options));
     }
 
     /**
@@ -2759,7 +2760,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSamplingScale: unsupported arguments`);
               })();
-        return this.api.createSamplingScale(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSamplingScale(options));
     }
 
     /**
@@ -2838,7 +2839,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createSamplingScaleVec: unsupported arguments`);
               })();
-        return this.api.createSamplingScaleVec(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSamplingScaleVec(options));
     }
 
     /**
@@ -2892,7 +2893,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createScene2d: unsupported arguments`);
               })();
-        const value = this.api.createScene2d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createScene2d(options));
         return this.createValueClient('Scene2d', value) as Scene2d;
     }
 
@@ -2947,7 +2948,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createScene3d: unsupported arguments`);
               })();
-        const value = this.api.createScene3d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createScene3d(options));
         return this.createValueClient('Scene3d', value) as Scene3d;
     }
 
@@ -3002,7 +3003,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createTimeline: unsupported arguments`);
               })();
-        return this.api.createTimeline(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createTimeline(options));
     }
 
     /**
@@ -3056,7 +3057,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createWorld: unsupported arguments`);
               })();
-        const value = this.api.createWorld(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createWorld(options));
         return this.createValueClient('World', value) as World;
     }
 
@@ -3111,7 +3112,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createWorld2d: unsupported arguments`);
               })();
-        const value = this.api.createWorld2d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createWorld2d(options));
         return this.createValueClient('World2d', value) as World2d;
     }
 
@@ -3166,7 +3167,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createWorld3d: unsupported arguments`);
               })();
-        const value = this.api.createWorld3d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createWorld3d(options));
         return this.createValueClient('World3d', value) as World3d;
     }
 
@@ -3210,7 +3211,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`generate: unsupported arguments`);
               })();
-        return this.api.generate(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.generate(options));
     }
 
     /**
@@ -3256,7 +3257,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`generateScene: unsupported arguments`);
               })();
-        return this.api.generateScene(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.generateScene(options));
     }
 
     /**
@@ -3291,7 +3292,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`getBeatmap: unsupported arguments`);
               })();
-        const value = this.api.getBeatmap(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getBeatmap(options));
         return this.createValueClient('Beatmap', value) as Beatmap;
     }
 
@@ -3327,7 +3328,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`getBitmap: unsupported arguments`);
               })();
-        return this.api.getBitmap(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getBitmap(options));
     }
 
     /**
@@ -3526,7 +3527,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`getFft: unsupported arguments`);
               })();
-        return this.api.getFft(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getFft(options));
     }
 
     /**
@@ -3580,7 +3581,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`getFftFrequency: unsupported arguments`);
               })();
-        return this.api.getFftFrequency(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getFftFrequency(options)).value;
     }
 
     /**
@@ -3737,7 +3738,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`getLayer2d: unsupported arguments`);
               })();
-        const value = this.api.getLayer2d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getLayer2d(options));
         return this.createValueClient('Layer2d', value) as Layer2d;
     }
 
@@ -3804,7 +3805,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`getLayer3d: unsupported arguments`);
               })();
-        const value = this.api.getLayer3d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getLayer3d(options));
         return this.createValueClient('Layer3d', value) as Layer3d;
     }
 
@@ -3840,7 +3841,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`getMapsetBitmap: unsupported arguments`);
               })();
-        return this.api.getMapsetBitmap(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getMapsetBitmap(options));
     }
 
     /**
@@ -4020,7 +4021,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`getProjectBitmap: unsupported arguments`);
               })();
-        return this.api.getProjectBitmap(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getProjectBitmap(options));
     }
 
     /**
@@ -4128,7 +4129,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`importOsb: unsupported arguments`);
               })();
-        return this.api.importOsb(options).spriteCount;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.importOsb(options)).spriteCount;
     }
 
     /**
@@ -4163,7 +4164,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`isWatched: unsupported arguments`);
               })();
-        return this.api.isWatched(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.isWatched(options)).value;
     }
 
     /**
@@ -4198,7 +4199,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`loadAudio: unsupported arguments`);
               })();
-        return this.api.loadAudio(options).audioDuration;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.loadAudio(options)).audioDuration;
     }
 
     /**
@@ -4233,7 +4234,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`loadBeatmap: unsupported arguments`);
               })();
-        return this.api.loadBeatmap(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.loadBeatmap(options));
     }
 
     /**
@@ -4268,7 +4269,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`loadBeatmapFile: unsupported arguments`);
               })();
-        return this.api.loadBeatmapFile(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.loadBeatmapFile(options));
     }
 
     /**
@@ -4303,7 +4304,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`loadMapset: unsupported arguments`);
               })();
-        return this.api.loadMapset(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.loadMapset(options));
     }
 
     /**
@@ -4338,7 +4339,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`log: unsupported arguments`);
               })();
-        this.api.log(options);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.log(options));
     }
 
     /**
@@ -4383,7 +4384,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`random: unsupported arguments`);
               })();
-        return this.api.random(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.random(options)).value;
     }
 
     /**
@@ -4419,7 +4420,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`randomInt: unsupported arguments`);
               })();
-        return this.api.randomInt(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.randomInt(options));
     }
 
     /**
@@ -4463,7 +4464,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`readMapsetFile: unsupported arguments`);
               })();
-        return this.api.readMapsetFile(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.readMapsetFile(options)).value;
     }
 
     /**
@@ -4498,7 +4499,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`readProjectFile: unsupported arguments`);
               })();
-        return this.api.readProjectFile(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.readProjectFile(options)).value;
     }
 
     /**
@@ -4560,7 +4561,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`seed: unsupported arguments`);
               })();
-        return this.api.seed(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.seed(options));
     }
 
     /**
@@ -4595,7 +4596,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`selectBeatmap: unsupported arguments`);
               })();
-        return this.api.selectBeatmap(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.selectBeatmap(options)).value;
     }
 
     /**
@@ -4641,7 +4642,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`selectDifficulty: unsupported arguments`);
               })();
-        return this.api.selectDifficulty(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.selectDifficulty(options)).value;
     }
 
     /**
@@ -4687,7 +4688,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`selectMapset: unsupported arguments`);
               })();
-        return this.api.selectMapset(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.selectMapset(options)).value;
     }
 
     /**
@@ -4741,7 +4742,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`selectTimeline: unsupported arguments`);
               })();
-        return this.api.selectTimeline(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.selectTimeline(options)).value;
     }
 
     /**
@@ -4776,7 +4777,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`setLog: unsupported arguments`);
               })();
-        this.api.setLog(options);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.setLog(options));
     }
 
     /**
@@ -4829,7 +4830,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`timingPointAt: unsupported arguments`);
               })();
-        return this.api.timingPointAt(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.timingPointAt(options));
     }
 
     /**
@@ -4875,7 +4876,7 @@ const handle = this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`timingTicks: unsupported arguments`);
               })();
-        return this.api.timingTicks(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.timingTicks(options));
     }
 
     /**

@@ -1,14 +1,29 @@
-import { exportStoryboardVideo, mediaInfo } from '@tochii/osb-sdk-wasm';
-import type { MediaInfoRequest, StoryboardVideoExportRequest } from '@tochii/osb-sdk-wasm';
+import {
+  encodeVideo,
+  exportStoryboardVideo,
+  extractAudio,
+  extractFrames,
+  findTools,
+  mediaInfo,
+} from '@tochii/osb-sdk-wasm';
+import type {
+  EncodeVideoExportRequest,
+  ExtractAudioExportRequest,
+  ExtractFramesExportRequest,
+  MediaInfoRequest,
+  StoryboardVideoExportRequest,
+} from '@tochii/osb-sdk-wasm';
 import * as native from '@tochii/osb-sdk-wasm/runtime';
+import { reportHostProgress } from '@tochii/osb-sdk-wasm/runtime';
+import { currentProgressCallback, type ProgressCallback } from '../progress';
 import type { IO, IOContext } from '@tochii/osb-sdk-wasm/types';
 
 import {
   createNativeBridgeRuntime,
-  nativeAddon,
   nativeBridgeExec,
   nativeBridgeExecBlob,
   nativeTransportEnabled,
+  requireNativeAddon,
   type NativeRuntimeBridge,
 } from '../native';
 import {
@@ -96,27 +111,10 @@ function isNativeMode(): boolean {
   return nativeTransportEnabled();
 }
 
-function nativeBackendAvailable(): boolean {
-  return isNativeMode() && nativeAddon() !== undefined;
-}
-
-function shouldUseNativeTransport(request: unknown): boolean {
-  if (!nativeBackendAvailable()) {
-    return false;
-  }
-  const scope = globalThis as { __osbtk_io_environment?: string };
-  if (scope.__osbtk_io_environment === 'browser' || scope.__osbtk_io_environment === 'memory') {
-    return false;
-  }
-  const fields =
-    typeof request === 'object' && request !== null && !Array.isArray(request)
-      ? (request as Record<string, unknown>)
-      : {};
-  const filesystem =
-    fields.filesystem === 'native' || fields.filesystem === 'memory'
-      ? fields.filesystem
-      : currentRequestFilesystem();
-  return filesystem === 'native';
+function shouldUseNativeTransport(_request: unknown): boolean {
+  if (!isNativeMode()) return false;
+  requireNativeAddon();
+  return true;
 }
 
 function nativeResult(request: unknown, response: unknown): unknown {
@@ -137,8 +135,8 @@ function nativeResult(request: unknown, response: unknown): unknown {
   return response;
 }
 
-function nativeRequest(request: unknown): unknown {
-  return nativeResult(request, nativeBridgeExec(request));
+function nativeRequest(request: unknown, onProgress?: ProgressCallback): unknown {
+  return nativeResult(request, nativeBridgeExec(request, onProgress));
 }
 
 /** A raw binary result from the in-process bridge. */
@@ -298,7 +296,10 @@ export interface Disposable {
 }
 
 /** A bridge executor: takes a JSON request object and returns (or resolves to) the JSON response. */
-export type BridgeExec = (request: unknown) => unknown | Promise<unknown>;
+export type BridgeExec = (
+  request: unknown,
+  onProgress?: ProgressCallback
+) => unknown | Promise<unknown>;
 
 /**
  * A `FetchAPI` that routes the generated clients' HTTP calls to the native JSON
@@ -323,8 +324,9 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
       const message = error instanceof Error ? error.message : String(error);
       return jsonResponse({ error: message }, 500, href);
     };
+    const progress = currentProgressCallback();
     try {
-      const response = exec({ ...body, op });
+      const response = exec({ ...body, op }, progress);
       if (
         typeof response === 'object' &&
         response !== null &&
@@ -345,7 +347,7 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
  * helpers and the 3D bake.
  */
 export function nativeFetch(): FetchAPI {
-  return bridgeFetch(request => {
+  return bridgeFetch((request, onProgress) => {
     resolveIO();
     const fields =
       typeof request === 'object' && request !== null && !Array.isArray(request)
@@ -354,22 +356,43 @@ export function nativeFetch(): FetchAPI {
     const op = fields?.op;
     const routed = withRequestFilesystem(request);
     if (typeof op === 'string' && isRawIoOp(op)) {
+      reportHostProgress(onProgress, op, 'start', 0, 1);
       const raw = runRawIo(routed);
+      reportHostProgress(onProgress, op, 'complete', 1, 1, undefined, true);
       return rawIoResponse(op, raw);
     }
     if (shouldUseNativeTransport(routed)) {
-      return nativeRequest(routed);
+      return nativeRequest(routed, onProgress);
     }
     if (op === 'Media.exportStoryboardVideo' || op === 'Media.info') {
       const payload: Record<string, unknown> = { ...fields };
       delete payload.op;
       delete payload.filesystem;
       if (op === 'Media.exportStoryboardVideo') {
-        return exportStoryboardVideo(payload as unknown as StoryboardVideoExportRequest);
+        return exportStoryboardVideo(payload as unknown as StoryboardVideoExportRequest, onProgress);
       }
-      return mediaInfo(payload as unknown as MediaInfoRequest);
+      return mediaInfo(payload as unknown as MediaInfoRequest, onProgress);
     }
-    return native.invoke(routed);
+    if (
+      op === 'Media.extractFrames' ||
+      op === 'Media.encodeVideo' ||
+      op === 'Media.extractAudio'
+    ) {
+      const payload: Record<string, unknown> = { ...fields };
+      delete payload.op;
+      delete payload.filesystem;
+      if (op === 'Media.extractFrames') {
+        return extractFrames(payload as unknown as ExtractFramesExportRequest, onProgress);
+      }
+      if (op === 'Media.encodeVideo') {
+        return encodeVideo(payload as unknown as EncodeVideoExportRequest, onProgress);
+      }
+      return extractAudio(payload as unknown as ExtractAudioExportRequest, onProgress);
+    }
+    if (op === 'Media.findTools') {
+      return findTools();
+    }
+    return native.invoke(routed, onProgress);
   });
 }
 
@@ -377,8 +400,12 @@ export function nativeFetch(): FetchAPI {
  * A `FetchAPI` over a live runtime handle's bridge (`osbtk_runtime_exec`): the
  * storyboard runtime surface (`Generator`/`Layer`/`Sprite` and the loaded audio).
  */
-export function runtimeFetch(handle: { exec(request: unknown): unknown }): FetchAPI {
-  return bridgeFetch(request => handle.exec(withRequestFilesystem(request)));
+export function runtimeFetch(handle: {
+  exec(request: unknown, onProgress?: ProgressCallback): unknown;
+}): FetchAPI {
+  return bridgeFetch((request, onProgress) =>
+    handle.exec(withRequestFilesystem(request), onProgress)
+  );
 }
 
 /** A `Configuration` whose transport is the stateless native bridge. */
@@ -425,16 +452,22 @@ const ioHosts: Partial<Record<RegisteredIOContext, IOHostFactory>> = {};
 /**
  * Installs the IO host of a context. The package entry points install theirs:
  * `@tochii/osb-sdk-js` installs both, `/node` installs the Node host plus the
- * in-memory browser host (for `filesystem: 'memory'`), `/native` installs the
- * native FFI host plus the WASM hosts for browser/memory switches, and
- * `/browser` installs the browser host only.
+ * in-memory browser host (for `filesystem: 'memory'`), `/native` installs only
+ * the native FFI host (no WASM/browser fallback), and `/browser` installs the
+ * browser host only.
  */
 export function registerIOHost(context: RegisteredIOContext, create: IOHostFactory): void {
   ioHosts[context] = create;
 }
 
 function detectIOContext(): ResolvedIOContext {
-  if (isNativeMode() && nativeBackendAvailable() && ioHosts.native) {
+  if (isNativeMode()) {
+    requireNativeAddon();
+    if (!ioHosts.native) {
+      throw new Error(
+        'No native IO host is installed; import `@tochii/osb-sdk-js/native`.'
+      );
+    }
     return 'native';
   }
   const detected: ResolvedIOContext = isNodeRuntime() ? 'node' : 'browser';
@@ -453,15 +486,14 @@ function createIO(context: RegisteredIOContext): IO {
 }
 
 function createResolvedIO(context: ResolvedIOContext): IO {
-  if (context === 'native') {
-    if (isNativeMode() && nativeBackendAvailable() && ioHosts.native) {
-      return createIO('native');
+  if (isNativeMode()) {
+    if (context === 'browser') return createIO('browser');
+    requireNativeAddon();
+    if (!ioHosts.native) {
+      throw new Error(
+        'No native IO host is installed; import `@tochii/osb-sdk-js/native`.'
+      );
     }
-    const fallback: ResolvedIOContext =
-      isNodeRuntime() && ioHosts.node ? 'node' : 'browser';
-    return createIO(fallback);
-  }
-  if (isNativeMode() && context === 'node' && nativeBackendAvailable() && ioHosts.native) {
     return createIO('native');
   }
   return createIO(context);
@@ -515,8 +547,8 @@ export function resolveIO(context?: IOContext | 'native' | 'memory'): IO {
 
 /**
  * Resolves the IO host for a `filesystem` SDK option. `'memory'` uses the
- * in-memory browser host, `'native'` resolves the detected host, and an
- * `IOContext` selects it explicitly.
+ * in-memory browser host (which `/native` does not install), `'native'` resolves
+ * the detected host, and an `IOContext` selects it explicitly.
  */
 export function resolveFilesystem(filesystem?: FilesystemOption | null): IO {
   if (filesystem === undefined || filesystem === null) {
@@ -547,7 +579,7 @@ export function ioConfiguration(): Configuration {
 
 /** A `Configuration` whose transport is a live runtime handle's bridge. */
 export function runtimeConfiguration(
-  handle: { exec(request: unknown): unknown },
+  handle: { exec(request: unknown, onProgress?: ProgressCallback): unknown },
   filesystem: RequestFilesystem = currentRequestFilesystem()
 ): Configuration {
   return new Configuration({
@@ -605,14 +637,8 @@ export function resolveRuntimeConfiguration(
     return { configuration, dispose: () => {} };
   }
   let handle: native.Runtime | NativeRuntimeBridge | undefined;
-  if (
-    isNativeMode() &&
-    currentRequestFilesystem() === 'native' &&
-    !(
-      (globalThis as { __osbtk_io_environment?: string }).__osbtk_io_environment === 'browser' ||
-      (globalThis as { __osbtk_io_environment?: string }).__osbtk_io_environment === 'memory'
-    )
-  ) {
+  if (isNativeMode()) {
+    requireNativeAddon();
     handle = createNativeBridgeRuntime(width, height);
   }
   const runtimeHandle = handle ?? new native.Runtime(width, height);
@@ -684,12 +710,16 @@ function isError(value: unknown): value is { error: unknown } {
 export function syncIOExec(request: unknown): unknown {
   resolveIO();
   const op = opOf(request);
+  const progress = currentProgressCallback();
   if (isRawIoOp(op)) {
-    return rawIoResponse(op, runRawIo(request));
+    reportHostProgress(progress, op, 'start', 0, 1);
+    const result = rawIoResponse(op, runRawIo(request));
+    reportHostProgress(progress, op, 'complete', 1, 1, undefined, true);
+    return result;
   }
   const routed = withRequestFilesystem(request);
   if (shouldUseNativeTransport(routed)) {
-    return nativeRequest(routed);
+    return nativeRequest(routed, progress);
   }
-  return native.invoke(routed);
+  return native.invoke(routed, progress);
 }

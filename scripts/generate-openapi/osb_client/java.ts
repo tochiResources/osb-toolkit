@@ -415,6 +415,8 @@ function javaResult(
       return `moe.tochi.osbtk.model.${info.raw}`;
     case 'modelArray':
       return `List<moe.tochi.osbtk.model.${info.raw}>`;
+    case 'effectLayerClient':
+      return clientType('EffectLayer');
     case 'valueClient':
       return clientType(info.raw ?? tag).startsWith('moe.')
         ? clientType(info.raw ?? tag)
@@ -458,7 +460,7 @@ function javaRequest(
       if (isBindingProperty(property.name, property.property)) {
         const spriteBound = tag === 'Sprite' || tag === 'Animation';
         if (property.name === 'layerHandle')
-          value = tag === 'Layer' || tag === 'Group' ? 'this.handle' : 'null';
+          value = (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer') ? 'this.handle' : 'null';
         else if (tag === 'Sample') {
           if (property.name === 'layer') value = 'this.layer';
           else if (property.name === 'sample') value = 'this.sample';
@@ -468,7 +470,10 @@ function javaRequest(
       } else {
         value = `options.${property.name}`;
       }
-      return `            .${property.name}(${value})`;
+      const setter = ['configuration', 'file', 'object'].includes(property.name)
+        ? `_${property.name}`
+        : property.name;
+      return `            .${setter}(${value})`;
     })
     .join('\n');
   return `new ${source}()\n${properties}`;
@@ -889,7 +894,7 @@ function emitJava(contract: Contract): void {
       }
     }
     const apiTag = synthetic ? (parent ?? tag) : tag;
-    const isLayer = tag === 'Layer' || tag === 'Group';
+    const isLayer = (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer');
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
@@ -982,6 +987,8 @@ function emitJava(contract: Contract): void {
               ? `LayerHandle handle = ${apiField}.${apiMethod}(${call});\n        return createLayerClient(handle.getLayer());`
               : `Handle handle = ${apiField}.${apiMethod}(${call});\n        return createSpriteClient(handle.getLayer(), handle.getSprite());`;
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        ${body}\n    }`;
+        } else if (info.kind === 'effectLayerClient') {
+          text = `    public ${result} ${name}(${args}) throws ApiException {\n        moe.tochi.osbtk.model.EffectLayer handle = ${apiField}.${apiMethod}(${call});\n        return createEffectLayerClient(handle.getLayer());\n    }`;
         } else if (info.kind === 'valueClient') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        return (${result}) createValueClient("${info.raw}", ${apiField}.${apiMethod}(${call}));\n    }`;
         } else if (info.kind === 'sceneCameraClient') {
@@ -1105,6 +1112,10 @@ function emitJava(contract: Contract): void {
     } else if (isSample) {
       baseHooks.push(
         '    /**\n     * Creates the public sample client for a layer/sample handle pair.\n     *\n     * @param layer the layer handle\n     * @param sample the sample handle\n     * @return the public sample client\n     */\n    protected abstract moe.tochi.osbtk.client.runtime.Sample createSampleClient(int layer, int sample);'
+      );
+    } else if (tag === 'StoryboardObjectGenerator') {
+      baseHooks.push(
+        '    /**\n     * Creates the public effect-layer client for a layer handle.\n     *\n     * @param handle the layer handle\n     * @return the public effect-layer client\n     */\n    protected abstract moe.tochi.osbtk.client.runtime.EffectLayer createEffectLayerClient(int handle);'
       );
     }
     if (tag === 'Generator' || (valueTag && !parent)) {
@@ -1260,6 +1271,13 @@ import moe.tochi.osbtk.model.EasingValue;
     } else if (isSample) {
       publicHooks.push(
         `    /**\n     * Creates the public sample client for a layer/sample handle pair.\n     *\n     * @param layer the layer handle\n     * @param sample the sample handle\n     * @return the public sample client\n     */\n    @Override\n    protected Sample createSampleClient(int layer, int sample) {\n        return Sample.createClient(clientConfiguration, layer, sample);\n    }`
+      );
+    } else if (
+      tag === 'StoryboardObjectGenerator' ||
+      ancestorsOf(tag).includes('StoryboardObjectGenerator')
+    ) {
+      publicHooks.push(
+        `    /**\n     * Creates the public effect-layer client for a layer handle.\n     *\n     * @param handle the layer handle\n     * @return the public effect-layer client\n     */\n    @Override\n    protected EffectLayer createEffectLayerClient(int handle) {\n        return EffectLayer.createClient(clientConfiguration, handle);\n    }`
       );
     }
     if (tag === 'Generator' || valueTag) {

@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Layer2dAPI } from '../../../../api/storyboard/Layer2dAPI';
 import type { Beatmap } from '../../../../models/beatmap/Beatmap';
@@ -111,7 +112,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createAnimation: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer2dAPI['createAnimation']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer2dAPI['createAnimation']>[0]));
         return this.createValueClient('Animation2d', value) as Animation2d;
     }
 
@@ -253,7 +254,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayCursor2d: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createGameplayCursor2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplayCursor2d']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createGameplayCursor2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplayCursor2d']>[0]));
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -362,7 +363,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayHitobjects2d: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createGameplayHitobjects2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplayHitobjects2d']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createGameplayHitobjects2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplayHitobjects2d']>[0]));
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -471,7 +472,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplaySpinners2d: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createGameplaySpinners2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplaySpinners2d']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createGameplaySpinners2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplaySpinners2d']>[0]));
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -543,7 +544,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createLine: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createLine({ ...options, layer: this.value } as Parameters<Layer2dAPI['createLine']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createLine({ ...options, layer: this.value } as Parameters<Layer2dAPI['createLine']>[0]));
         return this.createValueClient('Line2d', value) as Line2d;
     }
 
@@ -623,7 +624,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createMesh: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createMesh({ ...options, layer: this.value } as Parameters<Layer2dAPI['createMesh']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createMesh({ ...options, layer: this.value } as Parameters<Layer2dAPI['createMesh']>[0]));
         return this.createValueClient('Mesh2d', value) as Mesh2d;
     }
 
@@ -695,7 +696,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createSprite: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['createSprite']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['createSprite']>[0]));
         return this.createValueClient('Sprite2d', value) as Sprite2d;
     }
 
@@ -781,7 +782,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createText: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer2dAPI['createText']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer2dAPI['createText']>[0]));
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -853,7 +854,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createTriangle: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).createTriangle({ ...options, layer: this.value } as Parameters<Layer2dAPI['createTriangle']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).createTriangle({ ...options, layer: this.value } as Parameters<Layer2dAPI['createTriangle']>[0]));
         return this.createValueClient('Triangle2d', value) as Triangle2d;
     }
 
@@ -908,7 +909,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getAnimation: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).getAnimation({ ...options, layer: this.value } as Parameters<Layer2dAPI['getAnimation']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).getAnimation({ ...options, layer: this.value } as Parameters<Layer2dAPI['getAnimation']>[0]));
         return this.createValueClient('Animation2d', value) as Animation2d;
     }
 
@@ -963,7 +964,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getLine: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).getLine({ ...options, layer: this.value } as Parameters<Layer2dAPI['getLine']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).getLine({ ...options, layer: this.value } as Parameters<Layer2dAPI['getLine']>[0]));
         return this.createValueClient('Line2d', value) as Line2d;
     }
 
@@ -1018,7 +1019,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getMesh: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).getMesh({ ...options, layer: this.value } as Parameters<Layer2dAPI['getMesh']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).getMesh({ ...options, layer: this.value } as Parameters<Layer2dAPI['getMesh']>[0]));
         return this.createValueClient('Mesh2d', value) as Mesh2d;
     }
 
@@ -1073,7 +1074,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getSprite: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).getSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['getSprite']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).getSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['getSprite']>[0]));
         return this.createValueClient('Sprite2d', value) as Sprite2d;
     }
 
@@ -1128,7 +1129,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getTriangle: unsupported arguments`);
               })();
-        const value = new Layer2dAPI(this.configuration).getTriangle({ ...options, layer: this.value } as Parameters<Layer2dAPI['getTriangle']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer2dAPI(this.configuration).getTriangle({ ...options, layer: this.value } as Parameters<Layer2dAPI['getTriangle']>[0]));
         return this.createValueClient('Triangle2d', value) as Triangle2d;
     }
 }

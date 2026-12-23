@@ -14,6 +14,11 @@
 
 import * as runtime from '../../runtime';
 import {
+    type AeBuildAepRequest,
+    AeBuildAepRequestFromJSON,
+    AeBuildAepRequestToJSON,
+} from '../../models/index';
+import {
     type AeDocument,
     AeDocumentFromJSON,
     AeDocumentToJSON,
@@ -64,6 +69,33 @@ import {
  */
 export class AfterEffectsAPI {
     constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     * @summary Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     * @param aeBuildAepRequest 
+     */
+    buildAep(
+        aeBuildAepRequest: AeBuildAepRequest
+    ): AeDocument {
+        if (aeBuildAepRequest == null) {
+            throw new runtime.RequiredError(
+                'aeBuildAepRequest',
+                'Required parameter "aeBuildAepRequest" was null or undefined when calling buildAep().'
+            );
+        }
+
+        const requestParameters = { aeBuildAepRequest: aeBuildAepRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.buildAep`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: AeBuildAepRequestToJSON(requestParameters['aeBuildAepRequest']),
+        });
+        return AeDocumentFromJSON(response.json());
+    }
 
     /**
      * Clear the shared memory and disk cache used by After Effects baking and generator caching.

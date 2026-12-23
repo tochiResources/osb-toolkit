@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.OsbLayer;
 import java.util.List;
@@ -37,6 +38,10 @@ public final class Object3dConfigureOptions {
      */
     public final List<DOFSpriteInfo> dofSprites;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    public final List<Effect> effects;
+    /**
      * Whether the object is excluded from output.
      */
     public final Boolean exclude;
@@ -67,6 +72,7 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.dofSprites = builder.dofSprites;
+        this.effects = builder.effects;
         this.exclude = builder.exclude;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
@@ -84,6 +90,7 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
@@ -101,6 +108,7 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
@@ -118,6 +126,7 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
@@ -135,6 +144,7 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
@@ -152,6 +162,7 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
@@ -169,6 +180,7 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
@@ -180,12 +192,31 @@ public final class Object3dConfigureOptions {
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude) {
+    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
+        this.exclude = null;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `Object3dConfigureOptions` with positional values.
+     */
+    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude) {
+        this.activeSpans = activeSpans;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.layer = null;
         this.lodDisabled = null;
@@ -197,12 +228,13 @@ public final class Object3dConfigureOptions {
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer) {
+    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, OsbLayer layer) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = null;
@@ -214,12 +246,13 @@ public final class Object3dConfigureOptions {
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
@@ -231,12 +264,13 @@ public final class Object3dConfigureOptions {
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
@@ -248,12 +282,13 @@ public final class Object3dConfigureOptions {
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
+    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
@@ -265,12 +300,13 @@ public final class Object3dConfigureOptions {
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name) {
+    public Object3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
@@ -297,6 +333,7 @@ public final class Object3dConfigureOptions {
         private Boolean dofDisabled;
         private Integer dofLevel;
         private List<DOFSpriteInfo> dofSprites;
+        private List<Effect> effects;
         private Boolean exclude;
         private OsbLayer layer;
         private Boolean lodDisabled;
@@ -344,6 +381,14 @@ public final class Object3dConfigureOptions {
          */
         public Builder dofSprites(List<DOFSpriteInfo> value) {
             this.dofSprites = value;
+            return this;
+        }
+
+        /**
+         * The effects applied to this object and its descendants.
+         */
+        public Builder effects(List<Effect> value) {
+            this.effects = value;
             return this;
         }
 

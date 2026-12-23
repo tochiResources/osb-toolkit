@@ -45,6 +45,8 @@ type Camera3d struct {
 	NearClip []Keyframe1 `json:"nearClip,omitempty"`
 	// Near-fade keyframes.
 	NearFade []Keyframe1 `json:"nearFade,omitempty"`
+	// Occlusion culling / hidden-surface removal options for this camera.
+	Occlusion NullableOcclusionOptions `json:"occlusion,omitempty"`
 	// Node-local opacity keyframes.
 	Opacity []Keyframe1 `json:"opacity,omitempty"`
 	// Camera position keyframes.
@@ -535,6 +537,49 @@ func (o *Camera3d) SetNearFade(v []Keyframe1) {
 	o.NearFade = v
 }
 
+// GetOcclusion returns the Occlusion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera3d) GetOcclusion() OcclusionOptions {
+	if o == nil || IsNil(o.Occlusion.Get()) {
+		var ret OcclusionOptions
+		return ret
+	}
+	return *o.Occlusion.Get()
+}
+
+// GetOcclusionOk returns a tuple with the Occlusion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera3d) GetOcclusionOk() (*OcclusionOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Occlusion.Get(), o.Occlusion.IsSet()
+}
+
+// HasOcclusion returns a boolean if a field has been set.
+func (o *Camera3d) HasOcclusion() bool {
+	if o != nil && o.Occlusion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOcclusion gets a reference to the given NullableOcclusionOptions and assigns it to the Occlusion field.
+func (o *Camera3d) SetOcclusion(v OcclusionOptions) {
+	o.Occlusion.Set(&v)
+}
+
+// SetOcclusionNil sets the value for Occlusion to be an explicit nil
+func (o *Camera3d) SetOcclusionNil() {
+	o.Occlusion.Set(nil)
+}
+
+// UnsetOcclusion ensures that no value is present for Occlusion, not even an explicit nil
+func (o *Camera3d) UnsetOcclusion() {
+	o.Occlusion.Unset()
+}
+
 // GetOpacity returns the Opacity field value if set, zero value otherwise.
 func (o *Camera3d) GetOpacity() []Keyframe1 {
 	if o == nil || IsNil(o.Opacity) {
@@ -947,6 +992,9 @@ func (o Camera3d) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.NearFade) {
 		toSerialize["nearFade"] = o.NearFade
+	}
+	if o.Occlusion.IsSet() {
+		toSerialize["occlusion"] = o.Occlusion.Get()
 	}
 	if !IsNil(o.Opacity) {
 		toSerialize["opacity"] = o.Opacity

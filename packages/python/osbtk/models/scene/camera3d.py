@@ -24,6 +24,7 @@ from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.storyboard.node3d import Node3d
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from osbtk.models.storyboard.transform_timeline3d import TransformTimeline3d
 from typing import Optional, Set
 from typing_extensions import Self
@@ -46,6 +47,7 @@ class Camera3d(BaseModel):
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     near_clip: Optional[List[Keyframe1]] = Field(default=None, description="Near-clip keyframes.", alias="nearClip")
     near_fade: Optional[List[Keyframe1]] = Field(default=None, description="Near-fade keyframes.", alias="nearFade")
+    occlusion: Optional[OcclusionOptions] = Field(default=None, description="Occlusion culling / hidden-surface removal options for this camera.")
     opacity: Optional[List[Keyframe1]] = Field(default=None, description="Node-local opacity keyframes.")
     position: Optional[List[Keyframe3]] = Field(default=None, description="Camera position keyframes.")
     resolution: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The output resolution `[width, height]`.")
@@ -57,7 +59,7 @@ class Camera3d(BaseModel):
     vertical_fov: Optional[List[Keyframe1]] = Field(default=None, description="Vertical FOV keyframes (degrees).", alias="verticalFov")
     view_height: Optional[List[Keyframe1]] = Field(default=None, description="Orthographic view-height keyframes in world units.", alias="viewHeight")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Node-local depth offset keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["children", "color", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "index", "kind", "name", "nearClip", "nearFade", "opacity", "position", "resolution", "roll", "scale", "target", "timeline", "up", "verticalFov", "viewHeight", "zDepth"]
+    __properties: ClassVar[List[str]] = ["children", "color", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "index", "kind", "name", "nearClip", "nearFade", "occlusion", "opacity", "position", "resolution", "roll", "scale", "target", "timeline", "up", "verticalFov", "viewHeight", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -158,6 +160,9 @@ class Camera3d(BaseModel):
             for _item_near_fade in self.near_fade:
                 _items.append(_item_near_fade.to_dict() if _item_near_fade is not None else None)
             _dict['nearFade'] = _items
+        # override the default output from pydantic by calling `to_dict()` of occlusion
+        if self.occlusion:
+            _dict['occlusion'] = self.occlusion.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in opacity (list)
         _items = []
         if self.opacity:
@@ -230,6 +235,11 @@ class Camera3d(BaseModel):
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
 
+        # set to None if occlusion (nullable) is None
+        # and model_fields_set contains the field
+        if self.occlusion is None and "occlusion" in self.model_fields_set:
+            _dict['occlusion'] = None
+
         # set to None if resolution (nullable) is None
         # and model_fields_set contains the field
         if self.resolution is None and "resolution" in self.model_fields_set:
@@ -265,6 +275,7 @@ class Camera3d(BaseModel):
             "name": obj.get("name"),
             "nearClip": [Keyframe1.from_dict(_item) for _item in obj["nearClip"]] if obj.get("nearClip") is not None else None,
             "nearFade": [Keyframe1.from_dict(_item) for _item in obj["nearFade"]] if obj.get("nearFade") is not None else None,
+            "occlusion": OcclusionOptions.from_dict(obj["occlusion"]) if obj.get("occlusion") is not None else None,
             "opacity": [Keyframe1.from_dict(_item) for _item in obj["opacity"]] if obj.get("opacity") is not None else None,
             "position": [Keyframe3.from_dict(_item) for _item in obj["position"]] if obj.get("position") is not None else None,
             "resolution": obj.get("resolution"),

@@ -8,8 +8,10 @@ from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.color.color4 import Color4
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
+from osbtk.models.effects.effect import Effect
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.api.storyboard.node3d_create_request import Node3dCreateRequest
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.api.storyboard.runtime_object_lookup_request import RuntimeObjectLookupRequest
 from osbtk.models.scene.scene3d import Scene3d as Scene3dModel
@@ -226,7 +228,7 @@ class Scene3d(StoryboardObjectScene3dBase, ABC):
         ...
 
     @overload
-    def create_camera3d(self, index: Optional[int], *, kind: Optional[Camera3dKind] = None, name: Optional[str] = None) -> Camera3d:
+    def create_camera3d(self, index: Optional[int], *, kind: Optional[Camera3dKind] = None, name: Optional[str] = None, occlusion: Optional[OcclusionOptions] = None) -> Camera3d:
         """Create a 3D camera value for the 3d scene.
 
         Args:

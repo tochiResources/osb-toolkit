@@ -5,8 +5,11 @@ import {
     type Disposable,
 } from '../../../bridge';
 import { World as WorldBase } from '../../base/runtime/scene/World';
+import { EffectLayer, EffectLayerImpl } from '../storyboard/EffectLayer';
 import type { GeneratorOptions } from '../../options';
 import type { World as WorldModel } from '../../../models/scene/World';
+import { EffectLayer2dImpl } from '../storyboard/EffectLayer2d';
+import { EffectLayer3dImpl } from '../storyboard/EffectLayer3d';
 import { Layer2dImpl } from '../storyboard/Layer2d';
 import { Layer3dImpl } from '../storyboard/Layer3d';
 
@@ -50,6 +53,10 @@ export class World extends WorldBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
+            case 'EffectLayer2d':
+                return new EffectLayer2dImpl(this.configuration, value as never);
+            case 'EffectLayer3d':
+                return new EffectLayer3dImpl(this.configuration, value as never);
             case 'Layer2d':
                 return new Layer2dImpl(this.configuration, value as never);
             case 'Layer3d':
@@ -59,6 +66,10 @@ export class World extends WorldBase implements Disposable {
             default:
                 throw new Error(`Unknown runtime value client: ${tag}`);
         }
+    }
+
+    protected createEffectLayerClient(handle: number): EffectLayer {
+        return new EffectLayerImpl(this.configuration, handle);
     }
 }
 

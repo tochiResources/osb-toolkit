@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { OriginAPI } from '../../../../api/storyboarding/OriginAPI';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Vector2 } from '../../../../models/core/Vector2';
@@ -63,7 +64,7 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return new OriginAPI(this.configuration).call(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OriginAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -100,7 +101,7 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`getOriginVector: unsupported arguments`);
               })();
-        return new OriginAPI(this.configuration).getOriginVector(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OriginAPI(this.configuration).getOriginVector(options)).value;
     }
 
     /**
@@ -138,7 +139,7 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`inScreenBounds: unsupported arguments`);
               })();
-        return new OriginAPI(this.configuration).inScreenBounds(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OriginAPI(this.configuration).inScreenBounds(options)).value;
     }
 
     /**
@@ -176,7 +177,7 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`resolveAnchor: unsupported arguments`);
               })();
-        return new OriginAPI(this.configuration).resolveAnchor(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OriginAPI(this.configuration).resolveAnchor(options)).value;
     }
 
     /**
@@ -214,6 +215,6 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`resolveAnchor3d: unsupported arguments`);
               })();
-        return new OriginAPI(this.configuration).resolveAnchor3d(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OriginAPI(this.configuration).resolveAnchor3d(options)).value;
     }
 }

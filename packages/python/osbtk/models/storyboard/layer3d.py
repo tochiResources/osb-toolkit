@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.effects.effect import Effect
 from osbtk.models.core.osb_layer import OsbLayer
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,10 +33,11 @@ class Layer3d(BaseModel):
     """
     A storyboard layer bound to the 3D object model.
     """ # noqa: E501
+    effects: Optional[List[Effect]] = Field(default=None, description="The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The storyboard layer handle.")
     name: Optional[StrictStr] = Field(default=None, description="The layer name.")
     osb_layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer the layer's objects are written to.", alias="osbLayer")
-    __properties: ClassVar[List[str]] = ["layer", "name", "osbLayer"]
+    __properties: ClassVar[List[str]] = ["effects", "layer", "name", "osbLayer"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,12 @@ class Layer3d(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
+        _items = []
+        if self.effects:
+            for _item_effects in self.effects:
+                _items.append(_item_effects.to_dict() if _item_effects is not None else None)
+            _dict['effects'] = _items
         return _dict
 
     @classmethod
@@ -98,6 +106,7 @@ class Layer3d(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "effects": [Effect.from_dict(_item) for _item in obj["effects"]] if obj.get("effects") is not None else None,
             "layer": obj.get("layer"),
             "name": obj.get("name"),
             "osbLayer": obj.get("osbLayer")

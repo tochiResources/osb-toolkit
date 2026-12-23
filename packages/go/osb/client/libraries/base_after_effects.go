@@ -15,6 +15,26 @@ func (c afterEffectsBase) api() *osb.AfterEffectsService {
 	return osb.StatelessAPI().AfterEffectsAPI
 }
 
+// BuildAep: Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+//
+// ctx: The request context.
+// options: `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
+//
+// returns: The built lossless document
+func (c afterEffectsBase) BuildAep(ctx context.Context, options osbClient.AeBuildAepOptions) (*osb.AeDocument, *http.Response, error) {
+	body := osb.NewAeBuildAepRequest()
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
+	if options.Plan != nil {
+		body.SetPlan(*options.Plan)
+	}
+	if options.Storyboard != nil {
+		body.SetStoryboard(*options.Storyboard)
+	}
+	return c.api().BuildAep(ctx).AeBuildAepRequest(*body).Execute()
+}
+
 // ClearCache: Clear the shared memory and disk cache used by After Effects baking and generator caching.
 //
 // ctx: The request context.

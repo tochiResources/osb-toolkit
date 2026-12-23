@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { OrientationAPI } from '../../../api/orientation/OrientationAPI';
 import type { ProjectionContext } from '../../../models/orientation/ProjectionContext';
 import type { ResolvedSpriteOutput } from '../../../models/procedural/ResolvedSpriteOutput';
@@ -53,6 +54,6 @@ export abstract class Orientation {
             : (() => {
                   throw new TypeError(`resolve: unsupported arguments`);
               })();
-        return new OrientationAPI(this.configuration).resolve(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OrientationAPI(this.configuration).resolve(options));
     }
 }

@@ -190,6 +190,8 @@ describe('generated SDK package and category layout', { timeout: SOURCE_SCAN_TIM
       'World3d',
       'Layer2d',
       'Layer3d',
+      'EffectLayer2d',
+      'EffectLayer3d',
       'StoryboardObjectGenerator',
       'StoryboardObjectScene2d',
       'StoryboardObjectScene3d',

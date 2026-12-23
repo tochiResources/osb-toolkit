@@ -6,6 +6,7 @@ from osbtk.api.storyboard.triangle3d_api import Triangle3dAPI
 from osbtk.client._base.runtime.storyboard.sprite3d import Sprite3d as Sprite3dBase
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
+from osbtk.models.effects.effect import Effect
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.node3d import Node3d

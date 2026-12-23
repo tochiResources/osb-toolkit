@@ -90,6 +90,8 @@ const cppOsbClientTags = [
   'World3d',
   'Layer2d',
   'Layer3d',
+  'EffectLayer2d',
+  'EffectLayer3d',
   'StoryboardObjectGenerator',
   'StoryboardObjectScene2d',
   'StoryboardObjectScene3d',
@@ -103,6 +105,27 @@ const cppOsbClientTags = [
   'Mask',
   'Render',
   'Adapter',
+  'ThreeDChannelEffects',
+  'AudioEffects',
+  'BlurSharpenEffects',
+  'ChannelEffects',
+  'ColorCorrectionEffects',
+  'DistortEffects',
+  'ExpressionControlsEffects',
+  'GenerateEffects',
+  'ImmersiveVideoEffects',
+  'KeyingEffects',
+  'MatteEffects',
+  'NoiseGrainEffects',
+  'ObsoleteEffects',
+  'PaintEffects',
+  'PerspectiveEffects',
+  'SimulationEffects',
+  'StylizeEffects',
+  'TextEffects',
+  'TimeEffects',
+  'TransitionEffects',
+  'UtilityEffects',
 ] as const;
 
 /** The tags whose original hand-written C++ osb_client clients wrapped `osbtk_sdk.hpp`. */
@@ -126,6 +149,7 @@ const cppRuntimeTags = [
   'Generator',
   'Layer',
   'Group',
+  'EffectLayer',
   'Sprite',
   'Animation',
   'Sample',
@@ -571,6 +595,7 @@ const sdkModels = new Set([
   'Vector4',
   'Color4',
   'CommandValue',
+  'CurveSpec',
   'Easing',
   'EasingValue',
   'CubicBezierEasing',
@@ -833,13 +858,22 @@ function schemaFields(name: string, contract: Contract): TypedField[] {
     // and timelines host scenes); C++ value types cannot close that cycle
     // through std::optional, so these fields carry raw JSON arrays/objects.
     const recursiveTimelines = (name === 'Scene2d' || name === 'Scene3d') && key === 'timelines';
-    const value = recursiveTimelines
-      ? ({ base: 'std::string', kind: 'raw' } as TypedType)
-      : typedType(property, contract);
+    // OcclusionOptions.2d/3d are recursive overrides; keep them as raw JSON
+    // strings and give valid identifiers (keys cannot start with a digit).
+    const occlusionDimension =
+      name === 'OcclusionOptions' && (key === '2d' || key === '3d');
+    const value =
+      recursiveTimelines || occlusionDimension
+        ? ({ base: 'std::string', kind: 'raw' } as TypedType)
+        : typedType(property, contract);
     const optional = isNullable(property) || !required.has(key);
     return {
       key,
-      name: snake(key),
+      name: occlusionDimension
+        ? key === '2d'
+          ? 'dimension_2d'
+          : 'dimension_3d'
+        : snake(key),
       type: optional ? `std::optional<${value.base}>` : value.base,
       optional,
       value,
@@ -1045,7 +1079,10 @@ function collectModels(contract: Contract, options: OptionModel[]): string[] {
         // The scene/timeline recursive containment fields are emitted as raw
         // JSON strings in the C++ models (see schemaFields), so they do not
         // create a model dependency edge.
-        if ((name === 'Scene2d' || name === 'Scene3d') && key === 'timelines') {
+        if (
+          ((name === 'Scene2d' || name === 'Scene3d') && key === 'timelines') ||
+          (name === 'OcclusionOptions' && (key === '2d' || key === '3d'))
+        ) {
           continue;
         }
         visit(property);
@@ -1428,10 +1465,16 @@ function cppType(property: OptionProperty): string {
   if (inner?.$ref) {
     const name = refName(inner)!;
     if (cppChildUnions.has(name)) return name;
-    if (name === 'OsbEasing') return 'sdk::OsbEasing';
-    if (name === 'Easing') return 'sdk::Easing';
-    if (name === 'EasingValue') return 'sdk::EasingValue';
-    return `sdk::${name}`;
+    if (
+      sdkEnums.has(name) ||
+      sdkModels.has(name) ||
+      name === 'OsbEasing' ||
+      name === 'Easing' ||
+      name === 'EasingValue'
+    ) {
+      return `sdk::${name}`;
+    }
+    return cppModelName(name);
   }
   const types = Array.isArray(inner?.type)
     ? inner.type.filter((type: string) => type !== 'null')
@@ -1930,7 +1973,7 @@ function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | un
   if (tag === 'Sprite' || tag === 'Animation') {
     base =
       '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}"';
-  } else if (tag === 'Layer') {
+  } else if (tag === 'Layer' || tag === 'EffectLayer') {
     base = '"{\\"layer\\":" + std::to_string(handle_) + "}"';
   } else if (tag === 'Group') {
     const layerHandle =
@@ -2186,7 +2229,7 @@ function cppMethodInfo(
         .join('\n')}\n`
     : `    /// ${oneLine(operationSummary(tag, op, option))}\n`;
   let params = '';
-  if (runtime && (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest') {
+  if (runtime && ((tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')) && op.body === 'HandleRequest') {
     params = 'int sprite';
   } else if ((option?.properties.length ?? 0) > 0) {
     params = `const ${option!.name}& options`;
@@ -2374,7 +2417,7 @@ function emitBaseClass(
     int layer() const { return layer_; }
     /// The sample handle index.
     int sample() const { return sample_; }`
-        : tag === 'Layer' || tag === 'Group'
+        : (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')
           ? `    /// The layer or group handle index.
     int handle() const { return handle_; }`
           : '';
@@ -2435,6 +2478,11 @@ inline ${tag}Base::~${tag}Base() = default;`;
         : SpriteBase(library, std::move(bridge), layer, sprite) {}`;
       fields = '';
       break;
+    case 'EffectLayer':
+      constructor = `    EffectLayerBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int handle)
+        : LayerBase(library, std::move(bridge), handle) {}`;
+      fields = '';
+      break;
     case 'Sample':
       constructor = `    SampleBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sample)
         : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), layer_(layer), sample_(sample) {}`;
@@ -2460,7 +2508,12 @@ inline ${tag}Base::~${tag}Base() = default;`;
         '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_;\n    int handle_;';
       break;
   }
-  const inheritance = tag === 'Animation' ? ' : public SpriteBase' : '';
+  const inheritance =
+    tag === 'Animation'
+      ? ' : public SpriteBase'
+      : tag === 'EffectLayer'
+        ? ' : public LayerBase'
+        : '';
   return `/// The abstract osb_client \`${tag}\` base client.
 class ${tag}Base${inheritance} {
 public:
@@ -2601,6 +2654,7 @@ public:
       break;
     case 'Layer':
     case 'Group':
+    case 'EffectLayer':
       hooks = `    /// Creates the public sprite client for a layer/sprite handle pair.
     Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
     /// Creates the public animation client for a layer/sprite handle pair.
@@ -2619,6 +2673,7 @@ public:
     'Generator',
     'EffectGenerator',
     'Layer',
+    'EffectLayer',
     'Group',
     'Sample',
     'Animation',
@@ -2626,6 +2681,7 @@ public:
     'Audio',
     'detail::GeneratorBase',
     'detail::LayerBase',
+    'detail::EffectLayerBase',
     'detail::GroupBase',
     'detail::SampleBase',
     'detail::SpriteBase',
@@ -3442,7 +3498,7 @@ struct StoryboardOptions : GeneratorContextOptions {
   );
 
   // --- forward declarations and client bases ------------------------------
-  const runtimeOrder = ['Sprite', 'Animation', 'Sample', 'Group', 'Layer', 'Audio', 'Generator'];
+  const runtimeOrder = ['Sprite', 'Animation', 'Sample', 'Group', 'Layer', 'EffectLayer', 'Audio', 'Generator'];
   const runtimeBound = runtimeTags(contract);
   const allStatelessTags: string[] = [
     ...new Set([...cppOsbClientTags, ...syntheticClientTags]),

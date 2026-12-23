@@ -84,6 +84,9 @@ func (c *line3dBase) Configure(ctx context.Context, options osbClient.Line3dConf
 	if options.EdgeSprite != nil {
 		body.SetEdgeSprite(*options.EdgeSprite)
 	}
+	if options.Effects != nil {
+		body.SetEffects(options.Effects)
+	}
 	if options.EnableEndCap != nil {
 		body.SetEnableEndCap(*options.EnableEndCap)
 	}

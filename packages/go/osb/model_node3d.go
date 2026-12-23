@@ -49,6 +49,8 @@ type Node3d struct {
 	EdgeOverlap NullableFloat64 `json:"edgeOverlap,omitempty"`
 	// Optional Line3dEx edge sprite path.
 	EdgeSprite NullableString `json:"edgeSprite,omitempty"`
+	// The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
+	Effects []Effect `json:"effects,omitempty"`
 	// Whether the Line3dEx end cap is enabled.
 	EnableEndCap NullableBool `json:"enableEndCap,omitempty"`
 	// Whether the Line3dEx start cap is enabled.
@@ -696,6 +698,38 @@ func (o *Node3d) SetEdgeSpriteNil() {
 // UnsetEdgeSprite ensures that no value is present for EdgeSprite, not even an explicit nil
 func (o *Node3d) UnsetEdgeSprite() {
 	o.EdgeSprite.Unset()
+}
+
+// GetEffects returns the Effects field value if set, zero value otherwise.
+func (o *Node3d) GetEffects() []Effect {
+	if o == nil || IsNil(o.Effects) {
+		var ret []Effect
+		return ret
+	}
+	return o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3d) GetEffectsOk() ([]Effect, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *Node3d) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given []Effect and assigns it to the Effects field.
+func (o *Node3d) SetEffects(v []Effect) {
+	o.Effects = v
 }
 
 // GetEnableEndCap returns the EnableEndCap field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2617,6 +2651,9 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 	}
 	if o.EdgeSprite.IsSet() {
 		toSerialize["edgeSprite"] = o.EdgeSprite.Get()
+	}
+	if !IsNil(o.Effects) {
+		toSerialize["effects"] = o.Effects
 	}
 	if o.EnableEndCap.IsSet() {
 		toSerialize["enableEndCap"] = o.EnableEndCap.Get()

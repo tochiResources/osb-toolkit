@@ -14,6 +14,16 @@
 
 import * as runtime from '../../runtime';
 import {
+    type EffectLayer,
+    EffectLayerFromJSON,
+    EffectLayerToJSON,
+} from '../../models/index';
+import {
+    type EffectLayerCreateRequest,
+    EffectLayerCreateRequestFromJSON,
+    EffectLayerCreateRequestToJSON,
+} from '../../models/index';
+import {
     type Layer2d,
     Layer2dFromJSON,
     Layer2dToJSON,
@@ -34,6 +44,168 @@ import {
  */
 export class StoryboardObjectGeneratorAPI {
     constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     * @summary Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     * @param effectLayerCreateRequest 
+     */
+    createEffectLayer(
+        effectLayerCreateRequest: EffectLayerCreateRequest
+    ): EffectLayer {
+        if (effectLayerCreateRequest == null) {
+            throw new runtime.RequiredError(
+                'effectLayerCreateRequest',
+                'Required parameter "effectLayerCreateRequest" was null or undefined when calling createEffectLayer().'
+            );
+        }
+
+        const requestParameters = { effectLayerCreateRequest: effectLayerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/StoryboardObjectGenerator.createEffectLayer`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+        });
+        return EffectLayerFromJSON(response.json());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     * @summary Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     * @param effectLayerCreateRequest 
+     */
+    createEffectLayer2d(
+        effectLayerCreateRequest: EffectLayerCreateRequest
+    ): Layer2d {
+        if (effectLayerCreateRequest == null) {
+            throw new runtime.RequiredError(
+                'effectLayerCreateRequest',
+                'Required parameter "effectLayerCreateRequest" was null or undefined when calling createEffectLayer2d().'
+            );
+        }
+
+        const requestParameters = { effectLayerCreateRequest: effectLayerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/StoryboardObjectGenerator.createEffectLayer2d`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+        });
+        return Layer2dFromJSON(response.json());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     * @summary Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     * @param effectLayerCreateRequest 
+     */
+    createEffectLayer3d(
+        effectLayerCreateRequest: EffectLayerCreateRequest
+    ): Layer3d {
+        if (effectLayerCreateRequest == null) {
+            throw new runtime.RequiredError(
+                'effectLayerCreateRequest',
+                'Required parameter "effectLayerCreateRequest" was null or undefined when calling createEffectLayer3d().'
+            );
+        }
+
+        const requestParameters = { effectLayerCreateRequest: effectLayerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/StoryboardObjectGenerator.createEffectLayer3d`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+        });
+        return Layer3dFromJSON(response.json());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model.
+     * @summary Resolve or create a storyboard layer and bind it to the effect-layer model.
+     * @param effectLayerCreateRequest 
+     */
+    getEffectLayer(
+        effectLayerCreateRequest: EffectLayerCreateRequest
+    ): EffectLayer {
+        if (effectLayerCreateRequest == null) {
+            throw new runtime.RequiredError(
+                'effectLayerCreateRequest',
+                'Required parameter "effectLayerCreateRequest" was null or undefined when calling getEffectLayer().'
+            );
+        }
+
+        const requestParameters = { effectLayerCreateRequest: effectLayerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/StoryboardObjectGenerator.getEffectLayer`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+        });
+        return EffectLayerFromJSON(response.json());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     * @summary Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     * @param effectLayerCreateRequest 
+     */
+    getEffectLayer2d(
+        effectLayerCreateRequest: EffectLayerCreateRequest
+    ): Layer2d {
+        if (effectLayerCreateRequest == null) {
+            throw new runtime.RequiredError(
+                'effectLayerCreateRequest',
+                'Required parameter "effectLayerCreateRequest" was null or undefined when calling getEffectLayer2d().'
+            );
+        }
+
+        const requestParameters = { effectLayerCreateRequest: effectLayerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/StoryboardObjectGenerator.getEffectLayer2d`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+        });
+        return Layer2dFromJSON(response.json());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     * @summary Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     * @param effectLayerCreateRequest 
+     */
+    getEffectLayer3d(
+        effectLayerCreateRequest: EffectLayerCreateRequest
+    ): Layer3d {
+        if (effectLayerCreateRequest == null) {
+            throw new runtime.RequiredError(
+                'effectLayerCreateRequest',
+                'Required parameter "effectLayerCreateRequest" was null or undefined when calling getEffectLayer3d().'
+            );
+        }
+
+        const requestParameters = { effectLayerCreateRequest: effectLayerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/StoryboardObjectGenerator.getEffectLayer3d`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+        });
+        return Layer3dFromJSON(response.json());
+    }
 
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.

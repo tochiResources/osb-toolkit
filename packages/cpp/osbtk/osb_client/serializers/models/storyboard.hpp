@@ -21,6 +21,58 @@ inline std::string json(const Node3dChild& value) {
     return "{}";
 }
 
+inline std::string json(const StoryboardSample& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("exclude", (value.exclude ? "true" : "false"));
+    add("path", sdk::detail::quote(value.path));
+    add("time", sdk::detail::number(value.time));
+    add("volume", sdk::detail::number(value.volume));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const SpriteState& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("additive", (value.additive ? "true" : "false"));
+    add("anchor", detail::vec(value.anchor));
+    add("color", json(value.color));
+    add("flipH", (value.flip_h ? "true" : "false"));
+    add("flipV", (value.flip_v ? "true" : "false"));
+    add("opacity", sdk::detail::number(value.opacity));
+    add("position", detail::vec(value.position));
+    add("rotation", sdk::detail::number(value.rotation));
+    add("scale", detail::vec(value.scale));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AnimationMeta& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("frameDelay", sdk::detail::number(value.frame_delay));
+    add("frames", std::to_string(value.frames));
+    add("loopType", sdk::detail::quote(sdk::to_string(value.loop_type)));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const ActiveSpan& value) {
     std::string body = "{";
     bool first = true;
@@ -31,6 +83,102 @@ inline std::string json(const ActiveSpan& value) {
     };
     if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardLoop& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("commands", json(value.commands));
+    add("count", std::to_string(value.count));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("loopType", sdk::detail::quote(sdk::to_string(value.loop_type)));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardTrigger& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("commands", json(value.commands));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("group", std::to_string(value.group));
+    add("name", sdk::detail::quote(value.name));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardSprite& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("additive", (value.additive ? "true" : "false"));
+    add("anchor", detail::vec(value.anchor));
+    add("color", json(value.color));
+    add("flipH", (value.flip_h ? "true" : "false"));
+    add("flipV", (value.flip_v ? "true" : "false"));
+    add("opacity", sdk::detail::number(value.opacity));
+    add("position", detail::vec(value.position));
+    add("rotation", sdk::detail::number(value.rotation));
+    add("scale", detail::vec(value.scale));
+    if (value.animation) add("animation", json(*value.animation));
+    add("commandSplitThreshold", sdk::detail::number(value.command_split_threshold));
+    add("commands", json(value.commands));
+    if (value.effects) add("effects", json(*value.effects));
+    add("exclude", (value.exclude ? "true" : "false"));
+    add("loops", json(value.loops));
+    add("name", sdk::detail::quote(value.name));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    add("triggers", json(value.triggers));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardLayer& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.effects) add("effects", json(*value.effects));
+    add("identifier", sdk::detail::quote(value.identifier));
+    add("osbLayer", sdk::detail::quote(sdk::to_string(value.osb_layer)));
+    add("reverseDepth", (value.reverse_depth ? "true" : "false"));
+    add("samples", json(value.samples));
+    add("sprites", json(value.sprites));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Storyboard& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("layers", json(value.layers));
     body += "}";
     return body;
 }
@@ -122,152 +270,6 @@ inline std::string json(const Node3dState& value) {
     if (value.world_position) add("worldPosition", json(*value.world_position));
     if (value.world_rotation) add("worldRotation", json(*value.world_rotation));
     if (value.world_scale) add("worldScale", json(*value.world_scale));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const StoryboardSample& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("exclude", (value.exclude ? "true" : "false"));
-    add("path", sdk::detail::quote(value.path));
-    add("time", sdk::detail::number(value.time));
-    add("volume", sdk::detail::number(value.volume));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const SpriteState& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("additive", (value.additive ? "true" : "false"));
-    add("anchor", detail::vec(value.anchor));
-    add("color", json(value.color));
-    add("flipH", (value.flip_h ? "true" : "false"));
-    add("flipV", (value.flip_v ? "true" : "false"));
-    add("opacity", sdk::detail::number(value.opacity));
-    add("position", detail::vec(value.position));
-    add("rotation", sdk::detail::number(value.rotation));
-    add("scale", detail::vec(value.scale));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const AnimationMeta& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("frameDelay", sdk::detail::number(value.frame_delay));
-    add("frames", std::to_string(value.frames));
-    add("loopType", sdk::detail::quote(sdk::to_string(value.loop_type)));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const StoryboardLoop& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("commands", json(value.commands));
-    add("count", std::to_string(value.count));
-    add("endTime", sdk::detail::number(value.end_time));
-    add("loopType", sdk::detail::quote(sdk::to_string(value.loop_type)));
-    add("startTime", sdk::detail::number(value.start_time));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const StoryboardTrigger& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("commands", json(value.commands));
-    add("endTime", sdk::detail::number(value.end_time));
-    add("group", std::to_string(value.group));
-    add("name", sdk::detail::quote(value.name));
-    add("startTime", sdk::detail::number(value.start_time));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const StoryboardSprite& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("additive", (value.additive ? "true" : "false"));
-    add("anchor", detail::vec(value.anchor));
-    add("color", json(value.color));
-    add("flipH", (value.flip_h ? "true" : "false"));
-    add("flipV", (value.flip_v ? "true" : "false"));
-    add("opacity", sdk::detail::number(value.opacity));
-    add("position", detail::vec(value.position));
-    add("rotation", sdk::detail::number(value.rotation));
-    add("scale", detail::vec(value.scale));
-    if (value.animation) add("animation", json(*value.animation));
-    add("commandSplitThreshold", sdk::detail::number(value.command_split_threshold));
-    add("commands", json(value.commands));
-    add("exclude", (value.exclude ? "true" : "false"));
-    add("loops", json(value.loops));
-    add("name", sdk::detail::quote(value.name));
-    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
-    add("texturePath", sdk::detail::quote(value.texture_path));
-    add("triggers", json(value.triggers));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const StoryboardLayer& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("identifier", sdk::detail::quote(value.identifier));
-    add("osbLayer", sdk::detail::quote(sdk::to_string(value.osb_layer)));
-    add("reverseDepth", (value.reverse_depth ? "true" : "false"));
-    add("samples", json(value.samples));
-    add("sprites", json(value.sprites));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Storyboard& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("layers", json(value.layers));
     body += "}";
     return body;
 }
@@ -573,6 +575,7 @@ inline std::string json(const GenerateOptions& value) {
     if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
     if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
     if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     if (value.offsets) add("offsets", json(*value.offsets));
     if (value.projection) add("projection", sdk::detail::quote(*value.projection));
     if (value.projection_depth_fade) add("projectionDepthFade", (*value.projection_depth_fade ? "true" : "false"));
@@ -792,6 +795,7 @@ inline std::string json(const Node2dModel& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
@@ -855,6 +859,7 @@ inline std::string json(const Node3dModel& value) {
     if (value.draw_below_parent) add("drawBelowParent", (*value.draw_below_parent ? "true" : "false"));
     if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
     if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.enable_end_cap) add("enableEndCap", (*value.enable_end_cap ? "true" : "false"));
     if (value.enable_start_cap) add("enableStartCap", (*value.enable_start_cap ? "true" : "false"));
     if (value.end) add("end", json(*value.end));
@@ -916,6 +921,7 @@ inline std::string json(const Layer2dModel& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.effects) add("effects", json(*value.effects));
     add("layer", std::to_string(value.layer));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.osb_layer) add("osbLayer", sdk::detail::quote(sdk::to_string(*value.osb_layer)));
@@ -931,6 +937,7 @@ inline std::string json(const Layer3dModel& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.effects) add("effects", json(*value.effects));
     add("layer", std::to_string(value.layer));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.osb_layer) add("osbLayer", sdk::detail::quote(sdk::to_string(*value.osb_layer)));
@@ -951,6 +958,7 @@ inline std::string json(const Object2dModel& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
@@ -991,6 +999,7 @@ inline std::string json(const Object3dModel& value) {
     if (value.draw_below_parent) add("drawBelowParent", (*value.draw_below_parent ? "true" : "false"));
     if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
     if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.enable_end_cap) add("enableEndCap", (*value.enable_end_cap ? "true" : "false"));
     if (value.enable_start_cap) add("enableStartCap", (*value.enable_start_cap ? "true" : "false"));
     if (value.end) add("end", json(*value.end));

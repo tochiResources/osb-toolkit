@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.scene.camera3d_kind import Camera3dKind
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +32,8 @@ class GeneratorCamera3dCreateRequest(BaseModel):
     index: Optional[StrictInt] = Field(default=None, description="An optional camera selection index.")
     kind: Optional[Camera3dKind] = Field(default=None, description="The 3D projection kind (default perspective).")
     name: Optional[StrictStr] = Field(default=None, description="An optional camera name for generator lookups.")
-    __properties: ClassVar[List[str]] = ["index", "kind", "name"]
+    occlusion: Optional[OcclusionOptions] = Field(default=None, description="Occlusion culling / hidden-surface removal options.")
+    __properties: ClassVar[List[str]] = ["index", "kind", "name", "occlusion"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +74,9 @@ class GeneratorCamera3dCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of occlusion
+        if self.occlusion:
+            _dict['occlusion'] = self.occlusion.to_dict()
         # set to None if index (nullable) is None
         # and model_fields_set contains the field
         if self.index is None and "index" in self.model_fields_set:
@@ -87,6 +92,11 @@ class GeneratorCamera3dCreateRequest(BaseModel):
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
 
+        # set to None if occlusion (nullable) is None
+        # and model_fields_set contains the field
+        if self.occlusion is None and "occlusion" in self.model_fields_set:
+            _dict['occlusion'] = None
+
         return _dict
 
     @classmethod
@@ -101,7 +111,8 @@ class GeneratorCamera3dCreateRequest(BaseModel):
         _obj = cls.model_validate({
             "index": obj.get("index"),
             "kind": obj.get("kind"),
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "occlusion": OcclusionOptions.from_dict(obj["occlusion"]) if obj.get("occlusion") is not None else None
         })
         return _obj
 

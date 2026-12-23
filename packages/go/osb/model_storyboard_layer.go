@@ -21,6 +21,8 @@ var _ MappedNullable = &StoryboardLayer{}
 
 // StoryboardLayer A layer or group with its sprites and samples.
 type StoryboardLayer struct {
+	// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+	Effects []Effect `json:"effects,omitempty"`
 	// The layer/group identifier (`\"\"` for an anonymous group).
 	Identifier string `json:"identifier"`
 	// The layer's zero-based index in the storyboard draw order.
@@ -57,6 +59,38 @@ func NewStoryboardLayer(identifier string, osbLayer OsbLayer, reverseDepth bool,
 func NewStoryboardLayerWithDefaults() *StoryboardLayer {
 	this := StoryboardLayer{}
 	return &this
+}
+
+// GetEffects returns the Effects field value if set, zero value otherwise.
+func (o *StoryboardLayer) GetEffects() []Effect {
+	if o == nil || IsNil(o.Effects) {
+		var ret []Effect
+		return ret
+	}
+	return o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StoryboardLayer) GetEffectsOk() ([]Effect, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *StoryboardLayer) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given []Effect and assigns it to the Effects field.
+func (o *StoryboardLayer) SetEffects(v []Effect) {
+	o.Effects = v
 }
 
 // GetIdentifier returns the Identifier field value
@@ -208,6 +242,9 @@ func (o StoryboardLayer) MarshalJSON() ([]byte, error) {
 
 func (o StoryboardLayer) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Effects) {
+		toSerialize["effects"] = o.Effects
+	}
 	toSerialize["identifier"] = o.Identifier
 	toSerialize["osbLayer"] = o.OsbLayer
 	toSerialize["reverseDepth"] = o.ReverseDepth

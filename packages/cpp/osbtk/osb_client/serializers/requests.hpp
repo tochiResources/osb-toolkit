@@ -11,6 +11,7 @@
 #include "requests/curve.hpp"
 #include "requests/diagnostics.hpp"
 #include "requests/easing.hpp"
+#include "requests/effects.hpp"
 #include "requests/image.hpp"
 #include "requests/interop.hpp"
 #include "requests/io.hpp"

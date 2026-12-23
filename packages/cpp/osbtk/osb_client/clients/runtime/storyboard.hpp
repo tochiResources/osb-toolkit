@@ -66,6 +66,44 @@ public:
     bool is_client_superset() const override { return true; }
 };
 
+/// The osb_client `EffectLayer2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class EffectLayer2d : public detail::EffectLayer2dBase {
+public:
+    /// Creates a new `EffectLayer2d` client with an empty value model.
+    explicit EffectLayer2d(const Layer2dModel& value = {})
+        : detail::EffectLayer2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `EffectLayer2d` client bound to a value model and configuration library.
+    EffectLayer2d(const Layer2dModel& value, const Library& library)
+        : detail::EffectLayer2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `EffectLayer2d` client from a wire value and configuration library.
+    EffectLayer2d(const Json& value, const Library& library)
+        : detail::EffectLayer2dBase(value, &library) {}
+    /// Creates a new `EffectLayer2d` client using the given configuration library.
+    explicit EffectLayer2d(const Library& library)
+        : detail::EffectLayer2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `EffectLayer3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class EffectLayer3d : public detail::EffectLayer3dBase {
+public:
+    /// Creates a new `EffectLayer3d` client with an empty value model.
+    explicit EffectLayer3d(const Layer3dModel& value = {})
+        : detail::EffectLayer3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `EffectLayer3d` client bound to a value model and configuration library.
+    EffectLayer3d(const Layer3dModel& value, const Library& library)
+        : detail::EffectLayer3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `EffectLayer3d` client from a wire value and configuration library.
+    EffectLayer3d(const Json& value, const Library& library)
+        : detail::EffectLayer3dBase(value, &library) {}
+    /// Creates a new `EffectLayer3d` client using the given configuration library.
+    explicit EffectLayer3d(const Library& library)
+        : detail::EffectLayer3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
 /// The osb_client `Object2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
 class Object2d : public detail::Object2dBase {
 public:
@@ -342,12 +380,14 @@ private:
     friend class Generator;
     friend class EffectGenerator;
     friend class Layer;
+    friend class EffectLayer;
     friend class Group;
     friend class Sample;
     friend class Animation;
     friend class Audio;
     friend class detail::GeneratorBase;
     friend class detail::LayerBase;
+    friend class detail::EffectLayerBase;
     friend class detail::GroupBase;
     friend class detail::SampleBase;
     friend class detail::SpriteBase;
@@ -372,12 +412,14 @@ private:
     friend class Generator;
     friend class EffectGenerator;
     friend class Layer;
+    friend class EffectLayer;
     friend class Group;
     friend class Sample;
     friend class Sprite;
     friend class Audio;
     friend class detail::GeneratorBase;
     friend class detail::LayerBase;
+    friend class detail::EffectLayerBase;
     friend class detail::GroupBase;
     friend class detail::SampleBase;
     friend class detail::SpriteBase;
@@ -404,12 +446,14 @@ private:
     friend class Generator;
     friend class EffectGenerator;
     friend class Layer;
+    friend class EffectLayer;
     friend class Group;
     friend class Animation;
     friend class Sprite;
     friend class Audio;
     friend class detail::GeneratorBase;
     friend class detail::LayerBase;
+    friend class detail::EffectLayerBase;
     friend class detail::GroupBase;
     friend class detail::SampleBase;
     friend class detail::SpriteBase;
@@ -442,12 +486,14 @@ private:
     friend class Generator;
     friend class EffectGenerator;
     friend class Layer;
+    friend class EffectLayer;
     friend class Sample;
     friend class Animation;
     friend class Sprite;
     friend class Audio;
     friend class detail::GeneratorBase;
     friend class detail::LayerBase;
+    friend class detail::EffectLayerBase;
     friend class detail::GroupBase;
     friend class detail::SampleBase;
     friend class detail::SpriteBase;
@@ -479,6 +525,7 @@ public:
 private:
     friend class Generator;
     friend class EffectGenerator;
+    friend class EffectLayer;
     friend class Group;
     friend class Sample;
     friend class Animation;
@@ -486,6 +533,7 @@ private:
     friend class Audio;
     friend class detail::GeneratorBase;
     friend class detail::LayerBase;
+    friend class detail::EffectLayerBase;
     friend class detail::GroupBase;
     friend class detail::SampleBase;
     friend class detail::SpriteBase;
@@ -497,6 +545,46 @@ private:
     /// Creates a layer client sharing a live runtime bridge.
     Layer(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int handle)
         : detail::LayerBase(library, std::move(bridge), handle) {}
+
+};
+
+/// The osb_client `EffectLayer` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
+class EffectLayer : public detail::EffectLayerBase {
+public:
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
+    /// Creates the public animation client for a layer/sprite handle pair.
+    Animation create_animation_client(int layer, int sprite) override { return Animation(*library_, bridge_, layer, sprite); }
+    /// Creates the public sample client for a layer/sample handle pair.
+    Sample create_sample_client(int layer, int sample) override { return Sample(*library_, bridge_, layer, sample); }
+    /// Creates the public group client for a child group handle.
+    Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
+private:
+    friend class Generator;
+    friend class EffectGenerator;
+    friend class Layer;
+    friend class Group;
+    friend class Sample;
+    friend class Animation;
+    friend class Sprite;
+    friend class Audio;
+    friend class detail::GeneratorBase;
+    friend class detail::LayerBase;
+    friend class detail::EffectLayerBase;
+    friend class detail::GroupBase;
+    friend class detail::SampleBase;
+    friend class detail::SpriteBase;
+    friend class detail::AnimationBase;
+    friend class detail::AudioBase;
+    /// Creates a effectlayer client bound to a live native runtime.
+    explicit EffectLayer(const Library& library, int handle, double width = 640.0, double height = 480.0)
+        : detail::EffectLayerBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), handle) {}
+    /// Creates a effectlayer client sharing a live runtime bridge.
+    EffectLayer(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int handle)
+        : detail::EffectLayerBase(library, std::move(bridge), handle) {}
 
 };
 

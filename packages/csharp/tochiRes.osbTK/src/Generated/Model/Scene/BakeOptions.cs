@@ -44,11 +44,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="depthSort">Sort sprites by depth..</param>
         /// <param name="endTime">Bake end time..</param>
         /// <param name="multithreaded">Bake with multiple threads..</param>
+        /// <param name="occlusion">Occlusion culling / hidden-surface removal options..</param>
         /// <param name="startTime">Bake start time..</param>
         /// <param name="timeStep">Fixed time step (when adaptive sampling is off)..</param>
         /// <param name="tolerance1d">1D simplification tolerance..</param>
         /// <param name="tolerance2d">2D simplification tolerance..</param>
-        public BakeOptions(bool? adaptiveSampling = default, double? adaptiveTolerancePx = default, int? decimals = default, int? depthBuckets = default, bool? depthSort = default, double? endTime = default, bool? multithreaded = default, double? startTime = default, double? timeStep = default, double? tolerance1d = default, double? tolerance2d = default)
+        public BakeOptions(bool? adaptiveSampling = default, double? adaptiveTolerancePx = default, int? decimals = default, int? depthBuckets = default, bool? depthSort = default, double? endTime = default, bool? multithreaded = default, OcclusionOptions occlusion = default, double? startTime = default, double? timeStep = default, double? tolerance1d = default, double? tolerance2d = default)
         {
             this.AdaptiveSampling = adaptiveSampling;
             this.AdaptiveTolerancePx = adaptiveTolerancePx;
@@ -57,6 +58,7 @@ namespace tochiRes.osbTK.Model
             this.DepthSort = depthSort;
             this.EndTime = endTime;
             this.Multithreaded = multithreaded;
+            this.Occlusion = occlusion;
             this.StartTime = startTime;
             this.TimeStep = timeStep;
             this.Tolerance1d = tolerance1d;
@@ -113,6 +115,13 @@ namespace tochiRes.osbTK.Model
         public bool? Multithreaded { get; set; }
 
         /// <summary>
+        /// Occlusion culling / hidden-surface removal options.
+        /// </summary>
+        /// <value>Occlusion culling / hidden-surface removal options.</value>
+        [DataMember(Name = "occlusion", EmitDefaultValue = true)]
+        public OcclusionOptions Occlusion { get; set; }
+
+        /// <summary>
         /// Bake start time.
         /// </summary>
         /// <value>Bake start time.</value>
@@ -155,6 +164,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  DepthSort: ").Append(DepthSort).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
             sb.Append("  Multithreaded: ").Append(Multithreaded).Append("\n");
+            sb.Append("  Occlusion: ").Append(Occlusion).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
             sb.Append("  TimeStep: ").Append(TimeStep).Append("\n");
             sb.Append("  Tolerance1d: ").Append(Tolerance1d).Append("\n");

@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Animation3dAPI } from '../../../../api/storyboard/Animation3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
@@ -72,7 +73,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`animationFrameAt: unsupported arguments`);
               })();
-        return new Animation3dAPI(this.configuration).animationFrameAt({ ...options, object: this.value } as Parameters<Animation3dAPI['animationFrameAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation3dAPI(this.configuration).animationFrameAt({ ...options, object: this.value } as Parameters<Animation3dAPI['animationFrameAt']>[0]));
     }
 
     /**
@@ -107,7 +108,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`animationFrameTexturePathAt: unsupported arguments`);
               })();
-        return new Animation3dAPI(this.configuration).animationFrameTexturePathAt({ ...options, object: this.value } as Parameters<Animation3dAPI['animationFrameTexturePathAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation3dAPI(this.configuration).animationFrameTexturePathAt({ ...options, object: this.value } as Parameters<Animation3dAPI['animationFrameTexturePathAt']>[0]));
     }
 
     /**
@@ -116,7 +117,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      * @returns Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Animation3dConfigureOptions): Animation3dInfo {
-        return new Animation3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Animation3dAPI['configure']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Animation3dAPI['configure']>[0]));
     }
 
     /**
@@ -160,7 +161,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`frameAt: unsupported arguments`);
               })();
-        return new Animation3dAPI(this.configuration).frameAt({ ...options, object: this.value } as Parameters<Animation3dAPI['frameAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation3dAPI(this.configuration).frameAt({ ...options, object: this.value } as Parameters<Animation3dAPI['frameAt']>[0]));
     }
 
     /**
@@ -213,6 +214,6 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return new Animation3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Animation3dAPI['stateAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Animation3dAPI['stateAt']>[0]));
     }
 }

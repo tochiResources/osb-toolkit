@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.StoryboardSample;
 import moe.tochi.osbtk.model.StoryboardSprite;
@@ -56,6 +57,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class StoryboardLayer {
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private List<Effect> effects = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_IDENTIFIER = "identifier";
   @SerializedName(SERIALIZED_NAME_IDENTIFIER)
   @javax.annotation.Nonnull
@@ -104,6 +110,33 @@ public class StoryboardLayer {
     this.samples = java.util.Objects.requireNonNull(samples, "samples");
     this.sprites = java.util.Objects.requireNonNull(sprites, "sprites");
   }
+
+  public StoryboardLayer effects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  public StoryboardLayer addEffectsItem(Effect effectsItem) {
+    if (this.effects == null) {
+      this.effects = new ArrayList<>();
+    }
+    this.effects.add(effectsItem);
+    return this;
+  }
+
+  /**
+   * The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public List<Effect> getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+  }
+
 
   public StoryboardLayer identifier(@javax.annotation.Nonnull String identifier) {
     this.identifier = identifier;
@@ -238,7 +271,8 @@ public class StoryboardLayer {
       return false;
     }
     StoryboardLayer storyboardLayer = (StoryboardLayer) o;
-    return Objects.equals(this.identifier, storyboardLayer.identifier) &&
+    return Objects.equals(this.effects, storyboardLayer.effects) &&
+        Objects.equals(this.identifier, storyboardLayer.identifier) &&
         Objects.equals(this.index, storyboardLayer.index) &&
         Objects.equals(this.osbLayer, storyboardLayer.osbLayer) &&
         Objects.equals(this.reverseDepth, storyboardLayer.reverseDepth) &&
@@ -248,13 +282,14 @@ public class StoryboardLayer {
 
   @Override
   public int hashCode() {
-    return Objects.hash(identifier, index, osbLayer, reverseDepth, samples, sprites);
+    return Objects.hash(effects, identifier, index, osbLayer, reverseDepth, samples, sprites);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class StoryboardLayer {\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    identifier: ").append(toIndentedString(identifier)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    osbLayer: ").append(toIndentedString(osbLayer)).append("\n");
@@ -279,7 +314,7 @@ public class StoryboardLayer {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("identifier", "index", "osbLayer", "reverseDepth", "samples", "sprites"));
+    openapiFields = new HashSet<String>(Arrays.asList("effects", "identifier", "index", "osbLayer", "reverseDepth", "samples", "sprites"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("identifier", "index", "osbLayer", "reverseDepth", "samples", "sprites"));
@@ -313,6 +348,20 @@ public class StoryboardLayer {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("effects") != null && !jsonObj.get("effects").isJsonNull()) {
+        JsonArray jsonArrayeffects = jsonObj.getAsJsonArray("effects");
+        if (jsonArrayeffects != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("effects").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effects` to be an array in the JSON string but got `%s`", jsonObj.get("effects").toString()));
+          }
+
+          // validate the optional field `effects` (array)
+          for (int i = 0; i < jsonArrayeffects.size(); i++) {
+            Effect.validateJsonElement(jsonArrayeffects.get(i));
+          };
+        }
+      }
       if (!jsonObj.get("identifier").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `identifier` to be a primitive type in the JSON string but got `%s`", jsonObj.get("identifier").toString()));
       }

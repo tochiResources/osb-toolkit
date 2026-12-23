@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ProjectAPI } from '../../../../api/project/ProjectAPI';
 import type { AeLiveSnapshot } from '../../../../models/interop/AeLiveSnapshot';
 import type { ArchiveEntry } from '../../../../models/project/ArchiveEntry';
@@ -56,7 +57,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`list: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).list(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).list(options));
     }
 
     /**
@@ -102,7 +103,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`open: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).open(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).open(options));
     }
 
     /**
@@ -148,7 +149,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`pack: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).pack(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).pack(options));
     }
 
     /**
@@ -194,7 +195,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`packFolder: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).packFolder(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).packFolder(options));
     }
 
     /**
@@ -229,7 +230,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`parseManifest: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).parseManifest(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).parseManifest(options));
     }
 
     /**
@@ -266,7 +267,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`setExtension: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).setExtension(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).setExtension(options));
     }
 
     /**
@@ -312,7 +313,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`snapshotAe: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).snapshotAe(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).snapshotAe(options));
     }
 
     /**
@@ -347,7 +348,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`unpack: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).unpack(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).unpack(options));
     }
 
     /**
@@ -393,7 +394,7 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`unpackFolder: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).unpackFolder(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).unpackFolder(options));
     }
 
     /**
@@ -428,6 +429,6 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`writeManifest: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).writeManifest(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProjectAPI(this.configuration).writeManifest(options)).value;
     }
 }

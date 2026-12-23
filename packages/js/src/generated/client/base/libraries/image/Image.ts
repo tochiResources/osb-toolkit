@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ImageAPI } from '../../../../api/image/ImageAPI';
 import type { ImageBevel } from '../../../../models/image/ImageBevel';
 import type { ImageColor } from '../../../../models/image/ImageColor';
@@ -63,7 +64,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`bevel: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).bevel(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).bevel(options));
     }
 
     /**
@@ -100,7 +101,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`blur: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).blur(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).blur(options));
     }
 
     /**
@@ -137,7 +138,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`brightness: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).brightness(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).brightness(options));
     }
 
     /**
@@ -174,7 +175,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`contrast: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).contrast(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).contrast(options));
     }
 
     /**
@@ -211,7 +212,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`createBevel: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).createBevel(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).createBevel(options));
     }
 
     /**
@@ -249,7 +250,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`createColor: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).createColor(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).createColor(options));
     }
 
     /**
@@ -287,7 +288,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`createDropShadow: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).createDropShadow(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).createDropShadow(options));
     }
 
     /**
@@ -323,7 +324,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`createGlow: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).createGlow(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).createGlow(options));
     }
 
     /**
@@ -359,7 +360,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`createGradientMap: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).createGradientMap(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).createGradientMap(options));
     }
 
     /**
@@ -395,7 +396,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`createOutline: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).createOutline(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).createOutline(options));
     }
 
     /**
@@ -433,7 +434,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`createPattern: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).createPattern(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).createPattern(options));
     }
 
     /**
@@ -473,7 +474,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`dropShadow: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).dropShadow(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).dropShadow(options));
     }
 
     /**
@@ -511,7 +512,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`glow: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).glow(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).glow(options));
     }
 
     /**
@@ -549,7 +550,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`gradientMap: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).gradientMap(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).gradientMap(options));
     }
 
     /**
@@ -585,7 +586,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`grayscale: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).grayscale(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).grayscale(options));
     }
 
     /**
@@ -620,7 +621,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`info: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).info(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).info(options));
     }
 
     /**
@@ -656,7 +657,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`invert: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).invert(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).invert(options));
     }
 
     /**
@@ -694,7 +695,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`outline: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).outline(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).outline(options));
     }
 
     /**
@@ -734,7 +735,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`pattern: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).pattern(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).pattern(options));
     }
 
     /**
@@ -771,7 +772,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`pixelate: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).pixelate(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).pixelate(options));
     }
 
     /**
@@ -808,7 +809,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`process: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).process(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).process(options));
     }
 
     /**
@@ -869,7 +870,7 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`resize: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).resize(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).resize(options));
     }
 
     /**
@@ -906,6 +907,6 @@ export abstract class Image {
             : (() => {
                   throw new TypeError(`sharpen: unsupported arguments`);
               })();
-        return new ImageAPI(this.configuration).sharpen(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageAPI(this.configuration).sharpen(options));
     }
 }

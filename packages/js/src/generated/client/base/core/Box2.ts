@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { Box2API } from '../../../api/core/Box2API';
 import type { Box2 as Box2Model } from '../../../models/core/Box2';
 import type { Vector2 } from '../../../models/core/Vector2';
@@ -51,7 +52,7 @@ export abstract class Box2 {
             : (() => {
                   throw new TypeError(`center: unsupported arguments`);
               })();
-        return new Box2API(this.configuration).center(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Box2API(this.configuration).center(options)).value;
     }
 
     /**
@@ -87,7 +88,7 @@ export abstract class Box2 {
             : (() => {
                   throw new TypeError(`contains: unsupported arguments`);
               })();
-        return new Box2API(this.configuration).contains(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Box2API(this.configuration).contains(options)).value;
     }
 
     /**
@@ -123,7 +124,7 @@ export abstract class Box2 {
             : (() => {
                   throw new TypeError(`fromCenterSize: unsupported arguments`);
               })();
-        return new Box2API(this.configuration).fromCenterSize(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Box2API(this.configuration).fromCenterSize(options)).value;
     }
 
     /**
@@ -158,6 +159,6 @@ export abstract class Box2 {
             : (() => {
                   throw new TypeError(`size: unsupported arguments`);
               })();
-        return new Box2API(this.configuration).size(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Box2API(this.configuration).size(options)).value;
     }
 }

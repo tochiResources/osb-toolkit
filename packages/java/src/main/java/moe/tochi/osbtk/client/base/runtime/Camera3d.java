@@ -17,9 +17,11 @@ import moe.tochi.osbtk.model.Camera3dTimeRequest;
 import moe.tochi.osbtk.model.Camera3dToScreenSpaceRequest;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.LodSampleResult;
 import moe.tochi.osbtk.model.Matrix4;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
@@ -232,6 +234,7 @@ public abstract class Camera3d extends Node3d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
@@ -239,6 +242,7 @@ public abstract class Camera3d extends Node3d implements AutoCloseable {
             .lodSprites(options.lodSprites)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .occlusion(options.occlusion)
             .origin(options.origin)
             .pivot(options.pivot)
             .sortIndex(options.sortIndex)

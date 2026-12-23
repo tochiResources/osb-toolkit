@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// StoryboardLayer : A layer or group with its sprites and samples.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StoryboardLayer {
+    /// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// The layer/group identifier (`\"\"` for an anonymous group).
     #[serde(rename = "identifier")]
     pub identifier: String,
@@ -44,6 +47,7 @@ impl StoryboardLayer {
         sprites: Vec<models::StoryboardSprite>,
     ) -> StoryboardLayer {
         StoryboardLayer {
+            effects: None,
             identifier,
             index: 0,
             osb_layer,

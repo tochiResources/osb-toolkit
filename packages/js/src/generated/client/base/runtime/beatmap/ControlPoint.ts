@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { ControlPointAPI } from '../../../../api/beatmap/ControlPointAPI';
 import type { ControlPoint as ControlPointModel } from '../../../../models/beatmap/ControlPoint';
@@ -54,7 +55,7 @@ export abstract class ControlPoint implements Disposable {
      * @returns Update the control point runtime value's fields and return it.
      */
     configure(options: ControlPointConfigureOptions): ControlPointRuntime {
-        const value = new ControlPointAPI(this.configuration).configure({ ...options, controlPoint: this.value } as Parameters<ControlPointAPI['configure']>[0]);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ControlPointAPI(this.configuration).configure({ ...options, controlPoint: this.value } as Parameters<ControlPointAPI['configure']>[0]));
         return this.createValueClient('ControlPoint', value) as ControlPointRuntime;
     }
 }

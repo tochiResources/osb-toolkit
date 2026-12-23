@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { MediaAPI } from '../../../api/media/MediaAPI';
 import type { FrameResult } from '../../../models/api/media/FrameResult';
 import type { MediaInfo } from '../../../models/media/MediaInfo';
@@ -98,11 +99,11 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`encodeVideo: unsupported arguments`);
               })();
-        return new MediaAPI(this.configuration).encodeVideo(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).encodeVideo(options));
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -114,20 +115,20 @@ export abstract class Media {
      */
     static exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number): FrameResult;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
      *
      * @returns The exported frame count, directory and filename pattern
      */
     static exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): FrameResult;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -135,7 +136,7 @@ export abstract class Media {
      */
     static exportStoryboardFrames(options: StoryboardVideoOptions): FrameResult;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -152,11 +153,11 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`exportStoryboardFrames: unsupported arguments`);
               })();
-        return new MediaAPI(this.configuration).exportStoryboardFrames(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).exportStoryboardFrames(options));
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -168,20 +169,20 @@ export abstract class Media {
      */
     static exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number): MediaInfo;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
      *
      * @returns The exported GIF's metadata
      */
     static exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): MediaInfo;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -189,7 +190,7 @@ export abstract class Media {
      */
     static exportStoryboardGIF(options: StoryboardVideoOptions): MediaInfo;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -206,11 +207,11 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`exportStoryboardGIF: unsupported arguments`);
               })();
-        return new MediaAPI(this.configuration).exportStoryboardGIF(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).exportStoryboardGIF(options));
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -222,20 +223,20 @@ export abstract class Media {
      */
     static async exportStoryboardVideo(text: string, resourceDir: string, output: string, width: number, height: number): Promise<MediaInfo>;
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
      *
      * @returns The exported video's metadata
      */
     static async exportStoryboardVideo(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): Promise<MediaInfo>;
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -243,7 +244,7 @@ export abstract class Media {
      */
     static async exportStoryboardVideo(options: StoryboardVideoOptions): Promise<MediaInfo>;
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -260,7 +261,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`exportStoryboardVideo: unsupported arguments`);
               })();
-        return new MediaAPI(this.configuration).exportStoryboardVideo(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).exportStoryboardVideo(options));
     }
 
     /**
@@ -308,7 +309,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`extractAudio: unsupported arguments`);
               })();
-        new MediaAPI(this.configuration).extractAudio(options);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).extractAudio(options));
     }
 
     /**
@@ -356,7 +357,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`extractFrames: unsupported arguments`);
               })();
-        return new MediaAPI(this.configuration).extractFrames(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).extractFrames(options));
     }
 
     /**
@@ -369,7 +370,7 @@ export abstract class Media {
     }
 
     /**
-     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
      *
      * @param path The media file to read.
      *
@@ -377,7 +378,7 @@ export abstract class Media {
      */
     static async info(path: string): Promise<MediaInfo>;
     /**
-     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
      *
      * @param path The media file to read.
      * @param options The remaining options (`ffprobePath`).
@@ -386,7 +387,7 @@ export abstract class Media {
      */
     static async info(path: string, options?: Omit<MediaInfoOptions, 'path'>): Promise<MediaInfo>;
     /**
-     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
      *
      * @param options A media probe request (`Media.info`).
      *
@@ -394,7 +395,7 @@ export abstract class Media {
      */
     static async info(options: MediaInfoOptions): Promise<MediaInfo>;
     /**
-     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
      *
      * @param options A media probe request (`Media.info`).
      *
@@ -411,7 +412,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`info: unsupported arguments`);
               })();
-        return new MediaAPI(this.configuration).info(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).info(options));
     }
 
     /**
@@ -474,7 +475,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`setTools: unsupported arguments`);
               })();
-        return new MediaAPI(this.configuration).setTools(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).setTools(options));
     }
 
     /**

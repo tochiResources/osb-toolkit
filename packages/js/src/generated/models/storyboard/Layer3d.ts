@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { Effect } from '../effects/Effect';
+import {
+    EffectFromJSON,
+    EffectFromJSONTyped,
+    EffectToJSON,
+    EffectToJSONTyped,
+} from '../effects/Effect';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -27,6 +34,11 @@ import {
  * @interface Layer3d
  */
 export interface Layer3d {
+    /**
+     * The effects attached to this layer (an effect layer applies them
+     * recursively to its sprites, groups and scene objects).
+     */
+    effects?: Array<Effect>;
     /**
      * The storyboard layer handle.
      */
@@ -68,6 +80,7 @@ export function Layer3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): L
     }
     return {
         
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
         'layer': json['layer'],
         'name': json['name'] == null ? undefined : json['name'],
         'osbLayer': json['osbLayer'] == null ? undefined : OsbLayerFromJSON(json['osbLayer']),
@@ -91,6 +104,7 @@ export function Layer3dToJSONTyped(value?: Layer3d | null, ignoreDiscriminator: 
 
     return {
         
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
         'layer': value['layer'],
         'name': value['name'],
         'osbLayer': OsbLayerToJSON(value['osbLayer']),

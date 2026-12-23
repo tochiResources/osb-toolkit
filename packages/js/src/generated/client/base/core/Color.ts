@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { ColorAPI } from '../../../api/color/ColorAPI';
 import type { Channel2d } from '../../../models/keyframe/Channel2d';
 import type { Color4 } from '../../../models/color/Color4';
@@ -57,7 +58,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`adjustHue: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).adjustHue(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).adjustHue(options)).value;
     }
 
     /**
@@ -105,7 +106,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`apply: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).apply(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).apply(options)).value;
     }
 
     /**
@@ -153,7 +154,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`applyChannel: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).applyChannel(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).applyChannel(options)).value;
     }
 
     /**
@@ -199,7 +200,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).call(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -234,7 +235,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`complement: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).complement(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).complement(options)).value;
     }
 
     /**
@@ -270,7 +271,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`darken: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).darken(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).darken(options)).value;
     }
 
     /**
@@ -306,7 +307,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`desaturate: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).desaturate(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).desaturate(options)).value;
     }
 
     /**
@@ -342,7 +343,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fade: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).fade(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).fade(options)).value;
     }
 
     /**
@@ -378,7 +379,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fadeIn: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).fadeIn(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).fadeIn(options)).value;
     }
 
     /**
@@ -414,7 +415,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fadeOut: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).fadeOut(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).fadeOut(options)).value;
     }
 
     /**
@@ -452,7 +453,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fromHsb: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).fromHsb(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).fromHsb(options)).value;
     }
 
     /**
@@ -487,7 +488,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fromHsl: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).fromHsl(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).fromHsl(options)).value;
     }
 
     /**
@@ -533,7 +534,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fromSpace: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).fromSpace(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).fromSpace(options)).value;
     }
 
     /**
@@ -581,7 +582,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`gradient: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).gradient(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).gradient(options)).value;
     }
 
     /**
@@ -627,7 +628,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`gradientChannel: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).gradientChannel(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).gradientChannel(options)).value;
     }
 
     /**
@@ -662,7 +663,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`grayscale: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).grayscale(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).grayscale(options)).value;
     }
 
     /**
@@ -697,7 +698,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`invert: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).invert(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).invert(options)).value;
     }
 
     /**
@@ -734,7 +735,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`lerp: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).lerp(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).lerp(options)).value;
     }
 
     /**
@@ -770,7 +771,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`lighten: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).lighten(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).lighten(options)).value;
     }
 
     /**
@@ -818,7 +819,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`mix: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).mix(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).mix(options)).value;
     }
 
     /**
@@ -854,7 +855,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`multiplyRgb: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).multiplyRgb(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).multiplyRgb(options)).value;
     }
 
     /**
@@ -889,7 +890,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`named: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).named(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).named(options)).value;
     }
 
     /**
@@ -937,7 +938,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`offset: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).offset(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).offset(options)).value;
     }
 
     /**
@@ -985,7 +986,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`offsetChannel: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).offsetChannel(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).offsetChannel(options)).value;
     }
 
     /**
@@ -1021,7 +1022,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`opacify: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).opacify(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).opacify(options)).value;
     }
 
     /**
@@ -1067,7 +1068,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`randomize: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).randomize(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).randomize(options)).value;
     }
 
     /**
@@ -1113,7 +1114,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`randomizeChannel: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).randomizeChannel(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).randomizeChannel(options)).value;
     }
 
     /**
@@ -1149,7 +1150,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`rotateHue: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).rotateHue(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).rotateHue(options)).value;
     }
 
     /**
@@ -1185,7 +1186,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`saturate: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).saturate(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).saturate(options)).value;
     }
 
     /**
@@ -1233,7 +1234,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).scale(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).scale(options)).value;
     }
 
     /**
@@ -1281,7 +1282,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`scaleChannel: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).scaleChannel(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).scaleChannel(options)).value;
     }
 
     /**
@@ -1331,7 +1332,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`setComponent: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).setComponent(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).setComponent(options)).value;
     }
 
     /**
@@ -1377,7 +1378,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`shade: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).shade(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).shade(options)).value;
     }
 
     /**
@@ -1423,7 +1424,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`tint: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).tint(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).tint(options)).value;
     }
 
     /**
@@ -1458,7 +1459,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`toHsl: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).toHsl(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).toHsl(options)).value;
     }
 
     /**
@@ -1493,7 +1494,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`toRgba8: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).toRgba8(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).toRgba8(options)).value;
     }
 
     /**
@@ -1539,7 +1540,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`toSpace: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).toSpace(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).toSpace(options)).value;
     }
 
     /**
@@ -1575,7 +1576,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`transparentize: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).transparentize(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).transparentize(options)).value;
     }
 
     /**
@@ -1611,6 +1612,6 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`withAlpha: unsupported arguments`);
               })();
-        return new ColorAPI(this.configuration).withAlpha(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorAPI(this.configuration).withAlpha(options)).value;
     }
 }

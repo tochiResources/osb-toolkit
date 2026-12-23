@@ -108,7 +108,7 @@ function emitTypeScript(contract: Contract): void {
     const modelImportPath = (type: string) => [...modelSegments(type), type];
     mkdirSync(outDir, { recursive: true });
     mkdirSync(baseOutDir, { recursive: true });
-    const isLayer = tag === 'Layer' || tag === 'Group';
+    const isLayer = (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer');
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
@@ -149,6 +149,12 @@ function emitTypeScript(contract: Contract): void {
       addClientRef('Group');
     }
     if (isSample) addClientRef('Sample');
+    if (
+      tag === 'StoryboardObjectGenerator' ||
+      ancestorsOf(tag).includes('StoryboardObjectGenerator')
+    ) {
+      addClientRef('EffectLayer');
+    }
     for (const op of operations) {
       const info = osbClientResultInfo(tag, op);
       if (
@@ -164,6 +170,7 @@ function emitTypeScript(contract: Contract): void {
       if (info.kind === 'layerObject' || info.kind === 'layerClient') addClientRef('Layer');
       if (info.kind === 'groupObject' || info.kind === 'groupClient') addClientRef('Group');
       if (info.kind === 'valueClient' && info.raw) addClientRef(info.raw);
+      if (info.kind === 'effectLayerClient' || (tag === 'StoryboardObjectGenerator' && (op.name === 'createEffectLayer' || op.name === 'getEffectLayer'))) addClientRef('EffectLayer');
       if (info.kind === 'sceneCameraClient') {
         addClientRef('Camera2d');
         addClientRef('Camera3d');
@@ -217,6 +224,7 @@ function emitTypeScript(contract: Contract): void {
     // ---------------------------------------------------------------------
     const baseImports = [
       `import type { Configuration } from '${relativeSpecifier(baseDirSegments, ['runtime'])}';`,
+      `import { withProgress, type ProgressCallback } from '${relativeSpecifier(baseDirSegments, ['..', 'progress'])}';`,
       ...(usesLayerType && tag !== 'Layer' && !baseClientRefs.has('Layer')
         ? [
             `import type { Layer } from '${relativeSpecifier(baseDirSegments, publicClassPath('Layer'))}';`,
@@ -233,12 +241,17 @@ function emitTypeScript(contract: Contract): void {
           : []),
       ...(isRuntime
         ? [
-            valueTag
+            valueTag || tag === 'EffectLayer'
               ? `import { ${tag}API } from '${relativeSpecifier(baseDirSegments, apiImportPath(tag))}';`
               : `import type { ${tag}API } from '${relativeSpecifier(baseDirSegments, apiImportPath(tag))}';`,
+            ...(tag === 'EffectLayer'
+              ? [
+                  `import { LayerAPI } from '${relativeSpecifier(baseDirSegments, apiImportPath('Layer'))}';`,
+                ]
+              : []),
           ]
         : []),
-      ...((!isRuntime || valueTag) && parent
+      ...((!isRuntime || valueTag || (isLayer && parent)) && parent
         ? [
             `import { ${parent} as ${parent}Base } from '${relativeSpecifier(baseDirSegments, baseClassPath(parent))}';`,
           ]
@@ -358,7 +371,9 @@ function emitTypeScript(contract: Contract): void {
         ? `    constructor(\n        configuration: Configuration,\n        value: ${valueModelTs}\n    ) {\n        super(configuration, value as never);\n    }\n\n    declare readonly value: ${declaredValueTs};`
         : `    constructor(\n        protected readonly configuration: Configuration,\n        readonly value: ${valueModelTs}\n    ) {}`;
     } else if (isLayer) {
-      constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: ${tag}API,\n        readonly handle: number\n    ) {}`;
+      constructor = parent
+        ? `    constructor(\n        configuration: Configuration,\n        _api: ${tag}API,\n        handle: number\n    ) {\n        super(configuration, new LayerAPI(configuration), handle);\n    }`
+        : `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: ${tag}API,\n        readonly handle: number\n    ) {}`;
     } else if (isAnimation) {
       constructor = `    private readonly animationApi: AnimationAPI;\n\n    /** Creates a new \`${className}\` base client. */\n    constructor(\n        configuration: Configuration,\n        api: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(configuration, sprites, layer, sprite);\n        this.animationApi = api;\n    }`;
     } else if (isSample) {
@@ -378,7 +393,7 @@ function emitTypeScript(contract: Contract): void {
         `    /** Creates a public runtime value client from a factory result. */\n    protected createValueClient(tag: string, _value: unknown): unknown {\n        throw new Error(\`Unsupported runtime value client: \${tag}\`);\n    }`
       );
     } else if (isLayer) {
-      baseHooks.push(
+      if (!parent) baseHooks.push(
         `    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): ${clientType('Sprite')};`,
         `    /** Creates the public animation client for a layer/sprite handle pair. */\n    protected abstract createAnimationClient(layer: number, sprite: number): ${clientType('Animation')};`,
         `    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): ${clientType('Sample')};`,
@@ -389,13 +404,18 @@ function emitTypeScript(contract: Contract): void {
         `    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): ${clientType('Sample')};`
       );
     } else if (valueTag) {
+      if (tag === 'StoryboardObjectGenerator') {
+        baseHooks.push(
+          `    /** Creates the public effect-layer client for a layer handle. */\n    protected createEffectLayerClient(_handle: number): ${clientType('EffectLayer')} {\n        throw new Error('Unsupported effect-layer client');\n    }`
+        );
+      }
       baseHooks.push(
         `    /** Creates a public runtime value client from an operation result. */\n    protected createValueClient(tag: string, _value: unknown): unknown {\n        throw new Error(\`Unsupported runtime value client: \${tag}\`);\n    }`
       );
     }
     const baseInheritance = isAnimation
       ? ' extends Sprite'
-      : valueTag && parent
+      : (valueTag || (isLayer && parent)) && parent
         ? ` extends ${parent}Base`
         : '';
     let baseText: string;

@@ -49,8 +49,12 @@ func NewLayer3dWithSession(session *osb.ClientSession, owns bool, values ...any)
 
 // IsLayer3d reports whether `value` is a `*Layer3d` client.
 func IsLayer3d(value any) bool {
-	_, ok := value.(*Layer3d)
-	return ok
+	switch value.(type) {
+	case *Layer3d, *EffectLayer3d:
+		return true
+	default:
+		return false
+	}
 }
 
 // Value returns the bound runtime value model.

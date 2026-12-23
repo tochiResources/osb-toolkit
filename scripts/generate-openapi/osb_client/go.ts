@@ -183,7 +183,7 @@ func DefaultStoryboardOptions() StoryboardOptions {
 
 function goBinding(tag: string, name: string): string {
   const spriteBound = tag === 'Sprite' || tag === 'Animation';
-  if (name === 'layerHandle') return tag === 'Layer' || tag === 'Group' ? 'c.handle' : 'nil';
+  if (name === 'layerHandle') return (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer') ? 'c.handle' : 'nil';
   if (tag === 'Sample') {
     if (name === 'layer') return 'c.layer';
     if (name === 'sample') return 'c.sample';
@@ -202,6 +202,17 @@ function goBindingModelType(property: { name: string; property: any }): string {
   if (inner.type === 'number' || inner.type === 'integer') return 'float64';
   if (inner.type === 'boolean') return 'bool';
   return 'map[string]interface{}';
+}
+
+function goModelFieldName(contract: Contract, source: string, propertyName: string): string {
+  const properties = Object.keys(contract.schemas[source]?.properties ?? {});
+  const field = pascal(propertyName);
+  const collides = properties.some(other => {
+    if (other === propertyName) return false;
+    const otherField = pascal(other);
+    return ['Get', 'Set', 'Has', 'Unset'].some(prefix => `${prefix}${otherField}` === field);
+  });
+  return collides ? `${field}Value` : field;
 }
 
 function goRequest(
@@ -237,13 +248,13 @@ function goRequest(
     if (bindingKeys.has(property.name)) {
       if (property.name !== binding) continue;
       lines.push(
-        `if ${valueExpr} != nil {\n\t\tbody.Set${pascal(property.name)}(runtimeBindingValue[${goBindingModelType(property)}](${valueExpr}))\n\t}`
+        `if ${valueExpr} != nil {\n\t\tbody.Set${goModelFieldName(contract, source, property.name)}(runtimeBindingValue[${goBindingModelType(property)}](${valueExpr}))\n\t}`
       );
       continue;
     }
     if (isBindingProperty(property.name, property.property)) {
       if (property.name === 'layerHandle' && tag !== 'Layer' && tag !== 'Group') continue;
-      lines.push(`body.Set${pascal(property.name)}(${goBinding(tag, property.name)})`);
+      lines.push(`body.Set${goModelFieldName(contract, source, property.name)}(${goBinding(tag, property.name)})`);
       continue;
     }
     const type = goType({
@@ -255,7 +266,7 @@ function goRequest(
       ? `*options.${pascal(property.name)}`
       : `options.${pascal(property.name)}`;
     lines.push(
-      `if options.${pascal(property.name)} != nil {\n\t\tbody.Set${pascal(property.name)}(${value})\n\t}`
+      `if options.${pascal(property.name)} != nil {\n\t\tbody.Set${goModelFieldName(contract, source, property.name)}(${value})\n\t}`
     );
   }
   return lines;
@@ -304,6 +315,8 @@ function goResult(tag: string, name: string, op: Operation): string {
       return `*${info.raw}`;
     case 'sceneCameraClient':
       return 'any';
+    case 'effectLayerClient':
+      return '*EffectLayer';
     default:
       return info.array ? `[]osb.${info.raw}` : `*osb.${info.raw}`;
   }
@@ -544,7 +557,7 @@ function emitGo(contract: Contract): void {
     const parent = parentOf(tag);
     const valueTag = isValueTag(tag);
     const apiTag = synthetic ? (parent ?? tag) : tag;
-    const isLayer = tag === 'Layer' || tag === 'Group';
+    const isLayer = (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer');
     const isSprite = tag === 'Sprite';
     const isSample = tag === 'Sample';
     const isAnimation = tag === 'Animation';
@@ -663,6 +676,10 @@ function emitGo(contract: Contract): void {
         } else if (info.kind === 'sceneCameraClient') {
           statements.push(
             `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newSceneCameraClient(c.session, value), resp, nil`
+          );
+        } else if (info.kind === 'effectLayerClient') {
+          statements.push(
+            `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newEffectLayerFromSession(c.session, value.GetLayer(), false), resp, nil`
           );
         } else if (info.kind === 'raw') {
           statements.push(`return ${call}`);

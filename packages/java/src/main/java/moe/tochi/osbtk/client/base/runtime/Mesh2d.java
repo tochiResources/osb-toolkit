@@ -8,6 +8,7 @@ import moe.tochi.osbtk.api.Mesh2dAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Mesh2dConfigureRequest;
 import moe.tochi.osbtk.model.Mesh2dInfo;
@@ -106,6 +107,7 @@ public abstract class Mesh2d extends Sprite2d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .exclude(options.exclude)
             .faces(options.faces)
             .layer(options.layer)

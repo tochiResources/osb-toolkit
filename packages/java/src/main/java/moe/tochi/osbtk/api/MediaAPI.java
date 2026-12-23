@@ -279,8 +279,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
      * @param storyboardVideoRequest  (required)
      * @return FrameResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -297,8 +297,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
      * @param storyboardVideoRequest  (required)
      * @return ApiResponse&lt;FrameResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -316,8 +316,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. (asynchronously)
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available. (asynchronously)
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
      * @param storyboardVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -406,8 +406,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
      * @param storyboardVideoRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -424,8 +424,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
      * @param storyboardVideoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -443,8 +443,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. (asynchronously)
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available. (asynchronously)
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Uses the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available.
      * @param storyboardVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -533,8 +533,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
-     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available; &#x60;ffmpeg&#x60; is an explicit fallback (&#x60;ffmpegPath&#x60;) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available; &#x60;ffmpeg&#x60; is an explicit fallback (&#x60;ffmpegPath&#x60;) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      * @param storyboardVideoRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -551,8 +551,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
-     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available; &#x60;ffmpeg&#x60; is an explicit fallback (&#x60;ffmpegPath&#x60;) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available; &#x60;ffmpeg&#x60; is an explicit fallback (&#x60;ffmpegPath&#x60;) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      * @param storyboardVideoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -570,8 +570,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). (asynchronously)
-     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available; &#x60;ffmpeg&#x60; is an explicit fallback (&#x60;ffmpegPath&#x60;) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny. (asynchronously)
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when &#x60;hardwareAcceleration&#x60; is enabled and a hardware adapter is available; &#x60;ffmpeg&#x60; is an explicit fallback (&#x60;ffmpegPath&#x60;) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      * @param storyboardVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1031,8 +1031,8 @@ public class MediaAPI {
     }
 
     /**
-     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
-     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+     * Read a media file&#39;s container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; &#x60;ffprobe&#x60; is an explicit fallback when &#x60;ffprobePath&#x60; is set or the format is not recognized, and the browser falls back to Mediabunny.
+     * Read a media file&#39;s container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; &#x60;ffprobe&#x60; is an explicit fallback when &#x60;ffprobePath&#x60; is set or the format is not recognized, and the browser falls back to Mediabunny.
      * @param mediaInfoRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1049,8 +1049,8 @@ public class MediaAPI {
     }
 
     /**
-     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
-     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+     * Read a media file&#39;s container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; &#x60;ffprobe&#x60; is an explicit fallback when &#x60;ffprobePath&#x60; is set or the format is not recognized, and the browser falls back to Mediabunny.
+     * Read a media file&#39;s container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; &#x60;ffprobe&#x60; is an explicit fallback when &#x60;ffprobePath&#x60; is set or the format is not recognized, and the browser falls back to Mediabunny.
      * @param mediaInfoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1068,8 +1068,8 @@ public class MediaAPI {
     }
 
     /**
-     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser). (asynchronously)
-     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+     * Read a media file&#39;s container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; &#x60;ffprobe&#x60; is an explicit fallback when &#x60;ffprobePath&#x60; is set or the format is not recognized, and the browser falls back to Mediabunny. (asynchronously)
+     * Read a media file&#39;s container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; &#x60;ffprobe&#x60; is an explicit fallback when &#x60;ffprobePath&#x60; is set or the format is not recognized, and the browser falls back to Mediabunny.
      * @param mediaInfoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

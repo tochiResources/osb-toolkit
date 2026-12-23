@@ -66,11 +66,18 @@ public class StoryboardObjectGenerator : StoryboardObjectGeneratorBase, IDisposa
     /// </summary>
     public static bool InstanceOf(object value) => value is StoryboardObjectGeneratorBase;
 
+    /// <summary>Creates the public effect-layer client for a layer handle.</summary>
+    protected override EffectLayer CreateEffectLayerClient(int handle) => global::tochiRes.osbTK.Client.Runtime.EffectLayer.CreateClient(ClientConfiguration, handle);
+
     /// <summary>Wraps a runtime value factory result as its public client.</summary>
     protected override object CreateValueClient(string tag, object value)
     {
         switch (tag)
         {
+            case "EffectLayer2d":
+                return global::tochiRes.osbTK.Client.Runtime.EffectLayer2d.CreateClient(ClientConfiguration, value);
+            case "EffectLayer3d":
+                return global::tochiRes.osbTK.Client.Runtime.EffectLayer3d.CreateClient(ClientConfiguration, value);
             case "Layer2d":
                 return global::tochiRes.osbTK.Client.Runtime.Layer2d.CreateClient(ClientConfiguration, value);
             case "Layer3d":

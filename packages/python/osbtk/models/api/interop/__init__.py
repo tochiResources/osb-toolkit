@@ -7,6 +7,7 @@ _EXPORTS = {
     "AdapterIdRequest": "adapter_id_request",
     "AdapterRegisterRequest": "adapter_register_request",
     "AeBakeResult": "ae_bake_result",
+    "AeBuildAepRequest": "ae_build_aep_request",
     "AeDocumentParseRequest": "ae_document_parse_request",
     "AeParseAepRequest": "ae_parse_aep_request",
     "AeParseAepxRequest": "ae_parse_aepx_request",

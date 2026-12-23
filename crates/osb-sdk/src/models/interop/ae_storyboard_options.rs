@@ -199,6 +199,14 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub max_memory_mb: Option<Option<i32>>,
+    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+    #[serde(
+        rename = "occlusion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub occlusion: Option<Option<Box<models::OcclusionOptions>>>,
     /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
     #[serde(rename = "perGlyphText", skip_serializing_if = "Option::is_none")]
     pub per_glyph_text: Option<bool>,
@@ -285,6 +293,7 @@ impl AeStoryboardOptions {
             max_gpu_frames: None,
             max_gpu_vram_mb: None,
             max_memory_mb: None,
+            occlusion: None,
             per_glyph_text: None,
             projection: None,
             projection_depth_fade: None,

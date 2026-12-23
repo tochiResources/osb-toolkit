@@ -27,10 +27,14 @@ type StoryboardVideoRequest struct {
 	AudioCodec NullableAudioCodec `json:"audioCodec,omitempty"`
 	// An optional audio track to mux.
 	AudioPath NullableString `json:"audioPath,omitempty"`
+	// Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+	Backend *ProcessingBackend `json:"backend,omitempty"`
 	// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
 	Beatmap NullableBeatmap `json:"beatmap,omitempty"`
 	// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
 	Codec NullableVideoCodec `json:"codec,omitempty"`
+	// Explicit logical CPU core indices to use.
+	CpuCores []int32 `json:"cpuCores,omitempty"`
 	// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
 	Crf NullableInt32 `json:"crf,omitempty"`
 	// Embed the beatmap metadata as video metadata (default when a beatmap is given).
@@ -49,6 +53,12 @@ type StoryboardVideoRequest struct {
 	Fps NullableFloat64 `json:"fps,omitempty"`
 	// Gameplay rendering options and per-element visibility toggles.
 	Gameplay NullableGameplayOptions `json:"gameplay,omitempty"`
+	// Preferred GPU adapter name substring.
+	GpuAdapter NullableString `json:"gpuAdapter,omitempty"`
+	// Explicit GPU adapter index.
+	GpuIndex NullableInt32 `json:"gpuIndex,omitempty"`
+	// Use GPU hardware acceleration for frame rendering when available (default `true`).
+	HardwareAcceleration *bool `json:"hardwareAcceleration,omitempty"`
 	// The output height in pixels.
 	Height int32 `json:"height"`
 	// Draw the beatmap's osu! hit objects (default when a beatmap is given).
@@ -59,6 +69,14 @@ type StoryboardVideoRequest struct {
 	JpegQuality NullableInt32 `json:"jpegQuality,omitempty"`
 	// The mapset folder (or `.osz` archive / `.osu` file) used to load beatmap hitsound samples and default audio/background assets.
 	MapsetPath NullableString `json:"mapsetPath,omitempty"`
+	// Maximum CPU worker threads used while rendering frames.
+	MaxCpuCores NullableInt32 `json:"maxCpuCores,omitempty"`
+	// Maximum number of GPU frames in flight.
+	MaxGpuFrames NullableInt32 `json:"maxGpuFrames,omitempty"`
+	// Maximum GPU VRAM budget in MiB.
+	MaxGpuVramMb NullableInt32 `json:"maxGpuVramMb,omitempty"`
+	// Maximum CPU memory budget in MiB.
+	MaxMemoryMb NullableInt32 `json:"maxMemoryMb,omitempty"`
 	// Enabled osu!standard mods by acronym or name (for example `[\"HD\", \"HR\"]`). Defaults to `[\"CN\"]` (Cinema, which auto-plays and hides gameplay for storyboard showcases) when neither `replayPath` nor `replayMode` is given; an empty list enables NoMod (visible gameplay).
 	Mods []string `json:"mods,omitempty"`
 	// The output path: the video/GIF file, or the output directory for exported frames.
@@ -107,6 +125,8 @@ type _StoryboardVideoRequest StoryboardVideoRequest
 // will change when the set of required properties is changed
 func NewStoryboardVideoRequest(height int32, output string, resourceDir string, text string, width int32) *StoryboardVideoRequest {
 	this := StoryboardVideoRequest{}
+	var hardwareAcceleration bool = true
+	this.HardwareAcceleration = &hardwareAcceleration
 	this.Height = height
 	this.Output = output
 	this.ResourceDir = resourceDir
@@ -120,6 +140,8 @@ func NewStoryboardVideoRequest(height int32, output string, resourceDir string, 
 // but it doesn't guarantee that properties required by API are set
 func NewStoryboardVideoRequestWithDefaults() *StoryboardVideoRequest {
 	this := StoryboardVideoRequest{}
+	var hardwareAcceleration bool = true
+	this.HardwareAcceleration = &hardwareAcceleration
 	return &this
 }
 
@@ -252,6 +274,38 @@ func (o *StoryboardVideoRequest) UnsetAudioPath() {
 	o.AudioPath.Unset()
 }
 
+// GetBackend returns the Backend field value if set, zero value otherwise.
+func (o *StoryboardVideoRequest) GetBackend() ProcessingBackend {
+	if o == nil || IsNil(o.Backend) {
+		var ret ProcessingBackend
+		return ret
+	}
+	return *o.Backend
+}
+
+// GetBackendOk returns a tuple with the Backend field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StoryboardVideoRequest) GetBackendOk() (*ProcessingBackend, bool) {
+	if o == nil || IsNil(o.Backend) {
+		return nil, false
+	}
+	return o.Backend, true
+}
+
+// HasBackend returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasBackend() bool {
+	if o != nil && !IsNil(o.Backend) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackend gets a reference to the given ProcessingBackend and assigns it to the Backend field.
+func (o *StoryboardVideoRequest) SetBackend(v ProcessingBackend) {
+	o.Backend = &v
+}
+
 // GetBeatmap returns the Beatmap field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *StoryboardVideoRequest) GetBeatmap() Beatmap {
 	if o == nil || IsNil(o.Beatmap.Get()) {
@@ -336,6 +390,38 @@ func (o *StoryboardVideoRequest) SetCodecNil() {
 // UnsetCodec ensures that no value is present for Codec, not even an explicit nil
 func (o *StoryboardVideoRequest) UnsetCodec() {
 	o.Codec.Unset()
+}
+
+// GetCpuCores returns the CpuCores field value if set, zero value otherwise.
+func (o *StoryboardVideoRequest) GetCpuCores() []int32 {
+	if o == nil || IsNil(o.CpuCores) {
+		var ret []int32
+		return ret
+	}
+	return o.CpuCores
+}
+
+// GetCpuCoresOk returns a tuple with the CpuCores field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StoryboardVideoRequest) GetCpuCoresOk() ([]int32, bool) {
+	if o == nil || IsNil(o.CpuCores) {
+		return nil, false
+	}
+	return o.CpuCores, true
+}
+
+// HasCpuCores returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasCpuCores() bool {
+	if o != nil && !IsNil(o.CpuCores) {
+		return true
+	}
+
+	return false
+}
+
+// SetCpuCores gets a reference to the given []int32 and assigns it to the CpuCores field.
+func (o *StoryboardVideoRequest) SetCpuCores(v []int32) {
+	o.CpuCores = v
 }
 
 // GetCrf returns the Crf field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -725,6 +811,124 @@ func (o *StoryboardVideoRequest) UnsetGameplay() {
 	o.Gameplay.Unset()
 }
 
+// GetGpuAdapter returns the GpuAdapter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetGpuAdapter() string {
+	if o == nil || IsNil(o.GpuAdapter.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GpuAdapter.Get()
+}
+
+// GetGpuAdapterOk returns a tuple with the GpuAdapter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetGpuAdapterOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GpuAdapter.Get(), o.GpuAdapter.IsSet()
+}
+
+// HasGpuAdapter returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasGpuAdapter() bool {
+	if o != nil && o.GpuAdapter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGpuAdapter gets a reference to the given NullableString and assigns it to the GpuAdapter field.
+func (o *StoryboardVideoRequest) SetGpuAdapter(v string) {
+	o.GpuAdapter.Set(&v)
+}
+
+// SetGpuAdapterNil sets the value for GpuAdapter to be an explicit nil
+func (o *StoryboardVideoRequest) SetGpuAdapterNil() {
+	o.GpuAdapter.Set(nil)
+}
+
+// UnsetGpuAdapter ensures that no value is present for GpuAdapter, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetGpuAdapter() {
+	o.GpuAdapter.Unset()
+}
+
+// GetGpuIndex returns the GpuIndex field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetGpuIndex() int32 {
+	if o == nil || IsNil(o.GpuIndex.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.GpuIndex.Get()
+}
+
+// GetGpuIndexOk returns a tuple with the GpuIndex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetGpuIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GpuIndex.Get(), o.GpuIndex.IsSet()
+}
+
+// HasGpuIndex returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasGpuIndex() bool {
+	if o != nil && o.GpuIndex.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGpuIndex gets a reference to the given NullableInt32 and assigns it to the GpuIndex field.
+func (o *StoryboardVideoRequest) SetGpuIndex(v int32) {
+	o.GpuIndex.Set(&v)
+}
+
+// SetGpuIndexNil sets the value for GpuIndex to be an explicit nil
+func (o *StoryboardVideoRequest) SetGpuIndexNil() {
+	o.GpuIndex.Set(nil)
+}
+
+// UnsetGpuIndex ensures that no value is present for GpuIndex, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetGpuIndex() {
+	o.GpuIndex.Unset()
+}
+
+// GetHardwareAcceleration returns the HardwareAcceleration field value if set, zero value otherwise.
+func (o *StoryboardVideoRequest) GetHardwareAcceleration() bool {
+	if o == nil || IsNil(o.HardwareAcceleration) {
+		var ret bool
+		return ret
+	}
+	return *o.HardwareAcceleration
+}
+
+// GetHardwareAccelerationOk returns a tuple with the HardwareAcceleration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StoryboardVideoRequest) GetHardwareAccelerationOk() (*bool, bool) {
+	if o == nil || IsNil(o.HardwareAcceleration) {
+		return nil, false
+	}
+	return o.HardwareAcceleration, true
+}
+
+// HasHardwareAcceleration returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasHardwareAcceleration() bool {
+	if o != nil && !IsNil(o.HardwareAcceleration) {
+		return true
+	}
+
+	return false
+}
+
+// SetHardwareAcceleration gets a reference to the given bool and assigns it to the HardwareAcceleration field.
+func (o *StoryboardVideoRequest) SetHardwareAcceleration(v bool) {
+	o.HardwareAcceleration = &v
+}
+
 // GetHeight returns the Height field value
 func (o *StoryboardVideoRequest) GetHeight() int32 {
 	if o == nil {
@@ -919,6 +1123,178 @@ func (o *StoryboardVideoRequest) SetMapsetPathNil() {
 // UnsetMapsetPath ensures that no value is present for MapsetPath, not even an explicit nil
 func (o *StoryboardVideoRequest) UnsetMapsetPath() {
 	o.MapsetPath.Unset()
+}
+
+// GetMaxCpuCores returns the MaxCpuCores field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetMaxCpuCores() int32 {
+	if o == nil || IsNil(o.MaxCpuCores.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxCpuCores.Get()
+}
+
+// GetMaxCpuCoresOk returns a tuple with the MaxCpuCores field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetMaxCpuCoresOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxCpuCores.Get(), o.MaxCpuCores.IsSet()
+}
+
+// HasMaxCpuCores returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasMaxCpuCores() bool {
+	if o != nil && o.MaxCpuCores.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxCpuCores gets a reference to the given NullableInt32 and assigns it to the MaxCpuCores field.
+func (o *StoryboardVideoRequest) SetMaxCpuCores(v int32) {
+	o.MaxCpuCores.Set(&v)
+}
+
+// SetMaxCpuCoresNil sets the value for MaxCpuCores to be an explicit nil
+func (o *StoryboardVideoRequest) SetMaxCpuCoresNil() {
+	o.MaxCpuCores.Set(nil)
+}
+
+// UnsetMaxCpuCores ensures that no value is present for MaxCpuCores, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetMaxCpuCores() {
+	o.MaxCpuCores.Unset()
+}
+
+// GetMaxGpuFrames returns the MaxGpuFrames field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetMaxGpuFrames() int32 {
+	if o == nil || IsNil(o.MaxGpuFrames.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxGpuFrames.Get()
+}
+
+// GetMaxGpuFramesOk returns a tuple with the MaxGpuFrames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetMaxGpuFramesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxGpuFrames.Get(), o.MaxGpuFrames.IsSet()
+}
+
+// HasMaxGpuFrames returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasMaxGpuFrames() bool {
+	if o != nil && o.MaxGpuFrames.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxGpuFrames gets a reference to the given NullableInt32 and assigns it to the MaxGpuFrames field.
+func (o *StoryboardVideoRequest) SetMaxGpuFrames(v int32) {
+	o.MaxGpuFrames.Set(&v)
+}
+
+// SetMaxGpuFramesNil sets the value for MaxGpuFrames to be an explicit nil
+func (o *StoryboardVideoRequest) SetMaxGpuFramesNil() {
+	o.MaxGpuFrames.Set(nil)
+}
+
+// UnsetMaxGpuFrames ensures that no value is present for MaxGpuFrames, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetMaxGpuFrames() {
+	o.MaxGpuFrames.Unset()
+}
+
+// GetMaxGpuVramMb returns the MaxGpuVramMb field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetMaxGpuVramMb() int32 {
+	if o == nil || IsNil(o.MaxGpuVramMb.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxGpuVramMb.Get()
+}
+
+// GetMaxGpuVramMbOk returns a tuple with the MaxGpuVramMb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetMaxGpuVramMbOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxGpuVramMb.Get(), o.MaxGpuVramMb.IsSet()
+}
+
+// HasMaxGpuVramMb returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasMaxGpuVramMb() bool {
+	if o != nil && o.MaxGpuVramMb.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxGpuVramMb gets a reference to the given NullableInt32 and assigns it to the MaxGpuVramMb field.
+func (o *StoryboardVideoRequest) SetMaxGpuVramMb(v int32) {
+	o.MaxGpuVramMb.Set(&v)
+}
+
+// SetMaxGpuVramMbNil sets the value for MaxGpuVramMb to be an explicit nil
+func (o *StoryboardVideoRequest) SetMaxGpuVramMbNil() {
+	o.MaxGpuVramMb.Set(nil)
+}
+
+// UnsetMaxGpuVramMb ensures that no value is present for MaxGpuVramMb, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetMaxGpuVramMb() {
+	o.MaxGpuVramMb.Unset()
+}
+
+// GetMaxMemoryMb returns the MaxMemoryMb field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetMaxMemoryMb() int32 {
+	if o == nil || IsNil(o.MaxMemoryMb.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxMemoryMb.Get()
+}
+
+// GetMaxMemoryMbOk returns a tuple with the MaxMemoryMb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetMaxMemoryMbOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxMemoryMb.Get(), o.MaxMemoryMb.IsSet()
+}
+
+// HasMaxMemoryMb returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasMaxMemoryMb() bool {
+	if o != nil && o.MaxMemoryMb.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxMemoryMb gets a reference to the given NullableInt32 and assigns it to the MaxMemoryMb field.
+func (o *StoryboardVideoRequest) SetMaxMemoryMb(v int32) {
+	o.MaxMemoryMb.Set(&v)
+}
+
+// SetMaxMemoryMbNil sets the value for MaxMemoryMb to be an explicit nil
+func (o *StoryboardVideoRequest) SetMaxMemoryMbNil() {
+	o.MaxMemoryMb.Set(nil)
+}
+
+// UnsetMaxMemoryMb ensures that no value is present for MaxMemoryMb, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetMaxMemoryMb() {
+	o.MaxMemoryMb.Unset()
 }
 
 // GetMods returns the Mods field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1671,11 +2047,17 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	if o.AudioPath.IsSet() {
 		toSerialize["audioPath"] = o.AudioPath.Get()
 	}
+	if !IsNil(o.Backend) {
+		toSerialize["backend"] = o.Backend
+	}
 	if o.Beatmap.IsSet() {
 		toSerialize["beatmap"] = o.Beatmap.Get()
 	}
 	if o.Codec.IsSet() {
 		toSerialize["codec"] = o.Codec.Get()
+	}
+	if !IsNil(o.CpuCores) {
+		toSerialize["cpuCores"] = o.CpuCores
 	}
 	if o.Crf.IsSet() {
 		toSerialize["crf"] = o.Crf.Get()
@@ -1704,6 +2086,15 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	if o.Gameplay.IsSet() {
 		toSerialize["gameplay"] = o.Gameplay.Get()
 	}
+	if o.GpuAdapter.IsSet() {
+		toSerialize["gpuAdapter"] = o.GpuAdapter.Get()
+	}
+	if o.GpuIndex.IsSet() {
+		toSerialize["gpuIndex"] = o.GpuIndex.Get()
+	}
+	if !IsNil(o.HardwareAcceleration) {
+		toSerialize["hardwareAcceleration"] = o.HardwareAcceleration
+	}
 	toSerialize["height"] = o.Height
 	if o.Hitobjects.IsSet() {
 		toSerialize["hitobjects"] = o.Hitobjects.Get()
@@ -1716,6 +2107,18 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.MapsetPath.IsSet() {
 		toSerialize["mapsetPath"] = o.MapsetPath.Get()
+	}
+	if o.MaxCpuCores.IsSet() {
+		toSerialize["maxCpuCores"] = o.MaxCpuCores.Get()
+	}
+	if o.MaxGpuFrames.IsSet() {
+		toSerialize["maxGpuFrames"] = o.MaxGpuFrames.Get()
+	}
+	if o.MaxGpuVramMb.IsSet() {
+		toSerialize["maxGpuVramMb"] = o.MaxGpuVramMb.Get()
+	}
+	if o.MaxMemoryMb.IsSet() {
+		toSerialize["maxMemoryMb"] = o.MaxMemoryMb.Get()
 	}
 	if o.Mods != nil {
 		toSerialize["mods"] = o.Mods

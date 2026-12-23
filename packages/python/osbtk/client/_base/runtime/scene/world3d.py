@@ -15,6 +15,10 @@ from osbtk.api_client import ApiClient
 from osbtk.client.options import WorldCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from osbtk.client.runtime.storyboard.effect_layer import EffectLayer
 
 
 class World3d(WorldBase, ABC):

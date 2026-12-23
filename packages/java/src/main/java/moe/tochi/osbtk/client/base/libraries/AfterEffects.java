@@ -5,6 +5,8 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.AfterEffectsAPI;
+import moe.tochi.osbtk.model.AeBuildAepRequest;
+import moe.tochi.osbtk.model.AeBuildOptions;
 import moe.tochi.osbtk.model.AeDocument;
 import moe.tochi.osbtk.model.AeDocumentFormat;
 import moe.tochi.osbtk.model.AeDocumentParseRequest;
@@ -17,6 +19,9 @@ import moe.tochi.osbtk.model.AeParseOptions;
 import moe.tochi.osbtk.model.AeProject;
 import moe.tochi.osbtk.model.AeWriteDocumentRequest;
 import moe.tochi.osbtk.model.AeWriteResult;
+import moe.tochi.osbtk.model.ImportPlan;
+import moe.tochi.osbtk.model.Storyboard;
+import moe.tochi.osbtk.client.AeBuildAepOptions;
 import moe.tochi.osbtk.client.AeDocumentParseOptions;
 import moe.tochi.osbtk.client.AeParseAepOptions;
 import moe.tochi.osbtk.client.AeParseAepxOptions;
@@ -36,6 +41,52 @@ public abstract class AfterEffects {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
+    }
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @return The built lossless document
+     */
+    public static moe.tochi.osbtk.model.AeDocument buildAep() throws ApiException {
+        return buildAep(AeBuildAepOptions.builder().build());
+    }
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @param options Build options.
+     *
+     * @return The built lossless document
+     */
+    public static moe.tochi.osbtk.model.AeDocument buildAep(AeBuildOptions options) throws ApiException {
+        return buildAep(AeBuildAepOptions.builder().options(options).build());
+    }
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @param options Build options.
+     * @param moreOptions A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The built lossless document
+     */
+    public static moe.tochi.osbtk.model.AeDocument buildAep(AeBuildOptions options, AeBuildAepOptions.Builder moreOptions) throws ApiException {
+        return buildAep(moreOptions.options(options).build());
+    }
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @param options `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
+     *
+     * @return The built lossless document
+     */
+    public static moe.tochi.osbtk.model.AeDocument buildAep(AeBuildAepOptions options) throws ApiException {
+        return new AfterEffectsAPI(configuration()).buildAep(new AeBuildAepRequest()
+            .options(options.options)
+            .plan(options.plan)
+            .storyboard(options.storyboard));
     }
 
     /**

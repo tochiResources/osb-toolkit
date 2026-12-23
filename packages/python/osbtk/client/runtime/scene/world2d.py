@@ -6,6 +6,7 @@ from osbtk.api_client import ApiClient
 from osbtk.client_support import ClientSessions
 from typing import Any, Optional, Union
 from osbtk.client._base.runtime.scene.world2d import World2d as World2dBase
+from osbtk.client.runtime.storyboard.effect_layer import EffectLayer, EffectLayerImpl
 
 
 class World2d(World2dBase):
@@ -43,6 +44,12 @@ class World2d(World2dBase):
 
     def _create_value_client(self, tag: str, value: Any) -> Any:
         """Wraps an operation result as its public runtime value client."""
+        if tag == "EffectLayer2d":
+            from osbtk.client.runtime.storyboard.effect_layer2d import EffectLayer2dImpl
+            return EffectLayer2dImpl(self._configuration, value)
+        if tag == "EffectLayer3d":
+            from osbtk.client.runtime.storyboard.effect_layer3d import EffectLayer3dImpl
+            return EffectLayer3dImpl(self._configuration, value)
         if tag == "Layer2d":
             from osbtk.client.runtime.storyboard.layer2d import Layer2dImpl
             return Layer2dImpl(self._configuration, value)
@@ -55,6 +62,10 @@ class World2d(World2dBase):
         if tag == "World2d":
             return World2dImpl(configuration=self._configuration, value=value)
         raise RuntimeError(f"Unknown runtime value client: {tag}")
+
+    def _create_effect_layer_client(self, handle: int) -> EffectLayer:
+        """Creates the public effect-layer client for a layer handle."""
+        return EffectLayerImpl(self._configuration, handle)
 
 
 class World2dImpl(World2d):

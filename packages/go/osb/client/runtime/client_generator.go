@@ -105,6 +105,10 @@ func newRuntimeValueClient(session *osb.ClientSession, tag string, value any) an
 		return newCamera3dFromSession(session, false, value)
 	case "ControlPoint":
 		return newControlPointFromSession(session, false, value)
+	case "EffectLayer2d":
+		return newEffectLayer2dFromSession(session, false, value)
+	case "EffectLayer3d":
+		return newEffectLayer3dFromSession(session, false, value)
 	case "Layer2d":
 		return newLayer2dFromSession(session, false, value)
 	case "Layer3d":

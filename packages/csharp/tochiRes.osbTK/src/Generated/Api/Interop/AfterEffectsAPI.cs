@@ -30,6 +30,26 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </summary>
+        /// <remarks>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepRequest"></param>
+        /// <returns>AeDocument</returns>
+        AeDocument BuildAep(AeBuildAepRequest aeBuildAepRequest);
+
+        /// <summary>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </summary>
+        /// <remarks>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepRequest"></param>
+        /// <returns>ApiResponse of AeDocument</returns>
+        /// <summary>
         /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
         /// </summary>
         /// <remarks>
@@ -176,6 +196,28 @@ namespace tochiRes.osbTK.Api
     public interface IAfterEffectsAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </summary>
+        /// <remarks>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AeDocument</returns>
+        System.Threading.Tasks.Task<AeDocument> BuildAepAsync(AeBuildAepRequest aeBuildAepRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </summary>
+        /// <remarks>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AeDocument)</returns>
         /// <summary>
         /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
         /// </summary>
@@ -539,6 +581,123 @@ namespace tochiRes.osbTK.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it. Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepRequest"></param>
+        /// <returns>AeDocument</returns>
+        public AeDocument BuildAep(AeBuildAepRequest aeBuildAepRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AeDocument> localVarResponse = _BuildAepWithHttpInfo(aeBuildAepRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it. Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepRequest"></param>
+        /// <returns>ApiResponse of AeDocument</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<AeDocument> _BuildAepWithHttpInfo(AeBuildAepRequest aeBuildAepRequest)
+        {
+            // verify the required parameter 'aeBuildAepRequest' is set
+            if (aeBuildAepRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'aeBuildAepRequest' when calling AfterEffectsAPI->BuildAep");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = aeBuildAepRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AeDocument>("/bridge/AfterEffects.buildAep", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BuildAep", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it. Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AeDocument</returns>
+        public async System.Threading.Tasks.Task<AeDocument> BuildAepAsync(AeBuildAepRequest aeBuildAepRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AeDocument> localVarResponse = await _BuildAepWithHttpInfoAsync(aeBuildAepRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it. Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AeDocument)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<AeDocument>> _BuildAepWithHttpInfoAsync(AeBuildAepRequest aeBuildAepRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'aeBuildAepRequest' is set
+            if (aeBuildAepRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'aeBuildAepRequest' when calling AfterEffectsAPI->BuildAep");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = aeBuildAepRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AeDocument>("/bridge/AfterEffects.buildAep", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BuildAep", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

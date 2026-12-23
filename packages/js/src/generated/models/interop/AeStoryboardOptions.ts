@@ -34,6 +34,13 @@ import {
     AeProjectionModeToJSON,
     AeProjectionModeToJSONTyped,
 } from './AeProjectionMode';
+import type { OcclusionOptions } from '../scene/OcclusionOptions';
+import {
+    OcclusionOptionsFromJSON,
+    OcclusionOptionsFromJSONTyped,
+    OcclusionOptionsToJSON,
+    OcclusionOptionsToJSONTyped,
+} from '../scene/OcclusionOptions';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -196,6 +203,11 @@ export interface AeStoryboardOptions {
      */
     maxMemoryMb?: number | null;
     /**
+     * Occlusion culling / hidden-surface removal / visible-surface
+     * determination options applied to the bake.
+     */
+    occlusion?: OcclusionOptions | null;
+    /**
      * Bake text layers as per-glyph sprites with M/S/R/F/C commands.
      */
     perGlyphText?: boolean;
@@ -302,6 +314,7 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         'maxGpuFrames': json['maxGpuFrames'] === undefined ? undefined : json['maxGpuFrames'] === null ? null : json['maxGpuFrames'],
         'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
         'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
         'perGlyphText': json['perGlyphText'] == null ? undefined : json['perGlyphText'],
         'projection': json['projection'] == null ? undefined : AeProjectionModeFromJSON(json['projection']),
         'projectionDepthFade': json['projectionDepthFade'] == null ? undefined : json['projectionDepthFade'],
@@ -364,6 +377,7 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         'maxGpuFrames': value['maxGpuFrames'],
         'maxGpuVramMb': value['maxGpuVramMb'],
         'maxMemoryMb': value['maxMemoryMb'],
+        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
         'perGlyphText': value['perGlyphText'],
         'projection': AeProjectionModeToJSON(value['projection']),
         'projectionDepthFade': value['projectionDepthFade'],

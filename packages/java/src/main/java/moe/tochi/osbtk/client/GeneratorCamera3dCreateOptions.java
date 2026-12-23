@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Camera3dKind;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import java.util.List;
 import java.util.Map;
 
@@ -20,11 +21,16 @@ public final class GeneratorCamera3dCreateOptions {
      * An optional camera name for generator lookups.
      */
     public final String name;
+    /**
+     * Occlusion culling / hidden-surface removal options.
+     */
+    public final OcclusionOptions occlusion;
 
     private GeneratorCamera3dCreateOptions(Builder builder) {
         this.index = builder.index;
         this.kind = builder.kind;
         this.name = builder.name;
+        this.occlusion = builder.occlusion;
     }
 
     /**
@@ -34,6 +40,7 @@ public final class GeneratorCamera3dCreateOptions {
         this.index = null;
         this.kind = null;
         this.name = null;
+        this.occlusion = null;
     }
 
     /**
@@ -43,6 +50,7 @@ public final class GeneratorCamera3dCreateOptions {
         this.index = index;
         this.kind = null;
         this.name = null;
+        this.occlusion = null;
     }
 
     /**
@@ -52,6 +60,7 @@ public final class GeneratorCamera3dCreateOptions {
         this.index = index;
         this.kind = kind;
         this.name = null;
+        this.occlusion = null;
     }
 
     /**
@@ -61,6 +70,17 @@ public final class GeneratorCamera3dCreateOptions {
         this.index = index;
         this.kind = kind;
         this.name = name;
+        this.occlusion = null;
+    }
+
+    /**
+     * Creates options for `GeneratorCamera3dCreateOptions` with positional values.
+     */
+    public GeneratorCamera3dCreateOptions(Long index, Camera3dKind kind, String name, OcclusionOptions occlusion) {
+        this.index = index;
+        this.kind = kind;
+        this.name = name;
+        this.occlusion = occlusion;
     }
 
     /**
@@ -79,6 +99,7 @@ public final class GeneratorCamera3dCreateOptions {
         private Long index;
         private Camera3dKind kind;
         private String name;
+        private OcclusionOptions occlusion;
 
         /**
          * An optional camera selection index.
@@ -101,6 +122,14 @@ public final class GeneratorCamera3dCreateOptions {
          */
         public Builder name(String value) {
             this.name = value;
+            return this;
+        }
+
+        /**
+         * Occlusion culling / hidden-surface removal options.
+         */
+        public Builder occlusion(OcclusionOptions value) {
+            this.occlusion = value;
             return this;
         }
 

@@ -33,6 +33,8 @@ type BakeOptions struct {
 	EndTime NullableFloat64 `json:"endTime,omitempty"`
 	// Bake with multiple threads.
 	Multithreaded NullableBool `json:"multithreaded,omitempty"`
+	// Occlusion culling / hidden-surface removal options.
+	Occlusion NullableOcclusionOptions `json:"occlusion,omitempty"`
 	// Bake start time.
 	StartTime NullableFloat64 `json:"startTime,omitempty"`
 	// Fixed time step (when adaptive sampling is off).
@@ -361,6 +363,49 @@ func (o *BakeOptions) UnsetMultithreaded() {
 	o.Multithreaded.Unset()
 }
 
+// GetOcclusion returns the Occlusion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BakeOptions) GetOcclusion() OcclusionOptions {
+	if o == nil || IsNil(o.Occlusion.Get()) {
+		var ret OcclusionOptions
+		return ret
+	}
+	return *o.Occlusion.Get()
+}
+
+// GetOcclusionOk returns a tuple with the Occlusion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BakeOptions) GetOcclusionOk() (*OcclusionOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Occlusion.Get(), o.Occlusion.IsSet()
+}
+
+// HasOcclusion returns a boolean if a field has been set.
+func (o *BakeOptions) HasOcclusion() bool {
+	if o != nil && o.Occlusion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOcclusion gets a reference to the given NullableOcclusionOptions and assigns it to the Occlusion field.
+func (o *BakeOptions) SetOcclusion(v OcclusionOptions) {
+	o.Occlusion.Set(&v)
+}
+
+// SetOcclusionNil sets the value for Occlusion to be an explicit nil
+func (o *BakeOptions) SetOcclusionNil() {
+	o.Occlusion.Set(nil)
+}
+
+// UnsetOcclusion ensures that no value is present for Occlusion, not even an explicit nil
+func (o *BakeOptions) UnsetOcclusion() {
+	o.Occlusion.Unset()
+}
+
 // GetStartTime returns the StartTime field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *BakeOptions) GetStartTime() float64 {
 	if o == nil || IsNil(o.StartTime.Get()) {
@@ -563,6 +608,9 @@ func (o BakeOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Multithreaded.IsSet() {
 		toSerialize["multithreaded"] = o.Multithreaded.Get()
+	}
+	if o.Occlusion.IsSet() {
+		toSerialize["occlusion"] = o.Occlusion.Get()
 	}
 	if o.StartTime.IsSet() {
 		toSerialize["startTime"] = o.StartTime.Get()

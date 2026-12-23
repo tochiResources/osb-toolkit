@@ -29,6 +29,9 @@ pub struct Object2d {
     /// Depth-of-field fallback textures.
     #[serde(rename = "dofSprites", skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
     #[serde(
         rename = "id",
@@ -148,6 +151,7 @@ impl Object2d {
             dof_disabled: None,
             dof_level: None,
             dof_sprites: None,
+            effects: None,
             id: None,
             index: 0,
             inherits_color: None,

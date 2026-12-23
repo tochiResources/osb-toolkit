@@ -19,6 +19,27 @@ from osbtk.client import (
     Adapter,
     AfterEffects,
     Animation,
+    AudioEffects,
+    BlurSharpenEffects,
+    ChannelEffects,
+    ColorCorrectionEffects,
+    DistortEffects,
+    ExpressionControlsEffects,
+    GenerateEffects,
+    ImmersiveVideoEffects,
+    KeyingEffects,
+    MatteEffects,
+    NoiseGrainEffects,
+    ObsoleteEffects,
+    PaintEffects,
+    PerspectiveEffects,
+    SimulationEffects,
+    StylizeEffects,
+    TextEffects,
+    ThreeDChannelEffects,
+    TimeEffects,
+    TransitionEffects,
+    UtilityEffects,
     Assets,
     Color,
     Command,
@@ -145,6 +166,27 @@ class _Client:
     mask = Mask
     render = Render
     adapter = Adapter
+    audio_effects = AudioEffects
+    blur_sharpen_effects = BlurSharpenEffects
+    channel_effects = ChannelEffects
+    color_correction_effects = ColorCorrectionEffects
+    distort_effects = DistortEffects
+    expression_controls_effects = ExpressionControlsEffects
+    generate_effects = GenerateEffects
+    immersive_video_effects = ImmersiveVideoEffects
+    keying_effects = KeyingEffects
+    matte_effects = MatteEffects
+    noise_grain_effects = NoiseGrainEffects
+    obsolete_effects = ObsoleteEffects
+    paint_effects = PaintEffects
+    perspective_effects = PerspectiveEffects
+    simulation_effects = SimulationEffects
+    stylize_effects = StylizeEffects
+    text_effects = TextEffects
+    three_d_channel_effects = ThreeDChannelEffects
+    time_effects = TimeEffects
+    transition_effects = TransitionEffects
+    utility_effects = UtilityEffects
 
     def version(self) -> str:
         return version()

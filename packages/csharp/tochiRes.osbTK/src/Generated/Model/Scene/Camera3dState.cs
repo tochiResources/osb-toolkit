@@ -46,9 +46,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="focusDistance">The focus distance..</param>
         /// <param name="nearClip">Near clip..</param>
         /// <param name="nearFade">Near fade..</param>
+        /// <param name="occlusion">Resolved occlusion culling / hidden-surface removal options..</param>
         /// <param name="resolutionScale">Screen pixels per world unit..</param>
         /// <param name="viewProjection">The camera view-projection matrix..</param>
-        public Camera3dState(double aspectRatio = default, double dofFocus = default, double dofMaxBlur = default, double dofRange = default, double farClip = default, double farFade = default, double focusDistance = default, double nearClip = default, double nearFade = default, double resolutionScale = default, Matrix4 viewProjection = default)
+        public Camera3dState(double aspectRatio = default, double dofFocus = default, double dofMaxBlur = default, double dofRange = default, double farClip = default, double farFade = default, double focusDistance = default, double nearClip = default, double nearFade = default, OcclusionOptions occlusion = default, double resolutionScale = default, Matrix4 viewProjection = default)
         {
             this.AspectRatio = aspectRatio;
             this.DofFocus = dofFocus;
@@ -59,6 +60,7 @@ namespace tochiRes.osbTK.Model
             this.FocusDistance = focusDistance;
             this.NearClip = nearClip;
             this.NearFade = nearFade;
+            this.Occlusion = occlusion;
             this.ResolutionScale = resolutionScale;
             this.ViewProjection = viewProjection;
         }
@@ -127,6 +129,13 @@ namespace tochiRes.osbTK.Model
         public double NearFade { get; set; }
 
         /// <summary>
+        /// Resolved occlusion culling / hidden-surface removal options.
+        /// </summary>
+        /// <value>Resolved occlusion culling / hidden-surface removal options.</value>
+        [DataMember(Name = "occlusion", EmitDefaultValue = true)]
+        public OcclusionOptions Occlusion { get; set; }
+
+        /// <summary>
         /// Screen pixels per world unit.
         /// </summary>
         /// <value>Screen pixels per world unit.</value>
@@ -179,6 +188,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  FocusDistance: ").Append(FocusDistance).Append("\n");
             sb.Append("  NearClip: ").Append(NearClip).Append("\n");
             sb.Append("  NearFade: ").Append(NearFade).Append("\n");
+            sb.Append("  Occlusion: ").Append(Occlusion).Append("\n");
             sb.Append("  ResolutionScale: ").Append(ResolutionScale).Append("\n");
             sb.Append("  ViewProjection: ").Append(ViewProjection).Append("\n");
             sb.Append("}\n");

@@ -27,6 +27,13 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { Effect } from '../../effects/Effect';
+import {
+    EffectFromJSON,
+    EffectFromJSONTyped,
+    EffectToJSON,
+    EffectToJSONTyped,
+} from '../../effects/Effect';
 import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
 import {
     LODSpriteInfoFromJSON,
@@ -48,6 +55,13 @@ import {
     Object3dToJSON,
     Object3dToJSONTyped,
 } from '../../storyboard/Object3d';
+import type { OcclusionOptions } from '../../scene/OcclusionOptions';
+import {
+    OcclusionOptionsFromJSON,
+    OcclusionOptionsFromJSONTyped,
+    OcclusionOptionsToJSON,
+    OcclusionOptionsToJSONTyped,
+} from '../../scene/OcclusionOptions';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -100,6 +114,10 @@ export interface Camera3dConfigureRequest {
      */
     dofSprites?: Array<DOFSpriteInfo> | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Array<Effect> | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -147,6 +165,10 @@ export interface Camera3dConfigureRequest {
      * The painter's-algorithm depth.
      */
     zDepth?: number | null;
+    /**
+     * Occlusion culling / hidden-surface removal options.
+     */
+    occlusion?: OcclusionOptions | null;
 }
 
 
@@ -180,6 +202,7 @@ export function Camera3dConfigureRequestFromJSONTyped(json: any, ignoreDiscrimin
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
         'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
+        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ((json['effects'] as Array<any>).map(EffectFromJSON)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
@@ -192,6 +215,7 @@ export function Camera3dConfigureRequestFromJSONTyped(json: any, ignoreDiscrimin
         'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
         'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
         'zDepth': json['zDepth'] === undefined ? undefined : json['zDepth'] === null ? null : json['zDepth'],
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
     };
 }
 
@@ -217,6 +241,7 @@ export function Camera3dConfigureRequestToJSONTyped(value?: Camera3dConfigureReq
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
         'exclude': value['exclude'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
@@ -229,6 +254,7 @@ export function Camera3dConfigureRequestToJSONTyped(value?: Camera3dConfigureReq
         'sortIndex': value['sortIndex'],
         'sorter': SorterTypeToJSON(value['sorter']),
         'zDepth': value['zDepth'],
+        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
     };
 }
 

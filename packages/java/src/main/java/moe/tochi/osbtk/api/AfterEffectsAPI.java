@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.AeBuildAepRequest;
 import moe.tochi.osbtk.model.AeDocument;
 import moe.tochi.osbtk.model.AeDocumentParseRequest;
 import moe.tochi.osbtk.model.AeParseAepRequest;
@@ -80,6 +81,133 @@ public class AfterEffectsAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for buildAep
+     * @param aeBuildAepRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built lossless document </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call buildAepCall(@javax.annotation.Nonnull AeBuildAepRequest aeBuildAepRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = aeBuildAepRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/AfterEffects.buildAep";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call buildAepValidateBeforeCall(@javax.annotation.Nonnull AeBuildAepRequest aeBuildAepRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'aeBuildAepRequest' is set
+        if (aeBuildAepRequest == null) {
+            throw new ApiException("Missing the required parameter 'aeBuildAepRequest' when calling buildAep(Async)");
+        }
+
+        return buildAepCall(aeBuildAepRequest, _callback);
+
+    }
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+     * @param aeBuildAepRequest  (required)
+     * @return AeDocument
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built lossless document </td><td>  -  </td></tr>
+     </table>
+     */
+    public AeDocument buildAep(@javax.annotation.Nonnull AeBuildAepRequest aeBuildAepRequest) throws ApiException {
+        ApiResponse<AeDocument> localVarResp = _buildAepWithHttpInfo(aeBuildAepRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+     * @param aeBuildAepRequest  (required)
+     * @return ApiResponse&lt;AeDocument&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built lossless document </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<AeDocument> _buildAepWithHttpInfo(@javax.annotation.Nonnull AeBuildAepRequest aeBuildAepRequest) throws ApiException {
+        okhttp3.Call localVarCall = buildAepValidateBeforeCall(aeBuildAepRequest, null);
+        Type localVarReturnType = new TypeToken<AeDocument>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it. (asynchronously)
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to &#x60;AfterEffects.writeAep&#x60; to save it.
+     * @param aeBuildAepRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built lossless document </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call buildAepAsync(@javax.annotation.Nonnull AeBuildAepRequest aeBuildAepRequest, final ApiCallback<AeDocument> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = buildAepValidateBeforeCall(aeBuildAepRequest, _callback);
+        Type localVarReturnType = new TypeToken<AeDocument>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for clearCache
      * @param _callback Callback for upload/download progress

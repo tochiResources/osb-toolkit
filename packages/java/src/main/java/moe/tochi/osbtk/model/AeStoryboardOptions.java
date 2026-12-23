@@ -26,6 +26,7 @@ import java.util.List;
 import moe.tochi.osbtk.model.AeBakeFilter;
 import moe.tochi.osbtk.model.AeExpressionErrorMode;
 import moe.tochi.osbtk.model.AeProjectionMode;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.ProcessingBackend;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -218,6 +219,11 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_MAX_MEMORY_MB)
   @javax.annotation.Nullable
   private Integer maxMemoryMb;
+
+  public static final String SERIALIZED_NAME_OCCLUSION = "occlusion";
+  @SerializedName(SERIALIZED_NAME_OCCLUSION)
+  @javax.annotation.Nullable
+  private OcclusionOptions occlusion;
 
   public static final String SERIALIZED_NAME_PER_GLYPH_TEXT = "perGlyphText";
   @SerializedName(SERIALIZED_NAME_PER_GLYPH_TEXT)
@@ -911,6 +917,25 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions occlusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+    return this;
+  }
+
+  /**
+   * Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+   * @return occlusion
+   */
+  @javax.annotation.Nullable
+  public OcclusionOptions getOcclusion() {
+    return occlusion;
+  }
+
+  public void setOcclusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+  }
+
+
   public AeStoryboardOptions perGlyphText(@javax.annotation.Nullable Boolean perGlyphText) {
     this.perGlyphText = perGlyphText;
     return this;
@@ -1144,6 +1169,7 @@ public class AeStoryboardOptions {
         Objects.equals(this.maxGpuFrames, aeStoryboardOptions.maxGpuFrames) &&
         Objects.equals(this.maxGpuVramMb, aeStoryboardOptions.maxGpuVramMb) &&
         Objects.equals(this.maxMemoryMb, aeStoryboardOptions.maxMemoryMb) &&
+        Objects.equals(this.occlusion, aeStoryboardOptions.occlusion) &&
         Objects.equals(this.perGlyphText, aeStoryboardOptions.perGlyphText) &&
         Objects.equals(this.projection, aeStoryboardOptions.projection) &&
         Objects.equals(this.projectionDepthFade, aeStoryboardOptions.projectionDepthFade) &&
@@ -1162,7 +1188,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, occlusion, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1208,6 +1234,7 @@ public class AeStoryboardOptions {
     sb.append("    maxGpuFrames: ").append(toIndentedString(maxGpuFrames)).append("\n");
     sb.append("    maxGpuVramMb: ").append(toIndentedString(maxGpuVramMb)).append("\n");
     sb.append("    maxMemoryMb: ").append(toIndentedString(maxMemoryMb)).append("\n");
+    sb.append("    occlusion: ").append(toIndentedString(occlusion)).append("\n");
     sb.append("    perGlyphText: ").append(toIndentedString(perGlyphText)).append("\n");
     sb.append("    projection: ").append(toIndentedString(projection)).append("\n");
     sb.append("    projectionDepthFade: ").append(toIndentedString(projectionDepthFade)).append("\n");
@@ -1236,7 +1263,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1305,6 +1332,10 @@ public class AeStoryboardOptions {
       }
       if ((jsonObj.get("gpuAdapter") != null && !jsonObj.get("gpuAdapter").isJsonNull()) && !jsonObj.get("gpuAdapter").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gpuAdapter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gpuAdapter").toString()));
+      }
+      // validate the optional field `occlusion`
+      if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {
+        OcclusionOptions.validateJsonElement(jsonObj.get("occlusion"));
       }
       // validate the optional field `projection`
       if (jsonObj.get("projection") != null && !jsonObj.get("projection").isJsonNull()) {

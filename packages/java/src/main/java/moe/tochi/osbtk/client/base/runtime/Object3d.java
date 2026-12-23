@@ -9,6 +9,7 @@ import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Node3dChild;
 import moe.tochi.osbtk.model.Object3dAddChildRequest;
@@ -601,6 +602,7 @@ public abstract class Object3d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)

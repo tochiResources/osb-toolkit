@@ -53,6 +53,60 @@ public:
     virtual bool is_client_superset() const = 0;
     /// Returns the bound runtime value model.
     const Json& value() const { return value_; }
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    Json create_effect_layer(const EffectLayerCreateOptions& options);
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_effect_layer(T&& value);
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    Json create_effect_layer(std::optional<int> index, EffectLayerCreateOptions positional_options);
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    EffectLayer2d create_effect_layer2d(const EffectLayerCreateOptions& options);
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> EffectLayer2d create_effect_layer2d(T&& value);
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    EffectLayer2d create_effect_layer2d(std::optional<int> index, EffectLayerCreateOptions positional_options);
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    EffectLayer3d create_effect_layer3d(const EffectLayerCreateOptions& options);
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> EffectLayer3d create_effect_layer3d(T&& value);
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    EffectLayer3d create_effect_layer3d(std::optional<int> index, EffectLayerCreateOptions positional_options);
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    Json get_effect_layer(const EffectLayerCreateOptions& options);
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json get_effect_layer(T&& value);
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    Json get_effect_layer(std::optional<int> index, EffectLayerCreateOptions positional_options);
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    EffectLayer2d get_effect_layer2d(const EffectLayerCreateOptions& options);
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> EffectLayer2d get_effect_layer2d(T&& value);
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    EffectLayer2d get_effect_layer2d(std::optional<int> index, EffectLayerCreateOptions positional_options);
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    EffectLayer3d get_effect_layer3d(const EffectLayerCreateOptions& options);
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> EffectLayer3d get_effect_layer3d(T&& value);
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    EffectLayer3d get_effect_layer3d(std::optional<int> index, EffectLayerCreateOptions positional_options);
+
     /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
     Layer2d get_layer2d(const LayerHandleOptions& options);
 
@@ -541,6 +595,104 @@ protected:
     const Library* library_;
 };
 inline Layer3dBase::~Layer3dBase() = default;
+
+/// The abstract osb_client `EffectLayer2d` base client.
+class EffectLayer2dBase : public Layer2dBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~EffectLayer2dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Add one effect to a 2D effect layer; its effects apply recursively to the layer's sprites, groups and 2D scene nodes and their children.
+    Json add_effect(const EffectLayer2dAddOptions& options);
+
+    /// Add one effect to a 2D effect layer; its effects apply recursively to the layer's sprites, groups and 2D scene nodes and their children.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Effect, T>, int> = 0> Json add_effect(T&& value);
+
+    /// Add one effect to a 2D effect layer; its effects apply recursively to the layer's sprites, groups and 2D scene nodes and their children.
+    Json add_effect(Effect effect, EffectLayer2dAddOptions positional_options);
+
+    /// Add several effects to a 2D effect layer and return its effects.
+    Json add_effects(const EffectLayer2dAddEffectsOptions& options);
+
+    /// Add several effects to a 2D effect layer and return its effects.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<Effect>, T>, int> = 0> Json add_effects(T&& value);
+
+    /// Look up one effect on a 2D effect layer by index.
+    Json get_effect(const EffectLayer2dGetOptions& options);
+
+    /// Look up one effect on a 2D effect layer by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Json get_effect(T&& value);
+
+    /// Read the effects attached to a 2D effect layer.
+    Json get_effects();
+
+    /// Remove one effect from a 2D effect layer by index and return the removed effect.
+    Json remove_effect(const EffectLayer2dRemoveOptions& options);
+
+    /// Remove one effect from a 2D effect layer by index and return the removed effect.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Json remove_effect(T&& value);
+
+    /// Remove several effects from a 2D effect layer by index and return the removed effects.
+    Json remove_effects(const EffectLayer2dRemoveEffectsOptions& options);
+
+    /// Remove several effects from a 2D effect layer by index and return the removed effects.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> Json remove_effects(T&& value);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    EffectLayer2dBase(const Json& value, const Library* library) : Layer2dBase(value, library) {}
+};
+inline EffectLayer2dBase::~EffectLayer2dBase() = default;
+
+/// The abstract osb_client `EffectLayer3d` base client.
+class EffectLayer3dBase : public Layer3dBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~EffectLayer3dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Add one effect to a 3D effect layer; its effects apply recursively to the layer's objects, groups and 3D scene nodes and their children.
+    Json add_effect(const EffectLayer3dAddOptions& options);
+
+    /// Add one effect to a 3D effect layer; its effects apply recursively to the layer's objects, groups and 3D scene nodes and their children.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Effect, T>, int> = 0> Json add_effect(T&& value);
+
+    /// Add one effect to a 3D effect layer; its effects apply recursively to the layer's objects, groups and 3D scene nodes and their children.
+    Json add_effect(Effect effect, EffectLayer3dAddOptions positional_options);
+
+    /// Add several effects to a 3D effect layer and return its effects.
+    Json add_effects(const EffectLayer3dAddEffectsOptions& options);
+
+    /// Add several effects to a 3D effect layer and return its effects.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<Effect>, T>, int> = 0> Json add_effects(T&& value);
+
+    /// Look up one effect on a 3D effect layer by index.
+    Json get_effect(const EffectLayer3dGetOptions& options);
+
+    /// Look up one effect on a 3D effect layer by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Json get_effect(T&& value);
+
+    /// Read the effects attached to a 3D effect layer.
+    Json get_effects();
+
+    /// Remove one effect from a 3D effect layer by index and return the removed effect.
+    Json remove_effect(const EffectLayer3dRemoveOptions& options);
+
+    /// Remove one effect from a 3D effect layer by index and return the removed effect.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Json remove_effect(T&& value);
+
+    /// Remove several effects from a 3D effect layer by index and return the removed effects.
+    Json remove_effects(const EffectLayer3dRemoveEffectsOptions& options);
+
+    /// Remove several effects from a 3D effect layer by index and return the removed effects.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> Json remove_effects(T&& value);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    EffectLayer3dBase(const Json& value, const Library* library) : Layer3dBase(value, library) {}
+};
+inline EffectLayer3dBase::~EffectLayer3dBase() = default;
 
 /// The abstract osb_client `Object2d` base client.
 class Object2dBase {
@@ -3293,6 +3445,64 @@ protected:
     std::shared_ptr<RuntimeBridge> bridge_;
     sdk::Runtime* sb_;
     int handle_;
+};
+
+/// The abstract osb_client `EffectLayer` base client.
+class EffectLayerBase : public LayerBase {
+public:
+    /// Destroys the base client.
+    virtual ~EffectLayerBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native runtime bridge when owned.
+    virtual void dispose() {
+        bridge_.reset();
+        sb_ = nullptr;
+    }
+    /// The layer or group handle index.
+    int handle() const { return handle_; }
+
+
+    /// Add one effect to an effect layer; the layer behaves like an After Effects adjustment layer and applies its effects recursively to its sprites, groups and scene objects.
+    Json add_effect(const EffectLayerAddOptions& options);
+
+    /// Add one effect to an effect layer; the layer behaves like an After Effects adjustment layer and applies its effects recursively to its sprites, groups and scene objects.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Effect, T>, int> = 0> Json add_effect(T&& value);
+
+    /// Add one effect to an effect layer; the layer behaves like an After Effects adjustment layer and applies its effects recursively to its sprites, groups and scene objects.
+    Json add_effect(Effect effect, EffectLayerAddOptions positional_options);
+
+    /// Add several effects to an effect layer and return its effects.
+    Json add_effects(const EffectLayerAddEffectsOptions& options);
+
+    /// Add several effects to an effect layer and return its effects.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<Effect>, T>, int> = 0> Json add_effects(T&& value);
+
+    /// Look up one effect on an effect layer by index.
+    Json get_effect(const EffectLayerGetOptions& options);
+
+    /// Look up one effect on an effect layer by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Json get_effect(T&& value);
+
+    /// Read the effects attached to an effect layer.
+    Json get_effects();
+
+    /// Remove one effect from an effect layer by index and return the removed effect.
+    Json remove_effect(const EffectLayerRemoveOptions& options);
+
+    /// Remove one effect from an effect layer by index and return the removed effect.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Json remove_effect(T&& value);
+
+    /// Remove several effects from an effect layer by index and return the removed effects.
+    Json remove_effects(const EffectLayerRemoveEffectsOptions& options);
+
+    /// Remove several effects from an effect layer by index and return the removed effects.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> Json remove_effects(T&& value);
+
+protected:
+    EffectLayerBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int handle)
+        : LayerBase(library, std::move(bridge), handle) {}
+
 };
 
 /// The abstract osb_client `Generator` base client.

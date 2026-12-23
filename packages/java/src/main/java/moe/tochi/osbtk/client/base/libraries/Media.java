@@ -18,6 +18,7 @@ import moe.tochi.osbtk.model.MediaInfoRequest;
 import moe.tochi.osbtk.model.MediaSetToolsRequest;
 import moe.tochi.osbtk.model.MediaTools;
 import moe.tochi.osbtk.model.PixelFormat;
+import moe.tochi.osbtk.model.ProcessingBackend;
 import moe.tochi.osbtk.model.ReplayMode;
 import moe.tochi.osbtk.model.ResolvedMediaTools;
 import moe.tochi.osbtk.model.StoryboardVideoRequest;
@@ -123,7 +124,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -138,7 +139,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -154,7 +155,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -165,8 +166,10 @@ public abstract class Media {
             .audioBitrate(options.audioBitrate)
             .audioCodec(options.audioCodec)
             .audioPath(options.audioPath)
+            .backend(options.backend)
             .beatmap(options.beatmap)
             .codec(options.codec)
+            .cpuCores(options.cpuCores)
             .crf(options.crf)
             .embedMetadata(options.embedMetadata)
             .embedThumbnail(options.embedThumbnail)
@@ -176,11 +179,18 @@ public abstract class Media {
             .format(options.format)
             .fps(options.fps)
             .gameplay(options.gameplay)
+            .gpuAdapter(options.gpuAdapter)
+            .gpuIndex(options.gpuIndex)
+            .hardwareAcceleration(options.hardwareAcceleration)
             .height(options.height)
             .hitobjects(options.hitobjects)
             .hitsounds(options.hitsounds)
             .jpegQuality(options.jpegQuality)
             .mapsetPath(options.mapsetPath)
+            .maxCpuCores(options.maxCpuCores)
+            .maxGpuFrames(options.maxGpuFrames)
+            .maxGpuVramMb(options.maxGpuVramMb)
+            .maxMemoryMb(options.maxMemoryMb)
             .mods(options.mods)
             .output(options.output)
             .outputDir(options.outputDir)
@@ -203,7 +213,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -218,7 +228,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -234,7 +244,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -245,8 +255,10 @@ public abstract class Media {
             .audioBitrate(options.audioBitrate)
             .audioCodec(options.audioCodec)
             .audioPath(options.audioPath)
+            .backend(options.backend)
             .beatmap(options.beatmap)
             .codec(options.codec)
+            .cpuCores(options.cpuCores)
             .crf(options.crf)
             .embedMetadata(options.embedMetadata)
             .embedThumbnail(options.embedThumbnail)
@@ -256,11 +268,18 @@ public abstract class Media {
             .format(options.format)
             .fps(options.fps)
             .gameplay(options.gameplay)
+            .gpuAdapter(options.gpuAdapter)
+            .gpuIndex(options.gpuIndex)
+            .hardwareAcceleration(options.hardwareAcceleration)
             .height(options.height)
             .hitobjects(options.hitobjects)
             .hitsounds(options.hitsounds)
             .jpegQuality(options.jpegQuality)
             .mapsetPath(options.mapsetPath)
+            .maxCpuCores(options.maxCpuCores)
+            .maxGpuFrames(options.maxGpuFrames)
+            .maxGpuVramMb(options.maxGpuVramMb)
+            .maxMemoryMb(options.maxMemoryMb)
             .mods(options.mods)
             .output(options.output)
             .outputDir(options.outputDir)
@@ -283,7 +302,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -298,7 +317,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -314,7 +333,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -325,8 +344,10 @@ public abstract class Media {
             .audioBitrate(options.audioBitrate)
             .audioCodec(options.audioCodec)
             .audioPath(options.audioPath)
+            .backend(options.backend)
             .beatmap(options.beatmap)
             .codec(options.codec)
+            .cpuCores(options.cpuCores)
             .crf(options.crf)
             .embedMetadata(options.embedMetadata)
             .embedThumbnail(options.embedThumbnail)
@@ -336,11 +357,18 @@ public abstract class Media {
             .format(options.format)
             .fps(options.fps)
             .gameplay(options.gameplay)
+            .gpuAdapter(options.gpuAdapter)
+            .gpuIndex(options.gpuIndex)
+            .hardwareAcceleration(options.hardwareAcceleration)
             .height(options.height)
             .hitobjects(options.hitobjects)
             .hitsounds(options.hitsounds)
             .jpegQuality(options.jpegQuality)
             .mapsetPath(options.mapsetPath)
+            .maxCpuCores(options.maxCpuCores)
+            .maxGpuFrames(options.maxGpuFrames)
+            .maxGpuVramMb(options.maxGpuVramMb)
+            .maxMemoryMb(options.maxMemoryMb)
             .mods(options.mods)
             .output(options.output)
             .outputDir(options.outputDir)
@@ -451,7 +479,7 @@ public abstract class Media {
     }
 
     /**
-     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
      *
      * @param path The media file to read.
      *
@@ -462,7 +490,7 @@ public abstract class Media {
     }
 
     /**
-     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
      *
      * @param path The media file to read.
      * @param options A builder holding the remaining options; the positional values above take precedence.
@@ -474,7 +502,7 @@ public abstract class Media {
     }
 
     /**
-     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
      *
      * @param options A media probe request (`Media.info`).
      *

@@ -66,7 +66,7 @@ export function tsMethod(
   const asyncKeyword = isAsync ? 'async ' : '';
   const returnType = isAsync ? `Promise<${result}>` : result;
   const hasOptions = (option?.properties.length ?? 0) > 0;
-  const isLayer = tag === 'Layer' || tag === 'Group';
+  const isLayer = (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer');
   const isSprite = tag === 'Sprite';
   const isSample = tag === 'Sample';
   const isAnimation = tag === 'Animation';
@@ -74,9 +74,11 @@ export function tsMethod(
   const valueTag = isValueTag(tag);
   const clientApi = isAnimation
     ? 'this.animationApi'
-    : isStatic || valueTag
-      ? `new ${tag}API(this.configuration)`
-      : 'this.api';
+    : tag === 'EffectLayer'
+      ? `new EffectLayerAPI(this.configuration)`
+      : isStatic || valueTag
+        ? `new ${tag}API(this.configuration)`
+        : 'this.api';
   const boundFields = isSample
     ? '{ layer: this.layer, sample: this.sample }'
     : '{ layer: this.layer, sprite: this.sprite }';
@@ -184,8 +186,14 @@ export function tsMethod(
     }
   }
 
-  const info = osbClientResultInfo(tag, op);
-  const apiCall = `${clientApi}.${apiMethod}(${call})`;
+  let info = osbClientResultInfo(tag, op);
+  if (tag === 'StoryboardObjectGenerator' && (op.name === 'createEffectLayer' || op.name === 'getEffectLayer')) {
+    info = { kind: 'effectLayerClient' };
+  }
+  const rawApiCall = `${clientApi}.${apiMethod}(${call})`;
+  const apiCall = option && option.properties.length > 0
+    ? `withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => ${rawApiCall})`
+    : rawApiCall;
   const asyncCall = `${callPrefix}${apiCall}`;
   if (info.kind === 'sprite') {
     statement = `        const handle = ${asyncCall};
@@ -218,6 +226,9 @@ export function tsMethod(
     const resultTag = info.raw ?? tag;
     statement = `        const value = ${asyncCall};
         return this.createValueClient('${resultTag}', value) as ${clientType(resultTag)};`;
+  } else if (info.kind === 'effectLayerClient') {
+    statement = `        const value = ${asyncCall} as { layer?: number };
+        return this.createEffectLayerClient(value.layer ?? 0);`;
   } else if (info.kind === 'sceneCameraClient') {
     statement = `        const value = ${asyncCall} as { camera2d?: unknown; camera3d?: unknown };
         return value.camera2d != null

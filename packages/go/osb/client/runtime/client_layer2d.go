@@ -49,8 +49,12 @@ func NewLayer2dWithSession(session *osb.ClientSession, owns bool, values ...any)
 
 // IsLayer2d reports whether `value` is a `*Layer2d` client.
 func IsLayer2d(value any) bool {
-	_, ok := value.(*Layer2d)
-	return ok
+	switch value.(type) {
+	case *Layer2d, *EffectLayer2d:
+		return true
+	default:
+		return false
+	}
 }
 
 // Value returns the bound runtime value model.

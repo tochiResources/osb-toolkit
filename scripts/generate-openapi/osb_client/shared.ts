@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { specPath } from '../shared';
+import { root, specPath } from '../shared';
 
 export interface Operation {
   tag: string;
@@ -98,6 +98,9 @@ const runtime = new Set([
   'World',
   'Layer2d',
   'Layer3d',
+  'EffectLayer',
+  'EffectLayer2d',
+  'EffectLayer3d',
   'World2d',
   'World3d',
   'StoryboardObjectGenerator',
@@ -117,6 +120,8 @@ export const runtimeValueTags = new Set([
   'World',
   'Layer2d',
   'Layer3d',
+  'EffectLayer2d',
+  'EffectLayer3d',
   'World2d',
   'World3d',
   'StoryboardObjectGenerator',
@@ -173,6 +178,10 @@ export function valueModelName(tag: string): string {
       return 'Scene2d';
     case 'StoryboardObjectScene3d':
       return 'Scene3d';
+    case 'EffectLayer2d':
+      return 'Layer2d';
+    case 'EffectLayer3d':
+      return 'Layer3d';
     default:
       return tag;
   }
@@ -205,6 +214,8 @@ export function valueBindingProperty(tag: string): string | undefined {
       return 'world';
     case 'Layer2d':
     case 'Layer3d':
+    case 'EffectLayer2d':
+    case 'EffectLayer3d':
       return 'layer';
     case 'Object2d':
     case 'Object3d':
@@ -488,6 +499,9 @@ export const clientParent: Record<string, string | undefined> = {
   World3d: 'World',
   Layer2d: undefined,
   Layer3d: undefined,
+  EffectLayer: 'Layer',
+  EffectLayer2d: 'Layer2d',
+  EffectLayer3d: 'Layer3d',
 };
 
 /** The parent class name of a generated client class, if it inherits another. */
@@ -843,7 +857,8 @@ export type ResultKind =
   | 'modelArray'
   | 'raw'
   | 'valueClient'
-  | 'sceneCameraClient';
+  | 'sceneCameraClient'
+  | 'effectLayerClient';
 
 export interface ResultInfo {
   kind: ResultKind;
@@ -915,8 +930,19 @@ export function isGeneratorObjectGetter(tag: string, op: Operation): boolean {
 }
 
 export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
-  const layerBound = tag === 'Layer' || tag === 'Group';
+  const layerBound = (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer');
   if (isSceneCameraLookup(tag, op)) return { kind: 'sceneCameraClient' };
+  if (tag === 'StoryboardObjectGenerator') {
+    if (op.name === 'createEffectLayer' || op.name === 'getEffectLayer') {
+      return { kind: 'effectLayerClient' };
+    }
+    if (op.name === 'createEffectLayer2d' || op.name === 'getEffectLayer2d') {
+      return { kind: 'valueClient', raw: 'EffectLayer2d' };
+    }
+    if (op.name === 'createEffectLayer3d' || op.name === 'getEffectLayer3d') {
+      return { kind: 'valueClient', raw: 'EffectLayer3d' };
+    }
+  }
   const factoryValue = valueFactoryTag(tag, op);
   if (factoryValue) return { kind: 'valueClient', raw: factoryValue };
   const valueResult = valueResultTag(tag, op);
@@ -1259,6 +1285,10 @@ const preferredOrder: Record<string, string[]> = {
   ColorToRgba8Request: ['color'],
   ColorNamedRequest: ['name'],
 };
+/** Catalog parameter order for each generated EffectCraft factory request. */
+const effectOrder: Record<string, string[]> = JSON.parse(
+  readFileSync(join(root, 'scripts', 'generate-openapi', 'effect-order.json'), 'utf8')
+);
 
 /** Properties in the order used by the positional convenience overload. */
 /** `allOf` parent of each request schema, filled by `readContract`. */
@@ -1270,7 +1300,7 @@ const schemaRequired = new Map<string, string[]>();
 function preferredOrderOf(source: string): string[] {
   let current: string | undefined = source;
   while (current) {
-    const preferred = preferredOrder[current];
+    const preferred = preferredOrder[current] ?? effectOrder[current];
     if (preferred) return preferred;
     current = schemaParents.get(current);
   }
@@ -1427,6 +1457,14 @@ export function overloadSets(op: Operation, option: OptionModel): OverloadSet[] 
     return full;
   }
   const order = orderedProperties(option);
+  if (effectOrder[option.source]) {
+    const positional: OverloadSet = order.map(property => ({
+      name: property.name,
+      property,
+      fields: [property.name],
+    }));
+    return order.length > 0 ? [positional] : [];
+  }
   const requiredCount = order.filter(property => property.required).length;
   // Positional parameters cover the required fields plus the "important" ones (the
   // option's preferred order); everything else goes in a trailing options parameter.

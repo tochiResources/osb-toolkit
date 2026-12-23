@@ -28,6 +28,7 @@ import java.util.Map;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.AnimationMeta;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;
 import moe.tochi.osbtk.model.Keyframe3;

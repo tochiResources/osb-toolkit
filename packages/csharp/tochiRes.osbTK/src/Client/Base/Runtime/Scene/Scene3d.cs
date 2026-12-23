@@ -64,7 +64,7 @@ public abstract class Scene3d : StoryboardObjectScene3d
     /// </summary>
     /// <param name="options">Set a 3D scene's static configuration and return its information.</param>
     /// <returns>Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.</returns>
-    public Model.Scene3dInfo Configure(Scene3dConfigureOptions options) => (new Scene3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Scene3dConfigureRequest(activeSpans: options.ActiveSpans, commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, dofSprites: options.DofSprites, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, lodSprites: options.LodSprites, name: options.Name, scene: BindModel<Model.Scene3d>(this.RawValue)));
+    public Model.Scene3dInfo Configure(Scene3dConfigureOptions options) => (new Scene3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Scene3dConfigureRequest(activeSpans: options.ActiveSpans, commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, dofSprites: options.DofSprites, effects: options.Effects, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, lodSprites: options.LodSprites, name: options.Name, scene: BindModel<Model.Scene3d>(this.RawValue)));
 
     /// <summary>
     /// Create a 2D camera value for the 3d scene.
@@ -132,7 +132,7 @@ public abstract class Scene3d : StoryboardObjectScene3d
     /// </summary>
     /// <param name="options">A 3D scene camera factory request.</param>
     /// <returns>Create a 3D camera value for the 3d scene.</returns>
-    public Camera3dRuntime CreateCamera3d(SceneCamera3dCreateOptions options) => (Camera3dRuntime)CreateValueClient("Camera3d", (new Scene3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateCamera3d(new Model.SceneCamera3dCreateRequest(index: options.Index, kind: options.Kind, name: options.Name)));
+    public Camera3dRuntime CreateCamera3d(SceneCamera3dCreateOptions options) => (Camera3dRuntime)CreateValueClient("Camera3d", (new Scene3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateCamera3d(new Model.SceneCamera3dCreateRequest(index: options.Index, kind: options.Kind, name: options.Name, occlusion: options.Occlusion)));
 
     /// <summary>
     /// Create a group node in the 3d scene.

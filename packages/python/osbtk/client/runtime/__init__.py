@@ -6,6 +6,9 @@ from osbtk.client.runtime.beatmap.beatmap import Beatmap
 from osbtk.client.runtime.scene.camera2d import Camera2d
 from osbtk.client.runtime.scene.camera3d import Camera3d
 from osbtk.client.runtime.beatmap.control_point import ControlPoint
+from osbtk.client.runtime.storyboard.effect_layer import EffectLayer
+from osbtk.client.runtime.storyboard.effect_layer2d import EffectLayer2d
+from osbtk.client.runtime.storyboard.effect_layer3d import EffectLayer3d
 from osbtk.client.runtime.storyboard.generator import Generator
 from osbtk.client.runtime.storyboard.group import Group
 from osbtk.client.runtime.storyboard.layer import Layer
@@ -34,4 +37,4 @@ from osbtk.client.runtime.scene.world import World
 from osbtk.client.runtime.scene.world2d import World2d
 from osbtk.client.runtime.scene.world3d import World3d
 
-__all__ = ["Animation", "Animation2d", "Animation3d", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "Generator", "Group", "Layer", "Layer2d", "Layer3d", "Line2d", "Line3d", "Mesh2d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "Sprite2d", "Sprite3d", "StoryboardObjectGenerator", "StoryboardObjectScene2d", "StoryboardObjectScene3d", "Triangle2d", "Triangle3d", "World", "World2d", "World3d"]
+__all__ = ["Animation", "Animation2d", "Animation3d", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "EffectLayer", "EffectLayer2d", "EffectLayer3d", "Generator", "Group", "Layer", "Layer2d", "Layer3d", "Line2d", "Line3d", "Mesh2d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "Sprite2d", "Sprite3d", "StoryboardObjectGenerator", "StoryboardObjectScene2d", "StoryboardObjectScene3d", "Triangle2d", "Triangle3d", "World", "World2d", "World3d"]

@@ -41,6 +41,143 @@ inline std::string json(const AdapterDescriptor& value) {
     return body;
 }
 
+inline std::string json(const ImportPlanOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.audio_path) add("audioPath", sdk::detail::quote(*value.audio_path));
+    if (value.composition) add("composition", sdk::detail::quote(*value.composition));
+    if (value.height) add("height", sdk::detail::number(*value.height));
+    if (value.include_audio) add("includeAudio", (*value.include_audio ? "true" : "false"));
+    if (value.prefix_layer) add("prefixLayer", (*value.prefix_layer ? "true" : "false"));
+    if (value.reuse_sprites) add("reuseSprites", (*value.reuse_sprites ? "true" : "false"));
+    if (value.width) add("width", sdk::detail::number(*value.width));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeBuildOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.fps) add("fps", sdk::detail::number(*value.fps));
+    if (value.keyframe_offset_ms) add("keyframeOffsetMs", sdk::detail::number(*value.keyframe_offset_ms));
+    if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
+    if (value.max_layers_per_comp) add("maxLayersPerComp", std::to_string(*value.max_layers_per_comp));
+    if (value.plan_options) add("planOptions", json(*value.plan_options));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImportAudio& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("path", sdk::detail::quote(value.path));
+    add("time", sdk::detail::number(value.time));
+    add("volume", sdk::detail::number(value.volume));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const VisibilityWindow& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("end", sdk::detail::number(value.end));
+    add("start", sdk::detail::number(value.start));
+    add("visible", (value.visible ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImportPlanLayer& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("kind", sdk::detail::quote(value.kind));
+    add("name", sdk::detail::quote(value.name));
+    add("osbLayer", sdk::detail::quote(sdk::to_string(value.osb_layer)));
+    if (value.sample) add("sample", json(*value.sample));
+    if (value.sprite) add("sprite", json(*value.sprite));
+    add("visibility", json(value.visibility));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImportLayerGroup& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("layers", json(value.layers));
+    add("name", sdk::detail::quote(value.name));
+    add("osbLayer", sdk::detail::quote(sdk::to_string(value.osb_layer)));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImportStructure& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("base", sdk::detail::quote(value.base));
+    add("groups", json(value.groups));
+    add("layersBin", sdk::detail::quote(value.layers_bin));
+    add("main", sdk::detail::quote(value.main));
+    add("samples", json(value.samples));
+    add("samplesName", sdk::detail::quote(value.samples_name));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImportPlanModel& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.audio) add("audio", json(*value.audio));
+    add("composition", sdk::detail::quote(value.composition));
+    add("duration", sdk::detail::number(value.duration));
+    add("height", sdk::detail::number(value.height));
+    add("layers", json(value.layers));
+    add("structure", json(value.structure));
+    add("timeOffset", sdk::detail::number(value.time_offset));
+    add("width", sdk::detail::number(value.width));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const AeParseOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -545,126 +682,6 @@ inline std::string json(const AeDocument& value) {
     return body;
 }
 
-inline std::string json(const ImportPlanOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.audio_path) add("audioPath", sdk::detail::quote(*value.audio_path));
-    if (value.composition) add("composition", sdk::detail::quote(*value.composition));
-    if (value.height) add("height", sdk::detail::number(*value.height));
-    if (value.include_audio) add("includeAudio", (*value.include_audio ? "true" : "false"));
-    if (value.prefix_layer) add("prefixLayer", (*value.prefix_layer ? "true" : "false"));
-    if (value.reuse_sprites) add("reuseSprites", (*value.reuse_sprites ? "true" : "false"));
-    if (value.width) add("width", sdk::detail::number(*value.width));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const ImportAudio& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("path", sdk::detail::quote(value.path));
-    add("time", sdk::detail::number(value.time));
-    add("volume", sdk::detail::number(value.volume));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const VisibilityWindow& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("end", sdk::detail::number(value.end));
-    add("start", sdk::detail::number(value.start));
-    add("visible", (value.visible ? "true" : "false"));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const ImportPlanLayer& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("kind", sdk::detail::quote(value.kind));
-    add("name", sdk::detail::quote(value.name));
-    add("osbLayer", sdk::detail::quote(sdk::to_string(value.osb_layer)));
-    if (value.sample) add("sample", json(*value.sample));
-    if (value.sprite) add("sprite", json(*value.sprite));
-    add("visibility", json(value.visibility));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const ImportLayerGroup& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("layers", json(value.layers));
-    add("name", sdk::detail::quote(value.name));
-    add("osbLayer", sdk::detail::quote(sdk::to_string(value.osb_layer)));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const ImportStructure& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("base", sdk::detail::quote(value.base));
-    add("groups", json(value.groups));
-    add("layersBin", sdk::detail::quote(value.layers_bin));
-    add("main", sdk::detail::quote(value.main));
-    add("samples", json(value.samples));
-    add("samplesName", sdk::detail::quote(value.samples_name));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const ImportPlanModel& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.audio) add("audio", json(*value.audio));
-    add("composition", sdk::detail::quote(value.composition));
-    add("duration", sdk::detail::number(value.duration));
-    add("height", sdk::detail::number(value.height));
-    add("layers", json(value.layers));
-    add("structure", json(value.structure));
-    add("timeOffset", sdk::detail::number(value.time_offset));
-    add("width", sdk::detail::number(value.width));
-    body += "}";
-    return body;
-}
-
 inline std::string json(const AeBakeFilter& value) {
     std::string body = "{";
     bool first = true;
@@ -729,6 +746,7 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.max_gpu_frames) add("maxGpuFrames", std::to_string(*value.max_gpu_frames));
     if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
     if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     if (value.per_glyph_text) add("perGlyphText", (*value.per_glyph_text ? "true" : "false"));
     if (value.projection) add("projection", sdk::detail::quote(*value.projection));
     if (value.projection_depth_fade) add("projectionDepthFade", (*value.projection_depth_fade ? "true" : "false"));

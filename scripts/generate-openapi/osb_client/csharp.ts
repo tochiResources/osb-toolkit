@@ -237,7 +237,7 @@ function csharpRequest(
     }
     if (isBindingProperty(property.name, property.property)) {
       if (property.name === 'layerHandle')
-        return tag === 'Layer' || tag === 'Group' ? 'this.handle' : 'null';
+        return (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer') ? 'this.handle' : 'null';
       if (property.name === 'sprite') return spriteBound ? 'this.sprite' : 'sprite';
       if (property.name === 'sample') return tag === 'Sample' ? 'this.sample' : 'sample';
       return spriteBound || tag === 'Sample' ? 'this.layer' : 'this.handle';
@@ -337,7 +337,8 @@ export function csharpParameterName(name: string): string {
 function csharpCtorParameter(name: string): string {
   const camel = name.charAt(0).toLowerCase() + name.slice(1);
   // openapi-generator prefixes C# keywords and a few of its own reserved names.
-  return csharpKeywords.has(camel) || ['version', 'parameter'].includes(camel)
+  return csharpKeywords.has(camel) ||
+    ['configuration', 'environment', 'parameter', 'version'].includes(camel)
     ? `var${pascal(camel)}`
     : camel;
 }
@@ -745,7 +746,7 @@ function emitCSharp(contract: Contract): void {
     const operations = ownOperations(contract, tag);
     const parent = parentOf(tag);
     const apiTag = synthetic ? (parent ?? tag) : tag;
-    const isLayer = tag === 'Layer' || tag === 'Group';
+    const isLayer = (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer');
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
@@ -781,6 +782,7 @@ function emitCSharp(contract: Contract): void {
       if (info.kind === 'sample') addClientRef('Sample');
       if (info.kind === 'layerObject' || info.kind === 'layerClient') addClientRef('Layer');
       if (info.kind === 'groupObject' || info.kind === 'groupClient') addClientRef('Group');
+      if (info.kind === 'effectLayerClient') addClientRef('EffectLayer');
       if (info.kind === 'valueClient' && info.raw) addClientRef(info.raw);
     }
     const clientType = (name: string) => `${name}Runtime`;
@@ -871,6 +873,8 @@ function emitCSharp(contract: Contract): void {
           text = `    public ${selfType} ${method}(${args})\n    {\n        ${valueApi}.${apiMethod}(${call});\n        return (${selfType})this;\n    }`;
         } else if (info.kind === 'void') {
           text = `    public void ${method}(${args})\n    {\n        ${valueApi}.${apiMethod}(${call});\n    }`;
+        } else if (info.kind === 'effectLayerClient') {
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateEffectLayerClient(handle.Layer);\n    }`;
         } else if (info.kind === 'valueClient') {
           text = `    public ${result} ${method}(${args}) => (${result})CreateValueClient("${info.raw}", ${valueApi}.${apiMethod}(${call}));`;
         } else if (info.kind === 'sceneCameraClient') {
@@ -1014,6 +1018,10 @@ function emitCSharp(contract: Contract): void {
     } else if (isSample) {
       baseHooks.push(
         '    /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>\n    protected abstract SampleRuntime CreateSampleClient(int layer, int sample);'
+      );
+    } else if (tag === 'StoryboardObjectGenerator') {
+      baseHooks.push(
+        '    /// <summary>Creates the public effect-layer client for a layer handle.</summary>\n    protected abstract EffectLayerRuntime CreateEffectLayerClient(int handle);'
       );
     }
     if (tag === 'Generator' || (valueTag && !parent)) {
@@ -1213,6 +1221,13 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
       publicHooks.push(
         '    /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>\n    protected override Sample CreateSampleClient(int layer, int sample) => Sample.CreateClient(ClientConfiguration, layer, sample);'
       );
+    } else if (
+      tag === 'StoryboardObjectGenerator' ||
+      ancestorsOf(tag).includes('StoryboardObjectGenerator')
+    ) {
+      publicHooks.push(
+        '    /// <summary>Creates the public effect-layer client for a layer handle.</summary>\n    protected override EffectLayer CreateEffectLayerClient(int handle) => global::tochiRes.osbTK.Client.Runtime.EffectLayer.CreateClient(ClientConfiguration, handle);'
+      );
     }
     if (tag === 'Generator' || valueTag) {
       const cases = [...valueResultTags]
@@ -1331,6 +1346,8 @@ function csharpResult(
       return `Model.${info.raw}`;
     case 'modelArray':
       return `List<Model.${info.raw}>`;
+    case 'effectLayerClient':
+      return clientType('EffectLayer');
     case 'valueClient':
       return clientType(info.raw ?? tag);
     case 'sceneCameraClient':

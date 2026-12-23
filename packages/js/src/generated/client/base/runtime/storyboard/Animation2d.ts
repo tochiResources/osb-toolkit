@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Animation2dAPI } from '../../../../api/storyboard/Animation2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
@@ -72,7 +73,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`animationFrameAt: unsupported arguments`);
               })();
-        return new Animation2dAPI(this.configuration).animationFrameAt({ ...options, object: this.value } as Parameters<Animation2dAPI['animationFrameAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation2dAPI(this.configuration).animationFrameAt({ ...options, object: this.value } as Parameters<Animation2dAPI['animationFrameAt']>[0]));
     }
 
     /**
@@ -107,7 +108,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`animationFrameTexturePathAt: unsupported arguments`);
               })();
-        return new Animation2dAPI(this.configuration).animationFrameTexturePathAt({ ...options, object: this.value } as Parameters<Animation2dAPI['animationFrameTexturePathAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation2dAPI(this.configuration).animationFrameTexturePathAt({ ...options, object: this.value } as Parameters<Animation2dAPI['animationFrameTexturePathAt']>[0]));
     }
 
     /**
@@ -116,7 +117,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      * @returns Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Animation2dConfigureOptions): Animation2dInfo {
-        return new Animation2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Animation2dAPI['configure']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Animation2dAPI['configure']>[0]));
     }
 
     /**
@@ -160,7 +161,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`frameAt: unsupported arguments`);
               })();
-        return new Animation2dAPI(this.configuration).frameAt({ ...options, object: this.value } as Parameters<Animation2dAPI['frameAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation2dAPI(this.configuration).frameAt({ ...options, object: this.value } as Parameters<Animation2dAPI['frameAt']>[0]));
     }
 
     /**
@@ -213,6 +214,6 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return new Animation2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Animation2dAPI['stateAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Animation2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Animation2dAPI['stateAt']>[0]));
     }
 }

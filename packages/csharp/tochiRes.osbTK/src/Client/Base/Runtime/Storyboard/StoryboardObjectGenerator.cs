@@ -5,6 +5,9 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
+using EffectLayerRuntime = global::tochiRes.osbTK.Client.Runtime.EffectLayer;
+using EffectLayer2dRuntime = global::tochiRes.osbTK.Client.Runtime.EffectLayer2d;
+using EffectLayer3dRuntime = global::tochiRes.osbTK.Client.Runtime.EffectLayer3d;
 using Layer2dRuntime = global::tochiRes.osbTK.Client.Runtime.Layer2d;
 using Layer3dRuntime = global::tochiRes.osbTK.Client.Runtime.Layer3d;
 
@@ -64,6 +67,9 @@ public abstract class StoryboardObjectGenerator : IDisposable
         GC.SuppressFinalize(this);
     }
 
+    /// <summary>Creates the public effect-layer client for a layer handle.</summary>
+    protected abstract EffectLayerRuntime CreateEffectLayerClient(int handle);
+
     /// <summary>Wraps a runtime value factory result as its public client.</summary>
     protected virtual object CreateValueClient(string tag, object value) => value;
 
@@ -81,6 +87,218 @@ public abstract class StoryboardObjectGenerator : IDisposable
                 NullValueHandling = global::Newtonsoft.Json.NullValueHandling.Ignore,
             });
     }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    /// </summary>
+    /// <returns>Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).</returns>
+    public EffectLayerRuntime CreateEffectLayer() =>
+        this.CreateEffectLayer(new EffectLayerCreateOptions {  });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).</returns>
+    public EffectLayerRuntime CreateEffectLayer(int? index) =>
+        this.CreateEffectLayer(new EffectLayerCreateOptions { Index = index });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).</returns>
+    public EffectLayerRuntime CreateEffectLayer(int? index, EffectLayerCreateOptions options)
+    {
+        options.Index = index;
+        return this.CreateEffectLayer(options);
+    }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    /// </summary>
+    /// <param name="options">Create an effect layer (or resolve an existing layer bound to the effect-layer model).</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).</returns>
+    public EffectLayerRuntime CreateEffectLayer(EffectLayerCreateOptions options)
+    {
+        var handle = (new StoryboardObjectGeneratorAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateEffectLayer(new Model.EffectLayerCreateRequest(index: options.Index, layerHandle: null, name: options.Name, osbLayer: options.OsbLayer));
+        return CreateEffectLayerClient(handle.Layer);
+    }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    /// </summary>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 2D effect-layer model.</returns>
+    public EffectLayer2dRuntime CreateEffectLayer2d() =>
+        this.CreateEffectLayer2d(new EffectLayerCreateOptions {  });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 2D effect-layer model.</returns>
+    public EffectLayer2dRuntime CreateEffectLayer2d(int? index) =>
+        this.CreateEffectLayer2d(new EffectLayerCreateOptions { Index = index });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 2D effect-layer model.</returns>
+    public EffectLayer2dRuntime CreateEffectLayer2d(int? index, EffectLayerCreateOptions options)
+    {
+        options.Index = index;
+        return this.CreateEffectLayer2d(options);
+    }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    /// </summary>
+    /// <param name="options">Create an effect layer (or resolve an existing layer bound to the effect-layer model).</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 2D effect-layer model.</returns>
+    public EffectLayer2dRuntime CreateEffectLayer2d(EffectLayerCreateOptions options) => (EffectLayer2dRuntime)CreateValueClient("EffectLayer2d", (new StoryboardObjectGeneratorAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateEffectLayer2d(new Model.EffectLayerCreateRequest(index: options.Index, layerHandle: null, name: options.Name, osbLayer: options.OsbLayer)));
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    /// </summary>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 3D effect-layer model.</returns>
+    public EffectLayer3dRuntime CreateEffectLayer3d() =>
+        this.CreateEffectLayer3d(new EffectLayerCreateOptions {  });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 3D effect-layer model.</returns>
+    public EffectLayer3dRuntime CreateEffectLayer3d(int? index) =>
+        this.CreateEffectLayer3d(new EffectLayerCreateOptions { Index = index });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 3D effect-layer model.</returns>
+    public EffectLayer3dRuntime CreateEffectLayer3d(int? index, EffectLayerCreateOptions options)
+    {
+        options.Index = index;
+        return this.CreateEffectLayer3d(options);
+    }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    /// </summary>
+    /// <param name="options">Create an effect layer (or resolve an existing layer bound to the effect-layer model).</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 3D effect-layer model.</returns>
+    public EffectLayer3dRuntime CreateEffectLayer3d(EffectLayerCreateOptions options) => (EffectLayer3dRuntime)CreateValueClient("EffectLayer3d", (new StoryboardObjectGeneratorAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateEffectLayer3d(new Model.EffectLayerCreateRequest(index: options.Index, layerHandle: null, name: options.Name, osbLayer: options.OsbLayer)));
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    /// </summary>
+    /// <returns>Resolve or create a storyboard layer and bind it to the effect-layer model.</returns>
+    public EffectLayerRuntime GetEffectLayer() =>
+        this.GetEffectLayer(new EffectLayerCreateOptions {  });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the effect-layer model.</returns>
+    public EffectLayerRuntime GetEffectLayer(int? index) =>
+        this.GetEffectLayer(new EffectLayerCreateOptions { Index = index });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the effect-layer model.</returns>
+    public EffectLayerRuntime GetEffectLayer(int? index, EffectLayerCreateOptions options)
+    {
+        options.Index = index;
+        return this.GetEffectLayer(options);
+    }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    /// </summary>
+    /// <param name="options">Create an effect layer (or resolve an existing layer bound to the effect-layer model).</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the effect-layer model.</returns>
+    public EffectLayerRuntime GetEffectLayer(EffectLayerCreateOptions options)
+    {
+        var handle = (new StoryboardObjectGeneratorAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).GetEffectLayer(new Model.EffectLayerCreateRequest(index: options.Index, layerHandle: null, name: options.Name, osbLayer: options.OsbLayer));
+        return CreateEffectLayerClient(handle.Layer);
+    }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    /// </summary>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 2D effect-layer model.</returns>
+    public EffectLayer2dRuntime GetEffectLayer2d() =>
+        this.GetEffectLayer2d(new EffectLayerCreateOptions {  });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 2D effect-layer model.</returns>
+    public EffectLayer2dRuntime GetEffectLayer2d(int? index) =>
+        this.GetEffectLayer2d(new EffectLayerCreateOptions { Index = index });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 2D effect-layer model.</returns>
+    public EffectLayer2dRuntime GetEffectLayer2d(int? index, EffectLayerCreateOptions options)
+    {
+        options.Index = index;
+        return this.GetEffectLayer2d(options);
+    }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    /// </summary>
+    /// <param name="options">Create an effect layer (or resolve an existing layer bound to the effect-layer model).</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 2D effect-layer model.</returns>
+    public EffectLayer2dRuntime GetEffectLayer2d(EffectLayerCreateOptions options) => (EffectLayer2dRuntime)CreateValueClient("EffectLayer2d", (new StoryboardObjectGeneratorAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).GetEffectLayer2d(new Model.EffectLayerCreateRequest(index: options.Index, layerHandle: null, name: options.Name, osbLayer: options.OsbLayer)));
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    /// </summary>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 3D effect-layer model.</returns>
+    public EffectLayer3dRuntime GetEffectLayer3d() =>
+        this.GetEffectLayer3d(new EffectLayerCreateOptions {  });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 3D effect-layer model.</returns>
+    public EffectLayer3dRuntime GetEffectLayer3d(int? index) =>
+        this.GetEffectLayer3d(new EffectLayerCreateOptions { Index = index });
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    /// </summary>
+    /// <param name="index">The layer index to look up.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 3D effect-layer model.</returns>
+    public EffectLayer3dRuntime GetEffectLayer3d(int? index, EffectLayerCreateOptions options)
+    {
+        options.Index = index;
+        return this.GetEffectLayer3d(options);
+    }
+
+    /// <summary>
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    /// </summary>
+    /// <param name="options">Create an effect layer (or resolve an existing layer bound to the effect-layer model).</param>
+    /// <returns>Resolve or create a storyboard layer and bind it to the 3D effect-layer model.</returns>
+    public EffectLayer3dRuntime GetEffectLayer3d(EffectLayerCreateOptions options) => (EffectLayer3dRuntime)CreateValueClient("EffectLayer3d", (new StoryboardObjectGeneratorAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).GetEffectLayer3d(new Model.EffectLayerCreateRequest(index: options.Index, layerHandle: null, name: options.Name, osbLayer: options.OsbLayer)));
 
     /// <summary>
     /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.

@@ -49,12 +49,13 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="StoryboardLayer" /> class.
         /// </summary>
+        /// <param name="effects">The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects)..</param>
         /// <param name="identifier">The layer/group identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous group). (required).</param>
         /// <param name="osbLayer">The osu! layer this layer or group belongs to. (required).</param>
         /// <param name="reverseDepth">Whether the group&#39;s children are emitted in reverse order. (required).</param>
         /// <param name="samples">The layer&#39;s sound samples. (required).</param>
         /// <param name="sprites">The layer&#39;s sprites, in creation order. (required).</param>
-        public StoryboardLayer(string identifier = default, OsbLayer osbLayer = default, bool reverseDepth = default, List<StoryboardSample> samples = default, List<StoryboardSprite> sprites = default)
+        public StoryboardLayer(List<Effect> effects = default, string identifier = default, OsbLayer osbLayer = default, bool reverseDepth = default, List<StoryboardSample> samples = default, List<StoryboardSprite> sprites = default)
         {
             // to ensure "identifier" is required (not null)
             if (identifier == null)
@@ -76,7 +77,32 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("sprites is a required property for StoryboardLayer and cannot be null");
             }
             this.Sprites = sprites;
+            this.Effects = effects;
         }
+
+        /// <summary>
+        /// Initializes a new instance of StoryboardLayer with its required fields.
+        /// </summary>
+        /// <param name="Identifier">The Identifier value.</param>
+        /// <param name="OsbLayer">The OsbLayer value.</param>
+        /// <param name="ReverseDepth">The ReverseDepth value.</param>
+        /// <param name="Samples">The Samples value.</param>
+        /// <param name="Sprites">The Sprites value.</param>
+        public StoryboardLayer(string Identifier, OsbLayer OsbLayer, bool ReverseDepth, List<StoryboardSample> Samples, List<StoryboardSprite> Sprites)
+        {
+            this.Identifier = Identifier;
+            this.OsbLayer = OsbLayer;
+            this.ReverseDepth = ReverseDepth;
+            this.Samples = Samples;
+            this.Sprites = Sprites;
+        }
+
+        /// <summary>
+        /// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <value>The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).</value>
+        [DataMember(Name = "effects", EmitDefaultValue = false)]
+        public List<Effect> Effects { get; set; }
 
         /// <summary>
         /// The layer/group identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous group).
@@ -129,6 +155,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class StoryboardLayer {\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
             sb.Append("  Identifier: ").Append(Identifier).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  OsbLayer: ").Append(OsbLayer).Append("\n");

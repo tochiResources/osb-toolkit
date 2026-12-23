@@ -35,6 +35,13 @@ import {
     Object3dInfoToJSON,
     Object3dInfoToJSONTyped,
 } from '../storyboard/Object3dInfo';
+import type { OcclusionOptions } from './OcclusionOptions';
+import {
+    OcclusionOptionsFromJSON,
+    OcclusionOptionsFromJSONTyped,
+    OcclusionOptionsToJSON,
+    OcclusionOptionsToJSONTyped,
+} from './OcclusionOptions';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -117,6 +124,10 @@ export interface Camera3dInfo extends ParentModel {
      * The near fade distance.
      */
     nearFade?: number;
+    /**
+     * Occlusion culling / hidden-surface removal options for this camera.
+     */
+    occlusion?: OcclusionOptions | null;
     /**
      * The output resolution `[width, height]`.
      */
@@ -211,6 +222,7 @@ export function Camera3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromJSON(json['kind']),
         'nearClip': json['nearClip'] == null ? undefined : json['nearClip'],
         'nearFade': json['nearFade'] == null ? undefined : json['nearFade'],
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
         'resolution': json['resolution'] === undefined ? undefined : json['resolution'] === null ? null : json['resolution'],
         'roll': json['roll'] == null ? undefined : json['roll'],
         'target': json['target'] == null ? undefined : Vector3FromJSON(json['target']),
@@ -275,6 +287,7 @@ export function Camera3dInfoToJSONTyped(value?: Camera3dInfo | null, ignoreDiscr
         'kind': Camera3dKindToJSON(value['kind']),
         'nearClip': value['nearClip'],
         'nearFade': value['nearFade'],
+        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
         'resolution': value['resolution'],
         'roll': value['roll'],
         'target': Vector3ToJSON(value['target']),

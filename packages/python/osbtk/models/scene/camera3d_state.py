@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
 from osbtk.models.core.matrix4 import Matrix4
 from osbtk.models.storyboard.node3d_state import Node3dState
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.core.vector3 import Vector3
 from typing import Optional, Set
@@ -42,9 +43,10 @@ class Camera3dState(Node3dState):
     focus_distance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The focus distance.", alias="focusDistance")
     near_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Near clip.", alias="nearClip")
     near_fade: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Near fade.", alias="nearFade")
+    occlusion: Optional[OcclusionOptions] = Field(default=None, description="Resolved occlusion culling / hidden-surface removal options.")
     resolution_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Screen pixels per world unit.", alias="resolutionScale")
     view_projection: Optional[Matrix4] = Field(default=None, description="The camera view-projection matrix.", alias="viewProjection")
-    __properties: ClassVar[List[str]] = ["color", "determinant", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "rotationBefore", "rotationXyz", "scale", "time", "worldTransform", "zDepth", "dimensions", "origin", "sortIndex", "sorter", "worldPosition", "worldRotation", "worldScale", "aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "resolutionScale", "viewProjection"]
+    __properties: ClassVar[List[str]] = ["color", "determinant", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "rotationBefore", "rotationXyz", "scale", "time", "worldTransform", "zDepth", "dimensions", "origin", "sortIndex", "sorter", "worldPosition", "worldRotation", "worldScale", "aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "occlusion", "resolutionScale", "viewProjection"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -118,6 +120,9 @@ class Camera3dState(Node3dState):
         # override the default output from pydantic by calling `to_dict()` of world_scale
         if self.world_scale:
             _dict['worldScale'] = self.world_scale.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of occlusion
+        if self.occlusion:
+            _dict['occlusion'] = self.occlusion.to_dict()
         # override the default output from pydantic by calling `to_dict()` of view_projection
         if self.view_projection:
             _dict['viewProjection'] = self.view_projection.to_dict()
@@ -135,6 +140,11 @@ class Camera3dState(Node3dState):
         # and model_fields_set contains the field
         if self.sorter is None and "sorter" in self.model_fields_set:
             _dict['sorter'] = None
+
+        # set to None if occlusion (nullable) is None
+        # and model_fields_set contains the field
+        if self.occlusion is None and "occlusion" in self.model_fields_set:
+            _dict['occlusion'] = None
 
         return _dict
 
@@ -179,6 +189,7 @@ class Camera3dState(Node3dState):
             "focusDistance": obj.get("focusDistance"),
             "nearClip": obj.get("nearClip"),
             "nearFade": obj.get("nearFade"),
+            "occlusion": OcclusionOptions.from_dict(obj["occlusion"]) if obj.get("occlusion") is not None else None,
             "resolutionScale": obj.get("resolutionScale"),
             "viewProjection": Matrix4.from_dict(obj["viewProjection"]) if obj.get("viewProjection") is not None else None
         })

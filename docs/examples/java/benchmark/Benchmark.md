@@ -164,6 +164,61 @@ public final class Benchmark {
         }
     }
 
+    private static String ioBenchmarks(String osb) throws Exception {
+        Path nativePath =
+                Path.of(
+                        System.getProperty("java.io.tmpdir"),
+                        "osbtk-bench-io-" + ProcessHandle.current().pid() + ".osb");
+        double nativeWrite =
+                median(
+                        () ->
+                                moe.tochi.osbtk.client.libraries.IO.writeString(
+                                        nativePath.toString(), osb));
+        double nativeRead =
+                median(
+                        () -> {
+                            if (moe.tochi.osbtk.client.libraries.IO.readString(nativePath.toString())
+                                            .length()
+                                    != osb.length()) {
+                                throw new IllegalStateException("IO read length mismatch");
+                            }
+                        });
+        Files.deleteIfExists(nativePath);
+        String memoryPath = "/osbtk-bench-io.osb";
+        moe.tochi.osbtk.bridge.BridgeInterceptor.setFilesystemContext("memory");
+        double memoryWrite;
+        double memoryRead;
+        try {
+            memoryWrite =
+                    median(
+                            () ->
+                                    moe.tochi.osbtk.client.libraries.IO.writeString(
+                                            memoryPath, osb));
+            memoryRead =
+                    median(
+                            () -> {
+                                if (moe.tochi.osbtk.client.libraries.IO.readString(memoryPath).length()
+                                        != osb.length()) {
+                                    throw new IllegalStateException("IO read length mismatch");
+                                }
+                            });
+            try {
+                moe.tochi.osbtk.client.libraries.IO.removeFile(memoryPath);
+            } catch (Exception ignored) {
+                // The in-memory filesystem disappears with the process.
+            }
+        } finally {
+            moe.tochi.osbtk.bridge.BridgeInterceptor.setFilesystemContext("native");
+        }
+        return String.format(
+                java.util.Locale.ROOT,
+                ",\"io\":{\"native\":{\"writeMs\":%.1f,\"readMs\":%.1f},\"memory\":{\"writeMs\":%.1f,\"readMs\":%.1f}}",
+                nativeWrite,
+                nativeRead,
+                memoryWrite,
+                memoryRead);
+    }
+
     public static void main(String[] args) throws Exception {
         String osb = storyboard();
         OptimizeOptions optimizeOptions =
@@ -228,17 +283,19 @@ public final class Benchmark {
                 "1".equals(System.getenv("OSBTK_BENCH_OPTIMIZE"))
                         ? ",\"optimization\":" + optimizationProfiles(osb)
                         : "";
+        String ioJson = ioBenchmarks(osb);
         System.out.println(
                 String.format(
                         java.util.Locale.ROOT,
-                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}",
+                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s%s}",
                         versionMs * 1000 / VERSION_CALLS,
                         parseMs,
                         diagnoseMs,
                         optimizeMs,
                         exportMs,
                         videoJson,
-                        optimizationJson));
+                        optimizationJson,
+                        ioJson));
     }
 
     private record OptimizeProfile(String id, OptimizeOptions options) {}
@@ -461,33 +518,92 @@ public final class Benchmark {
         }
     }
 
-    public static void main(String[] args) throws Exception {
-        String osb = storyboard();
-        OptimizeOptions optimizeOptions =
-                new OptimizeOptions()
-                        .deduplicate(true)
-                        .removeRedundant(false)
-                        .mergeAdjacent(false)
-                        .flattenLoops(false)
-                        .flattenTriggers(false)
-                        .deduplicateSprites(false)
-                        .sortSprites(false);
-
-        double versionMs =
-                median(
-                        () -> {
-                            for (int i = 0; i < VERSION_CALLS; i++) {
-                                moe.tochi.osbtk.client.core.Engine.version();
-                            }
-                        });
-        double parseMs = median(() -> moe.tochi.osbtk.client.core.Parsing.parseOsb(osb));
-        double diagnoseMs =
-                median(() -> moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsb(osb));
-        double optimizeMs =
+    private static String ioBenchmarks(String osb) throws Exception {
+        Path nativePath =
+                Path.of(
+                        System.getProperty("java.io.tmpdir"),
+                        "osbtk-bench-io-" + ProcessHandle.current().pid() + ".osb");
+        double nativeWrite =
                 median(
                         () ->
-                                moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(
-                                        osb, optimizeOptions));
+                                moe.tochi.osbtk.client.libraries.IO.writeString(
+                                        nativePath.toString(), osb));
+        double nativeRead =
+                median(
+                        () -> {
+                            if (moe.tochi.osbtk.client.libraries.IO.readString(nativePath.toString())
+                                            .length()
+                                    != osb.length()) {
+                                throw new IllegalStateException("IO read length mismatch");
+                            }
+                        });
+        Files.deleteIfExists(nativePath);
+        String memoryPath = "/osbtk-bench-io.osb";
+        moe.tochi.osbtk.bridge.BridgeInterceptor.setFilesystemContext("memory");
+        double memoryWrite;
+        double memoryRead;
+        try {
+            memoryWrite =
+                    median(
+                            () ->
+                                    moe.tochi.osbtk.client.libraries.IO.writeString(
+                                            memoryPath, osb));
+            memoryRead =
+                    median(
+                            () -> {
+                                if (moe.tochi.osbtk.client.libraries.IO.readString(memoryPath).length()
+                                        != osb.length()) {
+                                    throw new IllegalStateException("IO read length mismatch");
+                                }
+                            });
+            try {
+                moe.tochi.osbtk.client.libraries.IO.removeFile(memoryPath);
+            } catch (Exception ignored) {
+```
+
+The in-memory filesystem disappears with the process.
+
+```java
+        }
+    } finally {
+        moe.tochi.osbtk.bridge.BridgeInterceptor.setFilesystemContext("native");
+    }
+    return String.format(
+            java.util.Locale.ROOT,
+            ",\"io\":{\"native\":{\"writeMs\":%.1f,\"readMs\":%.1f},\"memory\":{\"writeMs\":%.1f,\"readMs\":%.1f}}",
+            nativeWrite,
+            nativeRead,
+            memoryWrite,
+            memoryRead);
+}
+
+public static void main(String[] args) throws Exception {
+    String osb = storyboard();
+    OptimizeOptions optimizeOptions =
+            new OptimizeOptions()
+                    .deduplicate(true)
+                    .removeRedundant(false)
+                    .mergeAdjacent(false)
+                    .flattenLoops(false)
+                    .flattenTriggers(false)
+                    .deduplicateSprites(false)
+                    .sortSprites(false);
+
+    double versionMs =
+            median(
+                    () -> {
+                        for (int i = 0; i < VERSION_CALLS; i++) {
+                            moe.tochi.osbtk.client.core.Engine.version();
+                        }
+                    });
+    double parseMs = median(() -> moe.tochi.osbtk.client.core.Parsing.parseOsb(osb));
+    double diagnoseMs =
+            median(() -> moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsb(osb));
+    double optimizeMs =
+            median(
+                    () ->
+                            moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(
+                                    osb, optimizeOptions));
 ```
 
 The export starts from the storyboard model, the way a script that builds or edits a storyboard ends: model -&gt; .osb text -&gt; file. The Angelic Layer scenario can build that model through the pipeline instead of parsing the fixture text.
@@ -525,17 +641,19 @@ The export starts from the storyboard model, the way a script that builds or edi
             "1".equals(System.getenv("OSBTK_BENCH_OPTIMIZE"))
                     ? ",\"optimization\":" + optimizationProfiles(osb)
                     : "";
+    String ioJson = ioBenchmarks(osb);
     System.out.println(
             String.format(
                     java.util.Locale.ROOT,
-                    "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}",
+                    "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s%s}",
                     versionMs * 1000 / VERSION_CALLS,
                     parseMs,
                     diagnoseMs,
                     optimizeMs,
                     exportMs,
                     videoJson,
-                    optimizationJson));
+                    optimizationJson,
+                    ioJson));
 }
 
 private record OptimizeProfile(String id, OptimizeOptions options) {}

@@ -12,6 +12,8 @@ import { BeatmapImpl } from '../beatmap/Beatmap';
 import { Camera2dImpl } from '../scene/Camera2d';
 import { Camera3dImpl } from '../scene/Camera3d';
 import { ControlPointImpl } from '../beatmap/ControlPoint';
+import { EffectLayer2dImpl } from './EffectLayer2d';
+import { EffectLayer3dImpl } from './EffectLayer3d';
 import { Group, GroupImpl } from './Group';
 import { Layer, LayerImpl } from './Layer';
 import { Layer2dImpl } from './Layer2d';
@@ -100,6 +102,10 @@ export class Generator extends GeneratorBase implements Disposable {
                 return new Camera3dImpl(this.configuration, value as never);
             case 'ControlPoint':
                 return new ControlPointImpl(this.configuration, value as never);
+            case 'EffectLayer2d':
+                return new EffectLayer2dImpl(this.configuration, value as never);
+            case 'EffectLayer3d':
+                return new EffectLayer3dImpl(this.configuration, value as never);
             case 'Layer2d':
                 return new Layer2dImpl(this.configuration, value as never);
             case 'Layer3d':

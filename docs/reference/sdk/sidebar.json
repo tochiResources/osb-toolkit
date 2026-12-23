@@ -20,12 +20,28 @@
         "link": "/reference/sdk/classes/assets"
       },
       {
+        "text": "AudioEffects",
+        "link": "/reference/sdk/classes/audioeffects"
+      },
+      {
+        "text": "BlurSharpenEffects",
+        "link": "/reference/sdk/classes/blursharpeneffects"
+      },
+      {
         "text": "Box2",
         "link": "/reference/sdk/classes/box2"
       },
       {
+        "text": "ChannelEffects",
+        "link": "/reference/sdk/classes/channeleffects"
+      },
+      {
         "text": "Color",
         "link": "/reference/sdk/classes/color"
+      },
+      {
+        "text": "ColorCorrectionEffects",
+        "link": "/reference/sdk/classes/colorcorrectioneffects"
       },
       {
         "text": "Command",
@@ -40,12 +56,24 @@
         "link": "/reference/sdk/classes/diagnostics"
       },
       {
+        "text": "DistortEffects",
+        "link": "/reference/sdk/classes/distorteffects"
+      },
+      {
         "text": "Easing",
         "link": "/reference/sdk/classes/easing"
       },
       {
         "text": "Engine",
         "link": "/reference/sdk/classes/engine"
+      },
+      {
+        "text": "ExpressionControlsEffects",
+        "link": "/reference/sdk/classes/expressioncontrolseffects"
+      },
+      {
+        "text": "GenerateEffects",
+        "link": "/reference/sdk/classes/generateeffects"
       },
       {
         "text": "Helpers",
@@ -60,6 +88,10 @@
         "link": "/reference/sdk/classes/imagegen"
       },
       {
+        "text": "ImmersiveVideoEffects",
+        "link": "/reference/sdk/classes/immersivevideoeffects"
+      },
+      {
         "text": "ImportPlan",
         "link": "/reference/sdk/classes/importplan"
       },
@@ -70,6 +102,10 @@
       {
         "text": "Keyframe",
         "link": "/reference/sdk/classes/keyframe"
+      },
+      {
+        "text": "KeyingEffects",
+        "link": "/reference/sdk/classes/keyingeffects"
       },
       {
         "text": "Loop",
@@ -88,8 +124,20 @@
         "link": "/reference/sdk/classes/matrix4"
       },
       {
+        "text": "MatteEffects",
+        "link": "/reference/sdk/classes/matteeffects"
+      },
+      {
         "text": "Media",
         "link": "/reference/sdk/classes/media"
+      },
+      {
+        "text": "NoiseGrainEffects",
+        "link": "/reference/sdk/classes/noisegraineffects"
+      },
+      {
+        "text": "ObsoleteEffects",
+        "link": "/reference/sdk/classes/obsoleteeffects"
       },
       {
         "text": "Optimize",
@@ -108,8 +156,16 @@
         "link": "/reference/sdk/classes/osuplayfield"
       },
       {
+        "text": "PaintEffects",
+        "link": "/reference/sdk/classes/painteffects"
+      },
+      {
         "text": "Parsing",
         "link": "/reference/sdk/classes/parsing"
+      },
+      {
+        "text": "PerspectiveEffects",
+        "link": "/reference/sdk/classes/perspectiveeffects"
       },
       {
         "text": "Procedural",
@@ -132,12 +188,20 @@
         "link": "/reference/sdk/classes/scriptgen"
       },
       {
+        "text": "SimulationEffects",
+        "link": "/reference/sdk/classes/simulationeffects"
+      },
+      {
         "text": "Sqlite",
         "link": "/reference/sdk/classes/sqlite"
       },
       {
         "text": "StoryboardField",
         "link": "/reference/sdk/classes/storyboardfield"
+      },
+      {
+        "text": "StylizeEffects",
+        "link": "/reference/sdk/classes/stylizeeffects"
       },
       {
         "text": "Subdivision",
@@ -148,12 +212,32 @@
         "link": "/reference/sdk/classes/text"
       },
       {
+        "text": "TextEffects",
+        "link": "/reference/sdk/classes/texteffects"
+      },
+      {
+        "text": "ThreeDChannelEffects",
+        "link": "/reference/sdk/classes/threedchanneleffects"
+      },
+      {
+        "text": "TimeEffects",
+        "link": "/reference/sdk/classes/timeeffects"
+      },
+      {
         "text": "Timeline",
         "link": "/reference/sdk/classes/timeline"
       },
       {
         "text": "TimelineContext",
         "link": "/reference/sdk/classes/timelinecontext"
+      },
+      {
+        "text": "TransitionEffects",
+        "link": "/reference/sdk/classes/transitioneffects"
+      },
+      {
+        "text": "UtilityEffects",
+        "link": "/reference/sdk/classes/utilityeffects"
       },
       {
         "text": "Vector2",
@@ -204,6 +288,18 @@
       {
         "text": "ControlPoint",
         "link": "/reference/sdk/classes/controlpoint"
+      },
+      {
+        "text": "EffectLayer",
+        "link": "/reference/sdk/classes/effectlayer"
+      },
+      {
+        "text": "EffectLayer2d",
+        "link": "/reference/sdk/classes/effectlayer2d"
+      },
+      {
+        "text": "EffectLayer3d",
+        "link": "/reference/sdk/classes/effectlayer3d"
       },
       {
         "text": "Generator",

@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
+from osbtk.models.effects.effect import Effect
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.mesh_face import MeshFace
 from osbtk.models.storyboard.object2d import Object2d
@@ -43,6 +44,7 @@ class Mesh2dConfigureRequest(BaseModel):
     dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field processing is disabled.", alias="dofDisabled")
     dof_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active depth-of-field level.", alias="dofLevel")
     dof_sprites: Optional[List[DOFSpriteInfo]] = Field(default=None, description="Depth-of-field fallback textures.", alias="dofSprites")
+    effects: Optional[List[Effect]] = Field(default=None, description="The effects applied to this object and its descendants.")
     exclude: Optional[StrictBool] = Field(default=None, description="Whether the object is excluded from output.")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer assignment.")
     lod_disabled: Optional[StrictBool] = Field(default=None, description="Whether level-of-detail processing is disabled.", alias="lodDisabled")
@@ -57,7 +59,7 @@ class Mesh2dConfigureRequest(BaseModel):
     materials: Optional[Dict[str, StrictStr]] = Field(default=None, description="Material name to sprite path.")
     points: Optional[List[Channel2d]] = Field(default=None, description="The mesh point channels.")
     vertices: Optional[List[Vector2]] = Field(default=None, description="The mesh vertices.")
-    __properties: ClassVar[List[str]] = ["activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "dofSprites", "exclude", "layer", "lodDisabled", "lodLevel", "lodSprites", "name", "object", "origin", "texturePath", "bitmapSize", "faces", "materials", "points", "vertices"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "dofSprites", "effects", "exclude", "layer", "lodDisabled", "lodLevel", "lodSprites", "name", "object", "origin", "texturePath", "bitmapSize", "faces", "materials", "points", "vertices"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -110,6 +112,12 @@ class Mesh2dConfigureRequest(BaseModel):
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
+        _items = []
+        if self.effects:
+            for _item_effects in self.effects:
+                _items.append(_item_effects.to_dict() if _item_effects is not None else None)
+            _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
         _items = []
         if self.lod_sprites:
@@ -161,6 +169,11 @@ class Mesh2dConfigureRequest(BaseModel):
         # and model_fields_set contains the field
         if self.dof_sprites is None and "dof_sprites" in self.model_fields_set:
             _dict['dofSprites'] = None
+
+        # set to None if effects (nullable) is None
+        # and model_fields_set contains the field
+        if self.effects is None and "effects" in self.model_fields_set:
+            _dict['effects'] = None
 
         # set to None if exclude (nullable) is None
         # and model_fields_set contains the field
@@ -229,6 +242,7 @@ class Mesh2dConfigureRequest(BaseModel):
             "dofDisabled": obj.get("dofDisabled"),
             "dofLevel": obj.get("dofLevel"),
             "dofSprites": [DOFSpriteInfo.from_dict(_item) for _item in obj["dofSprites"]] if obj.get("dofSprites") is not None else None,
+            "effects": [Effect.from_dict(_item) for _item in obj["effects"]] if obj.get("effects") is not None else None,
             "exclude": obj.get("exclude"),
             "layer": obj.get("layer"),
             "lodDisabled": obj.get("lodDisabled"),

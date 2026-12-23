@@ -70,6 +70,14 @@ pub struct BakeOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub multithreaded: Option<Option<bool>>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(
+        rename = "occlusion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub occlusion: Option<Option<Box<models::OcclusionOptions>>>,
     /// Bake start time.
     #[serde(
         rename = "startTime",
@@ -115,6 +123,7 @@ impl BakeOptions {
             depth_sort: None,
             end_time: None,
             multithreaded: None,
+            occlusion: None,
             start_time: None,
             time_step: None,
             tolerance1d: None,

@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { Matrix4API } from '../../../api/core/Matrix4API';
 import type { Matrix4 as Matrix4Model } from '../../../models/core/Matrix4';
 import type { Quaternion } from '../../../models/core/Quaternion';
@@ -53,7 +54,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`determinant: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).determinant(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).determinant(options)).value;
     }
 
     /**
@@ -90,7 +91,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`fromEuler: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).fromEuler(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).fromEuler(options)).value;
     }
 
     /**
@@ -125,7 +126,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`fromQuaternion: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).fromQuaternion(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).fromQuaternion(options)).value;
     }
 
     /**
@@ -171,7 +172,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`lookAt: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).lookAt(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).lookAt(options)).value;
     }
 
     /**
@@ -207,7 +208,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`multiply: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).multiply(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).multiply(options)).value;
     }
 
     /**
@@ -247,7 +248,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`orthographic: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).orthographic(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).orthographic(options)).value;
     }
 
     /**
@@ -285,7 +286,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`perspective: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).perspective(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).perspective(options)).value;
     }
 
     /**
@@ -320,7 +321,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`rotationX: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).rotationX(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).rotationX(options)).value;
     }
 
     /**
@@ -355,7 +356,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`rotationY: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).rotationY(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).rotationY(options)).value;
     }
 
     /**
@@ -390,7 +391,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`rotationZ: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).rotationZ(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).rotationZ(options)).value;
     }
 
     /**
@@ -425,7 +426,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).scale(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).scale(options)).value;
     }
 
     /**
@@ -461,7 +462,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`transformPoint: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).transformPoint(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).transformPoint(options)).value;
     }
 
     /**
@@ -497,7 +498,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`transformVector: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).transformVector(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).transformVector(options)).value;
     }
 
     /**
@@ -532,7 +533,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`translation: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).translation(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).translation(options)).value;
     }
 
     /**
@@ -567,6 +568,6 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`transpose: unsupported arguments`);
               })();
-        return new Matrix4API(this.configuration).transpose(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Matrix4API(this.configuration).transpose(options)).value;
     }
 }

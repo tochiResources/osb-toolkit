@@ -12,6 +12,7 @@
 #include "models/curve.hpp"
 #include "models/diagnostics.hpp"
 #include "models/easing.hpp"
+#include "models/effects.hpp"
 #include "models/image.hpp"
 #include "models/interop.hpp"
 #include "models/io.hpp"

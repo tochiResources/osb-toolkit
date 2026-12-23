@@ -22,6 +22,8 @@ struct Animation2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -52,6 +54,8 @@ struct Animation3dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -256,6 +260,112 @@ struct EasingIntensityCreateOptions {
     std::optional<std::vector<std::string>> kinds;
 };
 
+/// Add several effects to a 2D layer (`EffectLayer2d.addEffects`).
+struct EffectLayer2dAddEffectsOptions {
+    /// The effects to add.
+    std::vector<Effect> effects = {};
+};
+
+/// Add one effect to a 2D layer (`EffectLayer2d.addEffect`).
+struct EffectLayer2dAddOptions {
+    /// The effect to add.
+    Effect effect = {};
+    /// An optional insertion index (appends when omitted).
+    std::optional<int> index;
+};
+
+/// Look up one effect on a 2D layer (`EffectLayer2d.getEffect`).
+struct EffectLayer2dGetOptions {
+    /// The effect index to look up.
+    int index = 0;
+};
+
+/// Remove several effects from a 2D layer (`EffectLayer2d.removeEffects`).
+struct EffectLayer2dRemoveEffectsOptions {
+    /// The effect indexes to remove.
+    std::vector<int> indexes = {};
+};
+
+/// Remove one effect from a 2D layer (`EffectLayer2d.removeEffect`).
+struct EffectLayer2dRemoveOptions {
+    /// The effect index to remove.
+    int index = 0;
+};
+
+/// Add several effects to a 3D layer (`EffectLayer3d.addEffects`).
+struct EffectLayer3dAddEffectsOptions {
+    /// The effects to add.
+    std::vector<Effect> effects = {};
+};
+
+/// Add one effect to a 3D layer (`EffectLayer3d.addEffect`).
+struct EffectLayer3dAddOptions {
+    /// The effect to add.
+    Effect effect = {};
+    /// An optional insertion index (appends when omitted).
+    std::optional<int> index;
+};
+
+/// Look up one effect on a 3D layer (`EffectLayer3d.getEffect`).
+struct EffectLayer3dGetOptions {
+    /// The effect index to look up.
+    int index = 0;
+};
+
+/// Remove several effects from a 3D layer (`EffectLayer3d.removeEffects`).
+struct EffectLayer3dRemoveEffectsOptions {
+    /// The effect indexes to remove.
+    std::vector<int> indexes = {};
+};
+
+/// Remove one effect from a 3D layer (`EffectLayer3d.removeEffect`).
+struct EffectLayer3dRemoveOptions {
+    /// The effect index to remove.
+    int index = 0;
+};
+
+/// Add several effects to a layer handle (`EffectLayer.addEffects`).
+struct EffectLayerAddEffectsOptions {
+    /// The effects to add.
+    std::vector<Effect> effects = {};
+};
+
+/// Add one effect to a layer handle (`EffectLayer.addEffect`).
+struct EffectLayerAddOptions {
+    /// The effect to add.
+    Effect effect = {};
+    /// An optional insertion index (appends when omitted).
+    std::optional<int> index;
+};
+
+/// Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+struct EffectLayerCreateOptions {
+    /// The layer index to look up.
+    std::optional<int> index;
+    /// The layer name. When supplied without an index, the layer is created on first use.
+    std::optional<std::string> name;
+    /// The standard osu! layer to assign when creating a custom layer.
+    std::optional<sdk::OsbLayer> osb_layer;
+};
+
+/// Look up one effect on a layer handle (`EffectLayer.getEffect`).
+struct EffectLayerGetOptions {
+    /// The effect index to look up.
+    int index = 0;
+};
+
+/// Remove several effects from a layer handle (`EffectLayer.removeEffects`).
+struct EffectLayerRemoveEffectsOptions {
+    /// The effect indexes to remove.
+    std::vector<int> indexes = {};
+};
+
+/// Remove one effect from a layer handle (`EffectLayer.removeEffect`).
+struct EffectLayerRemoveOptions {
+    /// The effect index to remove.
+    int index = 0;
+};
+
 /// `Generator.createGenerateFilter`: build an include or exclude filter.
 struct GenerateFilterCreateOptions {
     /// Stored object ids.
@@ -316,6 +426,8 @@ struct GenerateOptionsCreateOptions {
     std::optional<int> max_memory_mb;
     /// Generate concurrently with multiple threads (default `true`).
     std::optional<bool> multithreaded;
+    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+    std::optional<OcclusionOptions> occlusion;
     /// Time offsets, from `Generator.createCommandOffset`.
     std::optional<std::vector<CommandOffset>> offsets;
     /// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
@@ -370,6 +482,8 @@ struct GeneratorCamera3dCreateOptions {
     std::optional<std::string> kind;
     /// An optional camera name for generator lookups.
     std::optional<std::string> name;
+    /// Occlusion culling / hidden-surface removal options.
+    std::optional<OcclusionOptions> occlusion;
 };
 
 /// Configure generator context paths and metadata.
@@ -958,6 +1072,8 @@ struct Line2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// The line end channel.
     std::optional<Channel2d> end;
     /// Whether the object is excluded from output.
@@ -1004,6 +1120,8 @@ struct Line3dConfigureOptions {
     std::optional<double> edge_overlap;
     /// The optional extended-line edge sprite.
     std::optional<std::string> edge_sprite;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the extended-line end cap is enabled.
     std::optional<bool> enable_end_cap;
     /// Whether the extended-line start cap is enabled.
@@ -1082,6 +1200,8 @@ struct Mesh2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The mesh faces.
@@ -1130,6 +1250,8 @@ struct Mesh3dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The mesh faces.
@@ -1226,6 +1348,8 @@ struct Node2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -1390,6 +1514,8 @@ struct Node3dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -1560,6 +1686,8 @@ struct Object2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -1684,6 +1812,8 @@ struct Object3dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -2064,6 +2194,8 @@ struct Sprite2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -2094,6 +2226,8 @@ struct Sprite3dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -2280,6 +2414,8 @@ struct Triangle2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -2314,6 +2450,8 @@ struct Triangle3dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.

@@ -66,6 +66,7 @@ import moe.tochi.osbtk.model.MoveYSampling;
 import moe.tochi.osbtk.model.Node2dCreateRequest;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.OptionalWorldResult;
 import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.OsbLayer;
@@ -1542,7 +1543,8 @@ public abstract class Generator implements AutoCloseable {
         return (moe.tochi.osbtk.client.runtime.Camera3d) createValueClient("Camera3d", api.createCamera3d(new GeneratorCamera3dCreateRequest()
             .index(options.index)
             .kind(options.kind)
-            .name(options.name)));
+            .name(options.name)
+            .occlusion(options.occlusion)));
     }
 
     /**
@@ -1845,6 +1847,7 @@ public abstract class Generator implements AutoCloseable {
             .maxGpuVramMb(options.maxGpuVramMb)
             .maxMemoryMb(options.maxMemoryMb)
             .multithreaded(options.multithreaded)
+            .occlusion(options.occlusion)
             .offsets(options.offsets)
             .projection(options.projection)
             .projectionDepthFade(options.projectionDepthFade)

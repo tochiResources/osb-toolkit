@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.OsbLayer;
 
 import com.google.gson.Gson;
@@ -52,6 +55,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Layer2d {
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private List<Effect> effects = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
   @javax.annotation.Nonnull
@@ -77,6 +85,33 @@ public class Layer2d {
   public Layer2d(Integer layer) {
     this.layer = java.util.Objects.requireNonNull(layer, "layer");
   }
+
+  public Layer2d effects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  public Layer2d addEffectsItem(Effect effectsItem) {
+    if (this.effects == null) {
+      this.effects = new ArrayList<>();
+    }
+    this.effects.add(effectsItem);
+    return this;
+  }
+
+  /**
+   * The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public List<Effect> getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+  }
+
 
   public Layer2d layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
@@ -146,20 +181,22 @@ public class Layer2d {
       return false;
     }
     Layer2d layer2d = (Layer2d) o;
-    return Objects.equals(this.layer, layer2d.layer) &&
+    return Objects.equals(this.effects, layer2d.effects) &&
+        Objects.equals(this.layer, layer2d.layer) &&
         Objects.equals(this.name, layer2d.name) &&
         Objects.equals(this.osbLayer, layer2d.osbLayer);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(layer, name, osbLayer);
+    return Objects.hash(effects, layer, name, osbLayer);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Layer2d {\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    osbLayer: ").append(toIndentedString(osbLayer)).append("\n");
@@ -181,7 +218,7 @@ public class Layer2d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("layer", "name", "osbLayer"));
+    openapiFields = new HashSet<String>(Arrays.asList("effects", "layer", "name", "osbLayer"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("layer"));
@@ -215,6 +252,20 @@ public class Layer2d {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("effects") != null && !jsonObj.get("effects").isJsonNull()) {
+        JsonArray jsonArrayeffects = jsonObj.getAsJsonArray("effects");
+        if (jsonArrayeffects != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("effects").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effects` to be an array in the JSON string but got `%s`", jsonObj.get("effects").toString()));
+          }
+
+          // validate the optional field `effects` (array)
+          for (int i = 0; i < jsonArrayeffects.size(); i++) {
+            Effect.validateJsonElement(jsonArrayeffects.get(i));
+          };
+        }
+      }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }

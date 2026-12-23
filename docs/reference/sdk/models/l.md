@@ -9,11 +9,12 @@ outline: [2]
 
 A storyboard layer bound to the 2D object model.
 
-| Name                                                                                               | Type                                         | Required | Description                                        |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------------------------- |
-| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                    | yes      | The storyboard layer handle.                       |
-| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string`                                     |          | The layer name.                                    |
-| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) |          | The osu! layer the layer's objects are written to. |
+| Name                                                                                               | Type                                         | Required | Description                                                                                                             |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `effects` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects` (C#, Go)                  | [Effect](/reference/sdk/models/e#Effect)[]   |          | The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects). |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                    | yes      | The storyboard layer handle.                                                                                            |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string`                                     |          | The layer name.                                                                                                         |
+| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) |          | The osu! layer the layer's objects are written to.                                                                      |
 
 ## Layer2dAutopilotCursorCreateRequest {#Layer2dAutopilotCursorCreateRequest}
 
@@ -87,11 +88,12 @@ A `object`.
 
 A storyboard layer bound to the 3D object model.
 
-| Name                                                                                               | Type                                         | Required | Description                                        |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------------------------- |
-| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                    | yes      | The storyboard layer handle.                       |
-| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string`                                     |          | The layer name.                                    |
-| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) |          | The osu! layer the layer's objects are written to. |
+| Name                                                                                               | Type                                         | Required | Description                                                                                                             |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `effects` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects` (C#, Go)                  | [Effect](/reference/sdk/models/e#Effect)[]   |          | The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects). |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                    | yes      | The storyboard layer handle.                                                                                            |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string`                                     |          | The layer name.                                                                                                         |
+| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) |          | The osu! layer the layer's objects are written to.                                                                      |
 
 ## Layer3dAutopilotCursorCreateRequest {#Layer3dAutopilotCursorCreateRequest}
 

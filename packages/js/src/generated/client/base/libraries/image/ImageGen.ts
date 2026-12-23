@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ImageGenAPI } from '../../../../api/image/ImageGenAPI';
 import type { AtlasResult } from '../../../../models/api/image/AtlasResult';
 import type { ImageInfo } from '../../../../models/image/ImageInfo';
@@ -68,7 +69,7 @@ export abstract class ImageGen {
             : (() => {
                   throw new TypeError(`packAtlas: unsupported arguments`);
               })();
-        return new ImageGenAPI(this.configuration).packAtlas(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageGenAPI(this.configuration).packAtlas(options));
     }
 
     /**
@@ -135,6 +136,6 @@ export abstract class ImageGen {
             : (() => {
                   throw new TypeError(`renderShapes: unsupported arguments`);
               })();
-        return new ImageGenAPI(this.configuration).renderShapes(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImageGenAPI(this.configuration).renderShapes(options));
     }
 }

@@ -55,6 +55,9 @@ pub struct StoryboardSprite {
     /// The sprite's top-level commands.
     #[serde(rename = "commands")]
     pub commands: Vec<models::StoryboardCommand>,
+    /// The effects attached to this sprite (including effects inherited from an effect layer).
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the sprite is excluded from output (`DiscardSprite`).
     #[serde(rename = "exclude")]
     pub exclude: bool,
@@ -113,6 +116,7 @@ impl StoryboardSprite {
             animation: None,
             command_split_threshold,
             commands,
+            effects: None,
             exclude,
             index,
             loops,

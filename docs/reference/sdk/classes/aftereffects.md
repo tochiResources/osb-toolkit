@@ -7,15 +7,76 @@ outline: [2]
 
 A library class: its methods are called on the class itself.
 
-| Method                          | Summary                                                                                                                                                                          |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [clearCache](#clearCache)       | Clear the shared memory and disk cache used by After Effects baking and generator caching.                                                                                       |
-| [parseAep](#parseAep)           | Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.  |
-| [parseAepx](#parseAepx)         | Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.                                                                                            |
-| [parseDocument](#parseDocument) | Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing. |
-| [parseLive](#parseLive)         | Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).                                  |
-| [writeAep](#writeAep)           | Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.                                                                         |
-| [writeAepx](#writeAepx)         | Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.                         |
+| Method                          | Summary                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [buildAep](#buildAep)           | Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it. |
+| [clearCache](#clearCache)       | Clear the shared memory and disk cache used by After Effects baking and generator caching.                                                                                                                                                                                                                                                                                             |
+| [parseAep](#parseAep)           | Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.                                                                                                                                                                                                        |
+| [parseAepx](#parseAepx)         | Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.                                                                                                                                                                                                                                                                                                  |
+| [parseDocument](#parseDocument) | Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.                                                                                                                                                                                                       |
+| [parseLive](#parseLive)         | Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).                                                                                                                                                                                                                                        |
+| [writeAep](#writeAep)           | Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.                                                                                                                                                                                                                                                                               |
+| [writeAepx](#writeAepx)         | Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.                                                                                                                                                                                                                               |
+
+## buildAep {#buildAep}
+
+Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+
+::: code-group
+
+```ts [TypeScript]
+const result = AfterEffects.buildAep();
+const result = AfterEffects.buildAep(options);
+const result = AfterEffects.buildAep(options, moreOptions);
+```
+
+```ts [WebAssembly]
+const result = AfterEffects.buildAep(options);
+```
+
+```csharp [C#]
+var result = AfterEffects.BuildAep();
+var result = AfterEffects.BuildAep(options);
+var result = AfterEffects.BuildAep(options, moreOptions);
+```
+
+```java [Java]
+var result = AfterEffects.buildAep();
+var result = AfterEffects.buildAep(options);
+var result = AfterEffects.buildAep(options, moreOptions);
+```
+
+```python [Python]
+result = AfterEffects.build_aep()
+result = AfterEffects.build_aep(options)
+result = AfterEffects.build_aep(options, moreOptions)
+```
+
+```go [Go]
+result, _, err := client.AfterEffects.BuildAep(ctx, options.AeBuildAepOptions{})
+```
+
+```rust [Rust]
+let result = AfterEffects::build_aep(AeBuildAepOptions::default())?;
+```
+
+```cpp [C++]
+auto result = AfterEffects::build_aep();
+auto result = AfterEffects::build_aep(options);
+auto result = AfterEffects::build_aep(options, more_options);
+```
+
+:::
+
+**Parameters** (the fields of `AeBuildAepOptions`)
+
+| Name                                                                                    | Type                                                               | Required | Description                                                       |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [AeBuildOptions](/reference/sdk/models/a#AeBuildOptions) \| `null` |          | Build options.                                                    |
+| `plan` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Plan` (C#, Go)             | [ImportPlan](/reference/sdk/models/i#ImportPlan) \| `null`         |          | An already planned import (alternative to `storyboard`).          |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`         |          | The storyboard model to plan and convert (alternative to `plan`). |
+
+**Returns** [AeDocument](/reference/sdk/models/a#AeDocument): The built lossless document
 
 ## clearCache {#clearCache}
 

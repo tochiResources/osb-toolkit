@@ -21,6 +21,40 @@ public abstract class AfterEffects
         new AfterEffectsAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
+    /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+    /// </summary>
+    /// <returns>The built lossless document</returns>
+    public static Model.AeDocument BuildAep() =>
+        BuildAep(new AeBuildAepOptions {  });
+
+    /// <summary>
+    /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+    /// </summary>
+    /// <param name="options">Build options.</param>
+    /// <returns>The built lossless document</returns>
+    public static Model.AeDocument BuildAep(Model.AeBuildOptions options) =>
+        BuildAep(new AeBuildAepOptions { Options = options });
+
+    /// <summary>
+    /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+    /// </summary>
+    /// <param name="options">Build options.</param>
+    /// <param name="moreOptions">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The built lossless document</returns>
+    public static Model.AeDocument BuildAep(Model.AeBuildOptions options, AeBuildAepOptions moreOptions)
+    {
+        moreOptions.Options = options;
+        return BuildAep(moreOptions);
+    }
+
+    /// <summary>
+    /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+    /// </summary>
+    /// <param name="options">`AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.</param>
+    /// <returns>The built lossless document</returns>
+    public static Model.AeDocument BuildAep(AeBuildAepOptions options) => Api.BuildAep(new Model.AeBuildAepRequest(options: options.Options, plan: options.Plan, storyboard: options.Storyboard));
+
+    /// <summary>
     /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
     /// </summary>
     public static void ClearCache()

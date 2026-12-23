@@ -6,6 +6,21 @@
 
 namespace osbtk::osb_client::detail {
 
+inline Json AfterEffectsBase::build_aep(const AeBuildAepOptions& options) {
+    return detail::call(configuration(), "AfterEffects.buildAep", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<AeBuildOptions>, T>, int>> inline Json AfterEffectsBase::build_aep(T&& value) {
+    AeBuildAepOptions positional_options;
+    positional_options.options = std::forward<T>(value);
+    return AfterEffectsBase::build_aep(positional_options);
+}
+
+inline Json AfterEffectsBase::build_aep(std::optional<AeBuildOptions> options, AeBuildAepOptions positional_options) {
+    positional_options.options = options;
+    return AfterEffectsBase::build_aep(positional_options);
+}
+
 inline void AfterEffectsBase::clear_cache() {
     detail::call(configuration(), "AfterEffects.clearCache", "{}");
 }

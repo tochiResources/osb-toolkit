@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.AnimationMeta;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardLoop;
@@ -120,6 +121,11 @@ public class StoryboardSprite {
   @SerializedName(SERIALIZED_NAME_COMMANDS)
   @javax.annotation.Nonnull
   private List<StoryboardCommand> commands = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private List<Effect> effects = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_EXCLUDE = "exclude";
   @SerializedName(SERIALIZED_NAME_EXCLUDE)
@@ -435,6 +441,33 @@ public class StoryboardSprite {
   }
 
 
+  public StoryboardSprite effects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  public StoryboardSprite addEffectsItem(Effect effectsItem) {
+    if (this.effects == null) {
+      this.effects = new ArrayList<>();
+    }
+    this.effects.add(effectsItem);
+    return this;
+  }
+
+  /**
+   * The effects attached to this sprite (including effects inherited from an effect layer).
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public List<Effect> getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+  }
+
+
   public StoryboardSprite exclude(@javax.annotation.Nonnull Boolean exclude) {
     this.exclude = exclude;
     return this;
@@ -599,6 +632,7 @@ public class StoryboardSprite {
         Objects.equals(this.animation, storyboardSprite.animation) &&
         Objects.equals(this.commandSplitThreshold, storyboardSprite.commandSplitThreshold) &&
         Objects.equals(this.commands, storyboardSprite.commands) &&
+        Objects.equals(this.effects, storyboardSprite.effects) &&
         Objects.equals(this.exclude, storyboardSprite.exclude) &&
         Objects.equals(this.index, storyboardSprite.index) &&
         Objects.equals(this.loops, storyboardSprite.loops) &&
@@ -614,7 +648,7 @@ public class StoryboardSprite {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, anchor, color, flipH, flipV, opacity, position, rotation, scale, animation, commandSplitThreshold, commands, exclude, index, loops, name, origin, texturePath, triggers);
+    return Objects.hash(additive, anchor, color, flipH, flipV, opacity, position, rotation, scale, animation, commandSplitThreshold, commands, effects, exclude, index, loops, name, origin, texturePath, triggers);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -640,6 +674,7 @@ public class StoryboardSprite {
     sb.append("    animation: ").append(toIndentedString(animation)).append("\n");
     sb.append("    commandSplitThreshold: ").append(toIndentedString(commandSplitThreshold)).append("\n");
     sb.append("    commands: ").append(toIndentedString(commands)).append("\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    loops: ").append(toIndentedString(loops)).append("\n");
@@ -665,7 +700,7 @@ public class StoryboardSprite {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "flipH", "flipV", "opacity", "position", "rotation", "scale", "animation", "commandSplitThreshold", "commands", "exclude", "index", "loops", "name", "origin", "texturePath", "triggers"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "flipH", "flipV", "opacity", "position", "rotation", "scale", "animation", "commandSplitThreshold", "commands", "effects", "exclude", "index", "loops", "name", "origin", "texturePath", "triggers"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "flipH", "flipV", "opacity", "position", "rotation", "scale", "commandSplitThreshold", "commands", "exclude", "index", "loops", "name", "origin", "texturePath", "triggers"));
@@ -719,6 +754,20 @@ public class StoryboardSprite {
         // validate the required field `commands` (array)
         for (int i = 0; i < jsonArraycommands.size(); i++) {
           StoryboardCommand.validateJsonElement(jsonArraycommands.get(i));
+        }
+      }
+      if (jsonObj.get("effects") != null && !jsonObj.get("effects").isJsonNull()) {
+        JsonArray jsonArrayeffects = jsonObj.getAsJsonArray("effects");
+        if (jsonArrayeffects != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("effects").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effects` to be an array in the JSON string but got `%s`", jsonObj.get("effects").toString()));
+          }
+
+          // validate the optional field `effects` (array)
+          for (int i = 0; i < jsonArrayeffects.size(); i++) {
+            Effect.validateJsonElement(jsonArrayeffects.get(i));
+          };
         }
       }
       if (jsonObj.get("loops") != null) {

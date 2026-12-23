@@ -38,6 +38,14 @@ pub struct GeneratorCamera3dCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub name: Option<Option<String>>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(
+        rename = "occlusion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub occlusion: Option<Option<Box<models::OcclusionOptions>>>,
 }
 
 impl GeneratorCamera3dCreateRequest {
@@ -47,6 +55,7 @@ impl GeneratorCamera3dCreateRequest {
             index: None,
             kind: None,
             name: None,
+            occlusion: None,
         }
     }
 }

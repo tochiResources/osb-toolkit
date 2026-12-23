@@ -20,6 +20,7 @@ inline std::string request_json(const Animation2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -45,6 +46,7 @@ inline std::string request_json(const Animation3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -199,6 +201,219 @@ inline std::string request_json(const EasingIntensityCreateOptions& value) {
     return body;
 }
 
+inline std::string request_json(const EffectLayer2dAddEffectsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("effects", json(value.effects));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer2dAddOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("effect", json(value.effect));
+    if (value.index) add("index", std::to_string(*value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer2dGetOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer2dRemoveEffectsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("indexes", json(value.indexes));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer2dRemoveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer3dAddEffectsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("effects", json(value.effects));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer3dAddOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("effect", json(value.effect));
+    if (value.index) add("index", std::to_string(*value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer3dGetOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer3dRemoveEffectsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("indexes", json(value.indexes));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayer3dRemoveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayerAddEffectsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("effects", json(value.effects));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayerAddOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("effect", json(value.effect));
+    if (value.index) add("index", std::to_string(*value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayerCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.osb_layer) add("osbLayer", sdk::detail::quote(sdk::to_string(*value.osb_layer)));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayerGetOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayerRemoveEffectsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("indexes", json(value.indexes));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EffectLayerRemoveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const GenerateFilterCreateOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -246,6 +461,7 @@ inline std::string request_json(const GenerateOptionsCreateOptions& value) {
     if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
     if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
     if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     if (value.offsets) add("offsets", json(*value.offsets));
     if (value.projection) add("projection", sdk::detail::quote(*value.projection));
     if (value.projection_depth_fade) add("projectionDepthFade", (*value.projection_depth_fade ? "true" : "false"));
@@ -313,6 +529,7 @@ inline std::string request_json(const GeneratorCamera3dCreateOptions& value) {
     if (value.index) add("index", std::to_string(*value.index));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     body += "}";
     return body;
 }
@@ -998,6 +1215,7 @@ inline std::string request_json(const Line2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.end) add("end", json(*value.end));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
@@ -1031,6 +1249,7 @@ inline std::string request_json(const Line3dConfigureOptions& value) {
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
     if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
     if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.enable_end_cap) add("enableEndCap", (*value.enable_end_cap ? "true" : "false"));
     if (value.enable_start_cap) add("enableStartCap", (*value.enable_start_cap ? "true" : "false"));
     if (value.end) add("end", json(*value.end));
@@ -1100,6 +1319,7 @@ inline std::string request_json(const Mesh2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.faces) add("faces", json(*value.faces));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
@@ -1144,6 +1364,7 @@ inline std::string request_json(const Mesh3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.faces) add("faces", json(*value.faces));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
@@ -1242,6 +1463,7 @@ inline std::string request_json(const Node2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -1444,6 +1666,7 @@ inline std::string request_json(const Node3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -1659,6 +1882,7 @@ inline std::string request_json(const Object2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -1851,6 +2075,7 @@ inline std::string request_json(const Object3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -2297,6 +2522,7 @@ inline std::string request_json(const Sprite2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -2322,6 +2548,7 @@ inline std::string request_json(const Sprite3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -2509,6 +2736,7 @@ inline std::string request_json(const Triangle2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -2536,6 +2764,7 @@ inline std::string request_json(const Triangle3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));

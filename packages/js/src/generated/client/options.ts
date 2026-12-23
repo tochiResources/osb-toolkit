@@ -1,9 +1,11 @@
 import type { IOContext } from '@tochii/osb-sdk-wasm/types';
+import type { ProgressCallback } from '../../progress';
 import type { Configuration } from '../runtime';
 import type { Layer } from './runtime/storyboard/Layer';
 import type { ActiveSpan } from '../models/storyboard/ActiveSpan';
 import type { AdapterDescriptor } from '../models/interop/AdapterDescriptor';
 import type { AeBrewScriptOptions } from '../models/interop/AeBrewScriptOptions';
+import type { AeBuildOptions } from '../models/interop/AeBuildOptions';
 import type { AeDocument } from '../models/interop/AeDocument';
 import type { AeDocumentFormat } from '../models/interop/AeDocumentFormat';
 import type { AeLiveEnrichment } from '../models/interop/AeLiveEnrichment';
@@ -47,6 +49,7 @@ import type { Easing } from '../models/easing/Easing';
 import type { EasingBake } from '../models/easing/EasingBake';
 import type { EasingIntensity } from '../models/storyboard/EasingIntensity';
 import type { EasingSegment } from '../models/easing/EasingSegment';
+import type { Effect } from '../models/effects/Effect';
 import type { ExportSettings } from '../models/io/ExportSettings';
 import type { FadeSampling } from '../models/storyboard/FadeSampling';
 import type { FilesystemContext } from '../models/core/FilesystemContext';
@@ -87,6 +90,7 @@ import type { Node3dChild } from '../models/storyboard/Node3dChild';
 import type { ObjParseOptions } from '../models/parsing/ObjParseOptions';
 import type { Object2dState } from '../models/storyboard/Object2dState';
 import type { Object3dState } from '../models/storyboard/Object3dState';
+import type { OcclusionOptions } from '../models/scene/OcclusionOptions';
 import type { OptimizeOptions } from '../models/optimize/OptimizeOptions';
 import type { OsbEasing } from '../models/easing/OsbEasing';
 import type { OsbLayer } from '../models/core/OsbLayer';
@@ -148,6 +152,8 @@ export interface AdapterIdOptions {
      * The adapter id.
      */
     id: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AdapterIdOptions}. */
@@ -163,11 +169,39 @@ export interface AdapterRegisterOptions {
      * The adapter to register.
      */
     adapter: AdapterDescriptor;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AdapterRegisterOptions}. */
 export function isAdapterRegisterOptions(value: unknown): value is AdapterRegisterOptions {
     return typeof value === 'object' && value !== null && ('adapter' in value);
+}
+
+/**
+ * `AfterEffects.buildAep`: build an executable `.aep` document from a
+ * storyboard or an import plan.
+ */
+export interface AeBuildAepOptions {
+    /**
+     * Build options.
+     */
+    options?: AeBuildOptions | null;
+    /**
+     * An already planned import (alternative to `storyboard`).
+     */
+    plan?: ImportPlan | null;
+    /**
+     * The storyboard model to plan and convert (alternative to `plan`).
+     */
+    storyboard?: Storyboard | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link AeBuildAepOptions}. */
+export function isAeBuildAepOptions(value: unknown): value is AeBuildAepOptions {
+    return typeof value === 'object' && value !== null && ('options' in value || 'plan' in value || 'storyboard' in value);
 }
 
 /**
@@ -186,6 +220,8 @@ export interface AeDocumentParseOptions {
      * The file path (used when `bytes` is empty).
      */
     path?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AeDocumentParseOptions}. */
@@ -209,6 +245,8 @@ export interface AeParseAepOptions {
      * The `.aep` file path (used when `bytes` is empty).
      */
     path?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AeParseAepOptions}. */
@@ -232,6 +270,8 @@ export interface AeParseAepxOptions {
      * The `.aepx` document text.
      */
     text?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AeParseAepxOptions}. */
@@ -256,6 +296,8 @@ export interface AeParseLiveOptions {
      * The rows (from `Project.snapshotAe` or a live extraction).
      */
     snapshot: AeLiveSnapshot;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AeParseLiveOptions}. */
@@ -279,6 +321,8 @@ export interface AeWriteDocumentOptions {
      * Optional file path to write the bytes to as well.
      */
     path?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AeWriteDocumentOptions}. */
@@ -314,6 +358,10 @@ export interface Animation2dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -345,11 +393,13 @@ export interface Animation2dConfigureOptions {
      * The sprite texture path.
      */
     texturePath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Animation2dConfigureOptions}. */
 export function isAnimation2dConfigureOptions(value: unknown): value is Animation2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
 }
 
 /**
@@ -379,6 +429,10 @@ export interface Animation3dConfigureOptions {
      * Depth-of-field fallback textures.
      */
     dofSprites?: DOFSpriteInfo[] | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
     /**
      * Whether the object is excluded from output.
      */
@@ -427,11 +481,13 @@ export interface Animation3dConfigureOptions {
      * The painter's-algorithm depth.
      */
     zDepth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Animation3dConfigureOptions}. */
 export function isAnimation3dConfigureOptions(value: unknown): value is Animation3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -446,6 +502,8 @@ export interface ApplyEasingOptions {
      * The normalized time in `0.0..=1.0`.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ApplyEasingOptions}. */
@@ -477,6 +535,8 @@ export interface ArcOptions {
      * The sweep angle in degrees.
      */
     sweepAngle: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ArcOptions}. */
@@ -500,6 +560,8 @@ export interface AssetCopyPlanOptions {
      * The absolute project root.
      */
     projectRoot: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AssetCopyPlanOptions}. */
@@ -515,6 +577,8 @@ export interface AssetCopyOptions {
      * The copies to run (from `Assets.copyPlan`).
      */
     entries: AssetCopyEntry[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AssetCopyOptions}. */
@@ -534,6 +598,8 @@ export interface AssetManifestOptions {
      * The storyboard folder inside the mapset (`sb/` by default).
      */
     sbPrefix?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AssetManifestOptions}. */
@@ -561,6 +627,8 @@ export interface AtlasOptions {
      * The frame image paths.
      */
     paths: string[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link AtlasOptions}. */
@@ -592,6 +660,8 @@ export interface BeatmapConfigureOptions {
      * The difficulty name.
      */
     version?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link BeatmapConfigureOptions}. */
@@ -715,6 +785,8 @@ export interface BeatmapCreateOptions {
      * The difficulty name.
      */
     version?: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link BeatmapCreateOptions}. */
@@ -730,6 +802,8 @@ export interface BeatmapNameOptions {
      * The beatmap difficulty name (`version`).
      */
     name: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link BeatmapNameOptions}. */
@@ -745,6 +819,8 @@ export interface BeatmapTimeOptions {
      * The query time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link BeatmapTimeOptions}. */
@@ -768,6 +844,8 @@ export interface BooleanOptions {
      * The subject polygon.
      */
     subject: Vector2[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link BooleanOptions}. */
@@ -783,6 +861,8 @@ export interface Box2CenterOptions {
      * The input box.
      */
     value: Box2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Box2CenterOptions}. */
@@ -802,6 +882,8 @@ export interface Box2ContainsOptions {
      * The input box.
      */
     value: Box2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Box2ContainsOptions}. */
@@ -821,6 +903,8 @@ export interface Box2FromCenterSizeOptions {
      * The box width and height.
      */
     size: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Box2FromCenterSizeOptions}. */
@@ -836,6 +920,8 @@ export interface Box2SizeOptions {
      * The input box.
      */
     value: Box2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Box2SizeOptions}. */
@@ -871,6 +957,10 @@ export interface Camera2dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -898,11 +988,13 @@ export interface Camera2dConfigureOptions {
      * The sprite anchor origin.
      */
     origin?: OsbOrigin | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera2dConfigureOptions}. */
 export function isCamera2dConfigureOptions(value: unknown): value is Camera2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value);
 }
 
 /**
@@ -913,6 +1005,8 @@ export interface Camera2dDistanceOptions {
      * The distance in world units.
      */
     distance: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera2dDistanceOptions}. */
@@ -928,6 +1022,8 @@ export interface Camera2dStateOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera2dStateOptions}. */
@@ -943,6 +1039,8 @@ export interface Camera2dTimeOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera2dTimeOptions}. */
@@ -978,6 +1076,10 @@ export interface Camera3dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -1002,6 +1104,10 @@ export interface Camera3dConfigureOptions {
      */
     name?: string | null;
     /**
+     * Occlusion culling / hidden-surface removal options.
+     */
+    occlusion?: OcclusionOptions | null;
+    /**
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
@@ -1021,11 +1127,13 @@ export interface Camera3dConfigureOptions {
      * The painter's-algorithm depth.
      */
     zDepth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera3dConfigureOptions}. */
 export function isCamera3dConfigureOptions(value: unknown): value is Camera3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'occlusion' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
 }
 
 /**
@@ -1036,6 +1144,8 @@ export interface Camera3dCreateOptions {
      * The camera projection (default perspective).
      */
     kind?: Camera3dKind | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera3dCreateOptions}. */
@@ -1051,6 +1161,8 @@ export interface Camera3dDistanceOptions {
      * The distance in world units.
      */
     distance: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera3dDistanceOptions}. */
@@ -1070,6 +1182,8 @@ export interface Camera3dLinearizeZOptions {
      * The normalized device depth.
      */
     z: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera3dLinearizeZOptions}. */
@@ -1089,6 +1203,8 @@ export interface Camera3dOpacityAtOptions {
      * The projected `w` distance.
      */
     distance: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera3dOpacityAtOptions}. */
@@ -1104,6 +1220,8 @@ export interface Camera3dStateOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera3dStateOptions}. */
@@ -1119,6 +1237,8 @@ export interface Camera3dTimeOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera3dTimeOptions}. */
@@ -1142,6 +1262,8 @@ export interface Camera3dToScreenSpaceOptions {
      * The world-view-projection transform.
      */
     transform: Matrix4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Camera3dToScreenSpaceOptions}. */
@@ -1161,6 +1283,8 @@ export interface ColorAdjustHueOptions {
      * The hue rotation in degrees.
      */
     degrees: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorAdjustHueOptions}. */
@@ -1212,6 +1336,8 @@ export interface ColorApplyChannelOptions {
      * The mixing weight.
      */
     weight?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorApplyChannelOptions}. */
@@ -1263,6 +1389,8 @@ export interface ColorApplyOptions {
      * The mixing weight.
      */
     weight?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorApplyOptions}. */
@@ -1278,6 +1406,8 @@ export interface ColorComplementOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorComplementOptions}. */
@@ -1297,6 +1427,8 @@ export interface ColorDarkenOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorDarkenOptions}. */
@@ -1316,6 +1448,8 @@ export interface ColorDesaturateOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorDesaturateOptions}. */
@@ -1335,6 +1469,8 @@ export interface ColorFadeInOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorFadeInOptions}. */
@@ -1354,6 +1490,8 @@ export interface ColorFadeOutOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorFadeOutOptions}. */
@@ -1373,6 +1511,8 @@ export interface ColorFadeOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorFadeOptions}. */
@@ -1400,6 +1540,8 @@ export interface ColorFromHsbOptions {
      * The saturation.
      */
     saturation: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorFromHsbOptions}. */
@@ -1415,6 +1557,8 @@ export interface ColorFromHslOptions {
      * The hue/saturation/lightness/alpha vector.
      */
     hsl: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorFromHslOptions}. */
@@ -1434,6 +1578,8 @@ export interface ColorFromSpaceOptions {
      * The color components in the source space.
      */
     value: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorFromSpaceOptions}. */
@@ -1469,6 +1615,8 @@ export interface ColorGradientChannelOptions {
      * The gradient stops.
      */
     stops: ColorStop[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorGradientChannelOptions}. */
@@ -1496,6 +1644,8 @@ export interface ColorGradientOptions {
      * The sample time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorGradientOptions}. */
@@ -1511,6 +1661,8 @@ export interface ColorGrayscaleOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorGrayscaleOptions}. */
@@ -1526,6 +1678,8 @@ export interface ColorInvertOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorInvertOptions}. */
@@ -1549,6 +1703,8 @@ export interface ColorLerpOptions {
      * The interpolation factor.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorLerpOptions}. */
@@ -1568,6 +1724,8 @@ export interface ColorLightenOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorLightenOptions}. */
@@ -1595,6 +1753,8 @@ export interface ColorMixOptions {
      * The mixing weight (default `0.5`).
      */
     weight?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorMixOptions}. */
@@ -1614,6 +1774,8 @@ export interface ColorMultiplyRgbOptions {
      * The RGB multiplier.
      */
     factor: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorMultiplyRgbOptions}. */
@@ -1629,6 +1791,8 @@ export interface ColorNamedOptions {
      * The palette color name.
      */
     name: ColorName;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorNamedOptions}. */
@@ -1652,6 +1816,8 @@ export interface ColorOffsetChannelOptions {
      * The color space (default `rgb`).
      */
     space?: ColorSpace | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorOffsetChannelOptions}. */
@@ -1675,6 +1841,8 @@ export interface ColorOffsetOptions {
      * The color space (default `rgb`).
      */
     space?: ColorSpace | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorOffsetOptions}. */
@@ -1694,6 +1862,8 @@ export interface ColorOpacifyOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorOpacifyOptions}. */
@@ -1725,6 +1895,8 @@ export interface ColorRandomizeChannelOptions {
      * The color space (default `rgb`).
      */
     space?: ColorSpace | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorRandomizeChannelOptions}. */
@@ -1756,6 +1928,8 @@ export interface ColorRandomizeOptions {
      * The color space (default `rgb`).
      */
     space?: ColorSpace | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorRandomizeOptions}. */
@@ -1775,6 +1949,8 @@ export interface ColorRotateHueOptions {
      * The hue rotation in degrees.
      */
     degrees: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorRotateHueOptions}. */
@@ -1794,6 +1970,8 @@ export interface ColorSaturateOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorSaturateOptions}. */
@@ -1817,6 +1995,8 @@ export interface ColorScaleChannelOptions {
      * The color space (default `rgb`).
      */
     space?: ColorSpace | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorScaleChannelOptions}. */
@@ -1840,6 +2020,8 @@ export interface ColorScaleOptions {
      * The color space (default `rgb`).
      */
     space?: ColorSpace | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorScaleOptions}. */
@@ -1867,6 +2049,8 @@ export interface ColorSetComponentOptions {
      * The new component value.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorSetComponentOptions}. */
@@ -1890,6 +2074,8 @@ export interface ColorShadeOptions {
      * The shade weight (default `0.5`).
      */
     weight?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorShadeOptions}. */
@@ -1913,6 +2099,8 @@ export interface ColorTintOptions {
      * The tint weight (default `0.5`).
      */
     weight?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorTintOptions}. */
@@ -1928,6 +2116,8 @@ export interface ColorToHslOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorToHslOptions}. */
@@ -1943,6 +2133,8 @@ export interface ColorToRgba8Options {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorToRgba8Options}. */
@@ -1962,6 +2154,8 @@ export interface ColorToSpaceOptions {
      * The color space (default `rgb`).
      */
     space?: ColorSpace | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorToSpaceOptions}. */
@@ -1981,6 +2175,8 @@ export interface ColorTransparentizeOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorTransparentizeOptions}. */
@@ -2000,6 +2196,8 @@ export interface ColorWithAlphaOptions {
      * The input color.
      */
     color: Color4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ColorWithAlphaOptions}. */
@@ -2031,6 +2229,8 @@ export interface CommandAlignCommandsOptions {
      * The value quantization step.
      */
     valueStep?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandAlignCommandsOptions}. */
@@ -2070,6 +2270,8 @@ export interface CommandApplyBezierOptions {
      * The cubic-bezier y2 control point.
      */
     y2: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandApplyBezierOptions}. */
@@ -2097,6 +2299,8 @@ export interface CommandApplyEasingOptions {
      * The sample count.
      */
     samples?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandApplyEasingOptions}. */
@@ -2128,6 +2332,8 @@ export interface CommandColorCreateOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandColorCreateOptions}. */
@@ -2163,6 +2369,8 @@ export interface CommandCreateOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandCreateOptions}. */
@@ -2186,6 +2394,8 @@ export interface CommandDuplicateCommandsOptions {
      * The duplication time offset.
      */
     offset?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandDuplicateCommandsOptions}. */
@@ -2213,6 +2423,8 @@ export interface CommandFilterCommandsOptions {
      * The range start.
      */
     start?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandFilterCommandsOptions}. */
@@ -2240,6 +2452,8 @@ export interface CommandFlattenCommandsOptions {
      * The constant value when `mode` is `value`.
      */
     value?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandFlattenCommandsOptions}. */
@@ -2263,6 +2477,8 @@ export interface CommandLoopCreateOptions {
      * The loop start time in milliseconds (default: the first wrapped command).
      */
     startTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandLoopCreateOptions}. */
@@ -2286,6 +2502,8 @@ export interface CommandMapCommandsOptions {
      * The value scale.
      */
     valueScale?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandMapCommandsOptions}. */
@@ -2305,6 +2523,8 @@ export interface CommandMergeCommandsOptions {
      * The merge tolerance.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandMergeCommandsOptions}. */
@@ -2324,6 +2544,8 @@ export interface CommandOffsetCreateOptions {
      * The offset in milliseconds.
      */
     offset: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandOffsetCreateOptions}. */
@@ -2351,6 +2573,8 @@ export interface CommandParameterCreateOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandParameterCreateOptions}. */
@@ -2374,6 +2598,8 @@ export interface CommandQuantizeCommandsOptions {
      * The value quantization step.
      */
     valueStep?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandQuantizeCommandsOptions}. */
@@ -2401,6 +2627,8 @@ export interface CommandRandomizeCommandsOptions {
      * The deterministic randomization seed.
      */
     seed?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandRandomizeCommandsOptions}. */
@@ -2428,6 +2656,8 @@ export interface CommandRemoveCommandsOptions {
      * The range start.
      */
     start?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandRemoveCommandsOptions}. */
@@ -2467,6 +2697,8 @@ export interface CommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandOptions}. */
@@ -2490,6 +2722,8 @@ export interface CommandReverseCommandsOptions {
      * The range start.
      */
     start: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandReverseCommandsOptions}. */
@@ -2521,6 +2755,8 @@ export interface CommandScalarCreateOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandScalarCreateOptions}. */
@@ -2544,6 +2780,8 @@ export interface CommandScaleCommandsOptions {
      * The scaling factor.
      */
     factor: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandScaleCommandsOptions}. */
@@ -2571,6 +2809,8 @@ export interface CommandSelectCommandsOptions {
      * The range start.
      */
     start?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandSelectCommandsOptions}. */
@@ -2590,6 +2830,8 @@ export interface CommandSetEasingOptions {
      * The easing function.
      */
     easing: CommandEasing;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandSetEasingOptions}. */
@@ -2609,6 +2851,8 @@ export interface CommandShiftCommandsOptions {
      * The shift delta.
      */
     delta: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandShiftCommandsOptions}. */
@@ -2628,6 +2872,8 @@ export interface CommandSplitCommandsOptions {
      * The input commands.
      */
     commands: StoryboardCommand[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandSplitCommandsOptions}. */
@@ -2659,6 +2905,8 @@ export interface CommandVectorCreateOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CommandVectorCreateOptions}. */
@@ -2682,6 +2930,8 @@ export interface ControlPointConfigureOptions {
      * The default sample volume.
      */
     volume?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ControlPointConfigureOptions}. */
@@ -2737,11 +2987,643 @@ export interface ControlPointCreateOptions {
      * The default sample volume.
      */
     volume?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ControlPointCreateOptions}. */
 export function isControlPointCreateOptions(value: unknown): value is ControlPointCreateOptions {
     return typeof value === 'object' && value !== null && ('beatDuration' in value || 'beatPerMeasure' in value || 'customSampleSet' in value || 'effectFlags' in value || 'isKiai' in value || 'omitFirstBarLine' in value || 'sampleSet' in value || 'speedMultiplier' in value || 'time' in value || 'timingChange' in value || 'volume' in value);
+}
+
+/**
+ * Request to create the `3D Camera Tracker` Perspective effect.
+ */
+export interface Create3DCameraTrackerOptions {
+    /**
+     * Auto-delete Points Across Time.
+     */
+    advancedAutoDeletePoints?: boolean | null;
+    /**
+     * Detailed Analysis.
+     */
+    advancedDetailedAnalysis?: boolean | null;
+    /**
+     * Hide Warning Banner.
+     */
+    advancedHideWarningBanner?: boolean | null;
+    /**
+     * Solve Lens Distortion.
+     */
+    advancedLensDistortion?: boolean | null;
+    /**
+     * Solve Method (0: Auto Detect, 1: Typical, 2: Mostly Flat Scene, 3: Tripod Pan).
+     */
+    advancedSolveMethod?: number | null;
+    /**
+     * Undistort Footage.
+     */
+    advancedUndistort?: boolean | null;
+    /**
+     * Horizontal Angle of View [range 1..170].
+     */
+    horizontalAngleOfView?: number | null;
+    /**
+     * Render Track Points.
+     */
+    renderTrackPoints?: boolean | null;
+    /**
+     * Shot Type (0: Fixed Angle of View, 1: Variable Zoom, 2: Specify Angle of View).
+     */
+    shotType?: number | null;
+    /**
+     * Show Track Points (0: 2D Source, 1: 3D Solved).
+     */
+    showTrackPoints?: number | null;
+    /**
+     * Target Size [range 1..1000].
+     */
+    targetSize?: number | null;
+    /**
+     * Track Point Size [range 0..1000].
+     */
+    trackPointSize?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link Create3DCameraTrackerOptions}. */
+export function isCreate3DCameraTrackerOptions(value: unknown): value is Create3DCameraTrackerOptions {
+    return typeof value === 'object' && value !== null && ('advancedAutoDeletePoints' in value || 'advancedDetailedAnalysis' in value || 'advancedHideWarningBanner' in value || 'advancedLensDistortion' in value || 'advancedSolveMethod' in value || 'advancedUndistort' in value || 'horizontalAngleOfView' in value || 'renderTrackPoints' in value || 'shotType' in value || 'showTrackPoints' in value || 'targetSize' in value || 'trackPointSize' in value);
+}
+
+/**
+ * Request to create the `3D Channel Extract` 3D Channel effect.
+ */
+export interface Create3DChannelExtractOptions {
+    /**
+     * Anti-alias.
+     */
+    antialias?: boolean | null;
+    /**
+     * Black Point [range -1000000..1000000].
+     */
+    blackPoint?: number | null;
+    /**
+     * 3D Channel (0: Z-Depth, 1: Object ID, 2: Texture UV, 3: Surface Normals, 4: Coverage, 5: Background RGB, 6: Unclamped RGB, 7: Material ID).
+     */
+    channel?: number | null;
+    /**
+     * Clamp Output.
+     */
+    clampOutput?: boolean | null;
+    /**
+     * Invert Depth Map.
+     */
+    invertDepthMap?: boolean | null;
+    /**
+     * White Point [range -1000000..1000000].
+     */
+    whitePoint?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link Create3DChannelExtractOptions}. */
+export function isCreate3DChannelExtractOptions(value: unknown): value is Create3DChannelExtractOptions {
+    return typeof value === 'object' && value !== null && ('antialias' in value || 'blackPoint' in value || 'channel' in value || 'clampOutput' in value || 'invertDepthMap' in value || 'whitePoint' in value);
+}
+
+/**
+ * Request to create the `3D Glasses` Perspective effect.
+ */
+export interface Create3DGlassesOptions {
+    /**
+     * Balance [range 0..20].
+     */
+    balance?: number | null;
+    /**
+     * Swap Left-Right.
+     */
+    leftRightSwap?: boolean | null;
+    /**
+     * Left View.
+     */
+    leftView?: number | null;
+    /**
+     * Right View.
+     */
+    rightView?: number | null;
+    /**
+     * Scene Convergence [range -1000..1000].
+     */
+    sceneConvergence?: number | null;
+    /**
+     * Units (0: Pixels, 1: % of Source).
+     */
+    units?: number | null;
+    /**
+     * Vertical Alignment [range -1000..1000].
+     */
+    verticalAlignment?: number | null;
+    /**
+     * 3D View (0: Stereo Pair (Side by Side), 1: Over Under, 2: Interlace Upper L Lower R, 3: Red Green LR, 4: Red Blue LR, 5: Balanced Colored Red Blue, 6: Balanced Red Green LR, 7: Balanced Red Blue LR, 8: Difference).
+     */
+    view3d?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link Create3DGlassesOptions}. */
+export function isCreate3DGlassesOptions(value: unknown): value is Create3DGlassesOptions {
+    return typeof value === 'object' && value !== null && ('balance' in value || 'leftRightSwap' in value || 'leftView' in value || 'rightView' in value || 'sceneConvergence' in value || 'units' in value || 'verticalAlignment' in value || 'view3d' in value);
+}
+
+/**
+ * Request to create the `3D Layer Instance` 3D Channel effect.
+ */
+export interface Create3DLayerInstanceOptions {
+    /**
+     * Layer.
+     */
+    layer?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link Create3DLayerInstanceOptions}. */
+export function isCreate3DLayerInstanceOptions(value: unknown): value is Create3DLayerInstanceOptions {
+    return typeof value === 'object' && value !== null && ('layer' in value);
+}
+
+/**
+ * Request to create the `3D Point Control` Expression Controls effect.
+ */
+export interface Create3DPointControlOptions {
+    /**
+     * 3D Point.
+     */
+    point?: Vector3 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link Create3DPointControlOptions}. */
+export function isCreate3DPointControlOptions(value: unknown): value is Create3DPointControlOptions {
+    return typeof value === 'object' && value !== null && ('point' in value);
+}
+
+/**
+ * Request to create the `4-Color Gradient` Generate effect.
+ */
+export interface Create4ColorGradientOptions {
+    /**
+     * Blend [range 1..10000].
+     */
+    blend?: number | null;
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity).
+     */
+    blendingMode?: number | null;
+    /**
+     * Jitter [range 0..500].
+     */
+    jitter?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Color 1.
+     */
+    positionsColorsColor1?: Color4 | null;
+    /**
+     * Color 2.
+     */
+    positionsColorsColor2?: Color4 | null;
+    /**
+     * Color 3.
+     */
+    positionsColorsColor3?: Color4 | null;
+    /**
+     * Color 4.
+     */
+    positionsColorsColor4?: Color4 | null;
+    /**
+     * Point 1.
+     */
+    positionsColorsPoint1?: Vector2 | null;
+    /**
+     * Point 2.
+     */
+    positionsColorsPoint2?: Vector2 | null;
+    /**
+     * Point 3.
+     */
+    positionsColorsPoint3?: Vector2 | null;
+    /**
+     * Point 4.
+     */
+    positionsColorsPoint4?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link Create4ColorGradientOptions}. */
+export function isCreate4ColorGradientOptions(value: unknown): value is Create4ColorGradientOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'blendingMode' in value || 'jitter' in value || 'opacity' in value || 'positionsColorsColor1' in value || 'positionsColorsColor2' in value || 'positionsColorsColor3' in value || 'positionsColorsColor4' in value || 'positionsColorsPoint1' in value || 'positionsColorsPoint2' in value || 'positionsColorsPoint3' in value || 'positionsColorsPoint4' in value);
+}
+
+/**
+ * Request to create the `Add Grain` Noise & Grain effect.
+ */
+export interface CreateAddGrainOptions {
+    /**
+     * Animate Smoothly.
+     */
+    animationAnimateSmoothly?: boolean | null;
+    /**
+     * Animation Speed [range 0..100].
+     */
+    animationAnimationSpeed?: number | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    animationRandomSeed?: number | null;
+    /**
+     * Blending Mode (0: Film, 1: Multiply, 2: Add, 3: Screen, 4: Overlay).
+     */
+    applicationBlendingMode?: number | null;
+    /**
+     * Blue Highlights [range 0..10].
+     */
+    applicationChannelBalanceBlueHighlights?: number | null;
+    /**
+     * Blue Midtones [range 0..10].
+     */
+    applicationChannelBalanceBlueMidtones?: number | null;
+    /**
+     * Blue Shadows [range 0..10].
+     */
+    applicationChannelBalanceBlueShadows?: number | null;
+    /**
+     * Green Highlights [range 0..10].
+     */
+    applicationChannelBalanceGreenHighlights?: number | null;
+    /**
+     * Green Midtones [range 0..10].
+     */
+    applicationChannelBalanceGreenMidtones?: number | null;
+    /**
+     * Green Shadows [range 0..10].
+     */
+    applicationChannelBalanceGreenShadows?: number | null;
+    /**
+     * Red Highlights [range 0..10].
+     */
+    applicationChannelBalanceRedHighlights?: number | null;
+    /**
+     * Red Midtones [range 0..10].
+     */
+    applicationChannelBalanceRedMidtones?: number | null;
+    /**
+     * Red Shadows [range 0..10].
+     */
+    applicationChannelBalanceRedShadows?: number | null;
+    /**
+     * Highlights [range 0..10].
+     */
+    applicationHighlights?: number | null;
+    /**
+     * Midpoint [range 0..1].
+     */
+    applicationMidpoint?: number | null;
+    /**
+     * Midtones [range 0..10].
+     */
+    applicationMidtones?: number | null;
+    /**
+     * Shadows [range 0..10].
+     */
+    applicationShadows?: number | null;
+    /**
+     * Amount [range 0..100].
+     */
+    blendWithOriginalAmount?: number | null;
+    /**
+     * Blur Matte [range 0..1000].
+     */
+    blendWithOriginalBlurMatte?: number | null;
+    /**
+     * Invert Match.
+     */
+    blendWithOriginalColorMatchingInvertMatch?: boolean | null;
+    /**
+     * Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+     */
+    blendWithOriginalColorMatchingMatchColorUsing?: number | null;
+    /**
+     * Matching Color.
+     */
+    blendWithOriginalColorMatchingMatchingColor?: Color4 | null;
+    /**
+     * Matching Softness [range 0..100].
+     */
+    blendWithOriginalColorMatchingMatchingSoftness?: number | null;
+    /**
+     * Matching Tolerance [range 0..100].
+     */
+    blendWithOriginalColorMatchingMatchingTolerance?: number | null;
+    /**
+     * Combine Match and Mask Using (0: Add, 1: Multiply).
+     */
+    blendWithOriginalCombineMatchAndMaskUsing?: number | null;
+    /**
+     * If Mask Size Differs (0: Center, 1: Stretch to Fit).
+     */
+    blendWithOriginalMaskingLayerIfMaskSizeDiffers?: number | null;
+    /**
+     * Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+     */
+    blendWithOriginalMaskingLayerMaskingMode?: number | null;
+    /**
+     * Mask Layer.
+     */
+    blendWithOriginalMaskingLayerMaskLayer?: number | null;
+    /**
+     * Blue Balance [range 0..10].
+     */
+    colorBlueBalance?: number | null;
+    /**
+     * Green Balance [range 0..10].
+     */
+    colorGreenBalance?: number | null;
+    /**
+     * Monochromatic.
+     */
+    colorMonochromatic?: boolean | null;
+    /**
+     * Red Balance [range 0..10].
+     */
+    colorRedBalance?: number | null;
+    /**
+     * Saturation [range 0..10].
+     */
+    colorSaturation?: number | null;
+    /**
+     * Tint Amount [range 0..1].
+     */
+    colorTintAmount?: number | null;
+    /**
+     * Tint Color.
+     */
+    colorTintColor?: Color4 | null;
+    /**
+     * Preset (0: None, 1: Fine 35mm, 2: Coarse 16mm, 3: Vintage 8mm, 4: Video Noise, 5: Monochrome High Speed).
+     */
+    preset?: number | null;
+    /**
+     * Box Color.
+     */
+    previewRegionBoxColor?: Color4 | null;
+    /**
+     * Center.
+     */
+    previewRegionCenter?: Vector2 | null;
+    /**
+     * Height [range 1..10000].
+     */
+    previewRegionHeight?: number | null;
+    /**
+     * Show Box.
+     */
+    previewRegionShowBox?: boolean | null;
+    /**
+     * Width [range 1..10000].
+     */
+    previewRegionWidth?: number | null;
+    /**
+     * Aspect Ratio [range 0.05..20].
+     */
+    tweakingAspectRatio?: number | null;
+    /**
+     * Blue Intensity [range 0..10].
+     */
+    tweakingChannelIntensitiesBlueIntensity?: number | null;
+    /**
+     * Green Intensity [range 0..10].
+     */
+    tweakingChannelIntensitiesGreenIntensity?: number | null;
+    /**
+     * Red Intensity [range 0..10].
+     */
+    tweakingChannelIntensitiesRedIntensity?: number | null;
+    /**
+     * Blue Size [range 0..10].
+     */
+    tweakingChannelSizeBlueSize?: number | null;
+    /**
+     * Green Size [range 0..10].
+     */
+    tweakingChannelSizeGreenSize?: number | null;
+    /**
+     * Red Size [range 0..10].
+     */
+    tweakingChannelSizeRedSize?: number | null;
+    /**
+     * Intensity [range 0..100].
+     */
+    tweakingIntensity?: number | null;
+    /**
+     * Size [range 0.05..100].
+     */
+    tweakingSize?: number | null;
+    /**
+     * Softness [range 0..100].
+     */
+    tweakingSoftness?: number | null;
+    /**
+     * Viewing Mode (0: Preview, 1: Blending Matte, 2: Final Output).
+     */
+    viewingMode?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAddGrainOptions}. */
+export function isCreateAddGrainOptions(value: unknown): value is CreateAddGrainOptions {
+    return typeof value === 'object' && value !== null && ('animationAnimateSmoothly' in value || 'animationAnimationSpeed' in value || 'animationRandomSeed' in value || 'applicationBlendingMode' in value || 'applicationChannelBalanceBlueHighlights' in value || 'applicationChannelBalanceBlueMidtones' in value || 'applicationChannelBalanceBlueShadows' in value || 'applicationChannelBalanceGreenHighlights' in value || 'applicationChannelBalanceGreenMidtones' in value || 'applicationChannelBalanceGreenShadows' in value || 'applicationChannelBalanceRedHighlights' in value || 'applicationChannelBalanceRedMidtones' in value || 'applicationChannelBalanceRedShadows' in value || 'applicationHighlights' in value || 'applicationMidpoint' in value || 'applicationMidtones' in value || 'applicationShadows' in value || 'blendWithOriginalAmount' in value || 'blendWithOriginalBlurMatte' in value || 'blendWithOriginalColorMatchingInvertMatch' in value || 'blendWithOriginalColorMatchingMatchColorUsing' in value || 'blendWithOriginalColorMatchingMatchingColor' in value || 'blendWithOriginalColorMatchingMatchingSoftness' in value || 'blendWithOriginalColorMatchingMatchingTolerance' in value || 'blendWithOriginalCombineMatchAndMaskUsing' in value || 'blendWithOriginalMaskingLayerIfMaskSizeDiffers' in value || 'blendWithOriginalMaskingLayerMaskingMode' in value || 'blendWithOriginalMaskingLayerMaskLayer' in value || 'colorBlueBalance' in value || 'colorGreenBalance' in value || 'colorMonochromatic' in value || 'colorRedBalance' in value || 'colorSaturation' in value || 'colorTintAmount' in value || 'colorTintColor' in value || 'preset' in value || 'previewRegionBoxColor' in value || 'previewRegionCenter' in value || 'previewRegionHeight' in value || 'previewRegionShowBox' in value || 'previewRegionWidth' in value || 'tweakingAspectRatio' in value || 'tweakingChannelIntensitiesBlueIntensity' in value || 'tweakingChannelIntensitiesGreenIntensity' in value || 'tweakingChannelIntensitiesRedIntensity' in value || 'tweakingChannelSizeBlueSize' in value || 'tweakingChannelSizeGreenSize' in value || 'tweakingChannelSizeRedSize' in value || 'tweakingIntensity' in value || 'tweakingSize' in value || 'tweakingSoftness' in value || 'viewingMode' in value);
+}
+
+/**
+ * Request to create the `Advanced Lightning` Generate effect.
+ */
+export interface CreateAdvancedLightningOptions {
+    /**
+     * Alpha Obstacle [range -10..10].
+     */
+    alphaObstacle?: number | null;
+    /**
+     * Composite On Original.
+     */
+    compositeOnOriginal?: boolean | null;
+    /**
+     * Conductivity State [range 0..100000].
+     */
+    conductivityState?: number | null;
+    /**
+     * Core Color.
+     */
+    coreSettingsCoreColor?: Color4 | null;
+    /**
+     * Core Opacity [range 0..100].
+     */
+    coreSettingsCoreOpacity?: number | null;
+    /**
+     * Core Radius [range 0..100].
+     */
+    coreSettingsCoreRadius?: number | null;
+    /**
+     * Decay [range 0..1].
+     */
+    decay?: number | null;
+    /**
+     * Decay Main Core.
+     */
+    decayMainCore?: boolean | null;
+    /**
+     * Direction.
+     */
+    direction?: Vector2 | null;
+    /**
+     * Complexity [range 1..12].
+     */
+    expertSettingsComplexity?: number | null;
+    /**
+     * Core Drain [range 0..100].
+     */
+    expertSettingsCoreDrain?: number | null;
+    /**
+     * Fork Strength [range 0..100].
+     */
+    expertSettingsForkStrength?: number | null;
+    /**
+     * Fork Variation [range 0..100].
+     */
+    expertSettingsForkVariation?: number | null;
+    /**
+     * Fractal Type (0: Linear, 1: Semi-Linear, 2: Spline).
+     */
+    expertSettingsFractalType?: number | null;
+    /**
+     * Main Core Collision Only.
+     */
+    expertSettingsMainCoreCollisionOnly?: boolean | null;
+    /**
+     * Min Fork Distance [range 0..1000].
+     */
+    expertSettingsMinForkDistance?: number | null;
+    /**
+     * Termination Threshold [range 0..100].
+     */
+    expertSettingsTerminationThreshold?: number | null;
+    /**
+     * Forking [range 0..100].
+     */
+    forking?: number | null;
+    /**
+     * Glow Color.
+     */
+    glowSettingsGlowColor?: Color4 | null;
+    /**
+     * Glow Opacity [range 0..100].
+     */
+    glowSettingsGlowOpacity?: number | null;
+    /**
+     * Glow Radius [range 0..1000].
+     */
+    glowSettingsGlowRadius?: number | null;
+    /**
+     * Lightning Type (0: Direction, 1: Strike, 2: Breaking, 3: Bouncy, 4: Omni, 5: Anywhere, 6: Vertical, 7: Two-Way Strike).
+     */
+    lightningType?: number | null;
+    /**
+     * Origin.
+     */
+    origin?: Vector2 | null;
+    /**
+     * Turbulence [range 0..10].
+     */
+    turbulence?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAdvancedLightningOptions}. */
+export function isCreateAdvancedLightningOptions(value: unknown): value is CreateAdvancedLightningOptions {
+    return typeof value === 'object' && value !== null && ('alphaObstacle' in value || 'compositeOnOriginal' in value || 'conductivityState' in value || 'coreSettingsCoreColor' in value || 'coreSettingsCoreOpacity' in value || 'coreSettingsCoreRadius' in value || 'decay' in value || 'decayMainCore' in value || 'direction' in value || 'expertSettingsComplexity' in value || 'expertSettingsCoreDrain' in value || 'expertSettingsForkStrength' in value || 'expertSettingsForkVariation' in value || 'expertSettingsFractalType' in value || 'expertSettingsMainCoreCollisionOnly' in value || 'expertSettingsMinForkDistance' in value || 'expertSettingsTerminationThreshold' in value || 'forking' in value || 'glowSettingsGlowColor' in value || 'glowSettingsGlowOpacity' in value || 'glowSettingsGlowRadius' in value || 'lightningType' in value || 'origin' in value || 'turbulence' in value);
+}
+
+/**
+ * Request to create the `Advanced Spill Suppressor` Keying effect.
+ */
+export interface CreateAdvancedSpillSuppressorOptions {
+    /**
+     * Method (0: Standard, 1: Ultra).
+     */
+    method?: number | null;
+    /**
+     * Suppression [range 0..200].
+     */
+    suppression?: number | null;
+    /**
+     * Desaturate [range 0..100].
+     */
+    ultraSettingsDesaturate?: number | null;
+    /**
+     * Key Color.
+     */
+    ultraSettingsKeyColor?: Color4 | null;
+    /**
+     * Luma Correction [range 0..100].
+     */
+    ultraSettingsLumaCorrection?: number | null;
+    /**
+     * Spill Color Correction [range 0..100].
+     */
+    ultraSettingsSpillColorCorrection?: number | null;
+    /**
+     * Spill Range [range 0..100].
+     */
+    ultraSettingsSpillRange?: number | null;
+    /**
+     * Tolerance [range 0..100].
+     */
+    ultraSettingsTolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAdvancedSpillSuppressorOptions}. */
+export function isCreateAdvancedSpillSuppressorOptions(value: unknown): value is CreateAdvancedSpillSuppressorOptions {
+    return typeof value === 'object' && value !== null && ('method' in value || 'suppression' in value || 'ultraSettingsDesaturate' in value || 'ultraSettingsKeyColor' in value || 'ultraSettingsLumaCorrection' in value || 'ultraSettingsSpillColorCorrection' in value || 'ultraSettingsSpillRange' in value || 'ultraSettingsTolerance' in value);
+}
+
+/**
+ * Request to create the `Angle Control` Expression Controls effect.
+ */
+export interface CreateAngleControlOptions {
+    /**
+     * Angle.
+     */
+    angle?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAngleControlOptions}. */
+export function isCreateAngleControlOptions(value: unknown): value is CreateAngleControlOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value);
 }
 
 /**
@@ -2776,11 +3658,11920 @@ export interface CreateAnimationOptions {
      * The initial position.
      */
     position: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CreateAnimationOptions}. */
 export function isCreateAnimationOptions(value: unknown): value is CreateAnimationOptions {
     return typeof value === 'object' && value !== null && ('frameDelay' in value && 'frames' in value && 'loopType' in value && 'origin' in value && 'path' in value && 'position' in value);
+}
+
+/**
+ * Request to create the `Apply Color LUT` Utility effect.
+ */
+export interface CreateApplyColorLUTOptions {
+    /**
+     * LUT.
+     */
+    lut?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateApplyColorLUTOptions}. */
+export function isCreateApplyColorLUTOptions(value: unknown): value is CreateApplyColorLUTOptions {
+    return typeof value === 'object' && value !== null && ('lut' in value);
+}
+
+/**
+ * Request to create the `Arithmetic` Channel effect.
+ */
+export interface CreateArithmeticOptions {
+    /**
+     * Blue Value [range 0..255].
+     */
+    blueValue?: number | null;
+    /**
+     * Clip Result Values.
+     */
+    clip?: boolean | null;
+    /**
+     * Green Value [range 0..255].
+     */
+    greenValue?: number | null;
+    /**
+     * Operator (0: And, 1: Or, 2: Xor, 3: Add, 4: Subtract, 5: Difference, 6: Min, 7: Max, 8: Block Above, 9: Block Below, 10: Slice, 11: Multiply, 12: Screen).
+     */
+    operator?: number | null;
+    /**
+     * Red Value [range 0..255].
+     */
+    redValue?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateArithmeticOptions}. */
+export function isCreateArithmeticOptions(value: unknown): value is CreateArithmeticOptions {
+    return typeof value === 'object' && value !== null && ('blueValue' in value || 'clip' in value || 'greenValue' in value || 'operator' in value || 'redValue' in value);
+}
+
+/**
+ * Request to create the `Audio Spectrum` Generate effect.
+ */
+export interface CreateAudioSpectrumOptions {
+    /**
+     * Audio Duration (milliseconds) [range 1..30000].
+     */
+    audioDuration?: number | null;
+    /**
+     * Audio Layer.
+     */
+    audioLayer?: number | null;
+    /**
+     * Audio Offset (milliseconds) [range -30000..30000].
+     */
+    audioOffset?: number | null;
+    /**
+     * Blend Overlapping Colors.
+     */
+    blendOverlappingColors?: boolean | null;
+    /**
+     * Color Symmetry.
+     */
+    colorSymmetry?: boolean | null;
+    /**
+     * Composite On Original.
+     */
+    compositeOnOriginal?: boolean | null;
+    /**
+     * Display Options (0: Digital, 1: Analog lines, 2: Analog dots).
+     */
+    displayOptions?: number | null;
+    /**
+     * Duration Averaging.
+     */
+    durationAveraging?: boolean | null;
+    /**
+     * Dynamic Hue Phase.
+     */
+    dynamicHuePhase?: boolean | null;
+    /**
+     * End Frequency [range 1..20000].
+     */
+    endFrequency?: number | null;
+    /**
+     * End Point.
+     */
+    endPoint?: Vector2 | null;
+    /**
+     * Frequency bands [range 1..4096].
+     */
+    frequencyBands?: number | null;
+    /**
+     * Hue Interpolation.
+     */
+    hueInterpolation?: number | null;
+    /**
+     * Inside Color.
+     */
+    insideColor?: Color4 | null;
+    /**
+     * Maximum Height [range 0..10000].
+     */
+    maximumHeight?: number | null;
+    /**
+     * Outside Color.
+     */
+    outsideColor?: Color4 | null;
+    /**
+     * Path.
+     */
+    path?: number | null;
+    /**
+     * Side Options (0: Side A, 1: Side B, 2: Side A & B).
+     */
+    sideOptions?: number | null;
+    /**
+     * Softness [range 0..100].
+     */
+    softness?: number | null;
+    /**
+     * Start Frequency [range 1..20000].
+     */
+    startFrequency?: number | null;
+    /**
+     * Start Point.
+     */
+    startPoint?: Vector2 | null;
+    /**
+     * Thickness [range 0..1000].
+     */
+    thickness?: number | null;
+    /**
+     * Use Polar Path.
+     */
+    usePolarPath?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAudioSpectrumOptions}. */
+export function isCreateAudioSpectrumOptions(value: unknown): value is CreateAudioSpectrumOptions {
+    return typeof value === 'object' && value !== null && ('audioDuration' in value || 'audioLayer' in value || 'audioOffset' in value || 'blendOverlappingColors' in value || 'colorSymmetry' in value || 'compositeOnOriginal' in value || 'displayOptions' in value || 'durationAveraging' in value || 'dynamicHuePhase' in value || 'endFrequency' in value || 'endPoint' in value || 'frequencyBands' in value || 'hueInterpolation' in value || 'insideColor' in value || 'maximumHeight' in value || 'outsideColor' in value || 'path' in value || 'sideOptions' in value || 'softness' in value || 'startFrequency' in value || 'startPoint' in value || 'thickness' in value || 'usePolarPath' in value);
+}
+
+/**
+ * Request to create the `Audio Waveform` Generate effect.
+ */
+export interface CreateAudioWaveformOptions {
+    /**
+     * Audio Duration (milliseconds) [range 1..30000].
+     */
+    audioDuration?: number | null;
+    /**
+     * Audio Layer.
+     */
+    audioLayer?: number | null;
+    /**
+     * Audio Offset (milliseconds) [range -30000..30000].
+     */
+    audioOffset?: number | null;
+    /**
+     * Composite On Original.
+     */
+    compositeOnOriginal?: boolean | null;
+    /**
+     * Displayed Samples [range 2..4096].
+     */
+    displayedSamples?: number | null;
+    /**
+     * Display Options (0: Digital, 1: Analog lines, 2: Analog dots).
+     */
+    displayOptions?: number | null;
+    /**
+     * End Point.
+     */
+    endPoint?: Vector2 | null;
+    /**
+     * Inside Color.
+     */
+    insideColor?: Color4 | null;
+    /**
+     * Maximum Height [range 0..10000].
+     */
+    maximumHeight?: number | null;
+    /**
+     * Outside Color.
+     */
+    outsideColor?: Color4 | null;
+    /**
+     * Path.
+     */
+    path?: number | null;
+    /**
+     * Random Seed (Analog) [range 1..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Softness [range 0..100].
+     */
+    softness?: number | null;
+    /**
+     * Start Point.
+     */
+    startPoint?: Vector2 | null;
+    /**
+     * Thickness [range 0..1000].
+     */
+    thickness?: number | null;
+    /**
+     * Use Polar Path.
+     */
+    usePolarPath?: boolean | null;
+    /**
+     * Waveform Options (0: Mono, 1: Left, 2: Right).
+     */
+    waveformOptions?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAudioWaveformOptions}. */
+export function isCreateAudioWaveformOptions(value: unknown): value is CreateAudioWaveformOptions {
+    return typeof value === 'object' && value !== null && ('audioDuration' in value || 'audioLayer' in value || 'audioOffset' in value || 'compositeOnOriginal' in value || 'displayedSamples' in value || 'displayOptions' in value || 'endPoint' in value || 'insideColor' in value || 'maximumHeight' in value || 'outsideColor' in value || 'path' in value || 'randomSeed' in value || 'softness' in value || 'startPoint' in value || 'thickness' in value || 'usePolarPath' in value || 'waveformOptions' in value);
+}
+
+/**
+ * Request to create the `Auto Color` Color Correction effect.
+ */
+export interface CreateAutoColorOptions {
+    /**
+     * Black Clip [range 0..49].
+     */
+    blackClip?: number | null;
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Scene Detect.
+     */
+    sceneDetect?: boolean | null;
+    /**
+     * Snap Neutral Midtones.
+     */
+    snapNeutralMidtones?: boolean | null;
+    /**
+     * Temporal Smoothing (seconds) [range 0..4].
+     */
+    temporalSmoothing?: number | null;
+    /**
+     * White Clip [range 0..49].
+     */
+    whiteClip?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAutoColorOptions}. */
+export function isCreateAutoColorOptions(value: unknown): value is CreateAutoColorOptions {
+    return typeof value === 'object' && value !== null && ('blackClip' in value || 'blend' in value || 'sceneDetect' in value || 'snapNeutralMidtones' in value || 'temporalSmoothing' in value || 'whiteClip' in value);
+}
+
+/**
+ * Request to create the `Auto Contrast` Color Correction effect.
+ */
+export interface CreateAutoContrastOptions {
+    /**
+     * Black Clip [range 0..49].
+     */
+    blackClip?: number | null;
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Scene Detect.
+     */
+    sceneDetect?: boolean | null;
+    /**
+     * Temporal Smoothing (seconds) [range 0..4].
+     */
+    temporalSmoothing?: number | null;
+    /**
+     * White Clip [range 0..49].
+     */
+    whiteClip?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAutoContrastOptions}. */
+export function isCreateAutoContrastOptions(value: unknown): value is CreateAutoContrastOptions {
+    return typeof value === 'object' && value !== null && ('blackClip' in value || 'blend' in value || 'sceneDetect' in value || 'temporalSmoothing' in value || 'whiteClip' in value);
+}
+
+/**
+ * Request to create the `Auto Levels` Color Correction effect.
+ */
+export interface CreateAutoLevelsOptions {
+    /**
+     * Black Clip [range 0..49].
+     */
+    blackClip?: number | null;
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Scene Detect.
+     */
+    sceneDetect?: boolean | null;
+    /**
+     * Temporal Smoothing (seconds) [range 0..4].
+     */
+    temporalSmoothing?: number | null;
+    /**
+     * White Clip [range 0..49].
+     */
+    whiteClip?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateAutoLevelsOptions}. */
+export function isCreateAutoLevelsOptions(value: unknown): value is CreateAutoLevelsOptions {
+    return typeof value === 'object' && value !== null && ('blackClip' in value || 'blend' in value || 'sceneDetect' in value || 'temporalSmoothing' in value || 'whiteClip' in value);
+}
+
+/**
+ * Request to create the `Backwards` Audio effect.
+ */
+export interface CreateBackwardsOptions {
+    /**
+     * Swap Channels.
+     */
+    swapChannels?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBackwardsOptions}. */
+export function isCreateBackwardsOptions(value: unknown): value is CreateBackwardsOptions {
+    return typeof value === 'object' && value !== null && ('swapChannels' in value);
+}
+
+/**
+ * Request to create the `Ball Grid` Simulation effect.
+ */
+export interface CreateBallGridOptions {
+    /**
+     * Ball Size [range 0..400].
+     */
+    ballSize?: number | null;
+    /**
+     * Coloring (0: Crisp, 1: Medium, 2: Smooth).
+     */
+    coloring?: number | null;
+    /**
+     * Displace [range -1000..1000].
+     */
+    displace?: number | null;
+    /**
+     * Displace Property (0: Red, 1: Green, 2: Blue, 3: Brightness, 4: Saturation, 5: RGB, 6: Radius, 7: Diamond, 8: Spherize).
+     */
+    displaceProperty?: number | null;
+    /**
+     * Grid Spacing [range 1..200].
+     */
+    gridSpacing?: number | null;
+    /**
+     * Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Rotation Axis (0: X Axis, 1: Y Axis, 2: Z Axis, 3: XY Axis, 4: XZ Axis, 5: YZ Axis, 6: XYZ Axis).
+     */
+    rotationAxis?: number | null;
+    /**
+     * Scatter [range 0..2000].
+     */
+    scatter?: number | null;
+    /**
+     * Scatter Motion.
+     */
+    scatterMotion?: number | null;
+    /**
+     * Shading [range -100..100].
+     */
+    shading?: number | null;
+    /**
+     * Twist Angle.
+     */
+    twistAngle?: number | null;
+    /**
+     * Twist Property (0: X Axis, 1: Y Axis, 2: Radius, 3: Brightness).
+     */
+    twistProperty?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBallGridOptions}. */
+export function isCreateBallGridOptions(value: unknown): value is CreateBallGridOptions {
+    return typeof value === 'object' && value !== null && ('ballSize' in value || 'coloring' in value || 'displace' in value || 'displaceProperty' in value || 'gridSpacing' in value || 'rotation' in value || 'rotationAxis' in value || 'scatter' in value || 'scatterMotion' in value || 'shading' in value || 'twistAngle' in value || 'twistProperty' in value);
+}
+
+/**
+ * Request to create the `Basic 3D` Obsolete effect.
+ */
+export interface CreateBasic3DOptions {
+    /**
+     * Distance to Image [range -1000..30000].
+     */
+    distanceToImage?: number | null;
+    /**
+     * Draw Preview Wireframe.
+     */
+    previewDrawPreviewWireframe?: boolean | null;
+    /**
+     * Specular Highlight.
+     */
+    specularHighlight?: boolean | null;
+    /**
+     * Swivel.
+     */
+    swivel?: number | null;
+    /**
+     * Tilt.
+     */
+    tilt?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBasic3DOptions}. */
+export function isCreateBasic3DOptions(value: unknown): value is CreateBasic3DOptions {
+    return typeof value === 'object' && value !== null && ('distanceToImage' in value || 'previewDrawPreviewWireframe' in value || 'specularHighlight' in value || 'swivel' in value || 'tilt' in value);
+}
+
+/**
+ * Request to create the `Basic Text` Obsolete effect.
+ */
+export interface CreateBasicTextOptions {
+    /**
+     * Alignment (0: Left, 1: Center, 2: Right).
+     */
+    alignment?: number | null;
+    /**
+     * Composite On Original.
+     */
+    compositeOnOriginal?: boolean | null;
+    /**
+     * Display Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+     */
+    fillAndStrokeDisplayOptions?: number | null;
+    /**
+     * Fill Color.
+     */
+    fillAndStrokeFillColor?: Color4 | null;
+    /**
+     * Stroke Color.
+     */
+    fillAndStrokeStrokeColor?: Color4 | null;
+    /**
+     * Stroke Width [range 0..50].
+     */
+    fillAndStrokeStrokeWidth?: number | null;
+    /**
+     * Line Spacing [range 0..1000].
+     */
+    lineSpacing?: number | null;
+    /**
+     * Position.
+     */
+    position?: Vector2 | null;
+    /**
+     * Size [range 0..512].
+     */
+    size?: number | null;
+    /**
+     * Text.
+     */
+    text?: string | null;
+    /**
+     * Tracking [range -100..100].
+     */
+    tracking?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBasicTextOptions}. */
+export function isCreateBasicTextOptions(value: unknown): value is CreateBasicTextOptions {
+    return typeof value === 'object' && value !== null && ('alignment' in value || 'compositeOnOriginal' in value || 'fillAndStrokeDisplayOptions' in value || 'fillAndStrokeFillColor' in value || 'fillAndStrokeStrokeColor' in value || 'fillAndStrokeStrokeWidth' in value || 'lineSpacing' in value || 'position' in value || 'size' in value || 'text' in value || 'tracking' in value);
+}
+
+/**
+ * Request to create the `Bass & Treble` Audio effect.
+ */
+export interface CreateBassTrebleOptions {
+    /**
+     * Bass [range -100..100].
+     */
+    bass?: number | null;
+    /**
+     * Treble [range -100..100].
+     */
+    treble?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBassTrebleOptions}. */
+export function isCreateBassTrebleOptions(value: unknown): value is CreateBassTrebleOptions {
+    return typeof value === 'object' && value !== null && ('bass' in value || 'treble' in value);
+}
+
+/**
+ * Request to create the `Beam` Generate effect.
+ */
+export interface CreateBeamOptions {
+    /**
+     * Composite On Original.
+     */
+    compositeOnOriginal?: boolean | null;
+    /**
+     * Ending Point.
+     */
+    endPoint?: Vector2 | null;
+    /**
+     * Ending Thickness [range 0..4000].
+     */
+    endThickness?: number | null;
+    /**
+     * Inside Color.
+     */
+    insideColor?: Color4 | null;
+    /**
+     * Length [range 0..100].
+     */
+    length?: number | null;
+    /**
+     * Outside Color.
+     */
+    outsideColor?: Color4 | null;
+    /**
+     * 3D Perspective.
+     */
+    perspective3d?: boolean | null;
+    /**
+     * Softness [range 0..100].
+     */
+    softness?: number | null;
+    /**
+     * Starting Point.
+     */
+    startPoint?: Vector2 | null;
+    /**
+     * Starting Thickness [range 0..4000].
+     */
+    startThickness?: number | null;
+    /**
+     * Time [range 0..100].
+     */
+    time?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBeamOptions}. */
+export function isCreateBeamOptions(value: unknown): value is CreateBeamOptions {
+    return typeof value === 'object' && value !== null && ('compositeOnOriginal' in value || 'endPoint' in value || 'endThickness' in value || 'insideColor' in value || 'length' in value || 'outsideColor' in value || 'perspective3d' in value || 'softness' in value || 'startPoint' in value || 'startThickness' in value || 'time' in value);
+}
+
+/**
+ * Request to create the `Bevel Alpha` Perspective effect.
+ */
+export interface CreateBevelAlphaOptions {
+    /**
+     * Edge Thickness [range 0..200].
+     */
+    edgeThickness?: number | null;
+    /**
+     * Light Angle.
+     */
+    lightAngle?: number | null;
+    /**
+     * Light Color.
+     */
+    lightColor?: Color4 | null;
+    /**
+     * Light Intensity [range 0..1].
+     */
+    lightIntensity?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBevelAlphaOptions}. */
+export function isCreateBevelAlphaOptions(value: unknown): value is CreateBevelAlphaOptions {
+    return typeof value === 'object' && value !== null && ('edgeThickness' in value || 'lightAngle' in value || 'lightColor' in value || 'lightIntensity' in value);
+}
+
+/**
+ * Request to create the `Bevel Edges` Perspective effect.
+ */
+export interface CreateBevelEdgesOptions {
+    /**
+     * Edge Thickness [range 0..0.5].
+     */
+    edgeThickness?: number | null;
+    /**
+     * Light Angle.
+     */
+    lightAngle?: number | null;
+    /**
+     * Light Color.
+     */
+    lightColor?: Color4 | null;
+    /**
+     * Light Intensity [range 0..1].
+     */
+    lightIntensity?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBevelEdgesOptions}. */
+export function isCreateBevelEdgesOptions(value: unknown): value is CreateBevelEdgesOptions {
+    return typeof value === 'object' && value !== null && ('edgeThickness' in value || 'lightAngle' in value || 'lightColor' in value || 'lightIntensity' in value);
+}
+
+/**
+ * Request to create the `Bezier Warp` Distort effect.
+ */
+export interface CreateBezierWarpOptions {
+    /**
+     * Bottom Left Tangent.
+     */
+    bottomLeftTangent?: Vector2 | null;
+    /**
+     * Bottom Right Tangent.
+     */
+    bottomRightTangent?: Vector2 | null;
+    /**
+     * Bottom Right Vertex.
+     */
+    bottomRightVertex?: Vector2 | null;
+    /**
+     * Left Bottom Tangent.
+     */
+    leftBottomTangent?: Vector2 | null;
+    /**
+     * Left Bottom Vertex.
+     */
+    leftBottomVertex?: Vector2 | null;
+    /**
+     * Left Top Tangent.
+     */
+    leftTopTangent?: Vector2 | null;
+    /**
+     * Quality [range 1..10].
+     */
+    quality?: number | null;
+    /**
+     * Right Bottom Tangent.
+     */
+    rightBottomTangent?: Vector2 | null;
+    /**
+     * Right Top Tangent.
+     */
+    rightTopTangent?: Vector2 | null;
+    /**
+     * Right Top Vertex.
+     */
+    rightTopVertex?: Vector2 | null;
+    /**
+     * Top Left Tangent.
+     */
+    topLeftTangent?: Vector2 | null;
+    /**
+     * Top Left Vertex.
+     */
+    topLeftVertex?: Vector2 | null;
+    /**
+     * Top Right Tangent.
+     */
+    topRightTangent?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBezierWarpOptions}. */
+export function isCreateBezierWarpOptions(value: unknown): value is CreateBezierWarpOptions {
+    return typeof value === 'object' && value !== null && ('bottomLeftTangent' in value || 'bottomRightTangent' in value || 'bottomRightVertex' in value || 'leftBottomTangent' in value || 'leftBottomVertex' in value || 'leftTopTangent' in value || 'quality' in value || 'rightBottomTangent' in value || 'rightTopTangent' in value || 'rightTopVertex' in value || 'topLeftTangent' in value || 'topLeftVertex' in value || 'topRightTangent' in value);
+}
+
+/**
+ * Request to create the `Bilateral Blur` Blur & Sharpen effect.
+ */
+export interface CreateBilateralBlurOptions {
+    /**
+     * Colorize.
+     */
+    colorize?: boolean | null;
+    /**
+     * Radius [range 0..200].
+     */
+    radius?: number | null;
+    /**
+     * Threshold [range 0..100].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBilateralBlurOptions}. */
+export function isCreateBilateralBlurOptions(value: unknown): value is CreateBilateralBlurOptions {
+    return typeof value === 'object' && value !== null && ('colorize' in value || 'radius' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `Black & White` Color Correction effect.
+ */
+export interface CreateBlackWhiteOptions {
+    /**
+     * Blues [range -200..300].
+     */
+    blues?: number | null;
+    /**
+     * Cyans [range -200..300].
+     */
+    cyans?: number | null;
+    /**
+     * Greens [range -200..300].
+     */
+    greens?: number | null;
+    /**
+     * Magentas [range -200..300].
+     */
+    magentas?: number | null;
+    /**
+     * Reds [range -200..300].
+     */
+    reds?: number | null;
+    /**
+     * Tint.
+     */
+    tint?: boolean | null;
+    /**
+     * Tint Color.
+     */
+    tintColor?: Color4 | null;
+    /**
+     * Yellows [range -200..300].
+     */
+    yellows?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBlackWhiteOptions}. */
+export function isCreateBlackWhiteOptions(value: unknown): value is CreateBlackWhiteOptions {
+    return typeof value === 'object' && value !== null && ('blues' in value || 'cyans' in value || 'greens' in value || 'magentas' in value || 'reds' in value || 'tint' in value || 'tintColor' in value || 'yellows' in value);
+}
+
+/**
+ * Request to create the `Blend` Channel effect.
+ */
+export interface CreateBlendOptions {
+    /**
+     * Blend With Layer.
+     */
+    blendWithLayer?: number | null;
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+     */
+    ifLayerSizesDiffer?: number | null;
+    /**
+     * Mode (0: Crossfade, 1: Color Only, 2: Tint Only, 3: Darken Only, 4: Lighten Only).
+     */
+    mode?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBlendOptions}. */
+export function isCreateBlendOptions(value: unknown): value is CreateBlendOptions {
+    return typeof value === 'object' && value !== null && ('blendWithLayer' in value || 'blendWithOriginal' in value || 'ifLayerSizesDiffer' in value || 'mode' in value);
+}
+
+/**
+ * Request to create the `Block Dissolve` Transition effect.
+ */
+export interface CreateBlockDissolveOptions {
+    /**
+     * Block Height [range 1..4000].
+     */
+    blockHeight?: number | null;
+    /**
+     * Block Width [range 1..4000].
+     */
+    blockWidth?: number | null;
+    /**
+     * Transition Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Feather [range 0..400].
+     */
+    feather?: number | null;
+    /**
+     * Soft Edges (Best Quality).
+     */
+    softEdges?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBlockDissolveOptions}. */
+export function isCreateBlockDissolveOptions(value: unknown): value is CreateBlockDissolveOptions {
+    return typeof value === 'object' && value !== null && ('blockHeight' in value || 'blockWidth' in value || 'completion' in value || 'feather' in value || 'softEdges' in value);
+}
+
+/**
+ * Request to create the `Block Reveal` Stylize effect.
+ */
+export interface CreateBlockRevealOptions {
+    /**
+     * Bilinear.
+     */
+    bilinear?: boolean | null;
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Scanlines.
+     */
+    scanlines?: boolean | null;
+    /**
+     * Scans [range 1..32].
+     */
+    scans?: number | null;
+    /**
+     * Smoothing.
+     */
+    smoothing?: boolean | null;
+    /**
+     * Start Cleared.
+     */
+    startCleared?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBlockRevealOptions}. */
+export function isCreateBlockRevealOptions(value: unknown): value is CreateBlockRevealOptions {
+    return typeof value === 'object' && value !== null && ('bilinear' in value || 'completion' in value || 'scanlines' in value || 'scans' in value || 'smoothing' in value || 'startCleared' in value);
+}
+
+/**
+ * Request to create the `Brightness & Contrast` Color Correction effect.
+ */
+export interface CreateBrightnessContrastOptions {
+    /**
+     * Brightness [range -150..150].
+     */
+    brightness?: number | null;
+    /**
+     * Contrast [range -100..100].
+     */
+    contrast?: number | null;
+    /**
+     * Use Legacy.
+     */
+    useLegacy?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBrightnessContrastOptions}. */
+export function isCreateBrightnessContrastOptions(value: unknown): value is CreateBrightnessContrastOptions {
+    return typeof value === 'object' && value !== null && ('brightness' in value || 'contrast' in value || 'useLegacy' in value);
+}
+
+/**
+ * Request to create the `Broadcast Colors` Color Correction effect.
+ */
+export interface CreateBroadcastColorsOptions {
+    /**
+     * How To Make Color Safe (0: Reduce Luminance, 1: Reduce Saturation, 2: Key Out Unsafe, 3: Key Out Safe).
+     */
+    howToMakeSafe?: number | null;
+    /**
+     * Broadcast Locale (0: NTSC, 1: PAL).
+     */
+    locale?: number | null;
+    /**
+     * Maximum Signal Amplitude (IRE) [range 90..120].
+     */
+    maxSignal?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBroadcastColorsOptions}. */
+export function isCreateBroadcastColorsOptions(value: unknown): value is CreateBroadcastColorsOptions {
+    return typeof value === 'object' && value !== null && ('howToMakeSafe' in value || 'locale' in value || 'maxSignal' in value);
+}
+
+/**
+ * Request to create the `Brush Strokes` Stylize effect.
+ */
+export interface CreateBrushStrokesOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Brush Size [range 0..5].
+     */
+    brushSize?: number | null;
+    /**
+     * Paint Surface (0: Paint On Original Image, 1: Paint On Transparent, 2: Paint On White, 3: Paint On Black).
+     */
+    paintSurface?: number | null;
+    /**
+     * Stroke Angle.
+     */
+    strokeAngle?: number | null;
+    /**
+     * Stroke Density [range 0..2].
+     */
+    strokeDensity?: number | null;
+    /**
+     * Stroke Length [range 0..40].
+     */
+    strokeLength?: number | null;
+    /**
+     * Stroke Randomness [range 0..2].
+     */
+    strokeRandomness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBrushStrokesOptions}. */
+export function isCreateBrushStrokesOptions(value: unknown): value is CreateBrushStrokesOptions {
+    return typeof value === 'object' && value !== null && ('blendWithOriginal' in value || 'brushSize' in value || 'paintSurface' in value || 'strokeAngle' in value || 'strokeDensity' in value || 'strokeLength' in value || 'strokeRandomness' in value);
+}
+
+/**
+ * Request to create the `Bubbles` Simulation effect.
+ */
+export interface CreateBubblesOptions {
+    /**
+     * Bubble Amount [range 0..10000].
+     */
+    bubbleAmount?: number | null;
+    /**
+     * Bubble Size [range 0..20].
+     */
+    bubbleSize?: number | null;
+    /**
+     * Bubble Speed [range -10..10].
+     */
+    bubbleSpeed?: number | null;
+    /**
+     * Reflection Type (0: Liquid, 1: Metal).
+     */
+    reflectionType?: number | null;
+    /**
+     * Shading Type (0: None, 1: Lighten, 2: Darken, 3: Fade Inwards, 4: Fade Outwards).
+     */
+    shadingType?: number | null;
+    /**
+     * Wobble Amplitude [range 0..500].
+     */
+    wobbleAmplitude?: number | null;
+    /**
+     * Wobble Frequency [range 0..50].
+     */
+    wobbleFrequency?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBubblesOptions}. */
+export function isCreateBubblesOptions(value: unknown): value is CreateBubblesOptions {
+    return typeof value === 'object' && value !== null && ('bubbleAmount' in value || 'bubbleSize' in value || 'bubbleSpeed' in value || 'reflectionType' in value || 'shadingType' in value || 'wobbleAmplitude' in value || 'wobbleFrequency' in value);
+}
+
+/**
+ * Request to create the `Bulge` Distort effect.
+ */
+export interface CreateBulgeOptions {
+    /**
+     * Antialiasing (Best Qual Only) (0: Low, 1: High).
+     */
+    antialiasing?: number | null;
+    /**
+     * Bulge Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Bulge Height [range -4..4].
+     */
+    height?: number | null;
+    /**
+     * Horizontal Radius [range 0..4000].
+     */
+    hradius?: number | null;
+    /**
+     * Pin All Edges.
+     */
+    pinAllEdges?: boolean | null;
+    /**
+     * Taper Radius [range 0..100].
+     */
+    taperRadius?: number | null;
+    /**
+     * Vertical Radius [range 0..4000].
+     */
+    vradius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateBulgeOptions}. */
+export function isCreateBulgeOptions(value: unknown): value is CreateBulgeOptions {
+    return typeof value === 'object' && value !== null && ('antialiasing' in value || 'center' in value || 'height' in value || 'hradius' in value || 'pinAllEdges' in value || 'taperRadius' in value || 'vradius' in value);
+}
+
+/**
+ * Request to create the `Calculations` Channel effect.
+ */
+export interface CreateCalculationsOptions {
+    /**
+     * Blending Mode (0: Normal, 1: Darken, 2: Multiply, 3: Color Burn, 4: Linear Burn, 5: Add, 6: Lighten, 7: Screen, 8: Color Dodge, 9: Linear Dodge, 10: Overlay, 11: Soft Light, 12: Hard Light, 13: Linear Light, 14: Vivid Light, 15: Pin Light, 16: Hard Mix, 17: Difference, 18: Exclusion, 19: Hue, 20: Saturation, 21: Luminosity).
+     */
+    blendingMode?: number | null;
+    /**
+     * Input Channel (0: RGBA, 1: Gray, 2: Red, 3: Green, 4: Blue, 5: Alpha).
+     */
+    inputChannel?: number | null;
+    /**
+     * Invert Input.
+     */
+    invertInput?: boolean | null;
+    /**
+     * Invert Second Layer.
+     */
+    invertSecondLayer?: boolean | null;
+    /**
+     * Preserve Transparency.
+     */
+    preserveTransparency?: boolean | null;
+    /**
+     * Second Layer.
+     */
+    secondLayer?: number | null;
+    /**
+     * Second Layer Channel (0: RGBA, 1: Gray, 2: Red, 3: Green, 4: Blue, 5: Alpha).
+     */
+    secondLayerChannel?: number | null;
+    /**
+     * Second Layer Opacity [range 0..100].
+     */
+    secondLayerOpacity?: number | null;
+    /**
+     * Stretch Second Layer to Fit.
+     */
+    stretchSecondLayerToFit?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCalculationsOptions}. */
+export function isCreateCalculationsOptions(value: unknown): value is CreateCalculationsOptions {
+    return typeof value === 'object' && value !== null && ('blendingMode' in value || 'inputChannel' in value || 'invertInput' in value || 'invertSecondLayer' in value || 'preserveTransparency' in value || 'secondLayer' in value || 'secondLayerChannel' in value || 'secondLayerOpacity' in value || 'stretchSecondLayerToFit' in value);
+}
+
+/**
+ * Request to create the `Camera Lens Blur` Blur & Sharpen effect.
+ */
+export interface CreateCameraLensBlurOptions {
+    /**
+     * Blur Focal Distance [range 0..255].
+     */
+    blurMapBlurFocalDistance?: number | null;
+    /**
+     * Layer.
+     */
+    blurMapBlurMapLayer?: number | null;
+    /**
+     * Channel (0: Luminance, 1: Alpha, 2: Color).
+     */
+    blurMapChannel?: number | null;
+    /**
+     * Invert Blur Map.
+     */
+    blurMapInvertBlurMap?: boolean | null;
+    /**
+     * Placement (0: Center, 1: Stretch).
+     */
+    blurMapPlacement?: number | null;
+    /**
+     * Blur Radius [range 0..500].
+     */
+    blurRadius?: number | null;
+    /**
+     * Saturation [range 0..100].
+     */
+    highlightHighlightSaturation?: number | null;
+    /**
+     * Gain [range 0..100].
+     */
+    highlightSpecularBrightness?: number | null;
+    /**
+     * Threshold [range 0..255].
+     */
+    highlightSpecularThreshold?: number | null;
+    /**
+     * Diffraction Fringe [range 0..500].
+     */
+    irisPropertiesDiffractionFringe?: number | null;
+    /**
+     * Aspect Ratio [range 0.01..100].
+     */
+    irisPropertiesIrisAspectRatio?: number | null;
+    /**
+     * Rotation.
+     */
+    irisPropertiesIrisRotation?: number | null;
+    /**
+     * Roundness [range 0..100].
+     */
+    irisPropertiesIrisRoundness?: number | null;
+    /**
+     * Shape (0: Triangle, 1: Square, 2: Pentagon, 3: Hexagon, 4: Heptagon, 5: Octagon, 6: Nonagon, 7: Decagon, 8: Circle).
+     */
+    irisPropertiesIrisShape?: number | null;
+    /**
+     * Repeat Edge Pixels.
+     */
+    repeatEdge?: boolean | null;
+    /**
+     * Use Linear Working Space.
+     */
+    useLinear?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCameraLensBlurOptions}. */
+export function isCreateCameraLensBlurOptions(value: unknown): value is CreateCameraLensBlurOptions {
+    return typeof value === 'object' && value !== null && ('blurMapBlurFocalDistance' in value || 'blurMapBlurMapLayer' in value || 'blurMapChannel' in value || 'blurMapInvertBlurMap' in value || 'blurMapPlacement' in value || 'blurRadius' in value || 'highlightHighlightSaturation' in value || 'highlightSpecularBrightness' in value || 'highlightSpecularThreshold' in value || 'irisPropertiesDiffractionFringe' in value || 'irisPropertiesIrisAspectRatio' in value || 'irisPropertiesIrisRotation' in value || 'irisPropertiesIrisRoundness' in value || 'irisPropertiesIrisShape' in value || 'repeatEdge' in value || 'useLinear' in value);
+}
+
+/**
+ * Request to create the `Camera-Shake Deblur` Blur & Sharpen effect.
+ */
+export interface CreateCameraShakeDeblurOptions {
+    /**
+     * Blur Duration [range 1..10].
+     */
+    blurDuration?: number | null;
+    /**
+     * Deblur Method (0: High Quality (slower), 1: Standard).
+     */
+    deblurMethod?: number | null;
+    /**
+     * Patch Size [range 8..256].
+     */
+    patchSize?: number | null;
+    /**
+     * Search Range [range 0..64].
+     */
+    searchRange?: number | null;
+    /**
+     * Shake Sensitivity [range 0..100].
+     */
+    shakeSensitivity?: number | null;
+    /**
+     * Show Blurry Frames.
+     */
+    showBlurryFrames?: boolean | null;
+    /**
+     * Strength [range 100..200].
+     */
+    strength?: number | null;
+    /**
+     * Threshold [range 0..500].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCameraShakeDeblurOptions}. */
+export function isCreateCameraShakeDeblurOptions(value: unknown): value is CreateCameraShakeDeblurOptions {
+    return typeof value === 'object' && value !== null && ('blurDuration' in value || 'deblurMethod' in value || 'patchSize' in value || 'searchRange' in value || 'shakeSensitivity' in value || 'showBlurryFrames' in value || 'strength' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `Card Dance` Simulation effect.
+ */
+export interface CreateCardDanceOptions {
+    /**
+     * Back Layer.
+     */
+    backLayer?: number | null;
+    /**
+     * Z Position [range 0.05..10].
+     */
+    cameraPositionCameraZ?: number | null;
+    /**
+     * Focal Length [range 1..500].
+     */
+    cameraPositionFocalLength?: number | null;
+    /**
+     * Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+     */
+    cameraPositionTransformOrder?: number | null;
+    /**
+     * X Rotation.
+     */
+    cameraPositionXRotation?: number | null;
+    /**
+     * X, Y Position.
+     */
+    cameraPositionXyPosition?: Vector2 | null;
+    /**
+     * Y Rotation.
+     */
+    cameraPositionYRotation?: number | null;
+    /**
+     * Z Rotation.
+     */
+    cameraPositionZRotation?: number | null;
+    /**
+     * Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+     */
+    cameraSystem?: number | null;
+    /**
+     * Columns [range 1..1000].
+     */
+    columns?: number | null;
+    /**
+     * Auto Focal Length.
+     */
+    cornerPinsAutoFocalLength?: boolean | null;
+    /**
+     * Focal Length [range 1..500].
+     */
+    cornerPinsFocalLength?: number | null;
+    /**
+     * Lower Left Corner.
+     */
+    cornerPinsLowerLeftCorner?: Vector2 | null;
+    /**
+     * Lower Right Corner.
+     */
+    cornerPinsLowerRightCorner?: Vector2 | null;
+    /**
+     * Upper Left Corner.
+     */
+    cornerPinsUpperLeftCorner?: Vector2 | null;
+    /**
+     * Upper Right Corner.
+     */
+    cornerPinsUpperRightCorner?: Vector2 | null;
+    /**
+     * Gradient Layer 1.
+     */
+    gradientLayer1?: number | null;
+    /**
+     * Gradient Layer 2.
+     */
+    gradientLayer2?: number | null;
+    /**
+     * Ambient Light [range 0..2].
+     */
+    lightingAmbientLight?: number | null;
+    /**
+     * Light Color.
+     */
+    lightingLightColor?: Color4 | null;
+    /**
+     * Light Depth [range -10..10].
+     */
+    lightingLightDepth?: number | null;
+    /**
+     * Light Intensity [range 0..4].
+     */
+    lightingLightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightingLightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+     */
+    lightingLightType?: number | null;
+    /**
+     * Diffuse Reflection [range 0..2].
+     */
+    materialDiffuse?: number | null;
+    /**
+     * Highlight Sharpness [range 1..100].
+     */
+    materialHighlightSharpness?: number | null;
+    /**
+     * Specular Reflection [range 0..2].
+     */
+    materialSpecular?: number | null;
+    /**
+     * Rotation Order (0: XYZ, 1: XZY, 2: YXZ, 3: YZX, 4: ZXY, 5: ZYX).
+     */
+    rotationOrder?: number | null;
+    /**
+     * Rows [range 1..1000].
+     */
+    rows?: number | null;
+    /**
+     * Rows & Columns (0: Independent, 1: Columns Follows Rows).
+     */
+    rowsColumns?: number | null;
+    /**
+     * Transformation Order (0: Scale, Rotate, Position, 1: Scale, Position, Rotate, 2: Rotate, Position, Scale, 3: Rotate, Scale, Position, 4: Position, Scale, Rotate, 5: Position, Rotate, Scale).
+     */
+    transformationOrder?: number | null;
+    /**
+     * Multiplier [range -100..100].
+     */
+    xPositionXPosMultiplier?: number | null;
+    /**
+     * Offset [range -100..100].
+     */
+    xPositionXPosOffset?: number | null;
+    /**
+     * Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+     */
+    xPositionXPosSource?: number | null;
+    /**
+     * Multiplier [range -3600..3600].
+     */
+    xRotationXRotMultiplier?: number | null;
+    /**
+     * Offset [range -3600..3600].
+     */
+    xRotationXRotOffset?: number | null;
+    /**
+     * Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+     */
+    xRotationXRotSource?: number | null;
+    /**
+     * Multiplier [range -100..100].
+     */
+    xScaleXScaleMultiplier?: number | null;
+    /**
+     * Offset [range -100..100].
+     */
+    xScaleXScaleOffset?: number | null;
+    /**
+     * Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+     */
+    xScaleXScaleSource?: number | null;
+    /**
+     * Multiplier [range -100..100].
+     */
+    yPositionYPosMultiplier?: number | null;
+    /**
+     * Offset [range -100..100].
+     */
+    yPositionYPosOffset?: number | null;
+    /**
+     * Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+     */
+    yPositionYPosSource?: number | null;
+    /**
+     * Multiplier [range -3600..3600].
+     */
+    yRotationYRotMultiplier?: number | null;
+    /**
+     * Offset [range -3600..3600].
+     */
+    yRotationYRotOffset?: number | null;
+    /**
+     * Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+     */
+    yRotationYRotSource?: number | null;
+    /**
+     * Multiplier [range -100..100].
+     */
+    yScaleYScaleMultiplier?: number | null;
+    /**
+     * Offset [range -100..100].
+     */
+    yScaleYScaleOffset?: number | null;
+    /**
+     * Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+     */
+    yScaleYScaleSource?: number | null;
+    /**
+     * Multiplier [range -100..100].
+     */
+    zPositionZPosMultiplier?: number | null;
+    /**
+     * Offset [range -100..100].
+     */
+    zPositionZPosOffset?: number | null;
+    /**
+     * Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+     */
+    zPositionZPosSource?: number | null;
+    /**
+     * Multiplier [range -3600..3600].
+     */
+    zRotationZRotMultiplier?: number | null;
+    /**
+     * Offset [range -3600..3600].
+     */
+    zRotationZRotOffset?: number | null;
+    /**
+     * Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+     */
+    zRotationZRotSource?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCardDanceOptions}. */
+export function isCreateCardDanceOptions(value: unknown): value is CreateCardDanceOptions {
+    return typeof value === 'object' && value !== null && ('backLayer' in value || 'cameraPositionCameraZ' in value || 'cameraPositionFocalLength' in value || 'cameraPositionTransformOrder' in value || 'cameraPositionXRotation' in value || 'cameraPositionXyPosition' in value || 'cameraPositionYRotation' in value || 'cameraPositionZRotation' in value || 'cameraSystem' in value || 'columns' in value || 'cornerPinsAutoFocalLength' in value || 'cornerPinsFocalLength' in value || 'cornerPinsLowerLeftCorner' in value || 'cornerPinsLowerRightCorner' in value || 'cornerPinsUpperLeftCorner' in value || 'cornerPinsUpperRightCorner' in value || 'gradientLayer1' in value || 'gradientLayer2' in value || 'lightingAmbientLight' in value || 'lightingLightColor' in value || 'lightingLightDepth' in value || 'lightingLightIntensity' in value || 'lightingLightPosition' in value || 'lightingLightType' in value || 'materialDiffuse' in value || 'materialHighlightSharpness' in value || 'materialSpecular' in value || 'rotationOrder' in value || 'rows' in value || 'rowsColumns' in value || 'transformationOrder' in value || 'xPositionXPosMultiplier' in value || 'xPositionXPosOffset' in value || 'xPositionXPosSource' in value || 'xRotationXRotMultiplier' in value || 'xRotationXRotOffset' in value || 'xRotationXRotSource' in value || 'xScaleXScaleMultiplier' in value || 'xScaleXScaleOffset' in value || 'xScaleXScaleSource' in value || 'yPositionYPosMultiplier' in value || 'yPositionYPosOffset' in value || 'yPositionYPosSource' in value || 'yRotationYRotMultiplier' in value || 'yRotationYRotOffset' in value || 'yRotationYRotSource' in value || 'yScaleYScaleMultiplier' in value || 'yScaleYScaleOffset' in value || 'yScaleYScaleSource' in value || 'zPositionZPosMultiplier' in value || 'zPositionZPosOffset' in value || 'zPositionZPosSource' in value || 'zRotationZRotMultiplier' in value || 'zRotationZRotOffset' in value || 'zRotationZRotSource' in value);
+}
+
+/**
+ * Request to create the `Card Wipe` Transition effect.
+ */
+export interface CreateCardWipeOptions {
+    /**
+     * Back Layer.
+     */
+    backLayer?: number | null;
+    /**
+     * Z Position [range 0.05..10].
+     */
+    cameraPositionCameraZ?: number | null;
+    /**
+     * Focal Length [range 1..500].
+     */
+    cameraPositionFocalLength?: number | null;
+    /**
+     * Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+     */
+    cameraPositionTransformOrder?: number | null;
+    /**
+     * X Rotation.
+     */
+    cameraPositionXRotation?: number | null;
+    /**
+     * X, Y Position.
+     */
+    cameraPositionXyPosition?: Vector2 | null;
+    /**
+     * Y Rotation.
+     */
+    cameraPositionYRotation?: number | null;
+    /**
+     * Z Rotation.
+     */
+    cameraPositionZRotation?: number | null;
+    /**
+     * Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+     */
+    cameraSystem?: number | null;
+    /**
+     * Card Scale [range 0.01..10].
+     */
+    cardScale?: number | null;
+    /**
+     * Columns [range 1..1000].
+     */
+    columns?: number | null;
+    /**
+     * Transition Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Auto Focal Length.
+     */
+    cornerPinsAutoFocalLength?: boolean | null;
+    /**
+     * Focal Length [range 1..500].
+     */
+    cornerPinsFocalLength?: number | null;
+    /**
+     * Lower Left Corner.
+     */
+    cornerPinsLowerLeftCorner?: Vector2 | null;
+    /**
+     * Lower Right Corner.
+     */
+    cornerPinsLowerRightCorner?: Vector2 | null;
+    /**
+     * Upper Left Corner.
+     */
+    cornerPinsUpperLeftCorner?: Vector2 | null;
+    /**
+     * Upper Right Corner.
+     */
+    cornerPinsUpperRightCorner?: Vector2 | null;
+    /**
+     * Flip Axis (0: X, 1: Y, 2: Random).
+     */
+    flipAxis?: number | null;
+    /**
+     * Flip Direction (0: Positive, 1: Negative, 2: Random).
+     */
+    flipDirection?: number | null;
+    /**
+     * Flip Order (0: Left to Right, 1: Right to Left, 2: Top to Bottom, 3: Bottom to Top, 4: Top Left to Bottom Right, 5: Top Right to Bottom Left, 6: Bottom Left to Top Right, 7: Bottom Right to Top Left, 8: Gradient).
+     */
+    flipOrder?: number | null;
+    /**
+     * Gradient Layer.
+     */
+    gradientLayer?: number | null;
+    /**
+     * Ambient Light [range 0..2].
+     */
+    lightingAmbientLight?: number | null;
+    /**
+     * Light Color.
+     */
+    lightingLightColor?: Color4 | null;
+    /**
+     * Light Depth [range -10..10].
+     */
+    lightingLightDepth?: number | null;
+    /**
+     * Light Intensity [range 0..4].
+     */
+    lightingLightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightingLightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+     */
+    lightingLightType?: number | null;
+    /**
+     * Diffuse Reflection [range 0..2].
+     */
+    materialDiffuse?: number | null;
+    /**
+     * Highlight Sharpness [range 1..100].
+     */
+    materialHighlightSharpness?: number | null;
+    /**
+     * Specular Reflection [range 0..2].
+     */
+    materialSpecular?: number | null;
+    /**
+     * Jitter Speed [range 0..100].
+     */
+    positionJitterJitterSpeed?: number | null;
+    /**
+     * X Jitter Amount [range 0..100].
+     */
+    positionJitterXJitterAmount?: number | null;
+    /**
+     * Y Jitter Amount [range 0..100].
+     */
+    positionJitterYJitterAmount?: number | null;
+    /**
+     * Y Jitter Speed [range 0..100].
+     */
+    positionJitterYJitterSpeed?: number | null;
+    /**
+     * Z Jitter Amount [range 0..100].
+     */
+    positionJitterZJitterAmount?: number | null;
+    /**
+     * Z Jitter Speed [range 0..100].
+     */
+    positionJitterZJitterSpeed?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Rot Jitter Speed [range 0..100].
+     */
+    rotationJitterRotJitterSpeed?: number | null;
+    /**
+     * X Rot Jitter Amount [range 0..360].
+     */
+    rotationJitterXRotJitterAmount?: number | null;
+    /**
+     * Y Rot Jitter Amount [range 0..360].
+     */
+    rotationJitterYRotJitterAmount?: number | null;
+    /**
+     * Y Rot Jitter Speed [range 0..100].
+     */
+    rotationJitterYRotJitterSpeed?: number | null;
+    /**
+     * Z Rot Jitter Amount [range 0..360].
+     */
+    rotationJitterZRotJitterAmount?: number | null;
+    /**
+     * Z Rot Jitter Speed [range 0..100].
+     */
+    rotationJitterZRotJitterSpeed?: number | null;
+    /**
+     * Rows [range 1..1000].
+     */
+    rows?: number | null;
+    /**
+     * Rows & Columns (0: Independent, 1: Columns Follows Rows).
+     */
+    rowsAndColumns?: number | null;
+    /**
+     * Timing Randomness [range 0..1].
+     */
+    timingRandomness?: number | null;
+    /**
+     * Transition Width [range 1..100].
+     */
+    transitionWidth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCardWipeOptions}. */
+export function isCreateCardWipeOptions(value: unknown): value is CreateCardWipeOptions {
+    return typeof value === 'object' && value !== null && ('backLayer' in value || 'cameraPositionCameraZ' in value || 'cameraPositionFocalLength' in value || 'cameraPositionTransformOrder' in value || 'cameraPositionXRotation' in value || 'cameraPositionXyPosition' in value || 'cameraPositionYRotation' in value || 'cameraPositionZRotation' in value || 'cameraSystem' in value || 'cardScale' in value || 'columns' in value || 'completion' in value || 'cornerPinsAutoFocalLength' in value || 'cornerPinsFocalLength' in value || 'cornerPinsLowerLeftCorner' in value || 'cornerPinsLowerRightCorner' in value || 'cornerPinsUpperLeftCorner' in value || 'cornerPinsUpperRightCorner' in value || 'flipAxis' in value || 'flipDirection' in value || 'flipOrder' in value || 'gradientLayer' in value || 'lightingAmbientLight' in value || 'lightingLightColor' in value || 'lightingLightDepth' in value || 'lightingLightIntensity' in value || 'lightingLightPosition' in value || 'lightingLightType' in value || 'materialDiffuse' in value || 'materialHighlightSharpness' in value || 'materialSpecular' in value || 'positionJitterJitterSpeed' in value || 'positionJitterXJitterAmount' in value || 'positionJitterYJitterAmount' in value || 'positionJitterYJitterSpeed' in value || 'positionJitterZJitterAmount' in value || 'positionJitterZJitterSpeed' in value || 'randomSeed' in value || 'rotationJitterRotJitterSpeed' in value || 'rotationJitterXRotJitterAmount' in value || 'rotationJitterYRotJitterAmount' in value || 'rotationJitterYRotJitterSpeed' in value || 'rotationJitterZRotJitterAmount' in value || 'rotationJitterZRotJitterSpeed' in value || 'rows' in value || 'rowsAndColumns' in value || 'timingRandomness' in value || 'transitionWidth' in value);
+}
+
+/**
+ * Request to create the `Cartoon` Stylize effect.
+ */
+export interface CreateCartoonOptions {
+    /**
+     * Edge Black Level [range 0..100].
+     */
+    advancedEdgeBlackLevel?: number | null;
+    /**
+     * Edge Contrast [range 0..1].
+     */
+    advancedEdgeContrast?: number | null;
+    /**
+     * Edge Enhancement [range -100..100].
+     */
+    advancedEdgeEnhancement?: number | null;
+    /**
+     * Detail Radius [range 0..50].
+     */
+    detailRadius?: number | null;
+    /**
+     * Detail Threshold [range 0..100].
+     */
+    detailThreshold?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    edgeEdgeOpacity?: number | null;
+    /**
+     * Softness [range 0..100].
+     */
+    edgeEdgeSoftness?: number | null;
+    /**
+     * Threshold [range 0..5].
+     */
+    edgeEdgeThreshold?: number | null;
+    /**
+     * Width [range 0..10].
+     */
+    edgeEdgeWidth?: number | null;
+    /**
+     * Shading Smoothness [range 0..100].
+     */
+    fillShadingSmoothness?: number | null;
+    /**
+     * Shading Steps [range 1..64].
+     */
+    fillShadingSteps?: number | null;
+    /**
+     * Render (0: Fill, 1: Edges, 2: Fill & Edges).
+     */
+    render?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCartoonOptions}. */
+export function isCreateCartoonOptions(value: unknown): value is CreateCartoonOptions {
+    return typeof value === 'object' && value !== null && ('advancedEdgeBlackLevel' in value || 'advancedEdgeContrast' in value || 'advancedEdgeEnhancement' in value || 'detailRadius' in value || 'detailThreshold' in value || 'edgeEdgeOpacity' in value || 'edgeEdgeSoftness' in value || 'edgeEdgeThreshold' in value || 'edgeEdgeWidth' in value || 'fillShadingSmoothness' in value || 'fillShadingSteps' in value || 'render' in value);
+}
+
+/**
+ * Request to create the `Caustics` Simulation effect.
+ */
+export interface CreateCausticsOptions {
+    /**
+     * Blur [range 0..100].
+     */
+    bottomBlur?: number | null;
+    /**
+     * Bottom.
+     */
+    bottomBottom?: number | null;
+    /**
+     * If Layer Size Differs (0: Center, 1: Stretch to Fit).
+     */
+    bottomBottomSizeDiffers?: number | null;
+    /**
+     * Repeat Mode (0: Once, 1: Tiled, 2: Reflected).
+     */
+    bottomRepeatMode?: number | null;
+    /**
+     * Scaling [range 0.01..10].
+     */
+    bottomScaling?: number | null;
+    /**
+     * Ambient Light [range 0..2].
+     */
+    lightingAmbientLight?: number | null;
+    /**
+     * Light Color.
+     */
+    lightingLightColor?: Color4 | null;
+    /**
+     * Light Height [range 0..10].
+     */
+    lightingLightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..4].
+     */
+    lightingLightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightingLightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+     */
+    lightingLightType?: number | null;
+    /**
+     * Diffuse Reflection [range 0..2].
+     */
+    materialDiffuse?: number | null;
+    /**
+     * Highlight Sharpness [range 1..100].
+     */
+    materialHighlightSharpness?: number | null;
+    /**
+     * Specular Reflection [range 0..2].
+     */
+    materialSpecular?: number | null;
+    /**
+     * Convergence [range 0..1].
+     */
+    skyConvergence?: number | null;
+    /**
+     * Intensity [range 0..1].
+     */
+    skyIntensity?: number | null;
+    /**
+     * Repeat Mode (0: Once, 1: Tiled, 2: Reflected).
+     */
+    skyRepeatMode?: number | null;
+    /**
+     * Scaling [range 0.01..10].
+     */
+    skyScaling?: number | null;
+    /**
+     * Sky.
+     */
+    skySky?: number | null;
+    /**
+     * If Layer Size Differs (0: Center, 1: Stretch to Fit).
+     */
+    skySkySizeDiffers?: number | null;
+    /**
+     * Caustics Strength [range 0..1].
+     */
+    waterCausticsStrength?: number | null;
+    /**
+     * Refractive Index [range 1..3].
+     */
+    waterRefractiveIndex?: number | null;
+    /**
+     * Smoothing [range 0..100].
+     */
+    waterSmoothing?: number | null;
+    /**
+     * Surface Color.
+     */
+    waterSurfaceColor?: Color4 | null;
+    /**
+     * Surface Opacity [range 0..1].
+     */
+    waterSurfaceOpacity?: number | null;
+    /**
+     * Water Depth [range 0..1].
+     */
+    waterWaterDepth?: number | null;
+    /**
+     * Water Surface.
+     */
+    waterWaterSurface?: number | null;
+    /**
+     * Wave Height [range -1..1].
+     */
+    waterWaveHeight?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCausticsOptions}. */
+export function isCreateCausticsOptions(value: unknown): value is CreateCausticsOptions {
+    return typeof value === 'object' && value !== null && ('bottomBlur' in value || 'bottomBottom' in value || 'bottomBottomSizeDiffers' in value || 'bottomRepeatMode' in value || 'bottomScaling' in value || 'lightingAmbientLight' in value || 'lightingLightColor' in value || 'lightingLightHeight' in value || 'lightingLightIntensity' in value || 'lightingLightPosition' in value || 'lightingLightType' in value || 'materialDiffuse' in value || 'materialHighlightSharpness' in value || 'materialSpecular' in value || 'skyConvergence' in value || 'skyIntensity' in value || 'skyRepeatMode' in value || 'skyScaling' in value || 'skySky' in value || 'skySkySizeDiffers' in value || 'waterCausticsStrength' in value || 'waterRefractiveIndex' in value || 'waterSmoothing' in value || 'waterSurfaceColor' in value || 'waterSurfaceOpacity' in value || 'waterWaterDepth' in value || 'waterWaterSurface' in value || 'waterWaveHeight' in value);
+}
+
+/**
+ * Request to create the `Cell Pattern` Generate effect.
+ */
+export interface CreateCellPatternOptions {
+    /**
+     * Cell Pattern (0: Bubbles, 1: Crystals, 2: Plates, 3: Static Plates, 4: Crystallize, 5: Pillow, 6: Crystals HQ, 7: Plates HQ, 8: Static Plates HQ, 9: Crystallize HQ, 10: Mixed Crystals HQ, 11: Tubular).
+     */
+    cellPattern?: number | null;
+    /**
+     * Contrast [range 0..10000].
+     */
+    contrast?: number | null;
+    /**
+     * Disperse [range 0..1.5].
+     */
+    disperse?: number | null;
+    /**
+     * Evolution.
+     */
+    evolution?: number | null;
+    /**
+     * Cycle (in Revolutions) [range 1..1000].
+     */
+    evolutionOptionsCycle?: number | null;
+    /**
+     * Cycle Evolution.
+     */
+    evolutionOptionsCycleEvolution?: boolean | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    evolutionOptionsRandomSeed?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Offset.
+     */
+    offset?: Vector2 | null;
+    /**
+     * Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back).
+     */
+    overflow?: number | null;
+    /**
+     * Size [range 2..4000].
+     */
+    size?: number | null;
+    /**
+     * Cells Horizontal [range 1..1000].
+     */
+    tilingOptionsCellsHorizontal?: number | null;
+    /**
+     * Cells Vertical [range 1..1000].
+     */
+    tilingOptionsCellsVertical?: number | null;
+    /**
+     * Enable Tiling.
+     */
+    tilingOptionsEnableTiling?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCellPatternOptions}. */
+export function isCreateCellPatternOptions(value: unknown): value is CreateCellPatternOptions {
+    return typeof value === 'object' && value !== null && ('cellPattern' in value || 'contrast' in value || 'disperse' in value || 'evolution' in value || 'evolutionOptionsCycle' in value || 'evolutionOptionsCycleEvolution' in value || 'evolutionOptionsRandomSeed' in value || 'invert' in value || 'offset' in value || 'overflow' in value || 'size' in value || 'tilingOptionsCellsHorizontal' in value || 'tilingOptionsCellsVertical' in value || 'tilingOptionsEnableTiling' in value);
+}
+
+/**
+ * Request to create the `Change Color` Color Correction effect.
+ */
+export interface CreateChangeColorOptions {
+    /**
+     * Color To Change.
+     */
+    colorToChange?: Color4 | null;
+    /**
+     * Hue Transform [range -1800..1800].
+     */
+    hueTransform?: number | null;
+    /**
+     * Invert Color Correction Mask.
+     */
+    invertColorCorrectionMask?: boolean | null;
+    /**
+     * Lightness Transform [range -100..100].
+     */
+    lightnessTransform?: number | null;
+    /**
+     * Match Colors (0: Using RGB, 1: Using Hue, 2: Using Chroma).
+     */
+    matchColors?: number | null;
+    /**
+     * Matching Softness [range 0..100].
+     */
+    matchingSoftness?: number | null;
+    /**
+     * Matching Tolerance [range 0..100].
+     */
+    matchingTolerance?: number | null;
+    /**
+     * Saturation Transform [range -100..100].
+     */
+    saturationTransform?: number | null;
+    /**
+     * View (0: Corrected Layer, 1: Color Correction Mask).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateChangeColorOptions}. */
+export function isCreateChangeColorOptions(value: unknown): value is CreateChangeColorOptions {
+    return typeof value === 'object' && value !== null && ('colorToChange' in value || 'hueTransform' in value || 'invertColorCorrectionMask' in value || 'lightnessTransform' in value || 'matchColors' in value || 'matchingSoftness' in value || 'matchingTolerance' in value || 'saturationTransform' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Change to Color` Color Correction effect.
+ */
+export interface CreateChangeToColorOptions {
+    /**
+     * Change (0: Hue, 1: Hue & Lightness, 2: Hue & Saturation, 3: Hue, Lightness & Saturation).
+     */
+    change?: number | null;
+    /**
+     * Change By (0: Setting To Color, 1: Transforming To Color).
+     */
+    changeBy?: number | null;
+    /**
+     * From.
+     */
+    from?: Color4 | null;
+    /**
+     * Softness [range 0..100].
+     */
+    softness?: number | null;
+    /**
+     * To.
+     */
+    to?: Color4 | null;
+    /**
+     * Hue [range 0..100].
+     */
+    toleranceGroupHue?: number | null;
+    /**
+     * Lightness [range 0..100].
+     */
+    toleranceGroupLightness?: number | null;
+    /**
+     * Saturation [range 0..100].
+     */
+    toleranceGroupSaturation?: number | null;
+    /**
+     * View Correction Matte.
+     */
+    viewCorrectionMatte?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateChangeToColorOptions}. */
+export function isCreateChangeToColorOptions(value: unknown): value is CreateChangeToColorOptions {
+    return typeof value === 'object' && value !== null && ('change' in value || 'changeBy' in value || 'from' in value || 'softness' in value || 'to' in value || 'toleranceGroupHue' in value || 'toleranceGroupLightness' in value || 'toleranceGroupSaturation' in value || 'viewCorrectionMatte' in value);
+}
+
+/**
+ * Request to create the `Channel Blur` Blur & Sharpen effect.
+ */
+export interface CreateChannelBlurOptions {
+    /**
+     * Alpha Blurriness [range 0..3000].
+     */
+    alphaBlurriness?: number | null;
+    /**
+     * Blue Blurriness [range 0..3000].
+     */
+    blueBlurriness?: number | null;
+    /**
+     * Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+     */
+    dimensions?: number | null;
+    /**
+     * Green Blurriness [range 0..3000].
+     */
+    greenBlurriness?: number | null;
+    /**
+     * Red Blurriness [range 0..3000].
+     */
+    redBlurriness?: number | null;
+    /**
+     * Repeat Edge Pixels.
+     */
+    repeatEdge?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateChannelBlurOptions}. */
+export function isCreateChannelBlurOptions(value: unknown): value is CreateChannelBlurOptions {
+    return typeof value === 'object' && value !== null && ('alphaBlurriness' in value || 'blueBlurriness' in value || 'dimensions' in value || 'greenBlurriness' in value || 'redBlurriness' in value || 'repeatEdge' in value);
+}
+
+/**
+ * Request to create the `Channel Combiner` Channel effect.
+ */
+export interface CreateChannelCombinerOptions {
+    /**
+     * From (0: RGB to HLS, 1: HLS to RGB, 2: RGB to YUV, 3: YUV to RGB, 4: Red, 5: Green, 6: Blue, 7: Alpha, 8: Lightness, 9: Hue, 10: Saturation, 11: Luminance, 12: Max RGB, 13: Min RGB).
+     */
+    from?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Solid Alpha.
+     */
+    solidAlpha?: boolean | null;
+    /**
+     * Source Layer.
+     */
+    sourceLayer?: number | null;
+    /**
+     * To (0: Red Only, 1: Green Only, 2: Blue Only, 3: Alpha Only, 4: Lightness Only, 5: Hue Only, 6: Saturation Only, 7: Grayscale, 8: Saturation Multiplied).
+     */
+    to?: number | null;
+    /**
+     * Use 2nd Layer.
+     */
+    useSecondLayer?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateChannelCombinerOptions}. */
+export function isCreateChannelCombinerOptions(value: unknown): value is CreateChannelCombinerOptions {
+    return typeof value === 'object' && value !== null && ('from' in value || 'invert' in value || 'solidAlpha' in value || 'sourceLayer' in value || 'to' in value || 'useSecondLayer' in value);
+}
+
+/**
+ * Request to create the `Channel Mixer` Color Correction effect.
+ */
+export interface CreateChannelMixerOptions {
+    /**
+     * Blue-Blue [range -200..200].
+     */
+    bb?: number | null;
+    /**
+     * Blue-Const [range -200..200].
+     */
+    bc?: number | null;
+    /**
+     * Blue-Green [range -200..200].
+     */
+    bg?: number | null;
+    /**
+     * Blue-Red [range -200..200].
+     */
+    br?: number | null;
+    /**
+     * Green-Blue [range -200..200].
+     */
+    gb?: number | null;
+    /**
+     * Green-Const [range -200..200].
+     */
+    gc?: number | null;
+    /**
+     * Green-Green [range -200..200].
+     */
+    gg?: number | null;
+    /**
+     * Green-Red [range -200..200].
+     */
+    gr?: number | null;
+    /**
+     * Monochrome.
+     */
+    monochrome?: boolean | null;
+    /**
+     * Red-Blue [range -200..200].
+     */
+    rb?: number | null;
+    /**
+     * Red-Const [range -200..200].
+     */
+    rc?: number | null;
+    /**
+     * Red-Green [range -200..200].
+     */
+    rg?: number | null;
+    /**
+     * Red-Red [range -200..200].
+     */
+    rr?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateChannelMixerOptions}. */
+export function isCreateChannelMixerOptions(value: unknown): value is CreateChannelMixerOptions {
+    return typeof value === 'object' && value !== null && ('bb' in value || 'bc' in value || 'bg' in value || 'br' in value || 'gb' in value || 'gc' in value || 'gg' in value || 'gr' in value || 'monochrome' in value || 'rb' in value || 'rc' in value || 'rg' in value || 'rr' in value);
+}
+
+/**
+ * Request to create the `Channel Offset` Color Correction effect.
+ */
+export interface CreateChannelOffsetOptions {
+    /**
+     * Blue Phase.
+     */
+    bluePhase?: number | null;
+    /**
+     * Green Phase.
+     */
+    greenPhase?: number | null;
+    /**
+     * Overflow (0: Wrap, 1: Solarize, 2: Polarize).
+     */
+    overflow?: number | null;
+    /**
+     * Red Phase.
+     */
+    redPhase?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateChannelOffsetOptions}. */
+export function isCreateChannelOffsetOptions(value: unknown): value is CreateChannelOffsetOptions {
+    return typeof value === 'object' && value !== null && ('bluePhase' in value || 'greenPhase' in value || 'overflow' in value || 'redPhase' in value);
+}
+
+/**
+ * Request to create the `Channel Threshold` Stylize effect.
+ */
+export interface CreateChannelThresholdOptions {
+    /**
+     * Blend w. Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Channel (0: Luminance, 1: RGB, 2: Saturation, 3: Alpha).
+     */
+    channel?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Threshold [range 0..255].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateChannelThresholdOptions}. */
+export function isCreateChannelThresholdOptions(value: unknown): value is CreateChannelThresholdOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'channel' in value || 'invert' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `Checkbox Control` Expression Controls effect.
+ */
+export interface CreateCheckboxControlOptions {
+    /**
+     * Checkbox.
+     */
+    checkbox?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCheckboxControlOptions}. */
+export function isCreateCheckboxControlOptions(value: unknown): value is CreateCheckboxControlOptions {
+    return typeof value === 'object' && value !== null && ('checkbox' in value);
+}
+
+/**
+ * Request to create the `Checkerboard` Generate effect.
+ */
+export interface CreateCheckerboardOptions {
+    /**
+     * Anchor.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+     */
+    blendingMode?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Corner.
+     */
+    corner?: Vector2 | null;
+    /**
+     * Height [range 0..1000].
+     */
+    featherFeatherHeight?: number | null;
+    /**
+     * Width [range 0..1000].
+     */
+    featherFeatherWidth?: number | null;
+    /**
+     * Height [range 1..4000].
+     */
+    height?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Size From (0: Corner Point, 1: Width Slider, 2: Width & Height Sliders).
+     */
+    sizeFrom?: number | null;
+    /**
+     * Width [range 1..4000].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCheckerboardOptions}. */
+export function isCreateCheckerboardOptions(value: unknown): value is CreateCheckerboardOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value || 'blendingMode' in value || 'color' in value || 'corner' in value || 'featherFeatherHeight' in value || 'featherFeatherWidth' in value || 'height' in value || 'opacity' in value || 'sizeFrom' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Cineon Converter` Utility effect.
+ */
+export interface CreateCineonConverterOptions {
+    /**
+     * Conversion Type (0: Linear to Log, 1: Log to Linear, 2: Log to Log).
+     */
+    conversionType?: number | null;
+    /**
+     * Gamma [range 0.05..5].
+     */
+    gamma?: number | null;
+    /**
+     * Highlight Rolloff [range 0..100].
+     */
+    highlightRolloff?: number | null;
+    /**
+     * Internal Black Point [range -1..2].
+     */
+    internalBlackPoint?: number | null;
+    /**
+     * Internal White Point [range -1..2].
+     */
+    internalWhitePoint?: number | null;
+    /**
+     * 10 Bit Black Point [range 0..1023].
+     */
+    tenBitBlackPoint?: number | null;
+    /**
+     * 10 Bit White Point [range 0..1023].
+     */
+    tenBitWhitePoint?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCineonConverterOptions}. */
+export function isCreateCineonConverterOptions(value: unknown): value is CreateCineonConverterOptions {
+    return typeof value === 'object' && value !== null && ('conversionType' in value || 'gamma' in value || 'highlightRolloff' in value || 'internalBlackPoint' in value || 'internalWhitePoint' in value || 'tenBitBlackPoint' in value || 'tenBitWhitePoint' in value);
+}
+
+/**
+ * Request to create the `Circle` Generate effect.
+ */
+export interface CreateCircleOptions {
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+     */
+    blendingMode?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Edge (0: None, 1: Edge Radius, 2: Thickness, 3: Thickness * Radius, 4: Thickness & Feather * Radius).
+     */
+    edge?: number | null;
+    /**
+     * Edge Radius [range 0..4000].
+     */
+    edgeRadius?: number | null;
+    /**
+     * Feather Outer Edge [range 0..1000].
+     */
+    featherFeather?: number | null;
+    /**
+     * Feather Inner Edge [range 0..1000].
+     */
+    featherFeatherInner?: number | null;
+    /**
+     * Invert Circle.
+     */
+    invert?: boolean | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Radius [range 0..4000].
+     */
+    radius?: number | null;
+    /**
+     * Thickness [range 0..4000].
+     */
+    thickness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCircleOptions}. */
+export function isCreateCircleOptions(value: unknown): value is CreateCircleOptions {
+    return typeof value === 'object' && value !== null && ('blendingMode' in value || 'center' in value || 'color' in value || 'edge' in value || 'edgeRadius' in value || 'featherFeather' in value || 'featherFeatherInner' in value || 'invert' in value || 'opacity' in value || 'radius' in value || 'thickness' in value);
+}
+
+/**
+ * Request to create the `Color Balance (HLS)` Color Correction effect.
+ */
+export interface CreateColorBalanceHLSOptions {
+    /**
+     * Hue.
+     */
+    hue?: number | null;
+    /**
+     * Lightness [range -100..100].
+     */
+    lightness?: number | null;
+    /**
+     * Saturation [range -100..100].
+     */
+    saturation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorBalanceHLSOptions}. */
+export function isCreateColorBalanceHLSOptions(value: unknown): value is CreateColorBalanceHLSOptions {
+    return typeof value === 'object' && value !== null && ('hue' in value || 'lightness' in value || 'saturation' in value);
+}
+
+/**
+ * Request to create the `Color Balance` Color Correction effect.
+ */
+export interface CreateColorBalanceOptions {
+    /**
+     * Highlight Blue Balance [range -100..100].
+     */
+    hiBlue?: number | null;
+    /**
+     * Highlight Green Balance [range -100..100].
+     */
+    hiGreen?: number | null;
+    /**
+     * Highlight Red Balance [range -100..100].
+     */
+    hiRed?: number | null;
+    /**
+     * Midtone Blue Balance [range -100..100].
+     */
+    midBlue?: number | null;
+    /**
+     * Midtone Green Balance [range -100..100].
+     */
+    midGreen?: number | null;
+    /**
+     * Midtone Red Balance [range -100..100].
+     */
+    midRed?: number | null;
+    /**
+     * Preserve Luminosity.
+     */
+    preserveLuminosity?: boolean | null;
+    /**
+     * Shadow Blue Balance [range -100..100].
+     */
+    shadowBlue?: number | null;
+    /**
+     * Shadow Green Balance [range -100..100].
+     */
+    shadowGreen?: number | null;
+    /**
+     * Shadow Red Balance [range -100..100].
+     */
+    shadowRed?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorBalanceOptions}. */
+export function isCreateColorBalanceOptions(value: unknown): value is CreateColorBalanceOptions {
+    return typeof value === 'object' && value !== null && ('hiBlue' in value || 'hiGreen' in value || 'hiRed' in value || 'midBlue' in value || 'midGreen' in value || 'midRed' in value || 'preserveLuminosity' in value || 'shadowBlue' in value || 'shadowGreen' in value || 'shadowRed' in value);
+}
+
+/**
+ * Request to create the `Color Control` Expression Controls effect.
+ */
+export interface CreateColorControlOptions {
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorControlOptions}. */
+export function isCreateColorControlOptions(value: unknown): value is CreateColorControlOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * Request to create the `Color Difference Key` Keying effect.
+ */
+export interface CreateColorDifferenceKeyOptions {
+    /**
+     * Matte In Black [range 0..255].
+     */
+    blackLevel?: number | null;
+    /**
+     * Color Matching Accuracy (0: Faster, 1: More Accurate).
+     */
+    colorMatchingAccuracy?: number | null;
+    /**
+     * Matte Gamma [range 0.01..10].
+     */
+    gamma?: number | null;
+    /**
+     * Key Color.
+     */
+    keyColor?: Color4 | null;
+    /**
+     * Partial A Gamma [range 0.01..10].
+     */
+    partialAGamma?: number | null;
+    /**
+     * Partial A In Black [range 0..255].
+     */
+    partialAInBlack?: number | null;
+    /**
+     * Partial A In White [range 0..255].
+     */
+    partialAInWhite?: number | null;
+    /**
+     * Partial A Out Black [range 0..255].
+     */
+    partialAOutBlack?: number | null;
+    /**
+     * Partial A Out White [range 0..255].
+     */
+    partialAOutWhite?: number | null;
+    /**
+     * Partial B Gamma [range 0.01..10].
+     */
+    partialBGamma?: number | null;
+    /**
+     * Partial B In Black [range 0..255].
+     */
+    partialBInBlack?: number | null;
+    /**
+     * Partial B In White [range 0..255].
+     */
+    partialBInWhite?: number | null;
+    /**
+     * Partial B Out Black [range 0..255].
+     */
+    partialBOutBlack?: number | null;
+    /**
+     * Partial B Out White [range 0..255].
+     */
+    partialBOutWhite?: number | null;
+    /**
+     * View (0: Source, 1: Uncorrected Matte Partial A, 2: Corrected Matte Partial A, 3: Uncorrected Matte Partial B, 4: Corrected Matte Partial B, 5: Uncorrected Matte, 6: Corrected Matte, 7: Final Output, 8: [A, B, Matte] Corrected, Final).
+     */
+    view?: number | null;
+    /**
+     * Matte In White [range 0..255].
+     */
+    whiteLevel?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorDifferenceKeyOptions}. */
+export function isCreateColorDifferenceKeyOptions(value: unknown): value is CreateColorDifferenceKeyOptions {
+    return typeof value === 'object' && value !== null && ('blackLevel' in value || 'colorMatchingAccuracy' in value || 'gamma' in value || 'keyColor' in value || 'partialAGamma' in value || 'partialAInBlack' in value || 'partialAInWhite' in value || 'partialAOutBlack' in value || 'partialAOutWhite' in value || 'partialBGamma' in value || 'partialBInBlack' in value || 'partialBInWhite' in value || 'partialBOutBlack' in value || 'partialBOutWhite' in value || 'view' in value || 'whiteLevel' in value);
+}
+
+/**
+ * Request to create the `Color Emboss` Stylize effect.
+ */
+export interface CreateColorEmbossOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Contrast [range 0..500].
+     */
+    contrast?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Relief [range 0..10].
+     */
+    relief?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorEmbossOptions}. */
+export function isCreateColorEmbossOptions(value: unknown): value is CreateColorEmbossOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'contrast' in value || 'direction' in value || 'relief' in value);
+}
+
+/**
+ * Request to create the `Color Grading` Color Correction effect.
+ */
+export interface CreateColorGradingOptions {
+    /**
+     * Input LUT (0: None, 1: Custom).
+     */
+    basicCorrectionInputLut?: number | null;
+    /**
+     * Input LUT File.
+     */
+    basicCorrectionInputLutFile?: string | null;
+    /**
+     * Saturation [range 0..300].
+     */
+    basicCorrectionSaturation?: number | null;
+    /**
+     * Blacks [range -150..150].
+     */
+    basicCorrectionToneBlacks?: number | null;
+    /**
+     * Contrast [range -150..150].
+     */
+    basicCorrectionToneContrast?: number | null;
+    /**
+     * Exposure [range -7..7].
+     */
+    basicCorrectionToneExposure?: number | null;
+    /**
+     * HDR Specular [range -150..150].
+     */
+    basicCorrectionToneHdrSpecular?: number | null;
+    /**
+     * HDR White [range 100..10000].
+     */
+    basicCorrectionToneHdrWhite?: number | null;
+    /**
+     * Highlights [range -150..150].
+     */
+    basicCorrectionToneHighlights?: number | null;
+    /**
+     * Shadows [range -150..150].
+     */
+    basicCorrectionToneShadows?: number | null;
+    /**
+     * Whites [range -150..150].
+     */
+    basicCorrectionToneWhites?: number | null;
+    /**
+     * Temperature [range -300..300].
+     */
+    basicCorrectionWhiteBalanceTemperature?: number | null;
+    /**
+     * Tint [range -300..300].
+     */
+    basicCorrectionWhiteBalanceTint?: number | null;
+    /**
+     * Highlights.
+     */
+    colorWheelsHighlightsWheel?: Color4 | null;
+    /**
+     * Midtones.
+     */
+    colorWheelsMidtonesWheel?: Color4 | null;
+    /**
+     * Shadows.
+     */
+    colorWheelsShadowsWheel?: Color4 | null;
+    /**
+     * Saturation [range 0..300].
+     */
+    creativeAdjustmentsCreativeSaturation?: number | null;
+    /**
+     * Faded Film [range 0..150].
+     */
+    creativeAdjustmentsFadedFilm?: number | null;
+    /**
+     * Highlight Tint.
+     */
+    creativeAdjustmentsHighlightTint?: Color4 | null;
+    /**
+     * Shadow Tint.
+     */
+    creativeAdjustmentsShadowTint?: Color4 | null;
+    /**
+     * Sharpen [range -100..100].
+     */
+    creativeAdjustmentsSharpen?: number | null;
+    /**
+     * Tint Balance [range -150..150].
+     */
+    creativeAdjustmentsTintBalance?: number | null;
+    /**
+     * Vibrance [range -100..100].
+     */
+    creativeAdjustmentsVibrance?: number | null;
+    /**
+     * Look (0: None, 1: Custom, 2: EC Warm Film, 3: EC Cool Night, 4: EC Bleach Bypass, 5: EC Teal & Orange, 6: EC Faded Matte, 7: EC Monochrome).
+     */
+    creativeLook?: number | null;
+    /**
+     * Look File.
+     */
+    creativeLookFile?: string | null;
+    /**
+     * Intensity [range 0..200].
+     */
+    creativeLookIntensity?: number | null;
+    /**
+     * Blue Curve Highlights [range -100..100].
+     */
+    curvesCurveBlueHighlights?: number | null;
+    /**
+     * Blue Curve Midtones [range -100..100].
+     */
+    curvesCurveBlueMidtones?: number | null;
+    /**
+     * Blue Curve Shadows [range -100..100].
+     */
+    curvesCurveBlueShadows?: number | null;
+    /**
+     * Green Curve Highlights [range -100..100].
+     */
+    curvesCurveGreenHighlights?: number | null;
+    /**
+     * Green Curve Midtones [range -100..100].
+     */
+    curvesCurveGreenMidtones?: number | null;
+    /**
+     * Green Curve Shadows [range -100..100].
+     */
+    curvesCurveGreenShadows?: number | null;
+    /**
+     * RGB Curve Highlights [range -100..100].
+     */
+    curvesCurveMasterHighlights?: number | null;
+    /**
+     * RGB Curve Midtones [range -100..100].
+     */
+    curvesCurveMasterMidtones?: number | null;
+    /**
+     * RGB Curve Shadows [range -100..100].
+     */
+    curvesCurveMasterShadows?: number | null;
+    /**
+     * Red Curve Highlights [range -100..100].
+     */
+    curvesCurveRedHighlights?: number | null;
+    /**
+     * Red Curve Midtones [range -100..100].
+     */
+    curvesCurveRedMidtones?: number | null;
+    /**
+     * Red Curve Shadows [range -100..100].
+     */
+    curvesCurveRedShadows?: number | null;
+    /**
+     * High Dynamic Range.
+     */
+    highDynamicRange?: boolean | null;
+    /**
+     * Contrast [range -150..150].
+     */
+    hslSecondaryCorrectionContrast?: number | null;
+    /**
+     * Correction.
+     */
+    hslSecondaryCorrectionCorrectionWheel?: Color4 | null;
+    /**
+     * Saturation [range 0..300].
+     */
+    hslSecondaryCorrectionSaturation?: number | null;
+    /**
+     * Sharpen [range -100..100].
+     */
+    hslSecondaryCorrectionSharpen?: number | null;
+    /**
+     * Temperature [range -300..300].
+     */
+    hslSecondaryCorrectionTemperature?: number | null;
+    /**
+     * Tint [range -300..300].
+     */
+    hslSecondaryCorrectionTint?: number | null;
+    /**
+     * Hue Center.
+     */
+    hslSecondaryKeyHueCenter?: number | null;
+    /**
+     * H.
+     */
+    hslSecondaryKeyHueEnabled?: boolean | null;
+    /**
+     * Hue Range [range 0..180].
+     */
+    hslSecondaryKeyHueRange?: number | null;
+    /**
+     * Hue Softness [range 0..180].
+     */
+    hslSecondaryKeyHueSoftness?: number | null;
+    /**
+     * Invert Mask.
+     */
+    hslSecondaryKeyInvertMask?: boolean | null;
+    /**
+     * L.
+     */
+    hslSecondaryKeyLightnessEnabled?: boolean | null;
+    /**
+     * Lightness High [range 0..100].
+     */
+    hslSecondaryKeyLightnessHigh?: number | null;
+    /**
+     * Lightness Low [range 0..100].
+     */
+    hslSecondaryKeyLightnessLow?: number | null;
+    /**
+     * Lightness Softness [range 0..100].
+     */
+    hslSecondaryKeyLightnessSoftness?: number | null;
+    /**
+     * Mask Style (0: Color/Gray, 1: Color/Black, 2: White/Black).
+     */
+    hslSecondaryKeyMaskStyle?: number | null;
+    /**
+     * S.
+     */
+    hslSecondaryKeySaturationEnabled?: boolean | null;
+    /**
+     * Saturation High [range 0..100].
+     */
+    hslSecondaryKeySaturationHigh?: number | null;
+    /**
+     * Saturation Low [range 0..100].
+     */
+    hslSecondaryKeySaturationLow?: number | null;
+    /**
+     * Saturation Softness [range 0..100].
+     */
+    hslSecondaryKeySaturationSoftness?: number | null;
+    /**
+     * Show Mask.
+     */
+    hslSecondaryKeyShowMask?: boolean | null;
+    /**
+     * Blur [range 0..1000].
+     */
+    hslSecondaryRefineBlur?: number | null;
+    /**
+     * Denoise [range 0..100].
+     */
+    hslSecondaryRefineDenoise?: number | null;
+    /**
+     * Amount [range -5..5].
+     */
+    vignetteVignetteAmount?: number | null;
+    /**
+     * Feather [range 0..100].
+     */
+    vignetteVignetteFeather?: number | null;
+    /**
+     * Midpoint [range 0..100].
+     */
+    vignetteVignetteMidpoint?: number | null;
+    /**
+     * Roundness [range -100..100].
+     */
+    vignetteVignetteRoundness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorGradingOptions}. */
+export function isCreateColorGradingOptions(value: unknown): value is CreateColorGradingOptions {
+    return typeof value === 'object' && value !== null && ('basicCorrectionInputLut' in value || 'basicCorrectionInputLutFile' in value || 'basicCorrectionSaturation' in value || 'basicCorrectionToneBlacks' in value || 'basicCorrectionToneContrast' in value || 'basicCorrectionToneExposure' in value || 'basicCorrectionToneHdrSpecular' in value || 'basicCorrectionToneHdrWhite' in value || 'basicCorrectionToneHighlights' in value || 'basicCorrectionToneShadows' in value || 'basicCorrectionToneWhites' in value || 'basicCorrectionWhiteBalanceTemperature' in value || 'basicCorrectionWhiteBalanceTint' in value || 'colorWheelsHighlightsWheel' in value || 'colorWheelsMidtonesWheel' in value || 'colorWheelsShadowsWheel' in value || 'creativeAdjustmentsCreativeSaturation' in value || 'creativeAdjustmentsFadedFilm' in value || 'creativeAdjustmentsHighlightTint' in value || 'creativeAdjustmentsShadowTint' in value || 'creativeAdjustmentsSharpen' in value || 'creativeAdjustmentsTintBalance' in value || 'creativeAdjustmentsVibrance' in value || 'creativeLook' in value || 'creativeLookFile' in value || 'creativeLookIntensity' in value || 'curvesCurveBlueHighlights' in value || 'curvesCurveBlueMidtones' in value || 'curvesCurveBlueShadows' in value || 'curvesCurveGreenHighlights' in value || 'curvesCurveGreenMidtones' in value || 'curvesCurveGreenShadows' in value || 'curvesCurveMasterHighlights' in value || 'curvesCurveMasterMidtones' in value || 'curvesCurveMasterShadows' in value || 'curvesCurveRedHighlights' in value || 'curvesCurveRedMidtones' in value || 'curvesCurveRedShadows' in value || 'highDynamicRange' in value || 'hslSecondaryCorrectionContrast' in value || 'hslSecondaryCorrectionCorrectionWheel' in value || 'hslSecondaryCorrectionSaturation' in value || 'hslSecondaryCorrectionSharpen' in value || 'hslSecondaryCorrectionTemperature' in value || 'hslSecondaryCorrectionTint' in value || 'hslSecondaryKeyHueCenter' in value || 'hslSecondaryKeyHueEnabled' in value || 'hslSecondaryKeyHueRange' in value || 'hslSecondaryKeyHueSoftness' in value || 'hslSecondaryKeyInvertMask' in value || 'hslSecondaryKeyLightnessEnabled' in value || 'hslSecondaryKeyLightnessHigh' in value || 'hslSecondaryKeyLightnessLow' in value || 'hslSecondaryKeyLightnessSoftness' in value || 'hslSecondaryKeyMaskStyle' in value || 'hslSecondaryKeySaturationEnabled' in value || 'hslSecondaryKeySaturationHigh' in value || 'hslSecondaryKeySaturationLow' in value || 'hslSecondaryKeySaturationSoftness' in value || 'hslSecondaryKeyShowMask' in value || 'hslSecondaryRefineBlur' in value || 'hslSecondaryRefineDenoise' in value || 'vignetteVignetteAmount' in value || 'vignetteVignetteFeather' in value || 'vignetteVignetteMidpoint' in value || 'vignetteVignetteRoundness' in value);
+}
+
+/**
+ * Request to create the `Color Key` Obsolete effect.
+ */
+export interface CreateColorKeyOptions {
+    /**
+     * Color Tolerance [range 0..255].
+     */
+    colorTolerance?: number | null;
+    /**
+     * Edge Feather [range 0..100].
+     */
+    edgeFeather?: number | null;
+    /**
+     * Edge Thin [range -5..5].
+     */
+    edgeThin?: number | null;
+    /**
+     * Key Color.
+     */
+    keyColor?: Color4 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorKeyOptions}. */
+export function isCreateColorKeyOptions(value: unknown): value is CreateColorKeyOptions {
+    return typeof value === 'object' && value !== null && ('colorTolerance' in value || 'edgeFeather' in value || 'edgeThin' in value || 'keyColor' in value);
+}
+
+/**
+ * Request to create the `Color Link` Color Correction effect.
+ */
+export interface CreateColorLinkOptions {
+    /**
+     * Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Darken, 8: Lighten, 9: Difference, 10: Hue, 11: Color, 12: Luminosity).
+     */
+    blendingMode?: number | null;
+    /**
+     * Clip [range 0..100].
+     */
+    clip?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Sample (0: Average, 1: Median, 2: Brightest, 3: Darkest, 4: Max RGB, 5: Min RGB, 6: Average Alpha, 7: Median Alpha, 8: Max Alpha, 9: Min Alpha).
+     */
+    sampleSource?: number | null;
+    /**
+     * Source Layer.
+     */
+    sourceLayer?: number | null;
+    /**
+     * Stencil Original Alpha.
+     */
+    stencilOriginalAlpha?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorLinkOptions}. */
+export function isCreateColorLinkOptions(value: unknown): value is CreateColorLinkOptions {
+    return typeof value === 'object' && value !== null && ('blendingMode' in value || 'clip' in value || 'opacity' in value || 'sampleSource' in value || 'sourceLayer' in value || 'stencilOriginalAlpha' in value);
+}
+
+/**
+ * Request to create the `Color Neutralizer` Color Correction effect.
+ */
+export interface CreateColorNeutralizerOptions {
+    /**
+     * Blend w. Original [range 0..100].
+     */
+    blendWOriginal?: number | null;
+    /**
+     * Brights [range -100..100].
+     */
+    brights?: number | null;
+    /**
+     * Contrast [range -100..100].
+     */
+    contrast?: number | null;
+    /**
+     * Darks [range -100..100].
+     */
+    darks?: number | null;
+    /**
+     * Highlights Balance.
+     */
+    highlightsBalance?: Color4 | null;
+    /**
+     * Highlights Unbalance.
+     */
+    highlightsUnbalance?: Color4 | null;
+    /**
+     * Midtones Balance.
+     */
+    midtonesBalance?: Color4 | null;
+    /**
+     * Midtones Unbalance.
+     */
+    midtonesUnbalance?: Color4 | null;
+    /**
+     * Pinning [range 0..100].
+     */
+    pinning?: number | null;
+    /**
+     * Shadows Balance.
+     */
+    shadowsBalance?: Color4 | null;
+    /**
+     * Shadows Unbalance.
+     */
+    shadowsUnbalance?: Color4 | null;
+    /**
+     * View (0: Final Output, 1: Correction).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorNeutralizerOptions}. */
+export function isCreateColorNeutralizerOptions(value: unknown): value is CreateColorNeutralizerOptions {
+    return typeof value === 'object' && value !== null && ('blendWOriginal' in value || 'brights' in value || 'contrast' in value || 'darks' in value || 'highlightsBalance' in value || 'highlightsUnbalance' in value || 'midtonesBalance' in value || 'midtonesUnbalance' in value || 'pinning' in value || 'shadowsBalance' in value || 'shadowsUnbalance' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Color Profile Converter` Utility effect.
+ */
+export interface CreateColorProfileConverterOptions {
+    /**
+     * Input Profile (0: Project Working Space, 1: sRGB IEC61966-2.1, 2: HDTV (Rec. 709), 3: Rec. 2020, 4: Display P3, 5: ACEScg, 6: ACES2065-1).
+     */
+    inputProfile?: number | null;
+    /**
+     * Intent (0: Perceptual, 1: Relative Colorimetric, 2: Saturation, 3: Absolute Colorimetric).
+     */
+    intent?: number | null;
+    /**
+     * Linearize Input Profile.
+     */
+    linearizeInputProfile?: boolean | null;
+    /**
+     * Linearize Output Profile.
+     */
+    linearizeOutputProfile?: boolean | null;
+    /**
+     * Output Profile (0: Project Working Space, 1: sRGB IEC61966-2.1, 2: HDTV (Rec. 709), 3: Rec. 2020, 4: Display P3, 5: ACEScg, 6: ACES2065-1).
+     */
+    outputProfile?: number | null;
+    /**
+     * Scene-ref. Profile Compensation (0: On, 1: Off, 2: Use Project Setting).
+     */
+    sceneRefCompensation?: number | null;
+    /**
+     * Use Black Point Compensation.
+     */
+    useBlackPointCompensation?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorProfileConverterOptions}. */
+export function isCreateColorProfileConverterOptions(value: unknown): value is CreateColorProfileConverterOptions {
+    return typeof value === 'object' && value !== null && ('inputProfile' in value || 'intent' in value || 'linearizeInputProfile' in value || 'linearizeOutputProfile' in value || 'outputProfile' in value || 'sceneRefCompensation' in value || 'useBlackPointCompensation' in value);
+}
+
+/**
+ * Request to create the `Color Range` Keying effect.
+ */
+export interface CreateColorRangeOptions {
+    /**
+     * Color Space (0: Lab, 1: YUV, 2: RGB).
+     */
+    colorSpace?: number | null;
+    /**
+     * Fuzziness [range 0..255].
+     */
+    fuzziness?: number | null;
+    /**
+     * Max (a, U, G) [range 0..255].
+     */
+    maxA?: number | null;
+    /**
+     * Max (b, V, B) [range 0..255].
+     */
+    maxB?: number | null;
+    /**
+     * Max (L, Y, R) [range 0..255].
+     */
+    maxL?: number | null;
+    /**
+     * Min (a, U, G) [range 0..255].
+     */
+    minA?: number | null;
+    /**
+     * Min (b, V, B) [range 0..255].
+     */
+    minB?: number | null;
+    /**
+     * Min (L, Y, R) [range 0..255].
+     */
+    minL?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorRangeOptions}. */
+export function isCreateColorRangeOptions(value: unknown): value is CreateColorRangeOptions {
+    return typeof value === 'object' && value !== null && ('colorSpace' in value || 'fuzziness' in value || 'maxA' in value || 'maxB' in value || 'maxL' in value || 'minA' in value || 'minB' in value || 'minL' in value);
+}
+
+/**
+ * Request to create the `Color Stabilizer` Color Correction effect.
+ */
+export interface CreateColorStabilizerOptions {
+    /**
+     * Black Point.
+     */
+    blackPoint?: Vector2 | null;
+    /**
+     * Mid Point.
+     */
+    midPoint?: Vector2 | null;
+    /**
+     * Reference Frame (s) [range -100000..100000].
+     */
+    referenceFrame?: number | null;
+    /**
+     * Sample Size [range 1..100].
+     */
+    sampleSize?: number | null;
+    /**
+     * Stabilize (0: Brightness, 1: Levels, 2: Curves).
+     */
+    stabilize?: number | null;
+    /**
+     * White Point.
+     */
+    whitePoint?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColorStabilizerOptions}. */
+export function isCreateColorStabilizerOptions(value: unknown): value is CreateColorStabilizerOptions {
+    return typeof value === 'object' && value !== null && ('blackPoint' in value || 'midPoint' in value || 'referenceFrame' in value || 'sampleSize' in value || 'stabilize' in value || 'whitePoint' in value);
+}
+
+/**
+ * Request to create the `Colorama` Color Correction effect.
+ */
+export interface CreateColoramaOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Add Mode (0: Wrap, 1: Clamp, 2: Average, 3: Screen).
+     */
+    inputPhaseAddMode?: number | null;
+    /**
+     * Add Phase.
+     */
+    inputPhaseAddPhase?: number | null;
+    /**
+     * Add Phase From (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Alpha, 9: Zero).
+     */
+    inputPhaseAddPhaseFrom?: number | null;
+    /**
+     * Get Phase From (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Alpha, 9: Zero).
+     */
+    inputPhaseMode?: number | null;
+    /**
+     * Phase Shift.
+     */
+    inputPhasePhaseShift?: number | null;
+    /**
+     * Composite Over Layer.
+     */
+    maskingCompositeOverLayer?: boolean | null;
+    /**
+     * Masking Mode (0: Off, 1: Luminance, 2: Inverted Luminance, 3: Alpha, 4: Inverted Alpha).
+     */
+    maskingMaskingMode?: number | null;
+    /**
+     * Mask Layer.
+     */
+    maskingMaskLayer?: number | null;
+    /**
+     * Change Empty Pixels.
+     */
+    modifyChangeEmptyPixels?: boolean | null;
+    /**
+     * Modify (0: All, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Red & Green, 9: Green & Blue, 10: Blue & Red, 11: None).
+     */
+    modifyModify?: number | null;
+    /**
+     * Modify Alpha.
+     */
+    modifyModifyAlpha?: boolean | null;
+    /**
+     * Cycle Repetitions [range 0..100].
+     */
+    outputCycleCycles?: number | null;
+    /**
+     * Interpolate Palette.
+     */
+    outputCycleInterpolatePalette?: boolean | null;
+    /**
+     * Output Cycle.
+     */
+    outputCyclePalette?: string | null;
+    /**
+     * Use Preset Palette (0: Hue Cycle, 1: Ramp Grayscale, 2: Fire, 3: Ice, 4: Ramp Red, 5: Ramp Green, 6: Ramp Blue, 7: Pastel Cycle, 8: Custom).
+     */
+    outputCycleUsePresetPalette?: number | null;
+    /**
+     * Matching Color.
+     */
+    pixelSelectionMatchingColor?: Color4 | null;
+    /**
+     * Matching Mode (0: Off, 1: RGB, 2: Hue, 3: Chroma).
+     */
+    pixelSelectionMatchingMode?: number | null;
+    /**
+     * Matching Softness [range 0..100].
+     */
+    pixelSelectionMatchingSoftness?: number | null;
+    /**
+     * Matching Tolerance [range 0..100].
+     */
+    pixelSelectionMatchingTolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateColoramaOptions}. */
+export function isCreateColoramaOptions(value: unknown): value is CreateColoramaOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'inputPhaseAddMode' in value || 'inputPhaseAddPhase' in value || 'inputPhaseAddPhaseFrom' in value || 'inputPhaseMode' in value || 'inputPhasePhaseShift' in value || 'maskingCompositeOverLayer' in value || 'maskingMaskingMode' in value || 'maskingMaskLayer' in value || 'modifyChangeEmptyPixels' in value || 'modifyModify' in value || 'modifyModifyAlpha' in value || 'outputCycleCycles' in value || 'outputCycleInterpolatePalette' in value || 'outputCyclePalette' in value || 'outputCycleUsePresetPalette' in value || 'pixelSelectionMatchingColor' in value || 'pixelSelectionMatchingMode' in value || 'pixelSelectionMatchingSoftness' in value || 'pixelSelectionMatchingTolerance' in value);
+}
+
+/**
+ * Request to create the `Compound Arithmetic` Channel effect.
+ */
+export interface CreateCompoundArithmeticOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Operate On Channels (0: RGB, 1: ARGB, 2: Alpha).
+     */
+    operateOnChannels?: number | null;
+    /**
+     * Operator (0: Copy, 1: Add, 2: Subtract, 3: Multiply, 4: Difference, 5: And, 6: Or, 7: Xor, 8: Lighten, 9: Darken, 10: Minimum, 11: Maximum, 12: Screen, 13: Overlay, 14: Hard Light).
+     */
+    operator?: number | null;
+    /**
+     * Overflow Behavior (0: Clip, 1: Wrap, 2: Scale).
+     */
+    overflowBehavior?: number | null;
+    /**
+     * Second Source Layer.
+     */
+    secondSource?: number | null;
+    /**
+     * Stretch Second Source to Fit.
+     */
+    stretchSecondSourceToFit?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCompoundArithmeticOptions}. */
+export function isCreateCompoundArithmeticOptions(value: unknown): value is CreateCompoundArithmeticOptions {
+    return typeof value === 'object' && value !== null && ('blendWithOriginal' in value || 'operateOnChannels' in value || 'operator' in value || 'overflowBehavior' in value || 'secondSource' in value || 'stretchSecondSourceToFit' in value);
+}
+
+/**
+ * Request to create the `Compound Blur` Blur & Sharpen effect.
+ */
+export interface CreateCompoundBlurOptions {
+    /**
+     * Blur Layer.
+     */
+    blurLayer?: number | null;
+    /**
+     * Invert Blur.
+     */
+    invertBlur?: boolean | null;
+    /**
+     * Maximum Blur [range 0..1000].
+     */
+    maximumBlur?: number | null;
+    /**
+     * Stretch Map to Fit.
+     */
+    stretchMapToFit?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCompoundBlurOptions}. */
+export function isCreateCompoundBlurOptions(value: unknown): value is CreateCompoundBlurOptions {
+    return typeof value === 'object' && value !== null && ('blurLayer' in value || 'invertBlur' in value || 'maximumBlur' in value || 'stretchMapToFit' in value);
+}
+
+/**
+ * Request to create the `Compressor` Audio effect.
+ */
+export interface CreateCompressorOptions {
+    /**
+     * Attack (ms) [range 0..400].
+     */
+    attack?: number | null;
+    /**
+     * Auto Release.
+     */
+    autoRelease?: boolean | null;
+    /**
+     * Knee (dB) [range 0..30].
+     */
+    knee?: number | null;
+    /**
+     * Makeup Gain (dB) [range -30..30].
+     */
+    makeupGain?: number | null;
+    /**
+     * Output Limit (dB) [range -30..0].
+     */
+    outputLimit?: number | null;
+    /**
+     * Ratio (x:1) [range 0.4..30].
+     */
+    ratio?: number | null;
+    /**
+     * Release (ms) [range 1..4000].
+     */
+    release?: number | null;
+    /**
+     * Threshold (dB) [range -60..0].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCompressorOptions}. */
+export function isCreateCompressorOptions(value: unknown): value is CreateCompressorOptions {
+    return typeof value === 'object' && value !== null && ('attack' in value || 'autoRelease' in value || 'knee' in value || 'makeupGain' in value || 'outputLimit' in value || 'ratio' in value || 'release' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `Convolution Kernel` Color Correction effect.
+ */
+export interface CreateConvolutionKernelOptions {
+    /**
+     * Absolute Value.
+     */
+    absolute?: boolean | null;
+    /**
+     * Blend w. Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Top Left [range -100..100].
+     */
+    k1?: number | null;
+    /**
+     * Top [range -100..100].
+     */
+    k2?: number | null;
+    /**
+     * Top Right [range -100..100].
+     */
+    k3?: number | null;
+    /**
+     * Left [range -100..100].
+     */
+    k4?: number | null;
+    /**
+     * Center [range -100..100].
+     */
+    k5?: number | null;
+    /**
+     * Right [range -100..100].
+     */
+    k6?: number | null;
+    /**
+     * Bottom Left [range -100..100].
+     */
+    k7?: number | null;
+    /**
+     * Bottom [range -100..100].
+     */
+    k8?: number | null;
+    /**
+     * Bottom Right [range -100..100].
+     */
+    k9?: number | null;
+    /**
+     * Offset [range -1..1].
+     */
+    offset?: number | null;
+    /**
+     * Scale [range -100..100].
+     */
+    scale?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateConvolutionKernelOptions}. */
+export function isCreateConvolutionKernelOptions(value: unknown): value is CreateConvolutionKernelOptions {
+    return typeof value === 'object' && value !== null && ('absolute' in value || 'blendWithOriginal' in value || 'k1' in value || 'k2' in value || 'k3' in value || 'k4' in value || 'k5' in value || 'k6' in value || 'k7' in value || 'k8' in value || 'k9' in value || 'offset' in value || 'scale' in value);
+}
+
+/**
+ * Request to create the `Corner Pin` Distort effect.
+ */
+export interface CreateCornerPinOptions {
+    /**
+     * Lower Left.
+     */
+    ll?: Vector2 | null;
+    /**
+     * Lower Right.
+     */
+    lr?: Vector2 | null;
+    /**
+     * Upper Left.
+     */
+    ul?: Vector2 | null;
+    /**
+     * Upper Right.
+     */
+    ur?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCornerPinOptions}. */
+export function isCreateCornerPinOptions(value: unknown): value is CreateCornerPinOptions {
+    return typeof value === 'object' && value !== null && ('ll' in value || 'lr' in value || 'ul' in value || 'ur' in value);
+}
+
+/**
+ * Request to create the `Cross Blur` Blur & Sharpen effect.
+ */
+export interface CreateCrossBlurOptions {
+    /**
+     * Radius X [range 0..500].
+     */
+    radiusX?: number | null;
+    /**
+     * Radius Y [range 0..500].
+     */
+    radiusY?: number | null;
+    /**
+     * Repeat Edge Pixels.
+     */
+    repeatEdge?: boolean | null;
+    /**
+     * Transfer Mode (0: Blend, 1: Add, 2: Screen, 3: Lighten).
+     */
+    transferMode?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCrossBlurOptions}. */
+export function isCreateCrossBlurOptions(value: unknown): value is CreateCrossBlurOptions {
+    return typeof value === 'object' && value !== null && ('radiusX' in value || 'radiusY' in value || 'repeatEdge' in value || 'transferMode' in value);
+}
+
+/**
+ * Request to create the `Cryptomatte` 3D Channel effect.
+ */
+export interface CreateCryptomatteOptions {
+    /**
+     * Display (0: Colors, 1: Matte, 2: Preview).
+     */
+    display?: number | null;
+    /**
+     * Layer (0: CryptoObject, 1: CryptoMaterial, 2: CryptoAsset).
+     */
+    layer?: number | null;
+    /**
+     * Layer Name.
+     */
+    layerName?: string | null;
+    /**
+     * Matte Only.
+     */
+    matteOnly?: boolean | null;
+    /**
+     * Selection.
+     */
+    selection?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCryptomatteOptions}. */
+export function isCreateCryptomatteOptions(value: unknown): value is CreateCryptomatteOptions {
+    return typeof value === 'object' && value !== null && ('display' in value || 'layer' in value || 'layerName' in value || 'matteOnly' in value || 'selection' in value);
+}
+
+/**
+ * Request to create the `Curl Noise` Noise & Grain effect.
+ */
+export interface CreateCurlNoiseOptions {
+    /**
+     * Complexity [range 1..20].
+     */
+    complexity?: number | null;
+    /**
+     * Displacement Amount [range -1000..1000].
+     */
+    displacementAmount?: number | null;
+    /**
+     * Edge Behavior (0: Clamp, 1: Wrap).
+     */
+    edgeBehavior?: number | null;
+    /**
+     * Evolution.
+     */
+    evolution?: number | null;
+    /**
+     * Offset Turbulence.
+     */
+    offset?: Vector2 | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Scale [range 1..10000].
+     */
+    scale?: number | null;
+    /**
+     * Flow Steps [range 1..16].
+     */
+    steps?: number | null;
+    /**
+     * View (0: Final Output, 1: Flow Field).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCurlNoiseOptions}. */
+export function isCreateCurlNoiseOptions(value: unknown): value is CreateCurlNoiseOptions {
+    return typeof value === 'object' && value !== null && ('complexity' in value || 'displacementAmount' in value || 'edgeBehavior' in value || 'evolution' in value || 'offset' in value || 'randomSeed' in value || 'rotation' in value || 'scale' in value || 'steps' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Cylinder Wrap` Perspective effect.
+ */
+export interface CreateCylinderWrapOptions {
+    /**
+     * Ambient [range 0..200].
+     */
+    ambient?: number | null;
+    /**
+     * Diffuse [range 0..200].
+     */
+    diffuse?: number | null;
+    /**
+     * Light Color.
+     */
+    lightColor?: Color4 | null;
+    /**
+     * Light Direction.
+     */
+    lightDirection?: number | null;
+    /**
+     * Light Height [range -90..90].
+     */
+    lightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..400].
+     */
+    lightIntensity?: number | null;
+    /**
+     * Metal [range 0..100].
+     */
+    metal?: number | null;
+    /**
+     * Position.
+     */
+    position?: Vector2 | null;
+    /**
+     * Position Z [range -10000..10000].
+     */
+    positionZ?: number | null;
+    /**
+     * Radius [range 0..30000].
+     */
+    radius?: number | null;
+    /**
+     * Render (0: Full, 1: Outside, 2: Inside).
+     */
+    render?: number | null;
+    /**
+     * Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Rotation Order (0: X, Y, Z, 1: X, Z, Y, 2: Y, X, Z, 3: Y, Z, X, 4: Z, X, Y, 5: Z, Y, X).
+     */
+    rotationOrder?: number | null;
+    /**
+     * Rotation X.
+     */
+    rotationX?: number | null;
+    /**
+     * Rotation Y.
+     */
+    rotationY?: number | null;
+    /**
+     * Rotation Z.
+     */
+    rotationZ?: number | null;
+    /**
+     * Roughness [range 0.001..0.5].
+     */
+    roughness?: number | null;
+    /**
+     * Specular [range 0..200].
+     */
+    specular?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateCylinderWrapOptions}. */
+export function isCreateCylinderWrapOptions(value: unknown): value is CreateCylinderWrapOptions {
+    return typeof value === 'object' && value !== null && ('ambient' in value || 'diffuse' in value || 'lightColor' in value || 'lightDirection' in value || 'lightHeight' in value || 'lightIntensity' in value || 'metal' in value || 'position' in value || 'positionZ' in value || 'radius' in value || 'render' in value || 'rotation' in value || 'rotationOrder' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'roughness' in value || 'specular' in value);
+}
+
+/**
+ * Request to create the `Delay` Audio effect.
+ */
+export interface CreateDelayOptions {
+    /**
+     * Delay Amount [range 0..100].
+     */
+    delayAmount?: number | null;
+    /**
+     * Delay Time (milliseconds) [range 1..10000].
+     */
+    delayTime?: number | null;
+    /**
+     * Dry Out [range 0..100].
+     */
+    dryOut?: number | null;
+    /**
+     * Feedback [range 0..100].
+     */
+    feedback?: number | null;
+    /**
+     * Wet Out [range 0..100].
+     */
+    wetOut?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDelayOptions}. */
+export function isCreateDelayOptions(value: unknown): value is CreateDelayOptions {
+    return typeof value === 'object' && value !== null && ('delayAmount' in value || 'delayTime' in value || 'dryOut' in value || 'feedback' in value || 'wetOut' in value);
+}
+
+/**
+ * Request to create the `Depth Matte` 3D Channel effect.
+ */
+export interface CreateDepthMatteOptions {
+    /**
+     * Depth [range -1000000..1000000].
+     */
+    depth?: number | null;
+    /**
+     * Feather [range 0..1000000].
+     */
+    feather?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDepthMatteOptions}. */
+export function isCreateDepthMatteOptions(value: unknown): value is CreateDepthMatteOptions {
+    return typeof value === 'object' && value !== null && ('depth' in value || 'feather' in value || 'invert' in value);
+}
+
+/**
+ * Request to create the `Depth of Field` 3D Channel effect.
+ */
+export interface CreateDepthOfFieldOptions {
+    /**
+     * Focal Bias [range 0..100].
+     */
+    focalBias?: number | null;
+    /**
+     * Focal Plane [range -1000000..1000000].
+     */
+    focalPlane?: number | null;
+    /**
+     * Focal Plane Thickness [range 0..1000000].
+     */
+    focalPlaneThickness?: number | null;
+    /**
+     * Maximum Radius [range 0..500].
+     */
+    maximumRadius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDepthOfFieldOptions}. */
+export function isCreateDepthOfFieldOptions(value: unknown): value is CreateDepthOfFieldOptions {
+    return typeof value === 'object' && value !== null && ('focalBias' in value || 'focalPlane' in value || 'focalPlaneThickness' in value || 'maximumRadius' in value);
+}
+
+/**
+ * Request to create the `Detail-preserving Upscale` Distort effect.
+ */
+export interface CreateDetailPreservingUpscaleOptions {
+    /**
+     * Alpha (0: Bilinear, 1: Bicubic).
+     */
+    alpha?: number | null;
+    /**
+     * Detail [range 0..100].
+     */
+    detail?: number | null;
+    /**
+     * Reduce Noise [range 0..100].
+     */
+    reduceNoise?: number | null;
+    /**
+     * Scale [range 100..1000].
+     */
+    scale?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDetailPreservingUpscaleOptions}. */
+export function isCreateDetailPreservingUpscaleOptions(value: unknown): value is CreateDetailPreservingUpscaleOptions {
+    return typeof value === 'object' && value !== null && ('alpha' in value || 'detail' in value || 'reduceNoise' in value || 'scale' in value);
+}
+
+/**
+ * Request to create the `Difference Matte` Keying effect.
+ */
+export interface CreateDifferenceMatteOptions {
+    /**
+     * Blur Before Difference [range 0..1000].
+     */
+    blurBeforeDifference?: number | null;
+    /**
+     * Difference Layer.
+     */
+    differenceLayer?: number | null;
+    /**
+     * If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+     */
+    ifLayerSizesDiffer?: number | null;
+    /**
+     * Matching Softness [range 0..100].
+     */
+    matchingSoftness?: number | null;
+    /**
+     * Matching Tolerance [range 0..100].
+     */
+    matchingTolerance?: number | null;
+    /**
+     * View (0: Final Output, 1: Source Only, 2: Matte Only).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDifferenceMatteOptions}. */
+export function isCreateDifferenceMatteOptions(value: unknown): value is CreateDifferenceMatteOptions {
+    return typeof value === 'object' && value !== null && ('blurBeforeDifference' in value || 'differenceLayer' in value || 'ifLayerSizesDiffer' in value || 'matchingSoftness' in value || 'matchingTolerance' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Directional Blur` Blur & Sharpen effect.
+ */
+export interface CreateDirectionalBlurOptions {
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Blur Length [range 0..1000].
+     */
+    length?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDirectionalBlurOptions}. */
+export function isCreateDirectionalBlurOptions(value: unknown): value is CreateDirectionalBlurOptions {
+    return typeof value === 'object' && value !== null && ('direction' in value || 'length' in value);
+}
+
+/**
+ * Request to create the `Directional Smear` Distort effect.
+ */
+export interface CreateDirectionalSmearOptions {
+    /**
+     * From.
+     */
+    from?: Vector2 | null;
+    /**
+     * Radius [range 0..4000].
+     */
+    radius?: number | null;
+    /**
+     * Reach [range -100..100].
+     */
+    reach?: number | null;
+    /**
+     * Tip Type (0: Rounded, 1: Flat).
+     */
+    tipType?: number | null;
+    /**
+     * To.
+     */
+    to?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDirectionalSmearOptions}. */
+export function isCreateDirectionalSmearOptions(value: unknown): value is CreateDirectionalSmearOptions {
+    return typeof value === 'object' && value !== null && ('from' in value || 'radius' in value || 'reach' in value || 'tipType' in value || 'to' in value);
+}
+
+/**
+ * Request to create the `Displacement Map` Distort effect.
+ */
+export interface CreateDisplacementMapOptions {
+    /**
+     * Displacement Map Behavior (0: Center Map, 1: Stretch Map to Fit, 2: Tile Map).
+     */
+    displacementMapBehavior?: number | null;
+    /**
+     * Displacement Map Layer.
+     */
+    displacementMapLayer?: number | null;
+    /**
+     * Expand Output.
+     */
+    expandOutput?: boolean | null;
+    /**
+     * Max Horizontal Displacement [range -32000..32000].
+     */
+    maxHorizontal?: number | null;
+    /**
+     * Max Vertical Displacement [range -32000..32000].
+     */
+    maxVertical?: number | null;
+    /**
+     * Use For Horizontal Displacement (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+     */
+    useForHorizontal?: number | null;
+    /**
+     * Use For Vertical Displacement (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+     */
+    useForVertical?: number | null;
+    /**
+     * Wrap Pixels Around.
+     */
+    wrapPixelsAround?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDisplacementMapOptions}. */
+export function isCreateDisplacementMapOptions(value: unknown): value is CreateDisplacementMapOptions {
+    return typeof value === 'object' && value !== null && ('displacementMapBehavior' in value || 'displacementMapLayer' in value || 'expandOutput' in value || 'maxHorizontal' in value || 'maxVertical' in value || 'useForHorizontal' in value || 'useForVertical' in value || 'wrapPixelsAround' in value);
+}
+
+/**
+ * Request to create the `Distortion` Audio effect.
+ */
+export interface CreateDistortionOptions {
+    /**
+     * Resolution (bit) [range 1..24].
+     */
+    bitDepth?: number | null;
+    /**
+     * Type (0: Soft Clip, 1: Hard Clip, 2: Saturation 1, 3: Saturation 2, 4: Tube, 5: Fuzz).
+     */
+    distortionType?: number | null;
+    /**
+     * Downsample (x) [range 1..64].
+     */
+    downsample?: number | null;
+    /**
+     * Drive [range 0..100].
+     */
+    drive?: number | null;
+    /**
+     * Gain [range 0..300].
+     */
+    gain?: number | null;
+    /**
+     * Mix [range 0..100].
+     */
+    mix?: number | null;
+    /**
+     * Volume [range 0..100].
+     */
+    volume?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDistortionOptions}. */
+export function isCreateDistortionOptions(value: unknown): value is CreateDistortionOptions {
+    return typeof value === 'object' && value !== null && ('bitDepth' in value || 'distortionType' in value || 'downsample' in value || 'drive' in value || 'gain' in value || 'mix' in value || 'volume' in value);
+}
+
+/**
+ * Request to create the `Drop Shadow` Perspective effect.
+ */
+export interface CreateDropShadowOptions {
+    /**
+     * Shadow Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Distance [range 0..32000].
+     */
+    distance?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Shadow Only.
+     */
+    shadowOnly?: boolean | null;
+    /**
+     * Softness [range 0..30000].
+     */
+    softness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDropShadowOptions}. */
+export function isCreateDropShadowOptions(value: unknown): value is CreateDropShadowOptions {
+    return typeof value === 'object' && value !== null && ('color' in value || 'direction' in value || 'distance' in value || 'opacity' in value || 'shadowOnly' in value || 'softness' in value);
+}
+
+/**
+ * Request to create the `Dropdown Menu Control` Expression Controls effect.
+ */
+export interface CreateDropdownMenuControlOptions {
+    /**
+     * Menu (0: Item 1, 1: Item 2, 2: Item 3).
+     */
+    menu?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDropdownMenuControlOptions}. */
+export function isCreateDropdownMenuControlOptions(value: unknown): value is CreateDropdownMenuControlOptions {
+    return typeof value === 'object' && value !== null && ('menu' in value);
+}
+
+/**
+ * Request to create the `Dual Lens Warp` Distort effect.
+ */
+export interface CreateDualLensWarpOptions {
+    /**
+     * Amount 1 [range -400..100].
+     */
+    amount1?: number | null;
+    /**
+     * Amount 2 [range -400..100].
+     */
+    amount2?: number | null;
+    /**
+     * Antialiasing (0: Low, 1: Medium, 2: High).
+     */
+    antialiasing?: number | null;
+    /**
+     * Falloff [range 0.01..10].
+     */
+    falloff?: number | null;
+    /**
+     * Finer Controls.
+     */
+    finerControls?: boolean | null;
+    /**
+     * Knot 1.
+     */
+    knot1?: Vector2 | null;
+    /**
+     * Knot 2.
+     */
+    knot2?: Vector2 | null;
+    /**
+     * Tile Edges.
+     */
+    tileEdges?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDualLensWarpOptions}. */
+export function isCreateDualLensWarpOptions(value: unknown): value is CreateDualLensWarpOptions {
+    return typeof value === 'object' && value !== null && ('amount1' in value || 'amount2' in value || 'antialiasing' in value || 'falloff' in value || 'finerControls' in value || 'knot1' in value || 'knot2' in value || 'tileEdges' in value);
+}
+
+/**
+ * Request to create the `Dual Split Warp` Distort effect.
+ */
+export interface CreateDualSplitWarpOptions {
+    /**
+     * Point A.
+     */
+    pointA?: Vector2 | null;
+    /**
+     * Point B.
+     */
+    pointB?: Vector2 | null;
+    /**
+     * Split 1 [range 0..1000].
+     */
+    split1?: number | null;
+    /**
+     * Split 2 [range 0..1000].
+     */
+    split2?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDualSplitWarpOptions}. */
+export function isCreateDualSplitWarpOptions(value: unknown): value is CreateDualSplitWarpOptions {
+    return typeof value === 'object' && value !== null && ('pointA' in value || 'pointB' in value || 'split1' in value || 'split2' in value);
+}
+
+/**
+ * Request to create the `Dust & Scratches` Noise & Grain effect.
+ */
+export interface CreateDustScratchesOptions {
+    /**
+     * Operate On Alpha Channel.
+     */
+    operateOnAlpha?: boolean | null;
+    /**
+     * Radius [range 0..255].
+     */
+    radius?: number | null;
+    /**
+     * Threshold [range 0..255].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateDustScratchesOptions}. */
+export function isCreateDustScratchesOptions(value: unknown): value is CreateDustScratchesOptions {
+    return typeof value === 'object' && value !== null && ('operateOnAlpha' in value || 'radius' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `EXtractoR` 3D Channel effect.
+ */
+export interface CreateEXtractoROptions {
+    /**
+     * Alpha.
+     */
+    alpha?: string | null;
+    /**
+     * Black Point [range -1000000..1000000].
+     */
+    blackPoint?: number | null;
+    /**
+     * Blue.
+     */
+    blue?: string | null;
+    /**
+     * Clip.
+     */
+    clip?: boolean | null;
+    /**
+     * Green.
+     */
+    green?: string | null;
+    /**
+     * Red.
+     */
+    red?: string | null;
+    /**
+     * UnMult.
+     */
+    unMult?: boolean | null;
+    /**
+     * White Point [range -1000000..1000000].
+     */
+    whitePoint?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateEXtractoROptions}. */
+export function isCreateEXtractoROptions(value: unknown): value is CreateEXtractoROptions {
+    return typeof value === 'object' && value !== null && ('alpha' in value || 'blackPoint' in value || 'blue' in value || 'clip' in value || 'green' in value || 'red' in value || 'unMult' in value || 'whitePoint' in value);
+}
+
+/**
+ * Request to create the `Echo` Time effect.
+ */
+export interface CreateEchoOptions {
+    /**
+     * Decay [range 0..1].
+     */
+    decay?: number | null;
+    /**
+     * Echo Operator (0: Add, 1: Maximum, 2: Minimum, 3: Screen, 4: Composite In Back, 5: Composite In Front, 6: Blend).
+     */
+    echoOperator?: number | null;
+    /**
+     * Echo Time (seconds) [range -30..30].
+     */
+    echoTime?: number | null;
+    /**
+     * Number Of Echoes [range 0..255].
+     */
+    numberOfEchoes?: number | null;
+    /**
+     * Starting Intensity [range 0..1].
+     */
+    startingIntensity?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateEchoOptions}. */
+export function isCreateEchoOptions(value: unknown): value is CreateEchoOptions {
+    return typeof value === 'object' && value !== null && ('decay' in value || 'echoOperator' in value || 'echoTime' in value || 'numberOfEchoes' in value || 'startingIntensity' in value);
+}
+
+/**
+ * Request to create the `Edge Tile Repeat` Stylize effect.
+ */
+export interface CreateEdgeTileRepeatOptions {
+    /**
+     * Blend Borders [range 0..100].
+     */
+    blendBorders?: number | null;
+    /**
+     * Expand Down [range 0..4000].
+     */
+    expandDown?: number | null;
+    /**
+     * Expand Left [range 0..4000].
+     */
+    expandLeft?: number | null;
+    /**
+     * Expand Right [range 0..4000].
+     */
+    expandRight?: number | null;
+    /**
+     * Expand Up [range 0..4000].
+     */
+    expandUp?: number | null;
+    /**
+     * Tiling (0: Repeat, 1: Unfold, 2: Checker Flip H, 3: Checker Flip V, 4: Checker Flip).
+     */
+    tiling?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateEdgeTileRepeatOptions}. */
+export function isCreateEdgeTileRepeatOptions(value: unknown): value is CreateEdgeTileRepeatOptions {
+    return typeof value === 'object' && value !== null && ('blendBorders' in value || 'expandDown' in value || 'expandLeft' in value || 'expandRight' in value || 'expandUp' in value || 'tiling' in value);
+}
+
+/**
+ * Request to create the `Ellipse` Generate effect.
+ */
+export interface CreateEllipseOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Composite On Original.
+     */
+    compositeOnOriginal?: boolean | null;
+    /**
+     * Height [range 0..30000].
+     */
+    height?: number | null;
+    /**
+     * Inside Color.
+     */
+    insideColor?: Color4 | null;
+    /**
+     * Outside Color.
+     */
+    outsideColor?: Color4 | null;
+    /**
+     * Softness [range 0..100].
+     */
+    softness?: number | null;
+    /**
+     * Thickness [range 0..3000].
+     */
+    thickness?: number | null;
+    /**
+     * Width [range 0..30000].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateEllipseOptions}. */
+export function isCreateEllipseOptions(value: unknown): value is CreateEllipseOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'compositeOnOriginal' in value || 'height' in value || 'insideColor' in value || 'outsideColor' in value || 'softness' in value || 'thickness' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Emboss` Stylize effect.
+ */
+export interface CreateEmbossOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Contrast [range 0..500].
+     */
+    contrast?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Relief [range 0..10].
+     */
+    relief?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateEmbossOptions}. */
+export function isCreateEmbossOptions(value: unknown): value is CreateEmbossOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'contrast' in value || 'direction' in value || 'relief' in value);
+}
+
+/**
+ * Request to create the `Environment Map` Perspective effect.
+ */
+export interface CreateEnvironmentMapOptions {
+    /**
+     * Environment.
+     */
+    environment?: number | null;
+    /**
+     * Filter Environment.
+     */
+    filterEnvironment?: boolean | null;
+    /**
+     * Height [range 0..100].
+     */
+    height?: number | null;
+    /**
+     * Horizontal Pan.
+     */
+    horizontalPan?: number | null;
+    /**
+     * Mapping (0: Spherical, 1: Probe, 2: Vertical Cross).
+     */
+    mapping?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateEnvironmentMapOptions}. */
+export function isCreateEnvironmentMapOptions(value: unknown): value is CreateEnvironmentMapOptions {
+    return typeof value === 'object' && value !== null && ('environment' in value || 'filterEnvironment' in value || 'height' in value || 'horizontalPan' in value || 'mapping' in value);
+}
+
+/**
+ * Request to create the `Equalize` Color Correction effect.
+ */
+export interface CreateEqualizeOptions {
+    /**
+     * Amount to Equalize [range 0..100].
+     */
+    amount?: number | null;
+    /**
+     * Equalize (0: RGB, 1: Brightness, 2: Photoshop Style).
+     */
+    style?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateEqualizeOptions}. */
+export function isCreateEqualizeOptions(value: unknown): value is CreateEqualizeOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'style' in value);
+}
+
+/**
+ * Request to create the `Exposure` Color Correction effect.
+ */
+export interface CreateExposureOptions {
+    /**
+     * Exposure [range -100..100].
+     */
+    blueBlueExposure?: number | null;
+    /**
+     * Gamma Correction [range 0.1..10].
+     */
+    blueBlueGamma?: number | null;
+    /**
+     * Offset [range -2..2].
+     */
+    blueBlueOffset?: number | null;
+    /**
+     * Bypass Linear Light Conversion.
+     */
+    bypassLinearLight?: boolean | null;
+    /**
+     * Channels (0: Master, 1: Individual Channels).
+     */
+    channels?: number | null;
+    /**
+     * Exposure [range -100..100].
+     */
+    greenGreenExposure?: number | null;
+    /**
+     * Gamma Correction [range 0.1..10].
+     */
+    greenGreenGamma?: number | null;
+    /**
+     * Offset [range -2..2].
+     */
+    greenGreenOffset?: number | null;
+    /**
+     * Exposure [range -100..100].
+     */
+    masterExposure?: number | null;
+    /**
+     * Gamma Correction [range 0.1..10].
+     */
+    masterGamma?: number | null;
+    /**
+     * Offset [range -2..2].
+     */
+    masterOffset?: number | null;
+    /**
+     * Exposure [range -100..100].
+     */
+    redRedExposure?: number | null;
+    /**
+     * Gamma Correction [range 0.1..10].
+     */
+    redRedGamma?: number | null;
+    /**
+     * Offset [range -2..2].
+     */
+    redRedOffset?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateExposureOptions}. */
+export function isCreateExposureOptions(value: unknown): value is CreateExposureOptions {
+    return typeof value === 'object' && value !== null && ('blueBlueExposure' in value || 'blueBlueGamma' in value || 'blueBlueOffset' in value || 'bypassLinearLight' in value || 'channels' in value || 'greenGreenExposure' in value || 'greenGreenGamma' in value || 'greenGreenOffset' in value || 'masterExposure' in value || 'masterGamma' in value || 'masterOffset' in value || 'redRedExposure' in value || 'redRedGamma' in value || 'redRedOffset' in value);
+}
+
+/**
+ * Request to create the `Extract` Keying effect.
+ */
+export interface CreateExtractOptions {
+    /**
+     * Black Point [range 0..255].
+     */
+    blackPoint?: number | null;
+    /**
+     * Black Softness [range 0..255].
+     */
+    blackSoftness?: number | null;
+    /**
+     * Channel (0: Luminance, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+     */
+    channel?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * White Point [range 0..255].
+     */
+    whitePoint?: number | null;
+    /**
+     * White Softness [range 0..255].
+     */
+    whiteSoftness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateExtractOptions}. */
+export function isCreateExtractOptions(value: unknown): value is CreateExtractOptions {
+    return typeof value === 'object' && value !== null && ('blackPoint' in value || 'blackSoftness' in value || 'channel' in value || 'invert' in value || 'whitePoint' in value || 'whiteSoftness' in value);
+}
+
+/**
+ * Request to create the `Eyedropper Fill` Generate effect.
+ */
+export interface CreateEyedropperFillOptions {
+    /**
+     * Average Pixel Colors (0: Skip Empty, 1: All, 2: All Premultiplied, 3: Including Alpha).
+     */
+    averagePixelColors?: number | null;
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Maintain Original Alpha.
+     */
+    maintainOriginalAlpha?: boolean | null;
+    /**
+     * Sample Point.
+     */
+    samplePoint?: Vector2 | null;
+    /**
+     * Sample Radius [range 0..1000].
+     */
+    sampleRadius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateEyedropperFillOptions}. */
+export function isCreateEyedropperFillOptions(value: unknown): value is CreateEyedropperFillOptions {
+    return typeof value === 'object' && value !== null && ('averagePixelColors' in value || 'blendWithOriginal' in value || 'maintainOriginalAlpha' in value || 'samplePoint' in value || 'sampleRadius' in value);
+}
+
+/**
+ * Request to create the `Face Measurements` Utility effect.
+ */
+export interface CreateFaceMeasurementsOptions {
+    /**
+     * Head Orientation X [range -180..180].
+     */
+    headOrientationX?: number | null;
+    /**
+     * Head Orientation Y [range -180..180].
+     */
+    headOrientationY?: number | null;
+    /**
+     * Head Orientation Z [range -180..180].
+     */
+    headOrientationZ?: number | null;
+    /**
+     * Head Position X [range -100000..100000].
+     */
+    headPositionX?: number | null;
+    /**
+     * Head Position Y [range -100000..100000].
+     */
+    headPositionY?: number | null;
+    /**
+     * Head Scale [range -100000..100000].
+     */
+    headScale?: number | null;
+    /**
+     * Left Eyebrow Distance from Eye [range -100000..100000].
+     */
+    leftEyebrowRaise?: number | null;
+    /**
+     * Left Eye Openness [range -100000..100000].
+     */
+    leftEyeOpenness?: number | null;
+    /**
+     * Mouth Offset X [range -100000..100000].
+     */
+    mouthOffsetX?: number | null;
+    /**
+     * Mouth Offset Y [range -100000..100000].
+     */
+    mouthOffsetY?: number | null;
+    /**
+     * Mouth Openness [range -100000..100000].
+     */
+    mouthOpenness?: number | null;
+    /**
+     * Mouth Width [range -100000..100000].
+     */
+    mouthWidth?: number | null;
+    /**
+     * Right Eyebrow Distance from Eye [range -100000..100000].
+     */
+    rightEyebrowRaise?: number | null;
+    /**
+     * Right Eye Openness [range -100000..100000].
+     */
+    rightEyeOpenness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFaceMeasurementsOptions}. */
+export function isCreateFaceMeasurementsOptions(value: unknown): value is CreateFaceMeasurementsOptions {
+    return typeof value === 'object' && value !== null && ('headOrientationX' in value || 'headOrientationY' in value || 'headOrientationZ' in value || 'headPositionX' in value || 'headPositionY' in value || 'headScale' in value || 'leftEyebrowRaise' in value || 'leftEyeOpenness' in value || 'mouthOffsetX' in value || 'mouthOffsetY' in value || 'mouthOpenness' in value || 'mouthWidth' in value || 'rightEyebrowRaise' in value || 'rightEyeOpenness' in value);
+}
+
+/**
+ * Request to create the `Face Track Points` Utility effect.
+ */
+export interface CreateFaceTrackPointsOptions {
+    /**
+     * Chin.
+     */
+    chin?: Vector2 | null;
+    /**
+     * Left Eye Bottom.
+     */
+    leftEyeBottom?: Vector2 | null;
+    /**
+     * Left Eyebrow Inner.
+     */
+    leftEyebrowInner?: Vector2 | null;
+    /**
+     * Left Eyebrow Middle.
+     */
+    leftEyebrowMiddle?: Vector2 | null;
+    /**
+     * Left Eyebrow Outer.
+     */
+    leftEyebrowOuter?: Vector2 | null;
+    /**
+     * Left Eye Inner.
+     */
+    leftEyeInner?: Vector2 | null;
+    /**
+     * Left Eye Outer.
+     */
+    leftEyeOuter?: Vector2 | null;
+    /**
+     * Left Eye Top.
+     */
+    leftEyeTop?: Vector2 | null;
+    /**
+     * Left Jaw.
+     */
+    leftJaw?: Vector2 | null;
+    /**
+     * Left Nostril.
+     */
+    leftNostril?: Vector2 | null;
+    /**
+     * Left Pupil.
+     */
+    leftPupil?: Vector2 | null;
+    /**
+     * Mouth Bottom.
+     */
+    mouthBottom?: Vector2 | null;
+    /**
+     * Mouth Left.
+     */
+    mouthLeft?: Vector2 | null;
+    /**
+     * Mouth Right.
+     */
+    mouthRight?: Vector2 | null;
+    /**
+     * Mouth Top.
+     */
+    mouthTop?: Vector2 | null;
+    /**
+     * Nose Tip.
+     */
+    noseTip?: Vector2 | null;
+    /**
+     * Right Eye Bottom.
+     */
+    rightEyeBottom?: Vector2 | null;
+    /**
+     * Right Eyebrow Inner.
+     */
+    rightEyebrowInner?: Vector2 | null;
+    /**
+     * Right Eyebrow Middle.
+     */
+    rightEyebrowMiddle?: Vector2 | null;
+    /**
+     * Right Eyebrow Outer.
+     */
+    rightEyebrowOuter?: Vector2 | null;
+    /**
+     * Right Eye Inner.
+     */
+    rightEyeInner?: Vector2 | null;
+    /**
+     * Right Eye Outer.
+     */
+    rightEyeOuter?: Vector2 | null;
+    /**
+     * Right Eye Top.
+     */
+    rightEyeTop?: Vector2 | null;
+    /**
+     * Right Jaw.
+     */
+    rightJaw?: Vector2 | null;
+    /**
+     * Right Nostril.
+     */
+    rightNostril?: Vector2 | null;
+    /**
+     * Right Pupil.
+     */
+    rightPupil?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFaceTrackPointsOptions}. */
+export function isCreateFaceTrackPointsOptions(value: unknown): value is CreateFaceTrackPointsOptions {
+    return typeof value === 'object' && value !== null && ('chin' in value || 'leftEyeBottom' in value || 'leftEyebrowInner' in value || 'leftEyebrowMiddle' in value || 'leftEyebrowOuter' in value || 'leftEyeInner' in value || 'leftEyeOuter' in value || 'leftEyeTop' in value || 'leftJaw' in value || 'leftNostril' in value || 'leftPupil' in value || 'mouthBottom' in value || 'mouthLeft' in value || 'mouthRight' in value || 'mouthTop' in value || 'noseTip' in value || 'rightEyeBottom' in value || 'rightEyebrowInner' in value || 'rightEyebrowMiddle' in value || 'rightEyebrowOuter' in value || 'rightEyeInner' in value || 'rightEyeOuter' in value || 'rightEyeTop' in value || 'rightJaw' in value || 'rightNostril' in value || 'rightPupil' in value);
+}
+
+/**
+ * Request to create the `Fast Box Blur` Blur & Sharpen effect.
+ */
+export interface CreateFastBoxBlurOptions {
+    /**
+     * Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+     */
+    dimensions?: number | null;
+    /**
+     * Iterations [range 1..50].
+     */
+    iterations?: number | null;
+    /**
+     * Blur Radius [range 0..3000].
+     */
+    radius?: number | null;
+    /**
+     * Repeat Edge Pixels.
+     */
+    repeatEdge?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFastBoxBlurOptions}. */
+export function isCreateFastBoxBlurOptions(value: unknown): value is CreateFastBoxBlurOptions {
+    return typeof value === 'object' && value !== null && ('dimensions' in value || 'iterations' in value || 'radius' in value || 'repeatEdge' in value);
+}
+
+/**
+ * Request to create the `Fast Radial Blur` Blur & Sharpen effect.
+ */
+export interface CreateFastRadialBlurOptions {
+    /**
+     * Amount [range 0..100].
+     */
+    amount?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Zoom (0: Standard, 1: Brightest, 2: Darkest).
+     */
+    zoom?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFastRadialBlurOptions}. */
+export function isCreateFastRadialBlurOptions(value: unknown): value is CreateFastRadialBlurOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'center' in value || 'zoom' in value);
+}
+
+/**
+ * Request to create the `Fill` Generate effect.
+ */
+export interface CreateFillOptions {
+    /**
+     * All Masks.
+     */
+    allMasks?: boolean | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Fill Mask.
+     */
+    fillMask?: number | null;
+    /**
+     * Horizontal Feather [range 0..5000].
+     */
+    horizontalFeather?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Vertical Feather [range 0..5000].
+     */
+    verticalFeather?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFillOptions}. */
+export function isCreateFillOptions(value: unknown): value is CreateFillOptions {
+    return typeof value === 'object' && value !== null && ('allMasks' in value || 'color' in value || 'fillMask' in value || 'horizontalFeather' in value || 'invert' in value || 'opacity' in value || 'verticalFeather' in value);
+}
+
+/**
+ * Request to create the `Film Burn` Stylize effect.
+ */
+export interface CreateFilmBurnOptions {
+    /**
+     * Burn [range 0..100].
+     */
+    burn?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFilmBurnOptions}. */
+export function isCreateFilmBurnOptions(value: unknown): value is CreateFilmBurnOptions {
+    return typeof value === 'object' && value !== null && ('burn' in value || 'center' in value || 'randomSeed' in value);
+}
+
+/**
+ * Request to create the `Find Edges` Stylize effect.
+ */
+export interface CreateFindEdgesOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFindEdgesOptions}. */
+export function isCreateFindEdgesOptions(value: unknown): value is CreateFindEdgesOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'invert' in value);
+}
+
+/**
+ * Request to create the `Flange & Chorus` Audio effect.
+ */
+export interface CreateFlangeChorusOptions {
+    /**
+     * Dry Out [range 0..100].
+     */
+    dryOut?: number | null;
+    /**
+     * Invert Phase.
+     */
+    invertPhase?: boolean | null;
+    /**
+     * Modulation Depth [range 0..100].
+     */
+    modulationDepth?: number | null;
+    /**
+     * Modulation Rate [range 0..10].
+     */
+    modulationRate?: number | null;
+    /**
+     * Stereo Voices.
+     */
+    stereoVoices?: boolean | null;
+    /**
+     * Voice Phase Change.
+     */
+    voicePhaseChange?: number | null;
+    /**
+     * Voices [range 1..8].
+     */
+    voices?: number | null;
+    /**
+     * Voice Separation Time (ms) [range 0..100].
+     */
+    voiceSeparationTime?: number | null;
+    /**
+     * Wet Out [range 0..100].
+     */
+    wetOut?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFlangeChorusOptions}. */
+export function isCreateFlangeChorusOptions(value: unknown): value is CreateFlangeChorusOptions {
+    return typeof value === 'object' && value !== null && ('dryOut' in value || 'invertPhase' in value || 'modulationDepth' in value || 'modulationRate' in value || 'stereoVoices' in value || 'voicePhaseChange' in value || 'voices' in value || 'voiceSeparationTime' in value || 'wetOut' in value);
+}
+
+/**
+ * Request to create the `Flexible Bend` Distort effect.
+ */
+export interface CreateFlexibleBendOptions {
+    /**
+     * Adjust To Distance.
+     */
+    adjustToDistance?: boolean | null;
+    /**
+     * Amount [range -200..200].
+     */
+    amount?: number | null;
+    /**
+     * Base.
+     */
+    base?: Vector2 | null;
+    /**
+     * Style (0: Bend, 1: Marilyn, 2: Sharp, 3: Boxer).
+     */
+    style?: number | null;
+    /**
+     * Top.
+     */
+    top?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFlexibleBendOptions}. */
+export function isCreateFlexibleBendOptions(value: unknown): value is CreateFlexibleBendOptions {
+    return typeof value === 'object' && value !== null && ('adjustToDistance' in value || 'amount' in value || 'base' in value || 'style' in value || 'top' in value);
+}
+
+/**
+ * Request to create the `Foam` Simulation effect.
+ */
+export interface CreateFoamOptions {
+    /**
+     * Bubble Growth Speed [range 0.0001..10].
+     */
+    bubblesGrowthSpeed?: number | null;
+    /**
+     * Lifespan [range 1..30000].
+     */
+    bubblesLifespan?: number | null;
+    /**
+     * Size [range 0..10].
+     */
+    bubblesSize?: number | null;
+    /**
+     * Size Variance [range 0..1].
+     */
+    bubblesSizeVariance?: number | null;
+    /**
+     * Strength [range 0..100].
+     */
+    bubblesStrength?: number | null;
+    /**
+     * Flow Map.
+     */
+    flowMapFlowMap?: number | null;
+    /**
+     * Flow Map Fits (0: Background, 1: Universe).
+     */
+    flowMapFlowMapFits?: number | null;
+    /**
+     * Flow Map Steepness [range -100..100].
+     */
+    flowMapFlowMapSteepness?: number | null;
+    /**
+     * Simulation Quality (0: Normal, 1: High, 2: Intense).
+     */
+    flowMapSimulationQuality?: number | null;
+    /**
+     * Initial Direction.
+     */
+    physicsInitialDirection?: number | null;
+    /**
+     * Initial Speed [range -100..100].
+     */
+    physicsInitialSpeed?: number | null;
+    /**
+     * Pop Velocity [range -100..100].
+     */
+    physicsPopVelocity?: number | null;
+    /**
+     * Repulsion [range 0..10].
+     */
+    physicsRepulsion?: number | null;
+    /**
+     * Stickiness [range 0..1].
+     */
+    physicsStickiness?: number | null;
+    /**
+     * Turbulence [range 0..10].
+     */
+    physicsTurbulence?: number | null;
+    /**
+     * Viscosity [range 0..1].
+     */
+    physicsViscosity?: number | null;
+    /**
+     * Wind Direction.
+     */
+    physicsWindDirection?: number | null;
+    /**
+     * Wind Speed [range -100..100].
+     */
+    physicsWindSpeed?: number | null;
+    /**
+     * Wobble Amount [range 0..10].
+     */
+    physicsWobbleAmount?: number | null;
+    /**
+     * Producer Orientation.
+     */
+    producerProducerOrientation?: number | null;
+    /**
+     * Producer Point.
+     */
+    producerProducerPoint?: Vector2 | null;
+    /**
+     * Producer X Size [range 0..2].
+     */
+    producerProducerXSize?: number | null;
+    /**
+     * Producer Y Size [range 0..2].
+     */
+    producerProducerYSize?: number | null;
+    /**
+     * Production Rate [range 0..50].
+     */
+    producerProductionRate?: number | null;
+    /**
+     * Zoom Producer Point.
+     */
+    producerZoomProducerPoint?: boolean | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Blend Mode (0: Transparent, 1: Solid Old on Top, 2: Solid New on Top).
+     */
+    renderingBlendMode?: number | null;
+    /**
+     * Bubble Orientation (0: Fixed, 1: Physical Orientation, 2: Bubble Velocity).
+     */
+    renderingBubbleOrientation?: number | null;
+    /**
+     * Bubble Texture (0: Default Bubble, 1: Spit, 2: Bubblegum, 3: Dishwater, 4: Milky, 5: User Defined).
+     */
+    renderingBubbleTexture?: number | null;
+    /**
+     * Bubble Texture Layer.
+     */
+    renderingBubbleTextureLayer?: number | null;
+    /**
+     * Environment Map.
+     */
+    renderingEnvironmentMap?: number | null;
+    /**
+     * Reflection Convergence [range 0..1].
+     */
+    renderingReflectionConvergence?: number | null;
+    /**
+     * Reflection Strength [range 0..1].
+     */
+    renderingReflectionStrength?: number | null;
+    /**
+     * Universe Size [range 0.01..10].
+     */
+    universeSize?: number | null;
+    /**
+     * View (0: Draft, 1: Draft + Flow Map, 2: Rendered).
+     */
+    view?: number | null;
+    /**
+     * Zoom [range 0.01..50].
+     */
+    zoom?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFoamOptions}. */
+export function isCreateFoamOptions(value: unknown): value is CreateFoamOptions {
+    return typeof value === 'object' && value !== null && ('bubblesGrowthSpeed' in value || 'bubblesLifespan' in value || 'bubblesSize' in value || 'bubblesSizeVariance' in value || 'bubblesStrength' in value || 'flowMapFlowMap' in value || 'flowMapFlowMapFits' in value || 'flowMapFlowMapSteepness' in value || 'flowMapSimulationQuality' in value || 'physicsInitialDirection' in value || 'physicsInitialSpeed' in value || 'physicsPopVelocity' in value || 'physicsRepulsion' in value || 'physicsStickiness' in value || 'physicsTurbulence' in value || 'physicsViscosity' in value || 'physicsWindDirection' in value || 'physicsWindSpeed' in value || 'physicsWobbleAmount' in value || 'producerProducerOrientation' in value || 'producerProducerPoint' in value || 'producerProducerXSize' in value || 'producerProducerYSize' in value || 'producerProductionRate' in value || 'producerZoomProducerPoint' in value || 'randomSeed' in value || 'renderingBlendMode' in value || 'renderingBubbleOrientation' in value || 'renderingBubbleTexture' in value || 'renderingBubbleTextureLayer' in value || 'renderingEnvironmentMap' in value || 'renderingReflectionConvergence' in value || 'renderingReflectionStrength' in value || 'universeSize' in value || 'view' in value || 'zoom' in value);
+}
+
+/**
+ * Request to create the `Fog 3D` 3D Channel effect.
+ */
+export interface CreateFog3DOptions {
+    /**
+     * Fog Color.
+     */
+    fogColor?: Color4 | null;
+    /**
+     * Fog End Depth [range -1000000..1000000].
+     */
+    fogEndDepth?: number | null;
+    /**
+     * Foggy Background.
+     */
+    foggyBackground?: boolean | null;
+    /**
+     * Fog Opacity [range 0..100].
+     */
+    fogOpacity?: number | null;
+    /**
+     * Fog Start Depth [range -1000000..1000000].
+     */
+    fogStartDepth?: number | null;
+    /**
+     * Gradient Layer.
+     */
+    gradientLayer?: number | null;
+    /**
+     * Layer Contribution [range 0..100].
+     */
+    layerContribution?: number | null;
+    /**
+     * Scattering Density [range 0..100].
+     */
+    scatteringDensity?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFog3DOptions}. */
+export function isCreateFog3DOptions(value: unknown): value is CreateFog3DOptions {
+    return typeof value === 'object' && value !== null && ('fogColor' in value || 'fogEndDepth' in value || 'foggyBackground' in value || 'fogOpacity' in value || 'fogStartDepth' in value || 'gradientLayer' in value || 'layerContribution' in value || 'scatteringDensity' in value);
+}
+
+/**
+ * Request to create the `Fractal Noise` Noise & Grain effect.
+ */
+export interface CreateFractalNoiseOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Stencil Luma, 20: Silhouette Alpha, 21: Silhouette Luma, 22: Alpha Add, 23: Luminescent Premul).
+     */
+    blendingMode?: number | null;
+    /**
+     * Brightness [range -10000..10000].
+     */
+    brightness?: number | null;
+    /**
+     * Complexity [range 1..20].
+     */
+    complexity?: number | null;
+    /**
+     * Contrast [range 0..10000].
+     */
+    contrast?: number | null;
+    /**
+     * Evolution.
+     */
+    evolution?: number | null;
+    /**
+     * Cycle (in Revolutions) [range 1..1000].
+     */
+    evolutionOptionsCycle?: number | null;
+    /**
+     * Cycle Evolution.
+     */
+    evolutionOptionsCycleEvolution?: boolean | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    evolutionOptionsSeed?: number | null;
+    /**
+     * Fractal Type (0: Basic, 1: Turbulent Smooth, 2: Turbulent Basic, 3: Turbulent Sharp, 4: Dynamic, 5: Dynamic Twist, 6: Dynamic Progressive, 7: Max, 8: Strings).
+     */
+    fractalType?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Noise Type (0: Block, 1: Linear, 2: Soft Linear, 3: Spline).
+     */
+    noiseType?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back, 3: Allow HDR Results).
+     */
+    overflow?: number | null;
+    /**
+     * Center Subscale.
+     */
+    subSettingsCenterSubscale?: boolean | null;
+    /**
+     * Sub Influence (%) [range 0..100].
+     */
+    subSettingsSubInfluence?: number | null;
+    /**
+     * Sub Offset.
+     */
+    subSettingsSubOffset?: Vector2 | null;
+    /**
+     * Sub Rotation.
+     */
+    subSettingsSubRotation?: number | null;
+    /**
+     * Sub Scaling [range 10..10000].
+     */
+    subSettingsSubScaling?: number | null;
+    /**
+     * Offset Turbulence.
+     */
+    transformOffset?: Vector2 | null;
+    /**
+     * Perspective Offset.
+     */
+    transformPerspectiveOffset?: boolean | null;
+    /**
+     * Rotation.
+     */
+    transformRotation?: number | null;
+    /**
+     * Scale [range 1..10000].
+     */
+    transformScale?: number | null;
+    /**
+     * Scale Height [range 1..10000].
+     */
+    transformScaleHeight?: number | null;
+    /**
+     * Scale Width [range 1..10000].
+     */
+    transformScaleWidth?: number | null;
+    /**
+     * Uniform Scaling.
+     */
+    transformUniformScaling?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFractalNoiseOptions}. */
+export function isCreateFractalNoiseOptions(value: unknown): value is CreateFractalNoiseOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'blendingMode' in value || 'brightness' in value || 'complexity' in value || 'contrast' in value || 'evolution' in value || 'evolutionOptionsCycle' in value || 'evolutionOptionsCycleEvolution' in value || 'evolutionOptionsSeed' in value || 'fractalType' in value || 'invert' in value || 'noiseType' in value || 'opacity' in value || 'overflow' in value || 'subSettingsCenterSubscale' in value || 'subSettingsSubInfluence' in value || 'subSettingsSubOffset' in value || 'subSettingsSubRotation' in value || 'subSettingsSubScaling' in value || 'transformOffset' in value || 'transformPerspectiveOffset' in value || 'transformRotation' in value || 'transformScale' in value || 'transformScaleHeight' in value || 'transformScaleWidth' in value || 'transformUniformScaling' in value);
+}
+
+/**
+ * Request to create the `Fractal` Generate effect.
+ */
+export interface CreateFractalOptions {
+    /**
+     * Equation (0: z = z^2 + c, 1: z = z^3 + c, 2: z = z^4 + c).
+     */
+    equation?: number | null;
+    /**
+     * Cycle Offset.
+     */
+    fractalColorCycleOffset?: number | null;
+    /**
+     * Cycle Steps [range 1..1000].
+     */
+    fractalColorCycleSteps?: number | null;
+    /**
+     * Edge Highlight.
+     */
+    fractalColorEdgeHighlight?: boolean | null;
+    /**
+     * Hue.
+     */
+    fractalColorHue?: number | null;
+    /**
+     * Overlay.
+     */
+    fractalColorOverlay?: boolean | null;
+    /**
+     * Palette (0: Lightness Gradient, 1: Hue Wheel, 2: Black And White, 3: Solid Color).
+     */
+    fractalColorPalette?: number | null;
+    /**
+     * Transparency.
+     */
+    fractalColorTransparency?: boolean | null;
+    /**
+     * Oversample Factor [range 1..9].
+     */
+    highQualitySettingsSamplingFactor?: number | null;
+    /**
+     * Oversample Method (0: Edge Detect-Fast-May Miss Pixels, 1: Brute Force-Slow-Every Pixel).
+     */
+    highQualitySettingsSamplingMethod?: number | null;
+    /**
+     * Escape Limit [range 1..1000].
+     */
+    juliaJuliaEscapeLimit?: number | null;
+    /**
+     * Magnification [range -5..30].
+     */
+    juliaJuliaMagnification?: number | null;
+    /**
+     * X (Real) [range -2..2].
+     */
+    juliaJuliaX?: number | null;
+    /**
+     * Y (Imaginary) [range -2..2].
+     */
+    juliaJuliaY?: number | null;
+    /**
+     * Escape Limit [range 1..1000].
+     */
+    mandelbrotMandelbrotEscapeLimit?: number | null;
+    /**
+     * Magnification [range -5..30].
+     */
+    mandelbrotMandelbrotMagnification?: number | null;
+    /**
+     * X (Real) [range -2..2].
+     */
+    mandelbrotMandelbrotX?: number | null;
+    /**
+     * Y (Imaginary) [range -2..2].
+     */
+    mandelbrotMandelbrotY?: number | null;
+    /**
+     * X Offset [range -2..2].
+     */
+    postInversionOffsetPostInversionX?: number | null;
+    /**
+     * Y Offset [range -2..2].
+     */
+    postInversionOffsetPostInversionY?: number | null;
+    /**
+     * Set Choice (0: Mandelbrot, 1: Mandelbrot Inverse, 2: Mandelbrot Over Julia, 3: Mandelbrot Inverse Over Julia, 4: Julia, 5: Julia Inverse).
+     */
+    setChoice?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateFractalOptions}. */
+export function isCreateFractalOptions(value: unknown): value is CreateFractalOptions {
+    return typeof value === 'object' && value !== null && ('equation' in value || 'fractalColorCycleOffset' in value || 'fractalColorCycleSteps' in value || 'fractalColorEdgeHighlight' in value || 'fractalColorHue' in value || 'fractalColorOverlay' in value || 'fractalColorPalette' in value || 'fractalColorTransparency' in value || 'highQualitySettingsSamplingFactor' in value || 'highQualitySettingsSamplingMethod' in value || 'juliaJuliaEscapeLimit' in value || 'juliaJuliaMagnification' in value || 'juliaJuliaX' in value || 'juliaJuliaY' in value || 'mandelbrotMandelbrotEscapeLimit' in value || 'mandelbrotMandelbrotMagnification' in value || 'mandelbrotMandelbrotX' in value || 'mandelbrotMandelbrotY' in value || 'postInversionOffsetPostInversionX' in value || 'postInversionOffsetPostInversionY' in value || 'setChoice' in value);
+}
+
+/**
+ * Request to create the `Gamma/Pedestal/Gain` Color Correction effect.
+ */
+export interface CreateGammaPedestalGainOptions {
+    /**
+     * Black Stretch [range 0..4].
+     */
+    blackStretch?: number | null;
+    /**
+     * Blue Gain [range 0..4].
+     */
+    blueGain?: number | null;
+    /**
+     * Blue Gamma [range 0.1..10].
+     */
+    blueGamma?: number | null;
+    /**
+     * Blue Pedestal [range -2..2].
+     */
+    bluePedestal?: number | null;
+    /**
+     * Green Gain [range 0..4].
+     */
+    greenGain?: number | null;
+    /**
+     * Green Gamma [range 0.1..10].
+     */
+    greenGamma?: number | null;
+    /**
+     * Green Pedestal [range -2..2].
+     */
+    greenPedestal?: number | null;
+    /**
+     * Red Gain [range 0..4].
+     */
+    redGain?: number | null;
+    /**
+     * Red Gamma [range 0.1..10].
+     */
+    redGamma?: number | null;
+    /**
+     * Red Pedestal [range -2..2].
+     */
+    redPedestal?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGammaPedestalGainOptions}. */
+export function isCreateGammaPedestalGainOptions(value: unknown): value is CreateGammaPedestalGainOptions {
+    return typeof value === 'object' && value !== null && ('blackStretch' in value || 'blueGain' in value || 'blueGamma' in value || 'bluePedestal' in value || 'greenGain' in value || 'greenGamma' in value || 'greenPedestal' in value || 'redGain' in value || 'redGamma' in value || 'redPedestal' in value);
+}
+
+/**
+ * Request to create the `Gate` Audio effect.
+ */
+export interface CreateGateOptions {
+    /**
+     * Attack (ms) [range 0..1000].
+     */
+    attack?: number | null;
+    /**
+     * Hold (ms) [range 0..2500].
+     */
+    hold?: number | null;
+    /**
+     * Release (ms) [range 5..4000].
+     */
+    release?: number | null;
+    /**
+     * Threshold (dB) [range -60..0].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGateOptions}. */
+export function isCreateGateOptions(value: unknown): value is CreateGateOptions {
+    return typeof value === 'object' && value !== null && ('attack' in value || 'hold' in value || 'release' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `Gaussian Blur (Legacy)` Obsolete effect.
+ */
+export interface CreateGaussianBlurLegacyOptions {
+    /**
+     * Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+     */
+    blurDimensions?: number | null;
+    /**
+     * Blurriness [range 0..1000].
+     */
+    blurriness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGaussianBlurLegacyOptions}. */
+export function isCreateGaussianBlurLegacyOptions(value: unknown): value is CreateGaussianBlurLegacyOptions {
+    return typeof value === 'object' && value !== null && ('blurDimensions' in value || 'blurriness' in value);
+}
+
+/**
+ * Request to create the `Gaussian Blur` Blur & Sharpen effect.
+ */
+export interface CreateGaussianBlurOptions {
+    /**
+     * Blurriness [range 0..30000].
+     */
+    blurriness?: number | null;
+    /**
+     * Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+     */
+    dimensions?: number | null;
+    /**
+     * Repeat Edge Pixels.
+     */
+    repeatEdge?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGaussianBlurOptions}. */
+export function isCreateGaussianBlurOptions(value: unknown): value is CreateGaussianBlurOptions {
+    return typeof value === 'object' && value !== null && ('blurriness' in value || 'dimensions' in value || 'repeatEdge' in value);
+}
+
+/**
+ * Request to create the `Glass Relief` Stylize effect.
+ */
+export interface CreateGlassReliefOptions {
+    /**
+     * Ambient [range 0..200].
+     */
+    ambient?: number | null;
+    /**
+     * Bump Map.
+     */
+    bumpMap?: number | null;
+    /**
+     * Diffuse [range 0..200].
+     */
+    diffuse?: number | null;
+    /**
+     * Displacement [range -500..500].
+     */
+    displacement?: number | null;
+    /**
+     * Height [range -100..100].
+     */
+    height?: number | null;
+    /**
+     * Light Color.
+     */
+    lightColor?: Color4 | null;
+    /**
+     * Light Direction.
+     */
+    lightDirection?: number | null;
+    /**
+     * Light Height [range -100..100].
+     */
+    lightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..400].
+     */
+    lightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Light, 1: Point Light).
+     */
+    lightType?: number | null;
+    /**
+     * Metal [range 0..100].
+     */
+    metal?: number | null;
+    /**
+     * Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness).
+     */
+    property?: number | null;
+    /**
+     * Roughness [range 0.001..0.5].
+     */
+    roughness?: number | null;
+    /**
+     * Softness [range 0..200].
+     */
+    softness?: number | null;
+    /**
+     * Specular [range 0..200].
+     */
+    specular?: number | null;
+    /**
+     * Using (0: Effect Light, 1: AE Lights).
+     */
+    using?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGlassReliefOptions}. */
+export function isCreateGlassReliefOptions(value: unknown): value is CreateGlassReliefOptions {
+    return typeof value === 'object' && value !== null && ('ambient' in value || 'bumpMap' in value || 'diffuse' in value || 'displacement' in value || 'height' in value || 'lightColor' in value || 'lightDirection' in value || 'lightHeight' in value || 'lightIntensity' in value || 'lightPosition' in value || 'lightType' in value || 'metal' in value || 'property' in value || 'roughness' in value || 'softness' in value || 'specular' in value || 'using' in value);
+}
+
+/**
+ * Request to create the `Glass Wipe` Transition effect.
+ */
+export interface CreateGlassWipeOptions {
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Displacement Amount [range -100..100].
+     */
+    displacementAmount?: number | null;
+    /**
+     * Gradient Layer.
+     */
+    gradientLayer?: number | null;
+    /**
+     * Layer to Reveal.
+     */
+    layerToReveal?: number | null;
+    /**
+     * Softness [range 0..100].
+     */
+    softness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGlassWipeOptions}. */
+export function isCreateGlassWipeOptions(value: unknown): value is CreateGlassWipeOptions {
+    return typeof value === 'object' && value !== null && ('completion' in value || 'displacementAmount' in value || 'gradientLayer' in value || 'layerToReveal' in value || 'softness' in value);
+}
+
+/**
+ * Request to create the `Glow` Stylize effect.
+ */
+export interface CreateGlowOptions {
+    /**
+     * A & B Midpoint [range 0..100].
+     */
+    abMidpoint?: number | null;
+    /**
+     * Glow Based On (0: Alpha Channel, 1: Color Channels).
+     */
+    based?: number | null;
+    /**
+     * Color A.
+     */
+    colorA?: Color4 | null;
+    /**
+     * Color B.
+     */
+    colorB?: Color4 | null;
+    /**
+     * Color Looping (0: Sawtooth A>B, 1: Sawtooth B>A, 2: Triangle A>B>A, 3: Triangle B>A>B).
+     */
+    colorLooping?: number | null;
+    /**
+     * Color Loops [range 1..127].
+     */
+    colorLoops?: number | null;
+    /**
+     * Color Phase.
+     */
+    colorPhase?: number | null;
+    /**
+     * Glow Colors (0: Original Colors, 1: A & B Colors, 2: Arbitrary Map).
+     */
+    colors?: number | null;
+    /**
+     * Glow Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+     */
+    glowDimensions?: number | null;
+    /**
+     * Glow Operation (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Color Dodge, 8: Color Burn, 9: Darken, 10: Lighten, 11: Difference, 12: Exclusion, 13: Hue, 14: Saturation, 15: Color, 16: Luminosity).
+     */
+    glowOperation?: number | null;
+    /**
+     * Glow Intensity [range 0..255].
+     */
+    intensity?: number | null;
+    /**
+     * Composite Original (0: On Top, 1: Behind, 2: None).
+     */
+    operation?: number | null;
+    /**
+     * Glow Radius [range 0..1000].
+     */
+    radius?: number | null;
+    /**
+     * Glow Threshold [range 0..100].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGlowOptions}. */
+export function isCreateGlowOptions(value: unknown): value is CreateGlowOptions {
+    return typeof value === 'object' && value !== null && ('abMidpoint' in value || 'based' in value || 'colorA' in value || 'colorB' in value || 'colorLooping' in value || 'colorLoops' in value || 'colorPhase' in value || 'colors' in value || 'glowDimensions' in value || 'glowOperation' in value || 'intensity' in value || 'operation' in value || 'radius' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `Gradient Ramp` Generate effect.
+ */
+export interface CreateGradientRampOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * End of Ramp.
+     */
+    end?: Vector2 | null;
+    /**
+     * End Color.
+     */
+    endColor?: Color4 | null;
+    /**
+     * Ramp Scatter [range 0..512].
+     */
+    scatter?: number | null;
+    /**
+     * Ramp Shape (0: Linear Ramp, 1: Radial Ramp).
+     */
+    shape?: number | null;
+    /**
+     * Start of Ramp.
+     */
+    start?: Vector2 | null;
+    /**
+     * Start Color.
+     */
+    startColor?: Color4 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGradientRampOptions}. */
+export function isCreateGradientRampOptions(value: unknown): value is CreateGradientRampOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'end' in value || 'endColor' in value || 'scatter' in value || 'shape' in value || 'start' in value || 'startColor' in value);
+}
+
+/**
+ * Request to create the `Gradient Wipe` Transition effect.
+ */
+export interface CreateGradientWipeOptions {
+    /**
+     * Transition Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Gradient Layer.
+     */
+    gradientLayer?: number | null;
+    /**
+     * Gradient Placement (0: Tile Gradient, 1: Center Gradient, 2: Stretch Gradient to Fit).
+     */
+    gradientPlacement?: number | null;
+    /**
+     * Invert Gradient.
+     */
+    invert?: boolean | null;
+    /**
+     * Transition Softness [range 0..100].
+     */
+    softness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGradientWipeOptions}. */
+export function isCreateGradientWipeOptions(value: unknown): value is CreateGradientWipeOptions {
+    return typeof value === 'object' && value !== null && ('completion' in value || 'gradientLayer' in value || 'gradientPlacement' in value || 'invert' in value || 'softness' in value);
+}
+
+/**
+ * Request to create the `Grid` Generate effect.
+ */
+export interface CreateGridOptions {
+    /**
+     * Anchor.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+     */
+    blendingMode?: number | null;
+    /**
+     * Border [range 0..2000].
+     */
+    border?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Corner.
+     */
+    corner?: Vector2 | null;
+    /**
+     * Height [range 0..1000].
+     */
+    featherFeatherHeight?: number | null;
+    /**
+     * Width [range 0..1000].
+     */
+    featherFeatherWidth?: number | null;
+    /**
+     * Height [range 1..4000].
+     */
+    height?: number | null;
+    /**
+     * Invert Grid.
+     */
+    invertGrid?: boolean | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Size From (0: Corner Point, 1: Width Slider, 2: Width & Height Sliders).
+     */
+    sizeFrom?: number | null;
+    /**
+     * Width [range 1..4000].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGridOptions}. */
+export function isCreateGridOptions(value: unknown): value is CreateGridOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value || 'blendingMode' in value || 'border' in value || 'color' in value || 'corner' in value || 'featherFeatherHeight' in value || 'featherFeatherWidth' in value || 'height' in value || 'invertGrid' in value || 'opacity' in value || 'sizeFrom' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Grid Wipe` Transition effect.
+ */
+export interface CreateGridWipeOptions {
+    /**
+     * Border [range 0..100].
+     */
+    border?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Reverse Transition.
+     */
+    reverse?: boolean | null;
+    /**
+     * Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Shape (0: Doors, 1: Radial, 2: Rectangular).
+     */
+    shape?: number | null;
+    /**
+     * Tiles [range 1..500].
+     */
+    tiles?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGridWipeOptions}. */
+export function isCreateGridWipeOptions(value: unknown): value is CreateGridWipeOptions {
+    return typeof value === 'object' && value !== null && ('border' in value || 'center' in value || 'completion' in value || 'reverse' in value || 'rotation' in value || 'shape' in value || 'tiles' in value);
+}
+
+/**
+ * Request to create the `Grow Bounds` Utility effect.
+ */
+export interface CreateGrowBoundsOptions {
+    /**
+     * Pixels [range 0..4000].
+     */
+    pixels?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateGrowBoundsOptions}. */
+export function isCreateGrowBoundsOptions(value: unknown): value is CreateGrowBoundsOptions {
+    return typeof value === 'object' && value !== null && ('pixels' in value);
+}
+
+/**
+ * Request to create the `HDR Compander` Utility effect.
+ */
+export interface CreateHDRCompanderOptions {
+    /**
+     * Gain [range 1..100].
+     */
+    gain?: number | null;
+    /**
+     * Gamma [range 0.1..10].
+     */
+    gamma?: number | null;
+    /**
+     * Mode (0: Compress Range, 1: Expand Range).
+     */
+    mode?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateHDRCompanderOptions}. */
+export function isCreateHDRCompanderOptions(value: unknown): value is CreateHDRCompanderOptions {
+    return typeof value === 'object' && value !== null && ('gain' in value || 'gamma' in value || 'mode' in value);
+}
+
+/**
+ * Request to create the `HDR Highlight Compression` Utility effect.
+ */
+export interface CreateHDRHighlightCompressionOptions {
+    /**
+     * Amount [range 0..100].
+     */
+    amount?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateHDRHighlightCompressionOptions}. */
+export function isCreateHDRHighlightCompressionOptions(value: unknown): value is CreateHDRHighlightCompressionOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value);
+}
+
+/**
+ * Request to create the `Hexagonal Tiles` Stylize effect.
+ */
+export interface CreateHexagonalTilesOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Lock Center Tile.
+     */
+    lockCenterTile?: boolean | null;
+    /**
+     * Radius [range 1..4000].
+     */
+    radius?: number | null;
+    /**
+     * Render (0: Normal, 1: Mirrored, 2: Rotated).
+     */
+    render?: number | null;
+    /**
+     * Rotate.
+     */
+    rotate?: number | null;
+    /**
+     * Smearing [range 0..100].
+     */
+    smearing?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateHexagonalTilesOptions}. */
+export function isCreateHexagonalTilesOptions(value: unknown): value is CreateHexagonalTilesOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'lockCenterTile' in value || 'radius' in value || 'render' in value || 'rotate' in value || 'smearing' in value);
+}
+
+/**
+ * Request to create the `High-Low Pass` Audio effect.
+ */
+export interface CreateHighLowPassOptions {
+    /**
+     * Cutoff Frequency [range 20..20000].
+     */
+    cutoffFrequency?: number | null;
+    /**
+     * Dry Out [range 0..100].
+     */
+    dryOut?: number | null;
+    /**
+     * Filter Options (0: High Pass, 1: Low Pass).
+     */
+    filterOptions?: number | null;
+    /**
+     * Wet Out [range 0..100].
+     */
+    wetOut?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateHighLowPassOptions}. */
+export function isCreateHighLowPassOptions(value: unknown): value is CreateHighLowPassOptions {
+    return typeof value === 'object' && value !== null && ('cutoffFrequency' in value || 'dryOut' in value || 'filterOptions' in value || 'wetOut' in value);
+}
+
+/**
+ * Request to create the `Hue/Saturation` Color Correction effect.
+ */
+export interface CreateHueSaturationOptions {
+    /**
+     * Blue End Falloff [range 0..180].
+     */
+    bluesEndFalloff?: number | null;
+    /**
+     * Blue Hue.
+     */
+    bluesHue?: number | null;
+    /**
+     * Blue Lightness [range -100..100].
+     */
+    bluesLightness?: number | null;
+    /**
+     * Blue Range End [range -360..720].
+     */
+    bluesRangeEnd?: number | null;
+    /**
+     * Blue Range Start [range -360..720].
+     */
+    bluesRangeStart?: number | null;
+    /**
+     * Blue Saturation [range -100..100].
+     */
+    bluesSaturation?: number | null;
+    /**
+     * Blue Start Falloff [range 0..180].
+     */
+    bluesStartFalloff?: number | null;
+    /**
+     * Channel Control (0: Master, 1: Reds, 2: Yellows, 3: Greens, 4: Cyans, 5: Blues, 6: Magentas).
+     */
+    channelControl?: number | null;
+    /**
+     * Colorize.
+     */
+    colorize?: boolean | null;
+    /**
+     * Colorize Hue.
+     */
+    colorizeHue?: number | null;
+    /**
+     * Colorize Lightness [range -100..100].
+     */
+    colorizeLightness?: number | null;
+    /**
+     * Colorize Saturation [range 0..100].
+     */
+    colorizeSaturation?: number | null;
+    /**
+     * Cyan End Falloff [range 0..180].
+     */
+    cyansEndFalloff?: number | null;
+    /**
+     * Cyan Hue.
+     */
+    cyansHue?: number | null;
+    /**
+     * Cyan Lightness [range -100..100].
+     */
+    cyansLightness?: number | null;
+    /**
+     * Cyan Range End [range -360..720].
+     */
+    cyansRangeEnd?: number | null;
+    /**
+     * Cyan Range Start [range -360..720].
+     */
+    cyansRangeStart?: number | null;
+    /**
+     * Cyan Saturation [range -100..100].
+     */
+    cyansSaturation?: number | null;
+    /**
+     * Cyan Start Falloff [range 0..180].
+     */
+    cyansStartFalloff?: number | null;
+    /**
+     * Green End Falloff [range 0..180].
+     */
+    greensEndFalloff?: number | null;
+    /**
+     * Green Hue.
+     */
+    greensHue?: number | null;
+    /**
+     * Green Lightness [range -100..100].
+     */
+    greensLightness?: number | null;
+    /**
+     * Green Range End [range -360..720].
+     */
+    greensRangeEnd?: number | null;
+    /**
+     * Green Range Start [range -360..720].
+     */
+    greensRangeStart?: number | null;
+    /**
+     * Green Saturation [range -100..100].
+     */
+    greensSaturation?: number | null;
+    /**
+     * Green Start Falloff [range 0..180].
+     */
+    greensStartFalloff?: number | null;
+    /**
+     * Master Hue.
+     */
+    hue?: number | null;
+    /**
+     * Master Lightness [range -100..100].
+     */
+    lightness?: number | null;
+    /**
+     * Magenta End Falloff [range 0..180].
+     */
+    magentasEndFalloff?: number | null;
+    /**
+     * Magenta Hue.
+     */
+    magentasHue?: number | null;
+    /**
+     * Magenta Lightness [range -100..100].
+     */
+    magentasLightness?: number | null;
+    /**
+     * Magenta Range End [range -360..720].
+     */
+    magentasRangeEnd?: number | null;
+    /**
+     * Magenta Range Start [range -360..720].
+     */
+    magentasRangeStart?: number | null;
+    /**
+     * Magenta Saturation [range -100..100].
+     */
+    magentasSaturation?: number | null;
+    /**
+     * Magenta Start Falloff [range 0..180].
+     */
+    magentasStartFalloff?: number | null;
+    /**
+     * Red End Falloff [range 0..180].
+     */
+    redsEndFalloff?: number | null;
+    /**
+     * Red Hue.
+     */
+    redsHue?: number | null;
+    /**
+     * Red Lightness [range -100..100].
+     */
+    redsLightness?: number | null;
+    /**
+     * Red Range End [range -360..720].
+     */
+    redsRangeEnd?: number | null;
+    /**
+     * Red Range Start [range -360..720].
+     */
+    redsRangeStart?: number | null;
+    /**
+     * Red Saturation [range -100..100].
+     */
+    redsSaturation?: number | null;
+    /**
+     * Red Start Falloff [range 0..180].
+     */
+    redsStartFalloff?: number | null;
+    /**
+     * Master Saturation [range -100..100].
+     */
+    saturation?: number | null;
+    /**
+     * Yellow End Falloff [range 0..180].
+     */
+    yellowsEndFalloff?: number | null;
+    /**
+     * Yellow Hue.
+     */
+    yellowsHue?: number | null;
+    /**
+     * Yellow Lightness [range -100..100].
+     */
+    yellowsLightness?: number | null;
+    /**
+     * Yellow Range End [range -360..720].
+     */
+    yellowsRangeEnd?: number | null;
+    /**
+     * Yellow Range Start [range -360..720].
+     */
+    yellowsRangeStart?: number | null;
+    /**
+     * Yellow Saturation [range -100..100].
+     */
+    yellowsSaturation?: number | null;
+    /**
+     * Yellow Start Falloff [range 0..180].
+     */
+    yellowsStartFalloff?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateHueSaturationOptions}. */
+export function isCreateHueSaturationOptions(value: unknown): value is CreateHueSaturationOptions {
+    return typeof value === 'object' && value !== null && ('bluesEndFalloff' in value || 'bluesHue' in value || 'bluesLightness' in value || 'bluesRangeEnd' in value || 'bluesRangeStart' in value || 'bluesSaturation' in value || 'bluesStartFalloff' in value || 'channelControl' in value || 'colorize' in value || 'colorizeHue' in value || 'colorizeLightness' in value || 'colorizeSaturation' in value || 'cyansEndFalloff' in value || 'cyansHue' in value || 'cyansLightness' in value || 'cyansRangeEnd' in value || 'cyansRangeStart' in value || 'cyansSaturation' in value || 'cyansStartFalloff' in value || 'greensEndFalloff' in value || 'greensHue' in value || 'greensLightness' in value || 'greensRangeEnd' in value || 'greensRangeStart' in value || 'greensSaturation' in value || 'greensStartFalloff' in value || 'hue' in value || 'lightness' in value || 'magentasEndFalloff' in value || 'magentasHue' in value || 'magentasLightness' in value || 'magentasRangeEnd' in value || 'magentasRangeStart' in value || 'magentasSaturation' in value || 'magentasStartFalloff' in value || 'redsEndFalloff' in value || 'redsHue' in value || 'redsLightness' in value || 'redsRangeEnd' in value || 'redsRangeStart' in value || 'redsSaturation' in value || 'redsStartFalloff' in value || 'saturation' in value || 'yellowsEndFalloff' in value || 'yellowsHue' in value || 'yellowsLightness' in value || 'yellowsRangeEnd' in value || 'yellowsRangeStart' in value || 'yellowsSaturation' in value || 'yellowsStartFalloff' in value);
+}
+
+/**
+ * Request to create the `ID Matte` 3D Channel effect.
+ */
+export interface CreateIDMatteOptions {
+    /**
+     * Aux. Channel (0: Object ID, 1: Material ID).
+     */
+    auxChannel?: number | null;
+    /**
+     * Feather [range 0..100].
+     */
+    feather?: number | null;
+    /**
+     * ID Selection [range 0..65535].
+     */
+    idSelection?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Use Coverage.
+     */
+    useCoverage?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateIDMatteOptions}. */
+export function isCreateIDMatteOptions(value: unknown): value is CreateIDMatteOptions {
+    return typeof value === 'object' && value !== null && ('auxChannel' in value || 'feather' in value || 'idSelection' in value || 'invert' in value || 'useCoverage' in value);
+}
+
+/**
+ * Request to create the `IDentifier` 3D Channel effect.
+ */
+export interface CreateIDentifierOptions {
+    /**
+     * Channel Type (0: Object ID, 1: Material ID).
+     */
+    channelType?: number | null;
+    /**
+     * Display (0: Colors, 1: Luma Matte, 2: Alpha Matte, 3: Raw).
+     */
+    display?: number | null;
+    /**
+     * ID [range 0..65535].
+     */
+    id?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateIDentifierOptions}. */
+export function isCreateIDentifierOptions(value: unknown): value is CreateIDentifierOptions {
+    return typeof value === 'object' && value !== null && ('channelType' in value || 'display' in value || 'id' in value);
+}
+
+/**
+ * Request to create the `Inner/Outer Key` Keying effect.
+ */
+export interface CreateInnerOuterKeyOptions {
+    /**
+     * Background 1 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground1?: number | null;
+    /**
+     * Background 10 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground10?: number | null;
+    /**
+     * Background 2 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground2?: number | null;
+    /**
+     * Background 3 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground3?: number | null;
+    /**
+     * Background 4 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground4?: number | null;
+    /**
+     * Background 5 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground5?: number | null;
+    /**
+     * Background 6 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground6?: number | null;
+    /**
+     * Background 7 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground7?: number | null;
+    /**
+     * Background 8 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground8?: number | null;
+    /**
+     * Background 9 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalBackgroundBackground9?: number | null;
+    /**
+     * Foreground 1 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground1?: number | null;
+    /**
+     * Foreground 10 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground10?: number | null;
+    /**
+     * Foreground 2 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground2?: number | null;
+    /**
+     * Foreground 3 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground3?: number | null;
+    /**
+     * Foreground 4 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground4?: number | null;
+    /**
+     * Foreground 5 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground5?: number | null;
+    /**
+     * Foreground 6 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground6?: number | null;
+    /**
+     * Foreground 7 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground7?: number | null;
+    /**
+     * Foreground 8 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground8?: number | null;
+    /**
+     * Foreground 9 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    additionalForegroundForeground9?: number | null;
+    /**
+     * Background (Outside) (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    background?: number | null;
+    /**
+     * Blend with Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground10BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground10BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground10Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground1BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground1BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground1Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground2BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground2BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground2Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground3BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground3BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground3Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground4BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground4BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground4Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground5BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground5BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground5Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground6BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground6BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground6Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground7BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground7BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground7Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground8BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground8BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground8Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupBackgroundCleanupBackground9BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupBackgroundCleanupBackground9BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupBackgroundCleanupBackground9Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground10BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground10BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground10Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground1BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground1BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground1Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground2BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground2BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground2Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground3BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground3BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground3Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground4BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground4BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground4Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground5BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground5BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground5Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground6BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground6BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground6Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground7BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground7BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground7Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground8BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground8BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground8Path?: number | null;
+    /**
+     * Brush Pressure [range 0..100].
+     */
+    cleanupForegroundCleanupForeground9BrushPressure?: number | null;
+    /**
+     * Brush Radius [range 0..1000].
+     */
+    cleanupForegroundCleanupForeground9BrushRadius?: number | null;
+    /**
+     * Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    cleanupForegroundCleanupForeground9Path?: number | null;
+    /**
+     * Edge Feather [range 0..100].
+     */
+    edgeFeather?: number | null;
+    /**
+     * Edge Thin [range -10..10].
+     */
+    edgeThin?: number | null;
+    /**
+     * Edge Threshold [range 0..100].
+     */
+    edgeThreshold?: number | null;
+    /**
+     * Foreground (Inside) (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    foreground?: number | null;
+    /**
+     * Invert Extraction.
+     */
+    invertExtraction?: boolean | null;
+    /**
+     * Single Mask Highlight Radius [range 0..100].
+     */
+    singleMaskHighlightRadius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateInnerOuterKeyOptions}. */
+export function isCreateInnerOuterKeyOptions(value: unknown): value is CreateInnerOuterKeyOptions {
+    return typeof value === 'object' && value !== null && ('additionalBackgroundBackground1' in value || 'additionalBackgroundBackground10' in value || 'additionalBackgroundBackground2' in value || 'additionalBackgroundBackground3' in value || 'additionalBackgroundBackground4' in value || 'additionalBackgroundBackground5' in value || 'additionalBackgroundBackground6' in value || 'additionalBackgroundBackground7' in value || 'additionalBackgroundBackground8' in value || 'additionalBackgroundBackground9' in value || 'additionalForegroundForeground1' in value || 'additionalForegroundForeground10' in value || 'additionalForegroundForeground2' in value || 'additionalForegroundForeground3' in value || 'additionalForegroundForeground4' in value || 'additionalForegroundForeground5' in value || 'additionalForegroundForeground6' in value || 'additionalForegroundForeground7' in value || 'additionalForegroundForeground8' in value || 'additionalForegroundForeground9' in value || 'background' in value || 'blendWithOriginal' in value || 'cleanupBackgroundCleanupBackground10BrushPressure' in value || 'cleanupBackgroundCleanupBackground10BrushRadius' in value || 'cleanupBackgroundCleanupBackground10Path' in value || 'cleanupBackgroundCleanupBackground1BrushPressure' in value || 'cleanupBackgroundCleanupBackground1BrushRadius' in value || 'cleanupBackgroundCleanupBackground1Path' in value || 'cleanupBackgroundCleanupBackground2BrushPressure' in value || 'cleanupBackgroundCleanupBackground2BrushRadius' in value || 'cleanupBackgroundCleanupBackground2Path' in value || 'cleanupBackgroundCleanupBackground3BrushPressure' in value || 'cleanupBackgroundCleanupBackground3BrushRadius' in value || 'cleanupBackgroundCleanupBackground3Path' in value || 'cleanupBackgroundCleanupBackground4BrushPressure' in value || 'cleanupBackgroundCleanupBackground4BrushRadius' in value || 'cleanupBackgroundCleanupBackground4Path' in value || 'cleanupBackgroundCleanupBackground5BrushPressure' in value || 'cleanupBackgroundCleanupBackground5BrushRadius' in value || 'cleanupBackgroundCleanupBackground5Path' in value || 'cleanupBackgroundCleanupBackground6BrushPressure' in value || 'cleanupBackgroundCleanupBackground6BrushRadius' in value || 'cleanupBackgroundCleanupBackground6Path' in value || 'cleanupBackgroundCleanupBackground7BrushPressure' in value || 'cleanupBackgroundCleanupBackground7BrushRadius' in value || 'cleanupBackgroundCleanupBackground7Path' in value || 'cleanupBackgroundCleanupBackground8BrushPressure' in value || 'cleanupBackgroundCleanupBackground8BrushRadius' in value || 'cleanupBackgroundCleanupBackground8Path' in value || 'cleanupBackgroundCleanupBackground9BrushPressure' in value || 'cleanupBackgroundCleanupBackground9BrushRadius' in value || 'cleanupBackgroundCleanupBackground9Path' in value || 'cleanupForegroundCleanupForeground10BrushPressure' in value || 'cleanupForegroundCleanupForeground10BrushRadius' in value || 'cleanupForegroundCleanupForeground10Path' in value || 'cleanupForegroundCleanupForeground1BrushPressure' in value || 'cleanupForegroundCleanupForeground1BrushRadius' in value || 'cleanupForegroundCleanupForeground1Path' in value || 'cleanupForegroundCleanupForeground2BrushPressure' in value || 'cleanupForegroundCleanupForeground2BrushRadius' in value || 'cleanupForegroundCleanupForeground2Path' in value || 'cleanupForegroundCleanupForeground3BrushPressure' in value || 'cleanupForegroundCleanupForeground3BrushRadius' in value || 'cleanupForegroundCleanupForeground3Path' in value || 'cleanupForegroundCleanupForeground4BrushPressure' in value || 'cleanupForegroundCleanupForeground4BrushRadius' in value || 'cleanupForegroundCleanupForeground4Path' in value || 'cleanupForegroundCleanupForeground5BrushPressure' in value || 'cleanupForegroundCleanupForeground5BrushRadius' in value || 'cleanupForegroundCleanupForeground5Path' in value || 'cleanupForegroundCleanupForeground6BrushPressure' in value || 'cleanupForegroundCleanupForeground6BrushRadius' in value || 'cleanupForegroundCleanupForeground6Path' in value || 'cleanupForegroundCleanupForeground7BrushPressure' in value || 'cleanupForegroundCleanupForeground7BrushRadius' in value || 'cleanupForegroundCleanupForeground7Path' in value || 'cleanupForegroundCleanupForeground8BrushPressure' in value || 'cleanupForegroundCleanupForeground8BrushRadius' in value || 'cleanupForegroundCleanupForeground8Path' in value || 'cleanupForegroundCleanupForeground9BrushPressure' in value || 'cleanupForegroundCleanupForeground9BrushRadius' in value || 'cleanupForegroundCleanupForeground9Path' in value || 'edgeFeather' in value || 'edgeThin' in value || 'edgeThreshold' in value || 'foreground' in value || 'invertExtraction' in value || 'singleMaskHighlightRadius' in value);
+}
+
+/**
+ * Request to create the `Invert` Channel effect.
+ */
+export interface CreateInvertOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Channel (0: RGB, 1: Red, 2: Green, 3: Blue, 4: HLS, 5: Hue, 6: Lightness, 7: Saturation, 8: YIQ, 9: Luminance, 10: In Phase Chrominance, 11: Quadrature Chrominance, 12: Alpha).
+     */
+    channel?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateInvertOptions}. */
+export function isCreateInvertOptions(value: unknown): value is CreateInvertOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'channel' in value);
+}
+
+/**
+ * Request to create the `Iris Wipe` Transition effect.
+ */
+export interface CreateIrisWipeOptions {
+    /**
+     * Iris Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Feather [range 0..1000].
+     */
+    feather?: number | null;
+    /**
+     * Inner Radius [range 0..32000].
+     */
+    innerRadius?: number | null;
+    /**
+     * Outer Radius [range 0..32000].
+     */
+    outerRadius?: number | null;
+    /**
+     * Iris Points [range 6..32].
+     */
+    points?: number | null;
+    /**
+     * Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Use Inner Radius.
+     */
+    useInnerRadius?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateIrisWipeOptions}. */
+export function isCreateIrisWipeOptions(value: unknown): value is CreateIrisWipeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'feather' in value || 'innerRadius' in value || 'outerRadius' in value || 'points' in value || 'rotation' in value || 'useInnerRadius' in value);
+}
+
+/**
+ * Request to create the `Kaleidoscope` Stylize effect.
+ */
+export interface CreateKaleidoscopeOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Floating Center.
+     */
+    floatingCenter?: boolean | null;
+    /**
+     * Mirroring (0: Flower, 1: Starlish, 2: Unfold, 3: Wheel, 4: Triangles).
+     */
+    mirroring?: number | null;
+    /**
+     * Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Size [range 1..1000].
+     */
+    size?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateKaleidoscopeOptions}. */
+export function isCreateKaleidoscopeOptions(value: unknown): value is CreateKaleidoscopeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'floatingCenter' in value || 'mirroring' in value || 'rotation' in value || 'size' in value);
+}
+
+/**
+ * Request to create the `Key Cleaner` Keying effect.
+ */
+export interface CreateKeyCleanerOptions {
+    /**
+     * Additional Edge Radius [range 0..100].
+     */
+    additionalEdgeRadius?: number | null;
+    /**
+     * Alpha Contrast [range 100..500].
+     */
+    alphaContrast?: number | null;
+    /**
+     * Reduce Chatter.
+     */
+    reduceChatter?: boolean | null;
+    /**
+     * Strength [range 0..100].
+     */
+    strength?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateKeyCleanerOptions}. */
+export function isCreateKeyCleanerOptions(value: unknown): value is CreateKeyCleanerOptions {
+    return typeof value === 'object' && value !== null && ('additionalEdgeRadius' in value || 'alphaContrast' in value || 'reduceChatter' in value || 'strength' in value);
+}
+
+/**
+ * Request to create the `Layer Control` Expression Controls effect.
+ */
+export interface CreateLayerControlOptions {
+    /**
+     * Layer.
+     */
+    layer?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLayerControlOptions}. */
+export function isCreateLayerControlOptions(value: unknown): value is CreateLayerControlOptions {
+    return typeof value === 'object' && value !== null && ('layer' in value);
+}
+
+/**
+ * Request to create the `Leave Color` Color Correction effect.
+ */
+export interface CreateLeaveColorOptions {
+    /**
+     * Amount to Decolor [range 0..100].
+     */
+    amount?: number | null;
+    /**
+     * Color To Leave.
+     */
+    color?: Color4 | null;
+    /**
+     * Edge Softness [range 0..100].
+     */
+    edgeSoftness?: number | null;
+    /**
+     * Match Colors (0: Using RGB, 1: Using Hue).
+     */
+    matchColors?: number | null;
+    /**
+     * Tolerance [range 0..100].
+     */
+    tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLeaveColorOptions}. */
+export function isCreateLeaveColorOptions(value: unknown): value is CreateLeaveColorOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'color' in value || 'edgeSoftness' in value || 'matchColors' in value || 'tolerance' in value);
+}
+
+/**
+ * Request to create the `Lens Distortion` Distort effect.
+ */
+export interface CreateLensDistortionOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Convergence [range -100..100].
+     */
+    convergence?: number | null;
+    /**
+     * Size [range 0..400].
+     */
+    size?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLensDistortionOptions}. */
+export function isCreateLensDistortionOptions(value: unknown): value is CreateLensDistortionOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'convergence' in value || 'size' in value);
+}
+
+/**
+ * Request to create the `Lens Flare` Generate effect.
+ */
+export interface CreateLensFlareOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Flare Brightness [range 0..300].
+     */
+    flareBrightness?: number | null;
+    /**
+     * Flare Center.
+     */
+    flareCenter?: Vector2 | null;
+    /**
+     * Flare Color.
+     */
+    flareColor?: Color4 | null;
+    /**
+     * Lens Type (0: 50-300mm Zoom, 1: 35mm Prime, 2: 105mm Prime).
+     */
+    lensType?: number | null;
+    /**
+     * Spike Color.
+     */
+    spikeColor?: Color4 | null;
+    /**
+     * Spike Length [range 0..400].
+     */
+    spikeLength?: number | null;
+    /**
+     * Spike Rotation.
+     */
+    spikeRotation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLensFlareOptions}. */
+export function isCreateLensFlareOptions(value: unknown): value is CreateLensFlareOptions {
+    return typeof value === 'object' && value !== null && ('blendWithOriginal' in value || 'flareBrightness' in value || 'flareCenter' in value || 'flareColor' in value || 'lensType' in value || 'spikeColor' in value || 'spikeLength' in value || 'spikeRotation' in value);
+}
+
+/**
+ * Request to create the `Levels (Individual Controls)` Color Correction effect.
+ */
+export interface CreateLevelsIndividualControlsOptions {
+    /**
+     * Alpha Gamma [range 0..10].
+     */
+    alphaAlphaGamma?: number | null;
+    /**
+     * Alpha Input Black [range -10000..10000].
+     */
+    alphaAlphaInBlack?: number | null;
+    /**
+     * Alpha Input White [range -10000..10000].
+     */
+    alphaAlphaInWhite?: number | null;
+    /**
+     * Alpha Output Black [range -10000..10000].
+     */
+    alphaAlphaOutBlack?: number | null;
+    /**
+     * Alpha Output White [range -10000..10000].
+     */
+    alphaAlphaOutWhite?: number | null;
+    /**
+     * Blue Gamma [range 0..10].
+     */
+    blueBlueGamma?: number | null;
+    /**
+     * Blue Input Black [range -10000..10000].
+     */
+    blueBlueInBlack?: number | null;
+    /**
+     * Blue Input White [range -10000..10000].
+     */
+    blueBlueInWhite?: number | null;
+    /**
+     * Blue Output Black [range -10000..10000].
+     */
+    blueBlueOutBlack?: number | null;
+    /**
+     * Blue Output White [range -10000..10000].
+     */
+    blueBlueOutWhite?: number | null;
+    /**
+     * Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    clipToOutputBlack?: number | null;
+    /**
+     * Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    clipToOutputWhite?: number | null;
+    /**
+     * Green Gamma [range 0..10].
+     */
+    greenGreenGamma?: number | null;
+    /**
+     * Green Input Black [range -10000..10000].
+     */
+    greenGreenInBlack?: number | null;
+    /**
+     * Green Input White [range -10000..10000].
+     */
+    greenGreenInWhite?: number | null;
+    /**
+     * Green Output Black [range -10000..10000].
+     */
+    greenGreenOutBlack?: number | null;
+    /**
+     * Green Output White [range -10000..10000].
+     */
+    greenGreenOutWhite?: number | null;
+    /**
+     * Red Gamma [range 0..10].
+     */
+    redRedGamma?: number | null;
+    /**
+     * Red Input Black [range -10000..10000].
+     */
+    redRedInBlack?: number | null;
+    /**
+     * Red Input White [range -10000..10000].
+     */
+    redRedInWhite?: number | null;
+    /**
+     * Red Output Black [range -10000..10000].
+     */
+    redRedOutBlack?: number | null;
+    /**
+     * Red Output White [range -10000..10000].
+     */
+    redRedOutWhite?: number | null;
+    /**
+     * Gamma [range 0..10].
+     */
+    rgbRgbGamma?: number | null;
+    /**
+     * Input Black [range -10000..10000].
+     */
+    rgbRgbInBlack?: number | null;
+    /**
+     * Input White [range -10000..10000].
+     */
+    rgbRgbInWhite?: number | null;
+    /**
+     * Output Black [range -10000..10000].
+     */
+    rgbRgbOutBlack?: number | null;
+    /**
+     * Output White [range -10000..10000].
+     */
+    rgbRgbOutWhite?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLevelsIndividualControlsOptions}. */
+export function isCreateLevelsIndividualControlsOptions(value: unknown): value is CreateLevelsIndividualControlsOptions {
+    return typeof value === 'object' && value !== null && ('alphaAlphaGamma' in value || 'alphaAlphaInBlack' in value || 'alphaAlphaInWhite' in value || 'alphaAlphaOutBlack' in value || 'alphaAlphaOutWhite' in value || 'blueBlueGamma' in value || 'blueBlueInBlack' in value || 'blueBlueInWhite' in value || 'blueBlueOutBlack' in value || 'blueBlueOutWhite' in value || 'clipToOutputBlack' in value || 'clipToOutputWhite' in value || 'greenGreenGamma' in value || 'greenGreenInBlack' in value || 'greenGreenInWhite' in value || 'greenGreenOutBlack' in value || 'greenGreenOutWhite' in value || 'redRedGamma' in value || 'redRedInBlack' in value || 'redRedInWhite' in value || 'redRedOutBlack' in value || 'redRedOutWhite' in value || 'rgbRgbGamma' in value || 'rgbRgbInBlack' in value || 'rgbRgbInWhite' in value || 'rgbRgbOutBlack' in value || 'rgbRgbOutWhite' in value);
+}
+
+/**
+ * Request to create the `Levels` Color Correction effect.
+ */
+export interface CreateLevelsOptions {
+    /**
+     * Alpha Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    alphaClipToOutputBlack?: number | null;
+    /**
+     * Alpha Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    alphaClipToOutputWhite?: number | null;
+    /**
+     * Alpha Gamma [range 0.1..10].
+     */
+    alphaGamma?: number | null;
+    /**
+     * Alpha Input Black [range -1..2].
+     */
+    alphaInBlack?: number | null;
+    /**
+     * Alpha Input White [range -1..2].
+     */
+    alphaInWhite?: number | null;
+    /**
+     * Alpha Output Black [range -1..2].
+     */
+    alphaOutBlack?: number | null;
+    /**
+     * Alpha Output White [range -1..2].
+     */
+    alphaOutWhite?: number | null;
+    /**
+     * Blue Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    blueClipToOutputBlack?: number | null;
+    /**
+     * Blue Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    blueClipToOutputWhite?: number | null;
+    /**
+     * Blue Gamma [range 0.1..10].
+     */
+    blueGamma?: number | null;
+    /**
+     * Blue Input Black [range -1..2].
+     */
+    blueInBlack?: number | null;
+    /**
+     * Blue Input White [range -1..2].
+     */
+    blueInWhite?: number | null;
+    /**
+     * Blue Output Black [range -1..2].
+     */
+    blueOutBlack?: number | null;
+    /**
+     * Blue Output White [range -1..2].
+     */
+    blueOutWhite?: number | null;
+    /**
+     * Channel (0: RGB, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+     */
+    channel?: number | null;
+    /**
+     * Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    clipToOutputBlack?: number | null;
+    /**
+     * Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    clipToOutputWhite?: number | null;
+    /**
+     * Gamma [range 0.1..10].
+     */
+    gamma?: number | null;
+    /**
+     * Green Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    greenClipToOutputBlack?: number | null;
+    /**
+     * Green Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    greenClipToOutputWhite?: number | null;
+    /**
+     * Green Gamma [range 0.1..10].
+     */
+    greenGamma?: number | null;
+    /**
+     * Green Input Black [range -1..2].
+     */
+    greenInBlack?: number | null;
+    /**
+     * Green Input White [range -1..2].
+     */
+    greenInWhite?: number | null;
+    /**
+     * Green Output Black [range -1..2].
+     */
+    greenOutBlack?: number | null;
+    /**
+     * Green Output White [range -1..2].
+     */
+    greenOutWhite?: number | null;
+    /**
+     * Input Black [range -1..2].
+     */
+    inBlack?: number | null;
+    /**
+     * Input White [range -1..2].
+     */
+    inWhite?: number | null;
+    /**
+     * Output Black [range -1..2].
+     */
+    outBlack?: number | null;
+    /**
+     * Output White [range -1..2].
+     */
+    outWhite?: number | null;
+    /**
+     * Red Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    redClipToOutputBlack?: number | null;
+    /**
+     * Red Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+     */
+    redClipToOutputWhite?: number | null;
+    /**
+     * Red Gamma [range 0.1..10].
+     */
+    redGamma?: number | null;
+    /**
+     * Red Input Black [range -1..2].
+     */
+    redInBlack?: number | null;
+    /**
+     * Red Input White [range -1..2].
+     */
+    redInWhite?: number | null;
+    /**
+     * Red Output Black [range -1..2].
+     */
+    redOutBlack?: number | null;
+    /**
+     * Red Output White [range -1..2].
+     */
+    redOutWhite?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLevelsOptions}. */
+export function isCreateLevelsOptions(value: unknown): value is CreateLevelsOptions {
+    return typeof value === 'object' && value !== null && ('alphaClipToOutputBlack' in value || 'alphaClipToOutputWhite' in value || 'alphaGamma' in value || 'alphaInBlack' in value || 'alphaInWhite' in value || 'alphaOutBlack' in value || 'alphaOutWhite' in value || 'blueClipToOutputBlack' in value || 'blueClipToOutputWhite' in value || 'blueGamma' in value || 'blueInBlack' in value || 'blueInWhite' in value || 'blueOutBlack' in value || 'blueOutWhite' in value || 'channel' in value || 'clipToOutputBlack' in value || 'clipToOutputWhite' in value || 'gamma' in value || 'greenClipToOutputBlack' in value || 'greenClipToOutputWhite' in value || 'greenGamma' in value || 'greenInBlack' in value || 'greenInWhite' in value || 'greenOutBlack' in value || 'greenOutWhite' in value || 'inBlack' in value || 'inWhite' in value || 'outBlack' in value || 'outWhite' in value || 'redClipToOutputBlack' in value || 'redClipToOutputWhite' in value || 'redGamma' in value || 'redInBlack' in value || 'redInWhite' in value || 'redOutBlack' in value || 'redOutWhite' in value);
+}
+
+/**
+ * Request to create the `Light Rays` Generate effect.
+ */
+export interface CreateLightRaysOptions {
+    /**
+     * Allow Brightening.
+     */
+    allowBrightening?: boolean | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Color from Source.
+     */
+    colorFromSource?: boolean | null;
+    /**
+     * Direction (0: Away From Center, 1: Toward Center).
+     */
+    direction?: number | null;
+    /**
+     * Intensity [range 0..600].
+     */
+    intensity?: number | null;
+    /**
+     * Radius [range 0..4000].
+     */
+    radius?: number | null;
+    /**
+     * Shape (0: Round, 1: Square).
+     */
+    shape?: number | null;
+    /**
+     * Transfer Mode (0: Add, 1: Lighten, 2: Screen, 3: None).
+     */
+    transferMode?: number | null;
+    /**
+     * Warp Softness [range 0..400].
+     */
+    warpSoftness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLightRaysOptions}. */
+export function isCreateLightRaysOptions(value: unknown): value is CreateLightRaysOptions {
+    return typeof value === 'object' && value !== null && ('allowBrightening' in value || 'center' in value || 'color' in value || 'colorFromSource' in value || 'direction' in value || 'intensity' in value || 'radius' in value || 'shape' in value || 'transferMode' in value || 'warpSoftness' in value);
+}
+
+/**
+ * Request to create the `Light Sweep` Generate effect.
+ */
+export interface CreateLightSweepOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Edge Intensity [range 0..500].
+     */
+    edgeIntensity?: number | null;
+    /**
+     * Edge Thickness [range 0..100].
+     */
+    edgeThickness?: number | null;
+    /**
+     * Light Color.
+     */
+    lightColor?: Color4 | null;
+    /**
+     * Light Reception (0: Add, 1: Composite, 2: Cutout).
+     */
+    lightReceptionMode?: number | null;
+    /**
+     * Shape (0: Linear, 1: Smooth, 2: Sharp).
+     */
+    shape?: number | null;
+    /**
+     * Sweep Intensity [range 0..500].
+     */
+    sweepIntensity?: number | null;
+    /**
+     * Width [range 0..4000].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLightSweepOptions}. */
+export function isCreateLightSweepOptions(value: unknown): value is CreateLightSweepOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'direction' in value || 'edgeIntensity' in value || 'edgeThickness' in value || 'lightColor' in value || 'lightReceptionMode' in value || 'shape' in value || 'sweepIntensity' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Light Wipe` Transition effect.
+ */
+export interface CreateLightWipeOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Color from Source.
+     */
+    colorFromSource?: boolean | null;
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Intensity [range 0..1000].
+     */
+    intensity?: number | null;
+    /**
+     * Reverse Transition.
+     */
+    reverse?: boolean | null;
+    /**
+     * Shape (0: Doors, 1: Round, 2: Square).
+     */
+    shape?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLightWipeOptions}. */
+export function isCreateLightWipeOptions(value: unknown): value is CreateLightWipeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'color' in value || 'colorFromSource' in value || 'completion' in value || 'direction' in value || 'intensity' in value || 'reverse' in value || 'shape' in value);
+}
+
+/**
+ * Request to create the `Lightning` Obsolete effect.
+ */
+export interface CreateLightningOptions {
+    /**
+     * Amplitude [range 0..1000].
+     */
+    amplitude?: number | null;
+    /**
+     * Blending Mode (0: Normal, 1: Add, 2: Screen).
+     */
+    blendingMode?: number | null;
+    /**
+     * Branch Angle.
+     */
+    branchAngle?: number | null;
+    /**
+     * Branching [range 0..1].
+     */
+    branching?: number | null;
+    /**
+     * Branch Seg. Length [range 0..2].
+     */
+    branchSegLength?: number | null;
+    /**
+     * Branch Segments [range 1..32].
+     */
+    branchSegments?: number | null;
+    /**
+     * Branch Width [range 0..1].
+     */
+    branchWidth?: number | null;
+    /**
+     * Core Width [range 0..1].
+     */
+    coreWidth?: number | null;
+    /**
+     * Detail Amplitude [range 0..1].
+     */
+    detailAmplitude?: number | null;
+    /**
+     * Detail Level [range 0..6].
+     */
+    detailLevel?: number | null;
+    /**
+     * End Point.
+     */
+    endPoint?: Vector2 | null;
+    /**
+     * Fixed Endpoint.
+     */
+    fixedEndpoint?: boolean | null;
+    /**
+     * Inside Color.
+     */
+    insideColor?: Color4 | null;
+    /**
+     * Outside Color.
+     */
+    outsideColor?: Color4 | null;
+    /**
+     * Pull Direction.
+     */
+    pullDirection?: number | null;
+    /**
+     * Pull Force [range -100..100].
+     */
+    pullForce?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Rebranching [range 0..1].
+     */
+    rebranching?: number | null;
+    /**
+     * Rerun At Each Frame.
+     */
+    rerunAtEachFrame?: boolean | null;
+    /**
+     * Segments [range 1..64].
+     */
+    segments?: number | null;
+    /**
+     * Speed [range -100..100].
+     */
+    speed?: number | null;
+    /**
+     * Stability [range 0..1].
+     */
+    stability?: number | null;
+    /**
+     * Start Point.
+     */
+    startPoint?: Vector2 | null;
+    /**
+     * Width [range 0..100].
+     */
+    width?: number | null;
+    /**
+     * Width Variation [range 0..1].
+     */
+    widthVariation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLightningOptions}. */
+export function isCreateLightningOptions(value: unknown): value is CreateLightningOptions {
+    return typeof value === 'object' && value !== null && ('amplitude' in value || 'blendingMode' in value || 'branchAngle' in value || 'branching' in value || 'branchSegLength' in value || 'branchSegments' in value || 'branchWidth' in value || 'coreWidth' in value || 'detailAmplitude' in value || 'detailLevel' in value || 'endPoint' in value || 'fixedEndpoint' in value || 'insideColor' in value || 'outsideColor' in value || 'pullDirection' in value || 'pullForce' in value || 'randomSeed' in value || 'rebranching' in value || 'rerunAtEachFrame' in value || 'segments' in value || 'speed' in value || 'stability' in value || 'startPoint' in value || 'width' in value || 'widthVariation' in value);
+}
+
+/**
+ * Request to create the `Line Removal` Keying effect.
+ */
+export interface CreateLineRemovalOptions {
+    /**
+     * Frame Offset [range -100..100].
+     */
+    frameOffset?: number | null;
+    /**
+     * Mirror Blend [range 0..100].
+     */
+    mirrorBlend?: number | null;
+    /**
+     * Point A.
+     */
+    pointA?: Vector2 | null;
+    /**
+     * Point B.
+     */
+    pointB?: Vector2 | null;
+    /**
+     * Removal Style (0: Fade, 1: Frame Offset, 2: Displace, 3: Displace Horizontal).
+     */
+    removalStyle?: number | null;
+    /**
+     * Slope [range 0..100].
+     */
+    slope?: number | null;
+    /**
+     * Thickness [range 0..100].
+     */
+    thickness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLineRemovalOptions}. */
+export function isCreateLineRemovalOptions(value: unknown): value is CreateLineRemovalOptions {
+    return typeof value === 'object' && value !== null && ('frameOffset' in value || 'mirrorBlend' in value || 'pointA' in value || 'pointB' in value || 'removalStyle' in value || 'slope' in value || 'thickness' in value);
+}
+
+/**
+ * Request to create the `Line Sweep` Transition effect.
+ */
+export interface CreateLineSweepOptions {
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Flip Direction.
+     */
+    flipDirection?: boolean | null;
+    /**
+     * Slant [range -500..500].
+     */
+    slant?: number | null;
+    /**
+     * Thickness [range 1..500].
+     */
+    thickness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLineSweepOptions}. */
+export function isCreateLineSweepOptions(value: unknown): value is CreateLineSweepOptions {
+    return typeof value === 'object' && value !== null && ('completion' in value || 'direction' in value || 'flipDirection' in value || 'slant' in value || 'thickness' in value);
+}
+
+/**
+ * Request to create the `Linear Color Key` Keying effect.
+ */
+export interface CreateLinearColorKeyOptions {
+    /**
+     * Key Color.
+     */
+    keyColor?: Color4 | null;
+    /**
+     * Key Operation (0: Key Colors, 1: Keep Colors).
+     */
+    keyOperation?: number | null;
+    /**
+     * Match colors (0: Using RGB, 1: Using Hue, 2: Using Chroma).
+     */
+    matchColors?: number | null;
+    /**
+     * Matching Softness [range 0..100].
+     */
+    softness?: number | null;
+    /**
+     * Matching Tolerance [range 0..100].
+     */
+    tolerance?: number | null;
+    /**
+     * View (0: Final Output, 1: Source Only, 2: Matte Only).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLinearColorKeyOptions}. */
+export function isCreateLinearColorKeyOptions(value: unknown): value is CreateLinearColorKeyOptions {
+    return typeof value === 'object' && value !== null && ('keyColor' in value || 'keyOperation' in value || 'matchColors' in value || 'softness' in value || 'tolerance' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Linear Wipe` Transition effect.
+ */
+export interface CreateLinearWipeOptions {
+    /**
+     * Wipe Angle.
+     */
+    angle?: number | null;
+    /**
+     * Transition Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Feather [range 0..32000].
+     */
+    feather?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLinearWipeOptions}. */
+export function isCreateLinearWipeOptions(value: unknown): value is CreateLinearWipeOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value || 'completion' in value || 'feather' in value);
+}
+
+/**
+ * Request to create the `Liquid Particles` Simulation effect.
+ */
+export interface CreateLiquidParticlesOptions {
+    /**
+     * Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+     */
+    animation?: number | null;
+    /**
+     * Birth Rate [range 0..20].
+     */
+    birthRate?: number | null;
+    /**
+     * Blob Birth Size [range 0..10].
+     */
+    blobBirthSize?: number | null;
+    /**
+     * Blob Death Size [range 0..10].
+     */
+    blobDeathSize?: number | null;
+    /**
+     * Blob Influence [range 0..400].
+     */
+    blobInfluence?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Extra [range 0..10].
+     */
+    extra?: number | null;
+    /**
+     * Gravity [range -20..20].
+     */
+    gravity?: number | null;
+    /**
+     * Influence Map (0: Constant Blobs, 1: Blob In, 2: Blob Out, 3: Blob In & Out).
+     */
+    influenceMap?: number | null;
+    /**
+     * Light Color.
+     */
+    lightLightColor?: Color4 | null;
+    /**
+     * Light Direction.
+     */
+    lightLightDirection?: number | null;
+    /**
+     * Light Height [range -100..100].
+     */
+    lightLightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..400].
+     */
+    lightLightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightLightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Light, 1: Point Light).
+     */
+    lightLightType?: number | null;
+    /**
+     * Using (0: Effect Light, 1: Comp Lights).
+     */
+    lightUsing?: number | null;
+    /**
+     * Longevity (sec) [range 0..100].
+     */
+    longevity?: number | null;
+    /**
+     * Producer.
+     */
+    producer?: Vector2 | null;
+    /**
+     * Radius X [range 0..2000].
+     */
+    radiusX?: number | null;
+    /**
+     * Radius Y [range 0..2000].
+     */
+    radiusY?: number | null;
+    /**
+     * Resistance [range 0..20].
+     */
+    resistance?: number | null;
+    /**
+     * Ambient [range -200..200].
+     */
+    shadingAmbient?: number | null;
+    /**
+     * Diffuse [range 0..200].
+     */
+    shadingDiffuse?: number | null;
+    /**
+     * Material Opacity [range 0..100].
+     */
+    shadingMaterialOpacity?: number | null;
+    /**
+     * Metal [range 0..100].
+     */
+    shadingMetal?: number | null;
+    /**
+     * Roughness [range 0.001..1].
+     */
+    shadingRoughness?: number | null;
+    /**
+     * Specular [range 0..200].
+     */
+    shadingSpecular?: number | null;
+    /**
+     * Velocity [range -20..20].
+     */
+    velocity?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLiquidParticlesOptions}. */
+export function isCreateLiquidParticlesOptions(value: unknown): value is CreateLiquidParticlesOptions {
+    return typeof value === 'object' && value !== null && ('animation' in value || 'birthRate' in value || 'blobBirthSize' in value || 'blobDeathSize' in value || 'blobInfluence' in value || 'direction' in value || 'extra' in value || 'gravity' in value || 'influenceMap' in value || 'lightLightColor' in value || 'lightLightDirection' in value || 'lightLightHeight' in value || 'lightLightIntensity' in value || 'lightLightPosition' in value || 'lightLightType' in value || 'lightUsing' in value || 'longevity' in value || 'producer' in value || 'radiusX' in value || 'radiusY' in value || 'resistance' in value || 'shadingAmbient' in value || 'shadingDiffuse' in value || 'shadingMaterialOpacity' in value || 'shadingMetal' in value || 'shadingRoughness' in value || 'shadingSpecular' in value || 'velocity' in value);
+}
+
+/**
+ * Request to create the `Liquify` Distort effect.
+ */
+export interface CreateLiquifyOptions {
+    /**
+     * Brush Pressure [range 1..100].
+     */
+    brushPressure?: number | null;
+    /**
+     * Brush Size [range 1..600].
+     */
+    brushSize?: number | null;
+    /**
+     * Distortion Display Quality (0: Draft, 1: Smooth).
+     */
+    distortionDisplayQuality?: number | null;
+    /**
+     * Distortion Mesh Offset.
+     */
+    distortionMeshOffset?: Vector2 | null;
+    /**
+     * Distortion Percentage [range 0..200].
+     */
+    distortionPercentage?: number | null;
+    /**
+     * Freeze Area Mask.
+     */
+    freezeAreaMask?: number | null;
+    /**
+     * Mesh Color.
+     */
+    meshColor?: Color4 | null;
+    /**
+     * Mesh Size (0: Small, 1: Medium, 2: Large).
+     */
+    meshSize?: number | null;
+    /**
+     * Reconstruction Mode (0: Revert, 1: Displace, 2: Amplitwist, 3: Affine).
+     */
+    reconstructionMode?: number | null;
+    /**
+     * Tool (0: Warp, 1: Turbulence, 2: Twirl Clockwise, 3: Twirl Counterclockwise, 4: Pucker, 5: Bloat, 6: Shift Pixels, 7: Reflection, 8: Clone, 9: Reconstruction, 10: Freeze, 11: Thaw).
+     */
+    tool?: number | null;
+    /**
+     * Turbulent Jitter [range 1..100].
+     */
+    turbulentJitter?: number | null;
+    /**
+     * View Freeze Area Mask.
+     */
+    viewFreezeAreaMask?: boolean | null;
+    /**
+     * View Mesh.
+     */
+    viewMesh?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLiquifyOptions}. */
+export function isCreateLiquifyOptions(value: unknown): value is CreateLiquifyOptions {
+    return typeof value === 'object' && value !== null && ('brushPressure' in value || 'brushSize' in value || 'distortionDisplayQuality' in value || 'distortionMeshOffset' in value || 'distortionPercentage' in value || 'freezeAreaMask' in value || 'meshColor' in value || 'meshSize' in value || 'reconstructionMode' in value || 'tool' in value || 'turbulentJitter' in value || 'viewFreezeAreaMask' in value || 'viewMesh' in value);
+}
+
+/**
+ * Request to create the `Luma Key` Obsolete effect.
+ */
+export interface CreateLumaKeyOptions {
+    /**
+     * Edge Feather [range 0..100].
+     */
+    edgeFeather?: number | null;
+    /**
+     * Edge Thin [range -5..5].
+     */
+    edgeThin?: number | null;
+    /**
+     * Key Type (0: Key Out Brighter, 1: Key Out Darker, 2: Key Out Similar, 3: Key Out Dissimilar).
+     */
+    keyType?: number | null;
+    /**
+     * Threshold [range 0..255].
+     */
+    threshold?: number | null;
+    /**
+     * Tolerance [range 0..255].
+     */
+    tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLumaKeyOptions}. */
+export function isCreateLumaKeyOptions(value: unknown): value is CreateLumaKeyOptions {
+    return typeof value === 'object' && value !== null && ('edgeFeather' in value || 'edgeThin' in value || 'keyType' in value || 'threshold' in value || 'tolerance' in value);
+}
+
+/**
+ * Request to create the `Luminance Image Wipe` Transition effect.
+ */
+export interface CreateLuminanceImageWipeOptions {
+    /**
+     * Auto Softness.
+     */
+    autoSoftness?: boolean | null;
+    /**
+     * Blur [range 0..200].
+     */
+    blur?: number | null;
+    /**
+     * Border Softness [range 0..100].
+     */
+    borderSoftness?: number | null;
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Inverse Gradient.
+     */
+    inverseGradient?: boolean | null;
+    /**
+     * Layer.
+     */
+    layer?: number | null;
+    /**
+     * Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness, 6: Saturation).
+     */
+    property?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateLuminanceImageWipeOptions}. */
+export function isCreateLuminanceImageWipeOptions(value: unknown): value is CreateLuminanceImageWipeOptions {
+    return typeof value === 'object' && value !== null && ('autoSoftness' in value || 'blur' in value || 'borderSoftness' in value || 'completion' in value || 'inverseGradient' in value || 'layer' in value || 'property' in value);
+}
+
+/**
+ * Request to create the `Magnify` Distort effect.
+ */
+export interface CreateMagnifyOptions {
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity).
+     */
+    blendingMode?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Feather [range 0..4000].
+     */
+    feather?: number | null;
+    /**
+     * Link (0: None, 1: Size To Magnification, 2: Size & Feather To Magnification).
+     */
+    link?: number | null;
+    /**
+     * Magnification [range 1..10000].
+     */
+    magnification?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Resize Layer.
+     */
+    resizeLayer?: boolean | null;
+    /**
+     * Scaling (0: Standard, 1: Soft, 2: Scatter).
+     */
+    scaling?: number | null;
+    /**
+     * Shape (0: Circle, 1: Square).
+     */
+    shape?: number | null;
+    /**
+     * Size [range 0..4000].
+     */
+    size?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMagnifyOptions}. */
+export function isCreateMagnifyOptions(value: unknown): value is CreateMagnifyOptions {
+    return typeof value === 'object' && value !== null && ('blendingMode' in value || 'center' in value || 'feather' in value || 'link' in value || 'magnification' in value || 'opacity' in value || 'resizeLayer' in value || 'scaling' in value || 'shape' in value || 'size' in value);
+}
+
+/**
+ * Request to create the `Match Grain` Noise & Grain effect.
+ */
+export interface CreateMatchGrainOptions {
+    /**
+     * Animate Smoothly.
+     */
+    animationAnimateSmoothly?: boolean | null;
+    /**
+     * Animation Speed [range 0..100].
+     */
+    animationAnimationSpeed?: number | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    animationRandomSeed?: number | null;
+    /**
+     * Blending Mode (0: Film, 1: Multiply, 2: Add, 3: Screen, 4: Overlay).
+     */
+    applicationBlendingMode?: number | null;
+    /**
+     * Blue Highlights [range 0..10].
+     */
+    applicationChannelBalanceBlueHighlights?: number | null;
+    /**
+     * Blue Midtones [range 0..10].
+     */
+    applicationChannelBalanceBlueMidtones?: number | null;
+    /**
+     * Blue Shadows [range 0..10].
+     */
+    applicationChannelBalanceBlueShadows?: number | null;
+    /**
+     * Green Highlights [range 0..10].
+     */
+    applicationChannelBalanceGreenHighlights?: number | null;
+    /**
+     * Green Midtones [range 0..10].
+     */
+    applicationChannelBalanceGreenMidtones?: number | null;
+    /**
+     * Green Shadows [range 0..10].
+     */
+    applicationChannelBalanceGreenShadows?: number | null;
+    /**
+     * Red Highlights [range 0..10].
+     */
+    applicationChannelBalanceRedHighlights?: number | null;
+    /**
+     * Red Midtones [range 0..10].
+     */
+    applicationChannelBalanceRedMidtones?: number | null;
+    /**
+     * Red Shadows [range 0..10].
+     */
+    applicationChannelBalanceRedShadows?: number | null;
+    /**
+     * Highlights [range 0..10].
+     */
+    applicationHighlights?: number | null;
+    /**
+     * Midpoint [range 0..1].
+     */
+    applicationMidpoint?: number | null;
+    /**
+     * Midtones [range 0..10].
+     */
+    applicationMidtones?: number | null;
+    /**
+     * Shadows [range 0..10].
+     */
+    applicationShadows?: number | null;
+    /**
+     * Amount [range 0..100].
+     */
+    blendWithOriginalAmount?: number | null;
+    /**
+     * Blur Matte [range 0..1000].
+     */
+    blendWithOriginalBlurMatte?: number | null;
+    /**
+     * Invert Match.
+     */
+    blendWithOriginalColorMatchingInvertMatch?: boolean | null;
+    /**
+     * Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+     */
+    blendWithOriginalColorMatchingMatchColorUsing?: number | null;
+    /**
+     * Matching Color.
+     */
+    blendWithOriginalColorMatchingMatchingColor?: Color4 | null;
+    /**
+     * Matching Softness [range 0..100].
+     */
+    blendWithOriginalColorMatchingMatchingSoftness?: number | null;
+    /**
+     * Matching Tolerance [range 0..100].
+     */
+    blendWithOriginalColorMatchingMatchingTolerance?: number | null;
+    /**
+     * Combine Match and Mask Using (0: Add, 1: Multiply).
+     */
+    blendWithOriginalCombineMatchAndMaskUsing?: number | null;
+    /**
+     * If Mask Size Differs (0: Center, 1: Stretch to Fit).
+     */
+    blendWithOriginalMaskingLayerIfMaskSizeDiffers?: number | null;
+    /**
+     * Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+     */
+    blendWithOriginalMaskingLayerMaskingMode?: number | null;
+    /**
+     * Mask Layer.
+     */
+    blendWithOriginalMaskingLayerMaskLayer?: number | null;
+    /**
+     * Blue Balance [range 0..10].
+     */
+    colorBlueBalance?: number | null;
+    /**
+     * Green Balance [range 0..10].
+     */
+    colorGreenBalance?: number | null;
+    /**
+     * Monochromatic.
+     */
+    colorMonochromatic?: boolean | null;
+    /**
+     * Red Balance [range 0..10].
+     */
+    colorRedBalance?: number | null;
+    /**
+     * Saturation [range 0..10].
+     */
+    colorSaturation?: number | null;
+    /**
+     * Tint Amount [range 0..1].
+     */
+    colorTintAmount?: number | null;
+    /**
+     * Tint Color.
+     */
+    colorTintColor?: Color4 | null;
+    /**
+     * Compensate for Existing Noise [range 0..100].
+     */
+    compensateForExistingNoise?: number | null;
+    /**
+     * Noise Source Layer.
+     */
+    noiseSourceLayer?: number | null;
+    /**
+     * Box Color.
+     */
+    previewRegionBoxColor?: Color4 | null;
+    /**
+     * Center.
+     */
+    previewRegionCenter?: Vector2 | null;
+    /**
+     * Height [range 1..10000].
+     */
+    previewRegionHeight?: number | null;
+    /**
+     * Show Box.
+     */
+    previewRegionShowBox?: boolean | null;
+    /**
+     * Width [range 1..10000].
+     */
+    previewRegionWidth?: number | null;
+    /**
+     * 1 [range 0..10].
+     */
+    samplingIntensityIntensity1?: number | null;
+    /**
+     * 10 [range 0..10].
+     */
+    samplingIntensityIntensity10?: number | null;
+    /**
+     * 2 [range 0..10].
+     */
+    samplingIntensityIntensity2?: number | null;
+    /**
+     * 3 [range 0..10].
+     */
+    samplingIntensityIntensity3?: number | null;
+    /**
+     * 4 [range 0..10].
+     */
+    samplingIntensityIntensity4?: number | null;
+    /**
+     * 5 [range 0..10].
+     */
+    samplingIntensityIntensity5?: number | null;
+    /**
+     * 6 [range 0..10].
+     */
+    samplingIntensityIntensity6?: number | null;
+    /**
+     * 7 [range 0..10].
+     */
+    samplingIntensityIntensity7?: number | null;
+    /**
+     * 8 [range 0..10].
+     */
+    samplingIntensityIntensity8?: number | null;
+    /**
+     * 9 [range 0..10].
+     */
+    samplingIntensityIntensity9?: number | null;
+    /**
+     * 1.
+     */
+    samplingNoiseSamplePointsPoint1?: Vector2 | null;
+    /**
+     * 10.
+     */
+    samplingNoiseSamplePointsPoint10?: Vector2 | null;
+    /**
+     * 2.
+     */
+    samplingNoiseSamplePointsPoint2?: Vector2 | null;
+    /**
+     * 3.
+     */
+    samplingNoiseSamplePointsPoint3?: Vector2 | null;
+    /**
+     * 4.
+     */
+    samplingNoiseSamplePointsPoint4?: Vector2 | null;
+    /**
+     * 5.
+     */
+    samplingNoiseSamplePointsPoint5?: Vector2 | null;
+    /**
+     * 6.
+     */
+    samplingNoiseSamplePointsPoint6?: Vector2 | null;
+    /**
+     * 7.
+     */
+    samplingNoiseSamplePointsPoint7?: Vector2 | null;
+    /**
+     * 8.
+     */
+    samplingNoiseSamplePointsPoint8?: Vector2 | null;
+    /**
+     * 9.
+     */
+    samplingNoiseSamplePointsPoint9?: Vector2 | null;
+    /**
+     * Number of Samples [range 1..500].
+     */
+    samplingNumberOfSamples?: number | null;
+    /**
+     * Sample Box Color.
+     */
+    samplingSampleBoxColor?: Color4 | null;
+    /**
+     * Sample Size [range 3..64].
+     */
+    samplingSampleSize?: number | null;
+    /**
+     * Sampling Process (0: Automatic, 1: Manual).
+     */
+    samplingSamplingProcess?: number | null;
+    /**
+     * Source Frame [range -1..100000].
+     */
+    samplingSourceFrame?: number | null;
+    /**
+     * Aspect Ratio [range 0.05..20].
+     */
+    tweakingAspectRatio?: number | null;
+    /**
+     * Blue Intensity [range 0..10].
+     */
+    tweakingChannelIntensitiesBlueIntensity?: number | null;
+    /**
+     * Green Intensity [range 0..10].
+     */
+    tweakingChannelIntensitiesGreenIntensity?: number | null;
+    /**
+     * Red Intensity [range 0..10].
+     */
+    tweakingChannelIntensitiesRedIntensity?: number | null;
+    /**
+     * Blue Size [range 0..10].
+     */
+    tweakingChannelSizeBlueSize?: number | null;
+    /**
+     * Green Size [range 0..10].
+     */
+    tweakingChannelSizeGreenSize?: number | null;
+    /**
+     * Red Size [range 0..10].
+     */
+    tweakingChannelSizeRedSize?: number | null;
+    /**
+     * Intensity [range 0..100].
+     */
+    tweakingIntensity?: number | null;
+    /**
+     * Size [range 0.05..100].
+     */
+    tweakingSize?: number | null;
+    /**
+     * Softness [range 0..100].
+     */
+    tweakingSoftness?: number | null;
+    /**
+     * Viewing Mode (0: Preview, 1: Noise Samples, 2: Compensation Samples, 3: Blending Matte, 4: Final Output).
+     */
+    viewingMode?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMatchGrainOptions}. */
+export function isCreateMatchGrainOptions(value: unknown): value is CreateMatchGrainOptions {
+    return typeof value === 'object' && value !== null && ('animationAnimateSmoothly' in value || 'animationAnimationSpeed' in value || 'animationRandomSeed' in value || 'applicationBlendingMode' in value || 'applicationChannelBalanceBlueHighlights' in value || 'applicationChannelBalanceBlueMidtones' in value || 'applicationChannelBalanceBlueShadows' in value || 'applicationChannelBalanceGreenHighlights' in value || 'applicationChannelBalanceGreenMidtones' in value || 'applicationChannelBalanceGreenShadows' in value || 'applicationChannelBalanceRedHighlights' in value || 'applicationChannelBalanceRedMidtones' in value || 'applicationChannelBalanceRedShadows' in value || 'applicationHighlights' in value || 'applicationMidpoint' in value || 'applicationMidtones' in value || 'applicationShadows' in value || 'blendWithOriginalAmount' in value || 'blendWithOriginalBlurMatte' in value || 'blendWithOriginalColorMatchingInvertMatch' in value || 'blendWithOriginalColorMatchingMatchColorUsing' in value || 'blendWithOriginalColorMatchingMatchingColor' in value || 'blendWithOriginalColorMatchingMatchingSoftness' in value || 'blendWithOriginalColorMatchingMatchingTolerance' in value || 'blendWithOriginalCombineMatchAndMaskUsing' in value || 'blendWithOriginalMaskingLayerIfMaskSizeDiffers' in value || 'blendWithOriginalMaskingLayerMaskingMode' in value || 'blendWithOriginalMaskingLayerMaskLayer' in value || 'colorBlueBalance' in value || 'colorGreenBalance' in value || 'colorMonochromatic' in value || 'colorRedBalance' in value || 'colorSaturation' in value || 'colorTintAmount' in value || 'colorTintColor' in value || 'compensateForExistingNoise' in value || 'noiseSourceLayer' in value || 'previewRegionBoxColor' in value || 'previewRegionCenter' in value || 'previewRegionHeight' in value || 'previewRegionShowBox' in value || 'previewRegionWidth' in value || 'samplingIntensityIntensity1' in value || 'samplingIntensityIntensity10' in value || 'samplingIntensityIntensity2' in value || 'samplingIntensityIntensity3' in value || 'samplingIntensityIntensity4' in value || 'samplingIntensityIntensity5' in value || 'samplingIntensityIntensity6' in value || 'samplingIntensityIntensity7' in value || 'samplingIntensityIntensity8' in value || 'samplingIntensityIntensity9' in value || 'samplingNoiseSamplePointsPoint1' in value || 'samplingNoiseSamplePointsPoint10' in value || 'samplingNoiseSamplePointsPoint2' in value || 'samplingNoiseSamplePointsPoint3' in value || 'samplingNoiseSamplePointsPoint4' in value || 'samplingNoiseSamplePointsPoint5' in value || 'samplingNoiseSamplePointsPoint6' in value || 'samplingNoiseSamplePointsPoint7' in value || 'samplingNoiseSamplePointsPoint8' in value || 'samplingNoiseSamplePointsPoint9' in value || 'samplingNumberOfSamples' in value || 'samplingSampleBoxColor' in value || 'samplingSampleSize' in value || 'samplingSamplingProcess' in value || 'samplingSourceFrame' in value || 'tweakingAspectRatio' in value || 'tweakingChannelIntensitiesBlueIntensity' in value || 'tweakingChannelIntensitiesGreenIntensity' in value || 'tweakingChannelIntensitiesRedIntensity' in value || 'tweakingChannelSizeBlueSize' in value || 'tweakingChannelSizeGreenSize' in value || 'tweakingChannelSizeRedSize' in value || 'tweakingIntensity' in value || 'tweakingSize' in value || 'tweakingSoftness' in value || 'viewingMode' in value);
+}
+
+/**
+ * Request to create the `Matte Choker` Matte effect.
+ */
+export interface CreateMatteChokerOptions {
+    /**
+     * Choke 1 [range -127..127].
+     */
+    choke1?: number | null;
+    /**
+     * Choke 2 [range -127..127].
+     */
+    choke2?: number | null;
+    /**
+     * Geometric Softness 1 [range 0..1000].
+     */
+    geometricSoftness1?: number | null;
+    /**
+     * Geometric Softness 2 [range 0..1000].
+     */
+    geometricSoftness2?: number | null;
+    /**
+     * Gray Level Softness 1 [range 0..100].
+     */
+    grayLevelSoftness1?: number | null;
+    /**
+     * Gray Level Softness 2 [range 0..100].
+     */
+    grayLevelSoftness2?: number | null;
+    /**
+     * Iterations [range 1..100].
+     */
+    iterations?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMatteChokerOptions}. */
+export function isCreateMatteChokerOptions(value: unknown): value is CreateMatteChokerOptions {
+    return typeof value === 'object' && value !== null && ('choke1' in value || 'choke2' in value || 'geometricSoftness1' in value || 'geometricSoftness2' in value || 'grayLevelSoftness1' in value || 'grayLevelSoftness2' in value || 'iterations' in value);
+}
+
+/**
+ * Request to create the `Median (Legacy)` Noise & Grain effect.
+ */
+export interface CreateMedianLegacyOptions {
+    /**
+     * Operate On Alpha Channel.
+     */
+    operateOnAlphaChannel?: boolean | null;
+    /**
+     * Radius [range 0..255].
+     */
+    radius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMedianLegacyOptions}. */
+export function isCreateMedianLegacyOptions(value: unknown): value is CreateMedianLegacyOptions {
+    return typeof value === 'object' && value !== null && ('operateOnAlphaChannel' in value || 'radius' in value);
+}
+
+/**
+ * Request to create the `Median` Noise & Grain effect.
+ */
+export interface CreateMedianOptions {
+    /**
+     * Operate On Alpha Channel.
+     */
+    operateOnAlpha?: boolean | null;
+    /**
+     * Radius [range 0..255].
+     */
+    radius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMedianOptions}. */
+export function isCreateMedianOptions(value: unknown): value is CreateMedianOptions {
+    return typeof value === 'object' && value !== null && ('operateOnAlpha' in value || 'radius' in value);
+}
+
+/**
+ * Request to create the `Mesh Warp` Distort effect.
+ */
+export interface CreateMeshWarpOptions {
+    /**
+     * Columns [range 1..31].
+     */
+    columns?: number | null;
+    /**
+     * Quality [range 1..10].
+     */
+    quality?: number | null;
+    /**
+     * Rows [range 1..31].
+     */
+    rows?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMeshWarpOptions}. */
+export function isCreateMeshWarpOptions(value: unknown): value is CreateMeshWarpOptions {
+    return typeof value === 'object' && value !== null && ('columns' in value || 'quality' in value || 'rows' in value);
+}
+
+/**
+ * Request to create the `Minimax` Channel effect.
+ */
+export interface CreateMinimaxOptions {
+    /**
+     * Channel (0: Color, 1: Alpha, 2: Alpha and Color, 3: Red, 4: Green, 5: Blue).
+     */
+    channel?: number | null;
+    /**
+     * Direction (0: Horizontal & Vertical, 1: Just Horizontal, 2: Just Vertical).
+     */
+    direction?: number | null;
+    /**
+     * Don't Shrink Edges.
+     */
+    dontShrinkEdges?: boolean | null;
+    /**
+     * Operation (0: Minimum, 1: Maximum, 2: Minimum Then Maximum, 3: Maximum Then Minimum).
+     */
+    operation?: number | null;
+    /**
+     * Radius [range 0..500].
+     */
+    radius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMinimaxOptions}. */
+export function isCreateMinimaxOptions(value: unknown): value is CreateMinimaxOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'direction' in value || 'dontShrinkEdges' in value || 'operation' in value || 'radius' in value);
+}
+
+/**
+ * Request to create the `Mirror` Distort effect.
+ */
+export interface CreateMirrorOptions {
+    /**
+     * Reflection Angle.
+     */
+    angle?: number | null;
+    /**
+     * Reflection Center.
+     */
+    center?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMirrorOptions}. */
+export function isCreateMirrorOptions(value: unknown): value is CreateMirrorOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value || 'center' in value);
+}
+
+/**
+ * Request to create the `Modulator` Audio effect.
+ */
+export interface CreateModulatorOptions {
+    /**
+     * Amplitude Modulation [range 0..100].
+     */
+    amplitudeModulation?: number | null;
+    /**
+     * Modulation Depth [range 0..100].
+     */
+    modulationDepth?: number | null;
+    /**
+     * Modulation Rate [range 0..100].
+     */
+    modulationRate?: number | null;
+    /**
+     * Modulation Type (0: Sine, 1: Triangle).
+     */
+    modulationType?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateModulatorOptions}. */
+export function isCreateModulatorOptions(value: unknown): value is CreateModulatorOptions {
+    return typeof value === 'object' && value !== null && ('amplitudeModulation' in value || 'modulationDepth' in value || 'modulationRate' in value || 'modulationType' in value);
+}
+
+/**
+ * Request to create the `Mosaic` Stylize effect.
+ */
+export interface CreateMosaicOptions {
+    /**
+     * Horizontal Blocks [range 1..4000].
+     */
+    horizontal?: number | null;
+    /**
+     * Sharp Colors.
+     */
+    sharpColors?: boolean | null;
+    /**
+     * Vertical Blocks [range 1..4000].
+     */
+    vertical?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMosaicOptions}. */
+export function isCreateMosaicOptions(value: unknown): value is CreateMosaicOptions {
+    return typeof value === 'object' && value !== null && ('horizontal' in value || 'sharpColors' in value || 'vertical' in value);
+}
+
+/**
+ * Request to create the `Motion Tile` Stylize effect.
+ */
+export interface CreateMotionTileOptions {
+    /**
+     * Horizontal Phase Shift.
+     */
+    horizontalPhaseShift?: boolean | null;
+    /**
+     * Mirror Edges.
+     */
+    mirrorEdges?: boolean | null;
+    /**
+     * Output Height [range 1..1000].
+     */
+    outputHeight?: number | null;
+    /**
+     * Output Width [range 1..1000].
+     */
+    outputWidth?: number | null;
+    /**
+     * Phase.
+     */
+    phase?: number | null;
+    /**
+     * Tile Center.
+     */
+    tileCenter?: Vector2 | null;
+    /**
+     * Tile Height [range 1..1000].
+     */
+    tileHeight?: number | null;
+    /**
+     * Tile Width [range 1..1000].
+     */
+    tileWidth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMotionTileOptions}. */
+export function isCreateMotionTileOptions(value: unknown): value is CreateMotionTileOptions {
+    return typeof value === 'object' && value !== null && ('horizontalPhaseShift' in value || 'mirrorEdges' in value || 'outputHeight' in value || 'outputWidth' in value || 'phase' in value || 'tileCenter' in value || 'tileHeight' in value || 'tileWidth' in value);
+}
+
+/**
+ * Request to create the `Multi-Tone Tint` Color Correction effect.
+ */
+export interface CreateMultiToneTintOptions {
+    /**
+     * Blend w. Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Brights.
+     */
+    brights?: Color4 | null;
+    /**
+     * Darktones.
+     */
+    darktones?: Color4 | null;
+    /**
+     * Highlights.
+     */
+    highlights?: Color4 | null;
+    /**
+     * Midtones.
+     */
+    midtones?: Color4 | null;
+    /**
+     * Shadows.
+     */
+    shadows?: Color4 | null;
+    /**
+     * Tones (0: Duotone, 1: Tritone, 2: Pentone, 3: Solid).
+     */
+    tones?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateMultiToneTintOptions}. */
+export function isCreateMultiToneTintOptions(value: unknown): value is CreateMultiToneTintOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'brights' in value || 'darktones' in value || 'highlights' in value || 'midtones' in value || 'shadows' in value || 'tones' in value);
+}
+
+/**
+ * Request to create the `Noise Alpha` Noise & Grain effect.
+ */
+export interface CreateNoiseAlphaOptions {
+    /**
+     * Amount [range 0..100].
+     */
+    amount?: number | null;
+    /**
+     * Noise (0: Uniform Random, 1: Squared Random, 2: Uniform Animation, 3: Squared Animation).
+     */
+    noise?: number | null;
+    /**
+     * Cycle [range 1..100].
+     */
+    noiseOptionsCycle?: number | null;
+    /**
+     * Cycle Noise.
+     */
+    noiseOptionsCycleNoise?: boolean | null;
+    /**
+     * Noise Phase.
+     */
+    noisePhase?: number | null;
+    /**
+     * Original Alpha (0: Add, 1: Clamp, 2: Scale, 3: Edges).
+     */
+    originalAlpha?: number | null;
+    /**
+     * Overflow (0: Clip, 1: Wrap Back, 2: Wrap).
+     */
+    overflow?: number | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    randomSeed?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateNoiseAlphaOptions}. */
+export function isCreateNoiseAlphaOptions(value: unknown): value is CreateNoiseAlphaOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'noise' in value || 'noiseOptionsCycle' in value || 'noiseOptionsCycleNoise' in value || 'noisePhase' in value || 'originalAlpha' in value || 'overflow' in value || 'randomSeed' in value);
+}
+
+/**
+ * Request to create the `Noise HLS Auto` Noise & Grain effect.
+ */
+export interface CreateNoiseHLSAutoOptions {
+    /**
+     * Grain Size [range 0..100].
+     */
+    grainSize?: number | null;
+    /**
+     * Hue [range 0..1000].
+     */
+    hue?: number | null;
+    /**
+     * Lightness [range 0..1000].
+     */
+    lightness?: number | null;
+    /**
+     * Noise (0: Uniform, 1: Squared, 2: Grain).
+     */
+    noise?: number | null;
+    /**
+     * Noise Animation Speed [range 0..1000].
+     */
+    noiseAnimationSpeed?: number | null;
+    /**
+     * Saturation [range 0..1000].
+     */
+    saturation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateNoiseHLSAutoOptions}. */
+export function isCreateNoiseHLSAutoOptions(value: unknown): value is CreateNoiseHLSAutoOptions {
+    return typeof value === 'object' && value !== null && ('grainSize' in value || 'hue' in value || 'lightness' in value || 'noise' in value || 'noiseAnimationSpeed' in value || 'saturation' in value);
+}
+
+/**
+ * Request to create the `Noise HLS` Noise & Grain effect.
+ */
+export interface CreateNoiseHLSOptions {
+    /**
+     * Grain Size [range 0..100].
+     */
+    grainSize?: number | null;
+    /**
+     * Hue [range 0..1000].
+     */
+    hue?: number | null;
+    /**
+     * Lightness [range 0..1000].
+     */
+    lightness?: number | null;
+    /**
+     * Noise (0: Uniform, 1: Squared, 2: Grain).
+     */
+    noise?: number | null;
+    /**
+     * Noise Phase.
+     */
+    noisePhase?: number | null;
+    /**
+     * Saturation [range 0..1000].
+     */
+    saturation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateNoiseHLSOptions}. */
+export function isCreateNoiseHLSOptions(value: unknown): value is CreateNoiseHLSOptions {
+    return typeof value === 'object' && value !== null && ('grainSize' in value || 'hue' in value || 'lightness' in value || 'noise' in value || 'noisePhase' in value || 'saturation' in value);
+}
+
+/**
+ * Request to create the `Noise` Noise & Grain effect.
+ */
+export interface CreateNoiseOptions {
+    /**
+     * Amount of Noise [range 0..100].
+     */
+    amount?: number | null;
+    /**
+     * Clip Result Values.
+     */
+    clip?: boolean | null;
+    /**
+     * Use Color Noise.
+     */
+    color?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateNoiseOptions}. */
+export function isCreateNoiseOptions(value: unknown): value is CreateNoiseOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'clip' in value || 'color' in value);
+}
+
+/**
+ * Request to create the `Numbers` Text effect.
+ */
+export interface CreateNumbersOptions {
+    /**
+     * Composite On Original.
+     */
+    compositeOnOriginal?: boolean | null;
+    /**
+     * Display Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+     */
+    fillAndStrokeDisplayOptions?: number | null;
+    /**
+     * Fill Color.
+     */
+    fillAndStrokeFillColor?: Color4 | null;
+    /**
+     * Position.
+     */
+    fillAndStrokePosition?: Vector2 | null;
+    /**
+     * Stroke Color.
+     */
+    fillAndStrokeStrokeColor?: Color4 | null;
+    /**
+     * Stroke Width [range 0..50].
+     */
+    fillAndStrokeStrokeWidth?: number | null;
+    /**
+     * Current Time/Date.
+     */
+    formatCurrentTimeDate?: boolean | null;
+    /**
+     * Decimal Places [range 0..10].
+     */
+    formatDecimalPlaces?: number | null;
+    /**
+     * Random Values.
+     */
+    formatRandomValues?: boolean | null;
+    /**
+     * Type (0: Number, 1: Number [Leading Zeros], 2: Timecode [30], 3: Timecode [25], 4: Timecode [24], 5: Time, 6: Numerical Date, 7: Short Date, 8: Long Date, 9: Hexadecimal).
+     */
+    formatType?: number | null;
+    /**
+     * Value/Offset/Random Max [range -30000..30000].
+     */
+    formatValue?: number | null;
+    /**
+     * Proportional Spacing.
+     */
+    proportionalSpacing?: boolean | null;
+    /**
+     * Size [range 0..512].
+     */
+    size?: number | null;
+    /**
+     * Tracking [range -100..100].
+     */
+    tracking?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateNumbersOptions}. */
+export function isCreateNumbersOptions(value: unknown): value is CreateNumbersOptions {
+    return typeof value === 'object' && value !== null && ('compositeOnOriginal' in value || 'fillAndStrokeDisplayOptions' in value || 'fillAndStrokeFillColor' in value || 'fillAndStrokePosition' in value || 'fillAndStrokeStrokeColor' in value || 'fillAndStrokeStrokeWidth' in value || 'formatCurrentTimeDate' in value || 'formatDecimalPlaces' in value || 'formatRandomValues' in value || 'formatType' in value || 'formatValue' in value || 'proportionalSpacing' in value || 'size' in value || 'tracking' in value);
+}
+
+/**
+ * Request to create the `OCIO CDL Transform` Color Correction effect.
+ */
+export interface CreateOCIOCDLTransformOptions {
+    /**
+     * CCC ID.
+     */
+    cccId?: string | null;
+    /**
+     * Direction (0: Forward, 1: Inverse).
+     */
+    direction?: number | null;
+    /**
+     * File.
+     */
+    file?: string | null;
+    /**
+     * Offset Blue [range -100..100].
+     */
+    offsetBlue?: number | null;
+    /**
+     * Offset Green [range -100..100].
+     */
+    offsetGreen?: number | null;
+    /**
+     * Offset Red [range -100..100].
+     */
+    offsetRed?: number | null;
+    /**
+     * Power Blue [range 0..100].
+     */
+    powerBlue?: number | null;
+    /**
+     * Power Green [range 0..100].
+     */
+    powerGreen?: number | null;
+    /**
+     * Power Red [range 0..100].
+     */
+    powerRed?: number | null;
+    /**
+     * Saturation [range 0..100].
+     */
+    saturation?: number | null;
+    /**
+     * Slope Blue [range 0..100].
+     */
+    slopeBlue?: number | null;
+    /**
+     * Slope Green [range 0..100].
+     */
+    slopeGreen?: number | null;
+    /**
+     * Slope Red [range 0..100].
+     */
+    slopeRed?: number | null;
+    /**
+     * Style (0: ASC CDL v1.2, 1: No Clamp).
+     */
+    style?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOCIOCDLTransformOptions}. */
+export function isCreateOCIOCDLTransformOptions(value: unknown): value is CreateOCIOCDLTransformOptions {
+    return typeof value === 'object' && value !== null && ('cccId' in value || 'direction' in value || 'file' in value || 'offsetBlue' in value || 'offsetGreen' in value || 'offsetRed' in value || 'powerBlue' in value || 'powerGreen' in value || 'powerRed' in value || 'saturation' in value || 'slopeBlue' in value || 'slopeGreen' in value || 'slopeRed' in value || 'style' in value);
+}
+
+/**
+ * Request to create the `OCIO Color Space Transform` Color Correction effect.
+ */
+export interface CreateOCIOColorSpaceTransformOptions {
+    /**
+     * Configuration (0: Built-in (EffectCraft minimal), 1: Custom (.ocio file)).
+     */
+    config?: number | null;
+    /**
+     * Config File (.ocio).
+     */
+    configFile?: string | null;
+    /**
+     * Destination (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+     */
+    destination?: number | null;
+    /**
+     * Destination (config name).
+     */
+    destinationName?: string | null;
+    /**
+     * Direction (0: Forward, 1: Inverse).
+     */
+    direction?: number | null;
+    /**
+     * Source (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+     */
+    source?: number | null;
+    /**
+     * Source (config name).
+     */
+    sourceName?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOCIOColorSpaceTransformOptions}. */
+export function isCreateOCIOColorSpaceTransformOptions(value: unknown): value is CreateOCIOColorSpaceTransformOptions {
+    return typeof value === 'object' && value !== null && ('config' in value || 'configFile' in value || 'destination' in value || 'destinationName' in value || 'direction' in value || 'source' in value || 'sourceName' in value);
+}
+
+/**
+ * Request to create the `OCIO Display Transform` Color Correction effect.
+ */
+export interface CreateOCIODisplayTransformOptions {
+    /**
+     * Configuration (0: Built-in (EffectCraft minimal), 1: Custom (.ocio file)).
+     */
+    config?: number | null;
+    /**
+     * Config File (.ocio).
+     */
+    configFile?: string | null;
+    /**
+     * Direction (0: Forward, 1: Inverse).
+     */
+    direction?: number | null;
+    /**
+     * Display Device (0: sRGB, 1: Rec.1886 Rec.709, 2: Display P3, 3: Rec.2100-PQ).
+     */
+    display?: number | null;
+    /**
+     * Display (config name).
+     */
+    displayName?: string | null;
+    /**
+     * Input Color Space (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+     */
+    source?: number | null;
+    /**
+     * Source (config name).
+     */
+    sourceName?: string | null;
+    /**
+     * View Transform (0: Standard, 1: Tone Mapped, 2: Raw).
+     */
+    view?: number | null;
+    /**
+     * View (config name).
+     */
+    viewName?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOCIODisplayTransformOptions}. */
+export function isCreateOCIODisplayTransformOptions(value: unknown): value is CreateOCIODisplayTransformOptions {
+    return typeof value === 'object' && value !== null && ('config' in value || 'configFile' in value || 'direction' in value || 'display' in value || 'displayName' in value || 'source' in value || 'sourceName' in value || 'view' in value || 'viewName' in value);
+}
+
+/**
+ * Request to create the `OCIO File Transform` Color Correction effect.
+ */
+export interface CreateOCIOFileTransformOptions {
+    /**
+     * CCC ID.
+     */
+    cccId?: string | null;
+    /**
+     * Direction (0: Forward, 1: Inverse).
+     */
+    direction?: number | null;
+    /**
+     * File.
+     */
+    file?: string | null;
+    /**
+     * Interpolation (0: Nearest, 1: Linear, 2: Tetrahedral, 3: Best).
+     */
+    interpolation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOCIOFileTransformOptions}. */
+export function isCreateOCIOFileTransformOptions(value: unknown): value is CreateOCIOFileTransformOptions {
+    return typeof value === 'object' && value !== null && ('cccId' in value || 'direction' in value || 'file' in value || 'interpolation' in value);
+}
+
+/**
+ * Request to create the `OCIO Look Transform` Color Correction effect.
+ */
+export interface CreateOCIOLookTransformOptions {
+    /**
+     * Configuration (0: Built-in (EffectCraft minimal)).
+     */
+    config?: number | null;
+    /**
+     * Destination (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+     */
+    destination?: number | null;
+    /**
+     * Direction (0: Forward, 1: Inverse).
+     */
+    direction?: number | null;
+    /**
+     * Look (0: None, 1: Warm, 2: Cool, 3: High Contrast, 4: Low Contrast, 5: Desaturated, 6: Vivid).
+     */
+    look?: number | null;
+    /**
+     * Looks.
+     */
+    looks?: string | null;
+    /**
+     * Source (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+     */
+    source?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOCIOLookTransformOptions}. */
+export function isCreateOCIOLookTransformOptions(value: unknown): value is CreateOCIOLookTransformOptions {
+    return typeof value === 'object' && value !== null && ('config' in value || 'destination' in value || 'direction' in value || 'look' in value || 'looks' in value || 'source' in value);
+}
+
+/**
+ * Request to create the `Object Matte` Matte effect.
+ */
+export interface CreateObjectMatteOptions {
+    /**
+     * Box Bottom Right.
+     */
+    boxBottomRight?: Vector2 | null;
+    /**
+     * Box Top Left.
+     */
+    boxTopLeft?: Vector2 | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Contrast [range 0..100].
+     */
+    objectMatteContrast?: number | null;
+    /**
+     * Feather [range 0..100].
+     */
+    objectMatteFeather?: number | null;
+    /**
+     * Shift Edge [range -100..100].
+     */
+    objectMatteShiftEdge?: number | null;
+    /**
+     * Object Point.
+     */
+    objectPoint?: Vector2 | null;
+    /**
+     * Frames After [range 0..600].
+     */
+    objectTrackingFramesAfter?: number | null;
+    /**
+     * Frames Before [range 0..600].
+     */
+    objectTrackingFramesBefore?: number | null;
+    /**
+     * Reference Frame.
+     */
+    objectTrackingReferenceFrame?: number | null;
+    /**
+     * Track Object.
+     */
+    objectTrackingTrackObject?: boolean | null;
+    /**
+     * Use Box.
+     */
+    useBox?: boolean | null;
+    /**
+     * View (0: Final Output, 1: Matte).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateObjectMatteOptions}. */
+export function isCreateObjectMatteOptions(value: unknown): value is CreateObjectMatteOptions {
+    return typeof value === 'object' && value !== null && ('boxBottomRight' in value || 'boxTopLeft' in value || 'invert' in value || 'objectMatteContrast' in value || 'objectMatteFeather' in value || 'objectMatteShiftEdge' in value || 'objectPoint' in value || 'objectTrackingFramesAfter' in value || 'objectTrackingFramesBefore' in value || 'objectTrackingReferenceFrame' in value || 'objectTrackingTrackObject' in value || 'useBox' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Offset` Distort effect.
+ */
+export interface CreateOffsetOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Shift Center To.
+     */
+    shift?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOffsetOptions}. */
+export function isCreateOffsetOptions(value: unknown): value is CreateOffsetOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'shift' in value);
+}
+
+/**
+ * Request to create the `Optics Compensation` Distort effect.
+ */
+export interface CreateOpticsCompensationOptions {
+    /**
+     * Field Of View (FOV) [range 0..180].
+     */
+    fieldOfView?: number | null;
+    /**
+     * FOV Orientation (0: Horizontal, 1: Vertical, 2: Diagonal).
+     */
+    fovOrientation?: number | null;
+    /**
+     * Optimal Pixels (Invalidates Resize).
+     */
+    optimalPixels?: boolean | null;
+    /**
+     * Resize (0: Off, 1: Max 2X, 2: Max 4X, 3: Unlimited).
+     */
+    resize?: number | null;
+    /**
+     * Reverse Lens Distortion.
+     */
+    reverseLensDistortion?: boolean | null;
+    /**
+     * View Center.
+     */
+    viewCenter?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOpticsCompensationOptions}. */
+export function isCreateOpticsCompensationOptions(value: unknown): value is CreateOpticsCompensationOptions {
+    return typeof value === 'object' && value !== null && ('fieldOfView' in value || 'fovOrientation' in value || 'optimalPixels' in value || 'resize' in value || 'reverseLensDistortion' in value || 'viewCenter' in value);
+}
+
+/**
+ * Request to create the `Organic Displacement` Distort effect.
+ */
+export interface CreateOrganicDisplacementOptions {
+    /**
+     * Ambient [range 0..200].
+     */
+    ambient?: number | null;
+    /**
+     * Blob Layer.
+     */
+    blobLayer?: number | null;
+    /**
+     * Cut Away [range 0..100].
+     */
+    cutAway?: number | null;
+    /**
+     * Diffuse [range 0..200].
+     */
+    diffuse?: number | null;
+    /**
+     * Light Color.
+     */
+    lightColor?: Color4 | null;
+    /**
+     * Light Direction.
+     */
+    lightDirection?: number | null;
+    /**
+     * Light Height [range 0..100].
+     */
+    lightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..1000].
+     */
+    lightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Light, 1: Point Light).
+     */
+    lightType?: number | null;
+    /**
+     * Metal [range 0..100].
+     */
+    metal?: number | null;
+    /**
+     * Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+     */
+    property?: number | null;
+    /**
+     * Roughness [range 0.001..1].
+     */
+    roughness?: number | null;
+    /**
+     * Softness [range 0..500].
+     */
+    softness?: number | null;
+    /**
+     * Specular [range 0..200].
+     */
+    specular?: number | null;
+    /**
+     * Using (0: Effect Light, 1: AE Lights).
+     */
+    using?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOrganicDisplacementOptions}. */
+export function isCreateOrganicDisplacementOptions(value: unknown): value is CreateOrganicDisplacementOptions {
+    return typeof value === 'object' && value !== null && ('ambient' in value || 'blobLayer' in value || 'cutAway' in value || 'diffuse' in value || 'lightColor' in value || 'lightDirection' in value || 'lightHeight' in value || 'lightIntensity' in value || 'lightPosition' in value || 'lightType' in value || 'metal' in value || 'property' in value || 'roughness' in value || 'softness' in value || 'specular' in value || 'using' in value);
+}
+
+/**
+ * Request to create the `Out-of-Range Display` Utility effect.
+ */
+export interface CreateOutOfRangeDisplayOptions {
+    /**
+     * Channel (0: Max RGB, 1: Red, 2: Green, 3: Blue, 4: Alpha, 5: Luminance).
+     */
+    channel?: number | null;
+    /**
+     * Highlight Color.
+     */
+    highlightColor?: Color4 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateOutOfRangeDisplayOptions}. */
+export function isCreateOutOfRangeDisplayOptions(value: unknown): value is CreateOutOfRangeDisplayOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'highlightColor' in value);
+}
+
+/**
+ * Request to create the `PS Arbitrary Map` Color Correction effect.
+ */
+export interface CreatePSArbitraryMapOptions {
+    /**
+     * Apply Phase Map To Alpha.
+     */
+    applyPhaseMapToAlpha?: boolean | null;
+    /**
+     * Phase [range -1000..1000].
+     */
+    phase?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePSArbitraryMapOptions}. */
+export function isCreatePSArbitraryMapOptions(value: unknown): value is CreatePSArbitraryMapOptions {
+    return typeof value === 'object' && value !== null && ('applyPhaseMapToAlpha' in value || 'phase' in value);
+}
+
+/**
+ * Request to create the `Page Curl` Distort effect.
+ */
+export interface CreatePageCurlOptions {
+    /**
+     * Back Page.
+     */
+    backPage?: number | null;
+    /**
+     * Back Opacity [range 0..100].
+     */
+    backPageOpacity?: number | null;
+    /**
+     * Controls (0: Classic UI, 1: Top Left Corner, 2: Top Right Corner, 3: Bottom Left Corner, 4: Bottom Right Corner).
+     */
+    controls?: number | null;
+    /**
+     * Fold Direction.
+     */
+    foldDirection?: number | null;
+    /**
+     * Fold Position.
+     */
+    foldPosition?: Vector2 | null;
+    /**
+     * Fold Radius [range 0..1000].
+     */
+    foldRadius?: number | null;
+    /**
+     * Light Direction.
+     */
+    lightDirection?: number | null;
+    /**
+     * Paper Color.
+     */
+    paperColor?: Color4 | null;
+    /**
+     * Render (0: Front & Back Page, 1: Back Page, 2: Front Page).
+     */
+    render?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePageCurlOptions}. */
+export function isCreatePageCurlOptions(value: unknown): value is CreatePageCurlOptions {
+    return typeof value === 'object' && value !== null && ('backPage' in value || 'backPageOpacity' in value || 'controls' in value || 'foldDirection' in value || 'foldPosition' in value || 'foldRadius' in value || 'lightDirection' in value || 'paperColor' in value || 'render' in value);
+}
+
+/**
+ * Request to create the `Paint Beads` Generate effect.
+ */
+export interface CreatePaintBeadsOptions {
+    /**
+     * Brush Position.
+     */
+    brushPosition?: Vector2 | null;
+    /**
+     * Density [range 0..32].
+     */
+    density?: number | null;
+    /**
+     * Light Color.
+     */
+    lightLightColor?: Color4 | null;
+    /**
+     * Light Direction.
+     */
+    lightLightDirection?: number | null;
+    /**
+     * Light Height [range -100..100].
+     */
+    lightLightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..1000].
+     */
+    lightLightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightLightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Light, 1: Point Light).
+     */
+    lightLightType?: number | null;
+    /**
+     * Using (0: Effect Light, 1: AE Lights).
+     */
+    lightUsing?: number | null;
+    /**
+     * Reflection.
+     */
+    reflection?: number | null;
+    /**
+     * Ambient [range 0..200].
+     */
+    shadingAmbient?: number | null;
+    /**
+     * Diffuse [range 0..200].
+     */
+    shadingDiffuse?: number | null;
+    /**
+     * Metal [range 0..100].
+     */
+    shadingMetal?: number | null;
+    /**
+     * Roughness [range 0.001..1].
+     */
+    shadingRoughness?: number | null;
+    /**
+     * Specular [range 0..200].
+     */
+    shadingSpecular?: number | null;
+    /**
+     * Strength [range 0..100].
+     */
+    strength?: number | null;
+    /**
+     * Stroke Width [range 0..500].
+     */
+    strokeWidth?: number | null;
+    /**
+     * Style (0: Over Layer, 1: Glue Only).
+     */
+    style?: number | null;
+    /**
+     * Time Span (sec) [range 0..60].
+     */
+    timeSpan?: number | null;
+    /**
+     * Wobble Height [range 0..1000].
+     */
+    wobbleHeight?: number | null;
+    /**
+     * Wobble Speed [range -100..100].
+     */
+    wobbleSpeed?: number | null;
+    /**
+     * Wobble Width [range 0..1000].
+     */
+    wobbleWidth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePaintBeadsOptions}. */
+export function isCreatePaintBeadsOptions(value: unknown): value is CreatePaintBeadsOptions {
+    return typeof value === 'object' && value !== null && ('brushPosition' in value || 'density' in value || 'lightLightColor' in value || 'lightLightDirection' in value || 'lightLightHeight' in value || 'lightLightIntensity' in value || 'lightLightPosition' in value || 'lightLightType' in value || 'lightUsing' in value || 'reflection' in value || 'shadingAmbient' in value || 'shadingDiffuse' in value || 'shadingMetal' in value || 'shadingRoughness' in value || 'shadingSpecular' in value || 'strength' in value || 'strokeWidth' in value || 'style' in value || 'timeSpan' in value || 'wobbleHeight' in value || 'wobbleSpeed' in value || 'wobbleWidth' in value);
+}
+
+/**
+ * Request to create the `Paint Bucket` Generate effect.
+ */
+export interface CreatePaintBucketOptions {
+    /**
+     * Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Hue, 5: Saturation, 6: Color, 7: Luminosity, 8: Behind, 9: Fill Only).
+     */
+    blendingMode?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Feather Softness [range 0..100].
+     */
+    featherSoftness?: number | null;
+    /**
+     * Fill Point.
+     */
+    fillPoint?: Vector2 | null;
+    /**
+     * Fill Selector (0: Color & Alpha, 1: Straight Color, 2: Transparency, 3: Opacity, 4: Alpha Channel).
+     */
+    fillSelector?: number | null;
+    /**
+     * Invert Fill.
+     */
+    invertFill?: boolean | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Spread Radius [range 0..100].
+     */
+    spreadRadius?: number | null;
+    /**
+     * Stroke (0: Antialias, 1: Feather, 2: Spread, 3: Choke, 4: Stroke).
+     */
+    stroke?: number | null;
+    /**
+     * Stroke Width [range 0..100].
+     */
+    strokeWidth?: number | null;
+    /**
+     * Tolerance [range 0..255].
+     */
+    tolerance?: number | null;
+    /**
+     * View Threshold.
+     */
+    viewThreshold?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePaintBucketOptions}. */
+export function isCreatePaintBucketOptions(value: unknown): value is CreatePaintBucketOptions {
+    return typeof value === 'object' && value !== null && ('blendingMode' in value || 'color' in value || 'featherSoftness' in value || 'fillPoint' in value || 'fillSelector' in value || 'invertFill' in value || 'opacity' in value || 'spreadRadius' in value || 'stroke' in value || 'strokeWidth' in value || 'tolerance' in value || 'viewThreshold' in value);
+}
+
+/**
+ * Request to create the `Paint` Paint effect.
+ */
+export interface CreatePaintOptions {
+    /**
+     * Paint on Transparent.
+     */
+    onTransparent?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePaintOptions}. */
+export function isCreatePaintOptions(value: unknown): value is CreatePaintOptions {
+    return typeof value === 'object' && value !== null && ('onTransparent' in value);
+}
+
+/**
+ * Request to create the `Palette Map` Stylize effect.
+ */
+export interface CreatePaletteMapOptions {
+    /**
+     * Color Loop (0: 1x, 1: 2x, 2: 3x, 3: 4x).
+     */
+    colorLoop?: number | null;
+    /**
+     * Flow Layer.
+     */
+    flowLayer?: number | null;
+    /**
+     * Phase.
+     */
+    phase?: number | null;
+    /**
+     * Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness, 6: Hue, 7: Saturation).
+     */
+    property?: number | null;
+    /**
+     * Sample A.
+     */
+    sampleA?: Vector2 | null;
+    /**
+     * Sample B.
+     */
+    sampleB?: Vector2 | null;
+    /**
+     * Smoothness [range 0..200].
+     */
+    smoothness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePaletteMapOptions}. */
+export function isCreatePaletteMapOptions(value: unknown): value is CreatePaletteMapOptions {
+    return typeof value === 'object' && value !== null && ('colorLoop' in value || 'flowLayer' in value || 'phase' in value || 'property' in value || 'sampleA' in value || 'sampleB' in value || 'smoothness' in value);
+}
+
+/**
+ * Request to create the `Parametric EQ` Audio effect.
+ */
+export interface CreateParametricEQOptions {
+    /**
+     * Band 1 Bandwidth [range 1..100].
+     */
+    band1Bandwidth?: number | null;
+    /**
+     * Band 1 Boost/Cut [range -24..24].
+     */
+    band1BoostCut?: number | null;
+    /**
+     * Band 1 Enabled.
+     */
+    band1Enable?: boolean | null;
+    /**
+     * Band 1 Frequency [range 20..20000].
+     */
+    band1Frequency?: number | null;
+    /**
+     * Band 2 Bandwidth [range 1..100].
+     */
+    band2Bandwidth?: number | null;
+    /**
+     * Band 2 Boost/Cut [range -24..24].
+     */
+    band2BoostCut?: number | null;
+    /**
+     * Band 2 Enabled.
+     */
+    band2Enable?: boolean | null;
+    /**
+     * Band 2 Frequency [range 20..20000].
+     */
+    band2Frequency?: number | null;
+    /**
+     * Band 3 Bandwidth [range 1..100].
+     */
+    band3Bandwidth?: number | null;
+    /**
+     * Band 3 Boost/Cut [range -24..24].
+     */
+    band3BoostCut?: number | null;
+    /**
+     * Band 3 Enabled.
+     */
+    band3Enable?: boolean | null;
+    /**
+     * Band 3 Frequency [range 20..20000].
+     */
+    band3Frequency?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateParametricEQOptions}. */
+export function isCreateParametricEQOptions(value: unknown): value is CreateParametricEQOptions {
+    return typeof value === 'object' && value !== null && ('band1Bandwidth' in value || 'band1BoostCut' in value || 'band1Enable' in value || 'band1Frequency' in value || 'band2Bandwidth' in value || 'band2BoostCut' in value || 'band2Enable' in value || 'band2Frequency' in value || 'band3Bandwidth' in value || 'band3BoostCut' in value || 'band3Enable' in value || 'band3Frequency' in value);
+}
+
+/**
+ * Request to create the `Particle Emitter 2D` Simulation effect.
+ */
+export interface CreateParticleEmitter2DOptions {
+    /**
+     * Birth Rate [range 0..100].
+     */
+    birthRate?: number | null;
+    /**
+     * Longevity (sec) [range 0..100].
+     */
+    longevity?: number | null;
+    /**
+     * Birth Color.
+     */
+    particleBirthColor?: Color4 | null;
+    /**
+     * Birth Size [range 0..20].
+     */
+    particleBirthSize?: number | null;
+    /**
+     * Color Map (0: Birth to Death, 1: Origin to Death, 2: Origin Constant).
+     */
+    particleColorMap?: number | null;
+    /**
+     * Death Color.
+     */
+    particleDeathColor?: Color4 | null;
+    /**
+     * Death Size [range 0..20].
+     */
+    particleDeathSize?: number | null;
+    /**
+     * Max Opacity [range 0..100].
+     */
+    particleMaxOpacity?: number | null;
+    /**
+     * Opacity Map (0: Fade In and Out, 1: Constant, 2: Fade In, 3: Fade Out).
+     */
+    particleOpacityMap?: number | null;
+    /**
+     * Particle Type (0: Line, 1: Shaded Sphere, 2: Faded Sphere, 3: Bubble, 4: Star, 5: Motion Polygon, 6: Tri-Polygon, 7: Cube, 8: Textured Square).
+     */
+    particleParticleType?: number | null;
+    /**
+     * Size Variation [range 0..100].
+     */
+    particleSizeVariation?: number | null;
+    /**
+     * Source Alpha Inheritance.
+     */
+    particleSourceAlphaInheritance?: boolean | null;
+    /**
+     * Transfer Mode (0: Composite, 1: Screen, 2: Add, 3: Black Matte).
+     */
+    particleTransferMode?: number | null;
+    /**
+     * Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+     */
+    physicsAnimation?: number | null;
+    /**
+     * Direction.
+     */
+    physicsDirection?: number | null;
+    /**
+     * Extra [range 0..10].
+     */
+    physicsExtra?: number | null;
+    /**
+     * Gravity [range -20..20].
+     */
+    physicsGravity?: number | null;
+    /**
+     * Inherit Velocity % [range -100..100].
+     */
+    physicsInheritVelocity?: number | null;
+    /**
+     * Resistance [range 0..20].
+     */
+    physicsResistance?: number | null;
+    /**
+     * Velocity [range -20..20].
+     */
+    physicsVelocity?: number | null;
+    /**
+     * Position.
+     */
+    producerPosition?: Vector2 | null;
+    /**
+     * Radius X [range 0..2000].
+     */
+    producerRadiusX?: number | null;
+    /**
+     * Radius Y [range 0..2000].
+     */
+    producerRadiusY?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateParticleEmitter2DOptions}. */
+export function isCreateParticleEmitter2DOptions(value: unknown): value is CreateParticleEmitter2DOptions {
+    return typeof value === 'object' && value !== null && ('birthRate' in value || 'longevity' in value || 'particleBirthColor' in value || 'particleBirthSize' in value || 'particleColorMap' in value || 'particleDeathColor' in value || 'particleDeathSize' in value || 'particleMaxOpacity' in value || 'particleOpacityMap' in value || 'particleParticleType' in value || 'particleSizeVariation' in value || 'particleSourceAlphaInheritance' in value || 'particleTransferMode' in value || 'physicsAnimation' in value || 'physicsDirection' in value || 'physicsExtra' in value || 'physicsGravity' in value || 'physicsInheritVelocity' in value || 'physicsResistance' in value || 'physicsVelocity' in value || 'producerPosition' in value || 'producerRadiusX' in value || 'producerRadiusY' in value || 'randomSeed' in value);
+}
+
+/**
+ * Request to create the `Particle Emitter 3D` Simulation effect.
+ */
+export interface CreateParticleEmitter3DOptions {
+    /**
+     * Birth Rate [range 0..100].
+     */
+    birthRate?: number | null;
+    /**
+     * Composite With Original.
+     */
+    extrasCompositeWithOriginal?: boolean | null;
+    /**
+     * Distance [range 0.01..100].
+     */
+    extrasDepthCueDistance?: number | null;
+    /**
+     * Fog Color.
+     */
+    extrasDepthCueFogColor?: Color4 | null;
+    /**
+     * Type (0: None, 1: Fade, 2: Fog).
+     */
+    extrasDepthCueType?: number | null;
+    /**
+     * Distance [range 0..100].
+     */
+    extrasEffectCameraDistance?: number | null;
+    /**
+     * FOV [range 1..179].
+     */
+    extrasEffectCameraFov?: number | null;
+    /**
+     * Rotation X.
+     */
+    extrasEffectCameraRotationX?: number | null;
+    /**
+     * Rotation Y.
+     */
+    extrasEffectCameraRotationY?: number | null;
+    /**
+     * Rotation Z.
+     */
+    extrasEffectCameraRotationZ?: number | null;
+    /**
+     * Hold Particle Release.
+     */
+    extrasHoldParticleRelease?: boolean | null;
+    /**
+     * Light X [range -1..1].
+     */
+    extrasLightDirectionLightX?: number | null;
+    /**
+     * Light Y [range -1..1].
+     */
+    extrasLightDirectionLightY?: number | null;
+    /**
+     * Light Z [range -1..1].
+     */
+    extrasLightDirectionLightZ?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    extrasRandomSeed?: number | null;
+    /**
+     * Longevity (sec) [range 0..100].
+     */
+    longevity?: number | null;
+    /**
+     * Birth Color.
+     */
+    particleBirthColor?: Color4 | null;
+    /**
+     * Birth Size [range 0..10].
+     */
+    particleBirthSize?: number | null;
+    /**
+     * Color Map (0: Birth to Death, 1: Custom).
+     */
+    particleColorMap?: number | null;
+    /**
+     * Color At 25%.
+     */
+    particleCustomColorMapColorAt25?: Color4 | null;
+    /**
+     * Color At 50%.
+     */
+    particleCustomColorMapColorAt50?: Color4 | null;
+    /**
+     * Color At 75%.
+     */
+    particleCustomColorMapColorAt75?: Color4 | null;
+    /**
+     * Color At Birth.
+     */
+    particleCustomColorMapColorAtBirth?: Color4 | null;
+    /**
+     * Color At Death.
+     */
+    particleCustomColorMapColorAtDeath?: Color4 | null;
+    /**
+     * Death Color.
+     */
+    particleDeathColor?: Color4 | null;
+    /**
+     * Death Size [range 0..10].
+     */
+    particleDeathSize?: number | null;
+    /**
+     * Max Opacity [range 0..100].
+     */
+    particleMaxOpacity?: number | null;
+    /**
+     * Opacity Map (0: Fade In and Out, 1: Constant, 2: Fade In, 3: Fade Out).
+     */
+    particleOpacityMap?: number | null;
+    /**
+     * Particle Type (0: Line, 1: Shaded Sphere, 2: Faded Sphere, 3: Bubble, 4: Star, 5: Motion Polygon, 6: Tri-Polygon, 7: Cube, 8: Textured Square).
+     */
+    particleParticleType?: number | null;
+    /**
+     * Rotation Axis (0: Z Axis, 1: X Axis, 2: Y Axis, 3: Random Axis).
+     */
+    particleRotationAxis?: number | null;
+    /**
+     * Initial Rotation.
+     */
+    particleRotationInitial?: number | null;
+    /**
+     * Random Initial Rotation [range 0..360].
+     */
+    particleRotationInitialVariation?: number | null;
+    /**
+     * Rotation Speed (°/s) [range -3600..3600].
+     */
+    particleRotationSpeed?: number | null;
+    /**
+     * Random Rotation Speed [range 0..100].
+     */
+    particleRotationSpeedVariation?: number | null;
+    /**
+     * Size Variation [range 0..100].
+     */
+    particleSizeVariation?: number | null;
+    /**
+     * Align To Direction.
+     */
+    particleTextureAlignToDirection?: boolean | null;
+    /**
+     * Scatter [range 0..100].
+     */
+    particleTextureScatter?: number | null;
+    /**
+     * Texture Layer.
+     */
+    particleTextureTextureLayer?: number | null;
+    /**
+     * Texture Time (0: Current, 1: Birth).
+     */
+    particleTextureTextureTime?: number | null;
+    /**
+     * Transfer Mode (0: Composite, 1: Screen, 2: Add, 3: Black Matte).
+     */
+    particleTransferMode?: number | null;
+    /**
+     * Volume Shade (approx.) [range 0..100].
+     */
+    particleVolumeShade?: number | null;
+    /**
+     * Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+     */
+    physicsAnimation?: number | null;
+    /**
+     * Axis X [range -1..1].
+     */
+    physicsDirectionAxisAxisX?: number | null;
+    /**
+     * Axis Y [range -1..1].
+     */
+    physicsDirectionAxisAxisY?: number | null;
+    /**
+     * Axis Z [range -1..1].
+     */
+    physicsDirectionAxisAxisZ?: number | null;
+    /**
+     * Extra [range 0..10].
+     */
+    physicsExtra?: number | null;
+    /**
+     * Extra Angle.
+     */
+    physicsExtraAngle?: number | null;
+    /**
+     * Bounce Spread [range 0..100].
+     */
+    physicsFloorBounceSpread?: number | null;
+    /**
+     * Bounciness [range 0..200].
+     */
+    physicsFloorBounciness?: number | null;
+    /**
+     * Floor Action (0: None, 1: Bounce, 2: Stick).
+     */
+    physicsFloorFloorAction?: number | null;
+    /**
+     * Floor Position [range -10..10].
+     */
+    physicsFloorFloorPosition?: number | null;
+    /**
+     * Particle Visibility (0: All, 1: Above Floor, 2: Below Floor).
+     */
+    physicsFloorParticleVisibility?: number | null;
+    /**
+     * Random Bounciness [range 0..100].
+     */
+    physicsFloorRandomBounciness?: number | null;
+    /**
+     * Render Animation.
+     */
+    physicsFloorRenderAnimation?: boolean | null;
+    /**
+     * Gravity [range -10..10].
+     */
+    physicsGravity?: number | null;
+    /**
+     * Gravity X [range -1..1].
+     */
+    physicsGravityVectorGravityX?: number | null;
+    /**
+     * Gravity Y [range -1..1].
+     */
+    physicsGravityVectorGravityY?: number | null;
+    /**
+     * Gravity Z [range -1..1].
+     */
+    physicsGravityVectorGravityZ?: number | null;
+    /**
+     * Inherit Velocity % [range -100..100].
+     */
+    physicsInheritVelocity?: number | null;
+    /**
+     * Resistance [range 0..20].
+     */
+    physicsResistance?: number | null;
+    /**
+     * Velocity [range -10..10].
+     */
+    physicsVelocity?: number | null;
+    /**
+     * Position X [range -10..10].
+     */
+    producerProducerX?: number | null;
+    /**
+     * Position Y [range -10..10].
+     */
+    producerProducerY?: number | null;
+    /**
+     * Position Z [range -10..10].
+     */
+    producerProducerZ?: number | null;
+    /**
+     * Radius X [range 0..10].
+     */
+    producerRadiusX?: number | null;
+    /**
+     * Radius Y [range 0..10].
+     */
+    producerRadiusY?: number | null;
+    /**
+     * Radius Z [range 0..10].
+     */
+    producerRadiusZ?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateParticleEmitter3DOptions}. */
+export function isCreateParticleEmitter3DOptions(value: unknown): value is CreateParticleEmitter3DOptions {
+    return typeof value === 'object' && value !== null && ('birthRate' in value || 'extrasCompositeWithOriginal' in value || 'extrasDepthCueDistance' in value || 'extrasDepthCueFogColor' in value || 'extrasDepthCueType' in value || 'extrasEffectCameraDistance' in value || 'extrasEffectCameraFov' in value || 'extrasEffectCameraRotationX' in value || 'extrasEffectCameraRotationY' in value || 'extrasEffectCameraRotationZ' in value || 'extrasHoldParticleRelease' in value || 'extrasLightDirectionLightX' in value || 'extrasLightDirectionLightY' in value || 'extrasLightDirectionLightZ' in value || 'extrasRandomSeed' in value || 'longevity' in value || 'particleBirthColor' in value || 'particleBirthSize' in value || 'particleColorMap' in value || 'particleCustomColorMapColorAt25' in value || 'particleCustomColorMapColorAt50' in value || 'particleCustomColorMapColorAt75' in value || 'particleCustomColorMapColorAtBirth' in value || 'particleCustomColorMapColorAtDeath' in value || 'particleDeathColor' in value || 'particleDeathSize' in value || 'particleMaxOpacity' in value || 'particleOpacityMap' in value || 'particleParticleType' in value || 'particleRotationAxis' in value || 'particleRotationInitial' in value || 'particleRotationInitialVariation' in value || 'particleRotationSpeed' in value || 'particleRotationSpeedVariation' in value || 'particleSizeVariation' in value || 'particleTextureAlignToDirection' in value || 'particleTextureScatter' in value || 'particleTextureTextureLayer' in value || 'particleTextureTextureTime' in value || 'particleTransferMode' in value || 'particleVolumeShade' in value || 'physicsAnimation' in value || 'physicsDirectionAxisAxisX' in value || 'physicsDirectionAxisAxisY' in value || 'physicsDirectionAxisAxisZ' in value || 'physicsExtra' in value || 'physicsExtraAngle' in value || 'physicsFloorBounceSpread' in value || 'physicsFloorBounciness' in value || 'physicsFloorFloorAction' in value || 'physicsFloorFloorPosition' in value || 'physicsFloorParticleVisibility' in value || 'physicsFloorRandomBounciness' in value || 'physicsFloorRenderAnimation' in value || 'physicsGravity' in value || 'physicsGravityVectorGravityX' in value || 'physicsGravityVectorGravityY' in value || 'physicsGravityVectorGravityZ' in value || 'physicsInheritVelocity' in value || 'physicsResistance' in value || 'physicsVelocity' in value || 'producerProducerX' in value || 'producerProducerY' in value || 'producerProducerZ' in value || 'producerRadiusX' in value || 'producerRadiusY' in value || 'producerRadiusZ' in value);
+}
+
+/**
+ * Request to create the `Particle Playground` Simulation effect.
+ */
+export interface CreateParticlePlaygroundOptions {
+    /**
+     * Direction.
+     */
+    cannonBarrelAngle?: number | null;
+    /**
+     * Barrel Radius [range -1000..1000].
+     */
+    cannonBarrelRadius?: number | null;
+    /**
+     * Color.
+     */
+    cannonCannonColor?: Color4 | null;
+    /**
+     * Particle Radius [range 0..500].
+     */
+    cannonCannonParticleRadius?: number | null;
+    /**
+     * Position.
+     */
+    cannonCannonPosition?: Vector2 | null;
+    /**
+     * Direction Random Spread [range 0..3600].
+     */
+    cannonDirectionRandomSpread?: number | null;
+    /**
+     * Particles Per Second [range 0..5000].
+     */
+    cannonParticlesPerSecond?: number | null;
+    /**
+     * Velocity [range 0..10000].
+     */
+    cannonVelocity?: number | null;
+    /**
+     * Velocity Random Spread [range 0..5000].
+     */
+    cannonVelocityRandomSpread?: number | null;
+    /**
+     * Age Feather [range 0..1000].
+     */
+    ephemeralPropertyMapperAffectsAgeFeather?: number | null;
+    /**
+     * Characters.
+     */
+    ephemeralPropertyMapperAffectsCharacters?: string | null;
+    /**
+     * Older/Younger than [range -1000..1000].
+     */
+    ephemeralPropertyMapperAffectsOlderYoungerThan?: number | null;
+    /**
+     * Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+     */
+    ephemeralPropertyMapperAffectsParticlesFrom?: number | null;
+    /**
+     * Selection Map.
+     */
+    ephemeralPropertyMapperAffectsSelectionMap?: number | null;
+    /**
+     * Max [range -10000..10000].
+     */
+    ephemeralPropertyMapperBlueMax?: number | null;
+    /**
+     * Min [range -10000..10000].
+     */
+    ephemeralPropertyMapperBlueMin?: number | null;
+    /**
+     * Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+     */
+    ephemeralPropertyMapperBlueOperator?: number | null;
+    /**
+     * Max [range -10000..10000].
+     */
+    ephemeralPropertyMapperGreenMax?: number | null;
+    /**
+     * Min [range -10000..10000].
+     */
+    ephemeralPropertyMapperGreenMin?: number | null;
+    /**
+     * Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+     */
+    ephemeralPropertyMapperGreenOperator?: number | null;
+    /**
+     * Map Blue To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+     */
+    ephemeralPropertyMapperMapBlueTo?: number | null;
+    /**
+     * Map Green To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+     */
+    ephemeralPropertyMapperMapGreenTo?: number | null;
+    /**
+     * Map Red To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+     */
+    ephemeralPropertyMapperMapRedTo?: number | null;
+    /**
+     * Max [range -10000..10000].
+     */
+    ephemeralPropertyMapperRedMax?: number | null;
+    /**
+     * Min [range -10000..10000].
+     */
+    ephemeralPropertyMapperRedMin?: number | null;
+    /**
+     * Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+     */
+    ephemeralPropertyMapperRedOperator?: number | null;
+    /**
+     * Use Layer As Map.
+     */
+    ephemeralPropertyMapperUseLayerAsMap?: number | null;
+    /**
+     * Age Feather [range 0..1000].
+     */
+    gravityAffectsAgeFeather?: number | null;
+    /**
+     * Characters.
+     */
+    gravityAffectsCharacters?: string | null;
+    /**
+     * Older/Younger than [range -1000..1000].
+     */
+    gravityAffectsOlderYoungerThan?: number | null;
+    /**
+     * Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+     */
+    gravityAffectsParticlesFrom?: number | null;
+    /**
+     * Selection Map.
+     */
+    gravityAffectsSelectionMap?: number | null;
+    /**
+     * Direction.
+     */
+    gravityGravityDirection?: number | null;
+    /**
+     * Force [range 0..10000].
+     */
+    gravityGravityForce?: number | null;
+    /**
+     * Force Random Spread [range 0..1000].
+     */
+    gravityGravityForceRandomSpread?: number | null;
+    /**
+     * Color.
+     */
+    gridGridColor?: Color4 | null;
+    /**
+     * Height [range 0..20000].
+     */
+    gridGridHeight?: number | null;
+    /**
+     * Particle Radius [range 0..500].
+     */
+    gridGridParticleRadius?: number | null;
+    /**
+     * Position.
+     */
+    gridGridPosition?: Vector2 | null;
+    /**
+     * Width [range 0..20000].
+     */
+    gridGridWidth?: number | null;
+    /**
+     * Particles Across [range 0..1000].
+     */
+    gridParticlesAcross?: number | null;
+    /**
+     * Particles Down [range 0..1000].
+     */
+    gridParticlesDown?: number | null;
+    /**
+     * Explode Layer.
+     */
+    layerExploderExplodeLayer?: number | null;
+    /**
+     * Radius of New Particles [range 0..500].
+     */
+    layerExploderRadiusOfNewParticles?: number | null;
+    /**
+     * Velocity Dispersion [range 0..5000].
+     */
+    layerExploderVelocityDispersion?: number | null;
+    /**
+     * Age Feather [range 0..1000].
+     */
+    layerMapAffectsAgeFeather?: number | null;
+    /**
+     * Characters.
+     */
+    layerMapAffectsCharacters?: string | null;
+    /**
+     * Older/Younger than [range -1000..1000].
+     */
+    layerMapAffectsOlderYoungerThan?: number | null;
+    /**
+     * Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+     */
+    layerMapAffectsParticlesFrom?: number | null;
+    /**
+     * Selection Map.
+     */
+    layerMapAffectsSelectionMap?: number | null;
+    /**
+     * Use Layer.
+     */
+    layerMapLayerMapLayer?: number | null;
+    /**
+     * Time Offset [range -1000..1000].
+     */
+    layerMapTimeOffset?: number | null;
+    /**
+     * Time Offset Type (0: Relative, 1: Absolute, 2: Relative Random, 3: Absolute Random).
+     */
+    layerMapTimeOffsetType?: number | null;
+    /**
+     * Auto-Orient Rotation.
+     */
+    optionsAutoOrientRotation?: boolean | null;
+    /**
+     * Cannon Text.
+     */
+    optionsCannonText?: string | null;
+    /**
+     * Grid Text.
+     */
+    optionsGridText?: string | null;
+    /**
+     * Age Feather [range 0..1000].
+     */
+    particleExploderAffectsAgeFeather?: number | null;
+    /**
+     * Characters.
+     */
+    particleExploderAffectsCharacters?: string | null;
+    /**
+     * Older/Younger than [range -1000..1000].
+     */
+    particleExploderAffectsOlderYoungerThan?: number | null;
+    /**
+     * Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+     */
+    particleExploderAffectsParticlesFrom?: number | null;
+    /**
+     * Selection Map.
+     */
+    particleExploderAffectsSelectionMap?: number | null;
+    /**
+     * Radius of New Particles [range 0..500].
+     */
+    particleExploderRadiusOfNewParticles?: number | null;
+    /**
+     * Velocity Dispersion [range 0..5000].
+     */
+    particleExploderVelocityDispersion?: number | null;
+    /**
+     * Age Feather [range 0..1000].
+     */
+    persistentPropertyMapperAffectsAgeFeather?: number | null;
+    /**
+     * Characters.
+     */
+    persistentPropertyMapperAffectsCharacters?: string | null;
+    /**
+     * Older/Younger than [range -1000..1000].
+     */
+    persistentPropertyMapperAffectsOlderYoungerThan?: number | null;
+    /**
+     * Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+     */
+    persistentPropertyMapperAffectsParticlesFrom?: number | null;
+    /**
+     * Selection Map.
+     */
+    persistentPropertyMapperAffectsSelectionMap?: number | null;
+    /**
+     * Max [range -10000..10000].
+     */
+    persistentPropertyMapperBlueMax?: number | null;
+    /**
+     * Min [range -10000..10000].
+     */
+    persistentPropertyMapperBlueMin?: number | null;
+    /**
+     * Max [range -10000..10000].
+     */
+    persistentPropertyMapperGreenMax?: number | null;
+    /**
+     * Min [range -10000..10000].
+     */
+    persistentPropertyMapperGreenMin?: number | null;
+    /**
+     * Map Blue To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+     */
+    persistentPropertyMapperMapBlueTo?: number | null;
+    /**
+     * Map Green To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+     */
+    persistentPropertyMapperMapGreenTo?: number | null;
+    /**
+     * Map Red To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+     */
+    persistentPropertyMapperMapRedTo?: number | null;
+    /**
+     * Max [range -10000..10000].
+     */
+    persistentPropertyMapperRedMax?: number | null;
+    /**
+     * Min [range -10000..10000].
+     */
+    persistentPropertyMapperRedMin?: number | null;
+    /**
+     * Use Layer As Map.
+     */
+    persistentPropertyMapperUseLayerAsMap?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Age Feather [range 0..1000].
+     */
+    repelAffectsAgeFeather?: number | null;
+    /**
+     * Characters.
+     */
+    repelAffectsCharacters?: string | null;
+    /**
+     * Older/Younger than [range -1000..1000].
+     */
+    repelAffectsOlderYoungerThan?: number | null;
+    /**
+     * Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+     */
+    repelAffectsParticlesFrom?: number | null;
+    /**
+     * Selection Map.
+     */
+    repelAffectsSelectionMap?: number | null;
+    /**
+     * Force [range -100..100].
+     */
+    repelRepelForce?: number | null;
+    /**
+     * Force Radius [range 0..1000].
+     */
+    repelRepelForceRadius?: number | null;
+    /**
+     * Age Feather [range 0..1000].
+     */
+    repelRepellerAgeFeather?: number | null;
+    /**
+     * Characters.
+     */
+    repelRepellerCharacters?: string | null;
+    /**
+     * Older/Younger than [range -1000..1000].
+     */
+    repelRepellerOlderYoungerThan?: number | null;
+    /**
+     * Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+     */
+    repelRepellerParticlesFrom?: number | null;
+    /**
+     * Selection Map.
+     */
+    repelRepellerSelectionMap?: number | null;
+    /**
+     * Age Feather [range 0..1000].
+     */
+    wallAffectsAgeFeather?: number | null;
+    /**
+     * Characters.
+     */
+    wallAffectsCharacters?: string | null;
+    /**
+     * Older/Younger than [range -1000..1000].
+     */
+    wallAffectsOlderYoungerThan?: number | null;
+    /**
+     * Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+     */
+    wallAffectsParticlesFrom?: number | null;
+    /**
+     * Selection Map.
+     */
+    wallAffectsSelectionMap?: number | null;
+    /**
+     * Boundary.
+     */
+    wallWallBoundary?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateParticlePlaygroundOptions}. */
+export function isCreateParticlePlaygroundOptions(value: unknown): value is CreateParticlePlaygroundOptions {
+    return typeof value === 'object' && value !== null && ('cannonBarrelAngle' in value || 'cannonBarrelRadius' in value || 'cannonCannonColor' in value || 'cannonCannonParticleRadius' in value || 'cannonCannonPosition' in value || 'cannonDirectionRandomSpread' in value || 'cannonParticlesPerSecond' in value || 'cannonVelocity' in value || 'cannonVelocityRandomSpread' in value || 'ephemeralPropertyMapperAffectsAgeFeather' in value || 'ephemeralPropertyMapperAffectsCharacters' in value || 'ephemeralPropertyMapperAffectsOlderYoungerThan' in value || 'ephemeralPropertyMapperAffectsParticlesFrom' in value || 'ephemeralPropertyMapperAffectsSelectionMap' in value || 'ephemeralPropertyMapperBlueMax' in value || 'ephemeralPropertyMapperBlueMin' in value || 'ephemeralPropertyMapperBlueOperator' in value || 'ephemeralPropertyMapperGreenMax' in value || 'ephemeralPropertyMapperGreenMin' in value || 'ephemeralPropertyMapperGreenOperator' in value || 'ephemeralPropertyMapperMapBlueTo' in value || 'ephemeralPropertyMapperMapGreenTo' in value || 'ephemeralPropertyMapperMapRedTo' in value || 'ephemeralPropertyMapperRedMax' in value || 'ephemeralPropertyMapperRedMin' in value || 'ephemeralPropertyMapperRedOperator' in value || 'ephemeralPropertyMapperUseLayerAsMap' in value || 'gravityAffectsAgeFeather' in value || 'gravityAffectsCharacters' in value || 'gravityAffectsOlderYoungerThan' in value || 'gravityAffectsParticlesFrom' in value || 'gravityAffectsSelectionMap' in value || 'gravityGravityDirection' in value || 'gravityGravityForce' in value || 'gravityGravityForceRandomSpread' in value || 'gridGridColor' in value || 'gridGridHeight' in value || 'gridGridParticleRadius' in value || 'gridGridPosition' in value || 'gridGridWidth' in value || 'gridParticlesAcross' in value || 'gridParticlesDown' in value || 'layerExploderExplodeLayer' in value || 'layerExploderRadiusOfNewParticles' in value || 'layerExploderVelocityDispersion' in value || 'layerMapAffectsAgeFeather' in value || 'layerMapAffectsCharacters' in value || 'layerMapAffectsOlderYoungerThan' in value || 'layerMapAffectsParticlesFrom' in value || 'layerMapAffectsSelectionMap' in value || 'layerMapLayerMapLayer' in value || 'layerMapTimeOffset' in value || 'layerMapTimeOffsetType' in value || 'optionsAutoOrientRotation' in value || 'optionsCannonText' in value || 'optionsGridText' in value || 'particleExploderAffectsAgeFeather' in value || 'particleExploderAffectsCharacters' in value || 'particleExploderAffectsOlderYoungerThan' in value || 'particleExploderAffectsParticlesFrom' in value || 'particleExploderAffectsSelectionMap' in value || 'particleExploderRadiusOfNewParticles' in value || 'particleExploderVelocityDispersion' in value || 'persistentPropertyMapperAffectsAgeFeather' in value || 'persistentPropertyMapperAffectsCharacters' in value || 'persistentPropertyMapperAffectsOlderYoungerThan' in value || 'persistentPropertyMapperAffectsParticlesFrom' in value || 'persistentPropertyMapperAffectsSelectionMap' in value || 'persistentPropertyMapperBlueMax' in value || 'persistentPropertyMapperBlueMin' in value || 'persistentPropertyMapperGreenMax' in value || 'persistentPropertyMapperGreenMin' in value || 'persistentPropertyMapperMapBlueTo' in value || 'persistentPropertyMapperMapGreenTo' in value || 'persistentPropertyMapperMapRedTo' in value || 'persistentPropertyMapperRedMax' in value || 'persistentPropertyMapperRedMin' in value || 'persistentPropertyMapperUseLayerAsMap' in value || 'randomSeed' in value || 'repelAffectsAgeFeather' in value || 'repelAffectsCharacters' in value || 'repelAffectsOlderYoungerThan' in value || 'repelAffectsParticlesFrom' in value || 'repelAffectsSelectionMap' in value || 'repelRepelForce' in value || 'repelRepelForceRadius' in value || 'repelRepellerAgeFeather' in value || 'repelRepellerCharacters' in value || 'repelRepellerOlderYoungerThan' in value || 'repelRepellerParticlesFrom' in value || 'repelRepellerSelectionMap' in value || 'wallAffectsAgeFeather' in value || 'wallAffectsCharacters' in value || 'wallAffectsOlderYoungerThan' in value || 'wallAffectsParticlesFrom' in value || 'wallAffectsSelectionMap' in value || 'wallWallBoundary' in value);
+}
+
+/**
+ * Request to create the `Path Text` Obsolete effect.
+ */
+export interface CreatePathTextOptions {
+    /**
+     * Fade Time [range 0..100].
+     */
+    advancedFadeTime?: number | null;
+    /**
+     * Baseline Jitter Max [range 0..1000].
+     */
+    advancedJitterSettingsBaselineJitterMax?: number | null;
+    /**
+     * Kerning Jitter Max [range 0..1000].
+     */
+    advancedJitterSettingsKerningJitterMax?: number | null;
+    /**
+     * Rotation Jitter Max [range 0..360].
+     */
+    advancedJitterSettingsRotationJitterMax?: number | null;
+    /**
+     * Scale Jitter Max [range 0..1000].
+     */
+    advancedJitterSettingsScaleJitterMax?: number | null;
+    /**
+     * Visible Characters [range 0..1024].
+     */
+    advancedVisibleCharacters?: number | null;
+    /**
+     * Horizontal Scale [range 1..1000].
+     */
+    characterHorizontalScale?: number | null;
+    /**
+     * Horizontal Shear [range -70..70].
+     */
+    characterHorizontalShear?: number | null;
+    /**
+     * Kerning.
+     */
+    characterKerning?: string | null;
+    /**
+     * Character Rotation.
+     */
+    characterOrientationCharacterRotation?: number | null;
+    /**
+     * Character Shear [range -70..70].
+     */
+    characterOrientationCharacterShear?: number | null;
+    /**
+     * Size [range 0..512].
+     */
+    characterSize?: number | null;
+    /**
+     * Tracking [range -100..100].
+     */
+    characterTracking?: number | null;
+    /**
+     * Vertical Scale [range 1..1000].
+     */
+    characterVerticalScale?: number | null;
+    /**
+     * Composite On Original.
+     */
+    compositeOnOriginal?: boolean | null;
+    /**
+     * Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+     */
+    fillAndStrokeDisplayOptions?: number | null;
+    /**
+     * Fill Color.
+     */
+    fillAndStrokeFillColor?: Color4 | null;
+    /**
+     * Stroke Color.
+     */
+    fillAndStrokeStrokeColor?: Color4 | null;
+    /**
+     * Stroke Width [range 0..50].
+     */
+    fillAndStrokeStrokeWidth?: number | null;
+    /**
+     * Alignment (0: Left, 1: Right, 2: Center, 3: Force).
+     */
+    paragraphAlignment?: number | null;
+    /**
+     * Baseline Shift [range -1000..1000].
+     */
+    paragraphBaselineShift?: number | null;
+    /**
+     * Left Margin [range -10000..10000].
+     */
+    paragraphLeftMargin?: number | null;
+    /**
+     * Line Spacing [range -1000..1000].
+     */
+    paragraphLineSpacing?: number | null;
+    /**
+     * Right Margin [range -10000..10000].
+     */
+    paragraphRightMargin?: number | null;
+    /**
+     * Tangent 1/Circle Point.
+     */
+    pathOptionsControlPointsTangent1?: Vector2 | null;
+    /**
+     * Tangent 2.
+     */
+    pathOptionsControlPointsTangent2?: Vector2 | null;
+    /**
+     * Vertex 1/Circle Center.
+     */
+    pathOptionsControlPointsVertex1?: Vector2 | null;
+    /**
+     * Vertex 2/Line Right.
+     */
+    pathOptionsControlPointsVertex2?: Vector2 | null;
+    /**
+     * Custom Path [range 0..32].
+     */
+    pathOptionsCustomPath?: number | null;
+    /**
+     * Reverse Path.
+     */
+    pathOptionsReversePath?: boolean | null;
+    /**
+     * Shape Type (0: Bezier, 1: Circle, 2: Loop, 3: Line).
+     */
+    pathOptionsShapeType?: number | null;
+    /**
+     * Text.
+     */
+    text?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePathTextOptions}. */
+export function isCreatePathTextOptions(value: unknown): value is CreatePathTextOptions {
+    return typeof value === 'object' && value !== null && ('advancedFadeTime' in value || 'advancedJitterSettingsBaselineJitterMax' in value || 'advancedJitterSettingsKerningJitterMax' in value || 'advancedJitterSettingsRotationJitterMax' in value || 'advancedJitterSettingsScaleJitterMax' in value || 'advancedVisibleCharacters' in value || 'characterHorizontalScale' in value || 'characterHorizontalShear' in value || 'characterKerning' in value || 'characterOrientationCharacterRotation' in value || 'characterOrientationCharacterShear' in value || 'characterSize' in value || 'characterTracking' in value || 'characterVerticalScale' in value || 'compositeOnOriginal' in value || 'fillAndStrokeDisplayOptions' in value || 'fillAndStrokeFillColor' in value || 'fillAndStrokeStrokeColor' in value || 'fillAndStrokeStrokeWidth' in value || 'paragraphAlignment' in value || 'paragraphBaselineShift' in value || 'paragraphLeftMargin' in value || 'paragraphLineSpacing' in value || 'paragraphRightMargin' in value || 'pathOptionsControlPointsTangent1' in value || 'pathOptionsControlPointsTangent2' in value || 'pathOptionsControlPointsVertex1' in value || 'pathOptionsControlPointsVertex2' in value || 'pathOptionsCustomPath' in value || 'pathOptionsReversePath' in value || 'pathOptionsShapeType' in value || 'text' in value);
+}
+
+/**
+ * Request to create the `Perspective Pin` Distort effect.
+ */
+export interface CreatePerspectivePinOptions {
+    /**
+     * Bottom Left.
+     */
+    bottomLeft?: Vector2 | null;
+    /**
+     * Bottom Right.
+     */
+    bottomRight?: Vector2 | null;
+    /**
+     * Bottom [range -200..1000].
+     */
+    expandBottom?: number | null;
+    /**
+     * Left [range -200..1000].
+     */
+    expandLeft?: number | null;
+    /**
+     * Right [range -200..1000].
+     */
+    expandRight?: number | null;
+    /**
+     * Top [range -200..1000].
+     */
+    expandTop?: number | null;
+    /**
+     * Perspective [range 0..100].
+     */
+    perspective?: number | null;
+    /**
+     * Top Left.
+     */
+    topLeft?: Vector2 | null;
+    /**
+     * Top Right.
+     */
+    topRight?: Vector2 | null;
+    /**
+     * Unstretch.
+     */
+    unstretch?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePerspectivePinOptions}. */
+export function isCreatePerspectivePinOptions(value: unknown): value is CreatePerspectivePinOptions {
+    return typeof value === 'object' && value !== null && ('bottomLeft' in value || 'bottomRight' in value || 'expandBottom' in value || 'expandLeft' in value || 'expandRight' in value || 'expandTop' in value || 'perspective' in value || 'topLeft' in value || 'topRight' in value || 'unstretch' in value);
+}
+
+/**
+ * Request to create the `Photo Filter` Color Correction effect.
+ */
+export interface CreatePhotoFilterOptions {
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Density [range 0..100].
+     */
+    density?: number | null;
+    /**
+     * Filter (0: Warming Filter (85), 1: Warming Filter (LBA), 2: Warming Filter (81), 3: Cooling Filter (80), 4: Cooling Filter (LBB), 5: Cooling Filter (82), 6: Red, 7: Orange, 8: Yellow, 9: Green, 10: Cyan, 11: Blue, 12: Violet, 13: Magenta, 14: Sepia, 15: Deep Red, 16: Deep Blue, 17: Deep Emerald, 18: Deep Yellow, 19: Underwater, 20: Custom).
+     */
+    filter?: number | null;
+    /**
+     * Preserve Luminosity.
+     */
+    preserveLuminosity?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePhotoFilterOptions}. */
+export function isCreatePhotoFilterOptions(value: unknown): value is CreatePhotoFilterOptions {
+    return typeof value === 'object' && value !== null && ('color' in value || 'density' in value || 'filter' in value || 'preserveLuminosity' in value);
+}
+
+/**
+ * Request to create the `Pixel Motion Blur` Time effect.
+ */
+export interface CreatePixelMotionBlurOptions {
+    /**
+     * Shutter Angle [range 0..720].
+     */
+    shutterAngle?: number | null;
+    /**
+     * Shutter Control (0: Automatic, 1: Manual).
+     */
+    shutterControl?: number | null;
+    /**
+     * Shutter Samples [range 1..64].
+     */
+    shutterSamples?: number | null;
+    /**
+     * Vector Detail [range 0..100].
+     */
+    vectorDetail?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePixelMotionBlurOptions}. */
+export function isCreatePixelMotionBlurOptions(value: unknown): value is CreatePixelMotionBlurOptions {
+    return typeof value === 'object' && value !== null && ('shutterAngle' in value || 'shutterControl' in value || 'shutterSamples' in value || 'vectorDetail' in value);
+}
+
+/**
+ * Request to create the `Pixel Scatter` Simulation effect.
+ */
+export interface CreatePixelScatterOptions {
+    /**
+     * Left Twist.
+     */
+    leftTwist?: number | null;
+    /**
+     * Right Twist.
+     */
+    rightTwist?: number | null;
+    /**
+     * Scatter [range 0..1000].
+     */
+    scatter?: number | null;
+    /**
+     * Transfer Mode (0: Composite, 1: Add).
+     */
+    transferMode?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePixelScatterOptions}. */
+export function isCreatePixelScatterOptions(value: unknown): value is CreatePixelScatterOptions {
+    return typeof value === 'object' && value !== null && ('leftTwist' in value || 'rightTwist' in value || 'scatter' in value || 'transferMode' in value);
+}
+
+/**
+ * Request to create the `Pixel Shatter` Simulation effect.
+ */
+export interface CreatePixelShatterOptions {
+    /**
+     * Direction Randomness [range 0..100].
+     */
+    directionRandomness?: number | null;
+    /**
+     * Enable Depth Sort.
+     */
+    enableDepthSort?: boolean | null;
+    /**
+     * Force [range -1000..1000].
+     */
+    force?: number | null;
+    /**
+     * Force Center.
+     */
+    forceCenter?: Vector2 | null;
+    /**
+     * Gravity [range -20..20].
+     */
+    gravity?: number | null;
+    /**
+     * Grid Spacing [range 1..500].
+     */
+    gridSpacing?: number | null;
+    /**
+     * Object (0: Polygon, 1: Textured Polygon, 2: Square, 3: Textured Square).
+     */
+    object?: number | null;
+    /**
+     * Speed Randomness [range 0..100].
+     */
+    speedRandomness?: number | null;
+    /**
+     * Spinning.
+     */
+    spinning?: number | null;
+    /**
+     * Start Time (sec) [range -1000..1000].
+     */
+    startTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePixelShatterOptions}. */
+export function isCreatePixelShatterOptions(value: unknown): value is CreatePixelShatterOptions {
+    return typeof value === 'object' && value !== null && ('directionRandomness' in value || 'enableDepthSort' in value || 'force' in value || 'forceCenter' in value || 'gravity' in value || 'gridSpacing' in value || 'object' in value || 'speedRandomness' in value || 'spinning' in value || 'startTime' in value);
+}
+
+/**
+ * Request to create the `Plastic Shading` Stylize effect.
+ */
+export interface CreatePlasticShadingOptions {
+    /**
+     * Ambient [range 0..200].
+     */
+    ambient?: number | null;
+    /**
+     * Ambient Light Color.
+     */
+    ambientLightColor?: Color4 | null;
+    /**
+     * Bump Layer.
+     */
+    bumpLayer?: number | null;
+    /**
+     * Cut Max [range 0..100].
+     */
+    cutMax?: number | null;
+    /**
+     * Cut Min [range 0..100].
+     */
+    cutMin?: number | null;
+    /**
+     * Diffuse [range 0..200].
+     */
+    diffuse?: number | null;
+    /**
+     * Dust [range 0..100].
+     */
+    dust?: number | null;
+    /**
+     * Height [range -100..100].
+     */
+    height?: number | null;
+    /**
+     * Light Color.
+     */
+    lightColor?: Color4 | null;
+    /**
+     * Light Direction.
+     */
+    lightDirection?: number | null;
+    /**
+     * Light Height [range -100..100].
+     */
+    lightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..400].
+     */
+    lightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Light, 1: Point Light).
+     */
+    lightType?: number | null;
+    /**
+     * Metal [range 0..100].
+     */
+    metal?: number | null;
+    /**
+     * Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness).
+     */
+    property?: number | null;
+    /**
+     * Roughness [range 0.001..0.5].
+     */
+    roughness?: number | null;
+    /**
+     * Softness [range 0..200].
+     */
+    softness?: number | null;
+    /**
+     * Specular [range 0..200].
+     */
+    specular?: number | null;
+    /**
+     * Using (0: Effect Light, 1: AE Lights).
+     */
+    using?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePlasticShadingOptions}. */
+export function isCreatePlasticShadingOptions(value: unknown): value is CreatePlasticShadingOptions {
+    return typeof value === 'object' && value !== null && ('ambient' in value || 'ambientLightColor' in value || 'bumpLayer' in value || 'cutMax' in value || 'cutMin' in value || 'diffuse' in value || 'dust' in value || 'height' in value || 'lightColor' in value || 'lightDirection' in value || 'lightHeight' in value || 'lightIntensity' in value || 'lightPosition' in value || 'lightType' in value || 'metal' in value || 'property' in value || 'roughness' in value || 'softness' in value || 'specular' in value || 'using' in value);
+}
+
+/**
+ * Request to create the `Point Control` Expression Controls effect.
+ */
+export interface CreatePointControlOptions {
+    /**
+     * Point.
+     */
+    point?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePointControlOptions}. */
+export function isCreatePointControlOptions(value: unknown): value is CreatePointControlOptions {
+    return typeof value === 'object' && value !== null && ('point' in value);
+}
+
+/**
+ * Request to create the `Polar Coordinates` Distort effect.
+ */
+export interface CreatePolarCoordinatesOptions {
+    /**
+     * Type of Conversion (0: Rect to Polar, 1: Polar to Rect).
+     */
+    conversion?: number | null;
+    /**
+     * Interpolation [range 0..100].
+     */
+    interpolation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePolarCoordinatesOptions}. */
+export function isCreatePolarCoordinatesOptions(value: unknown): value is CreatePolarCoordinatesOptions {
+    return typeof value === 'object' && value !== null && ('conversion' in value || 'interpolation' in value);
+}
+
+/**
+ * Request to create the `Posterize` Stylize effect.
+ */
+export interface CreatePosterizeOptions {
+    /**
+     * Level [range 2..255].
+     */
+    level?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePosterizeOptions}. */
+export function isCreatePosterizeOptions(value: unknown): value is CreatePosterizeOptions {
+    return typeof value === 'object' && value !== null && ('level' in value);
+}
+
+/**
+ * Request to create the `Posterize Time` Time effect.
+ */
+export interface CreatePosterizeTimeOptions {
+    /**
+     * Frame Rate [range 0.1..99].
+     */
+    frameRate?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePosterizeTimeOptions}. */
+export function isCreatePosterizeTimeOptions(value: unknown): value is CreatePosterizeTimeOptions {
+    return typeof value === 'object' && value !== null && ('frameRate' in value);
+}
+
+/**
+ * Request to create the `Pulsed Ripple` Distort effect.
+ */
+export interface CreatePulsedRippleOptions {
+    /**
+     * Amplitude [range -1000..1000].
+     */
+    amplitude?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Pulse Level (animate) [range -1000..1000].
+     */
+    pulseLevel?: number | null;
+    /**
+     * Render Bump As Well.
+     */
+    renderBump?: boolean | null;
+    /**
+     * Time Span (sec) [range 0.01..100].
+     */
+    timeSpan?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePulsedRippleOptions}. */
+export function isCreatePulsedRippleOptions(value: unknown): value is CreatePulsedRippleOptions {
+    return typeof value === 'object' && value !== null && ('amplitude' in value || 'center' in value || 'pulseLevel' in value || 'renderBump' in value || 'timeSpan' in value);
+}
+
+/**
+ * Request to create the `Puppet` Distort effect.
+ */
+export interface CreatePuppetOptions {
+    /**
+     * Mesh Rotation Refinement [range 0..100].
+     */
+    refinement?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreatePuppetOptions}. */
+export function isCreatePuppetOptions(value: unknown): value is CreatePuppetOptions {
+    return typeof value === 'object' && value !== null && ('refinement' in value);
+}
+
+/**
+ * Request to create the `RGB Threshold` Stylize effect.
+ */
+export interface CreateRGBThresholdOptions {
+    /**
+     * Blend w. Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Blue Threshold [range 0..255].
+     */
+    blueThreshold?: number | null;
+    /**
+     * Green Threshold [range 0..255].
+     */
+    greenThreshold?: number | null;
+    /**
+     * Invert Blue Channel.
+     */
+    invertBlue?: boolean | null;
+    /**
+     * Invert Green Channel.
+     */
+    invertGreen?: boolean | null;
+    /**
+     * Invert Red Channel.
+     */
+    invertRed?: boolean | null;
+    /**
+     * Red Threshold [range 0..255].
+     */
+    redThreshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRGBThresholdOptions}. */
+export function isCreateRGBThresholdOptions(value: unknown): value is CreateRGBThresholdOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'blueThreshold' in value || 'greenThreshold' in value || 'invertBlue' in value || 'invertGreen' in value || 'invertRed' in value || 'redThreshold' in value);
+}
+
+/**
+ * Request to create the `Radial Blur` Blur & Sharpen effect.
+ */
+export interface CreateRadialBlurOptions {
+    /**
+     * Amount [range 0..1000].
+     */
+    amount?: number | null;
+    /**
+     * Antialiasing (Best Quality) (0: Low, 1: High).
+     */
+    antialiasing?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Type (0: Spin, 1: Zoom).
+     */
+    type?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRadialBlurOptions}. */
+export function isCreateRadialBlurOptions(value: unknown): value is CreateRadialBlurOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'antialiasing' in value || 'center' in value || 'randomSeed' in value || 'type' in value);
+}
+
+/**
+ * Request to create the `Radial Light Burst` Generate effect.
+ */
+export interface CreateRadialLightBurstOptions {
+    /**
+     * Burst (0: Straight, 1: Fade, 2: Center).
+     */
+    burst?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Halo Alpha.
+     */
+    haloAlpha?: boolean | null;
+    /**
+     * Intensity [range 0..600].
+     */
+    intensity?: number | null;
+    /**
+     * Ray Length [range 0..100].
+     */
+    rayLength?: number | null;
+    /**
+     * Set Color.
+     */
+    setColor?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRadialLightBurstOptions}. */
+export function isCreateRadialLightBurstOptions(value: unknown): value is CreateRadialLightBurstOptions {
+    return typeof value === 'object' && value !== null && ('burst' in value || 'center' in value || 'color' in value || 'haloAlpha' in value || 'intensity' in value || 'rayLength' in value || 'setColor' in value);
+}
+
+/**
+ * Request to create the `Radial Scale Wipe` Transition effect.
+ */
+export interface CreateRadialScaleWipeOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Reverse Transition.
+     */
+    reverse?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRadialScaleWipeOptions}. */
+export function isCreateRadialScaleWipeOptions(value: unknown): value is CreateRadialScaleWipeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'completion' in value || 'reverse' in value);
+}
+
+/**
+ * Request to create the `Radial Shadow` Perspective effect.
+ */
+export interface CreateRadialShadowOptions {
+    /**
+     * Shadow Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Color Influence [range 0..100].
+     */
+    colorInfluence?: number | null;
+    /**
+     * Light Source.
+     */
+    lightSource?: Vector2 | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Projection Distance [range 0..1000].
+     */
+    projectionDistance?: number | null;
+    /**
+     * Render (0: Regular, 1: Glass Edge).
+     */
+    render?: number | null;
+    /**
+     * Resize Layer.
+     */
+    resizeLayer?: boolean | null;
+    /**
+     * Shadow Only.
+     */
+    shadowOnly?: boolean | null;
+    /**
+     * Softness [range 0..1000].
+     */
+    softness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRadialShadowOptions}. */
+export function isCreateRadialShadowOptions(value: unknown): value is CreateRadialShadowOptions {
+    return typeof value === 'object' && value !== null && ('color' in value || 'colorInfluence' in value || 'lightSource' in value || 'opacity' in value || 'projectionDistance' in value || 'render' in value || 'resizeLayer' in value || 'shadowOnly' in value || 'softness' in value);
+}
+
+/**
+ * Request to create the `Radial Wipe` Transition effect.
+ */
+export interface CreateRadialWipeOptions {
+    /**
+     * Wipe Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Transition Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Feather [range 0..32000].
+     */
+    feather?: number | null;
+    /**
+     * Start Angle.
+     */
+    startAngle?: number | null;
+    /**
+     * Wipe (0: Clockwise, 1: Counterclockwise, 2: Both).
+     */
+    wipe?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRadialWipeOptions}. */
+export function isCreateRadialWipeOptions(value: unknown): value is CreateRadialWipeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'completion' in value || 'feather' in value || 'startAngle' in value || 'wipe' in value);
+}
+
+/**
+ * Request to create the `Radio Waves` Generate effect.
+ */
+export interface CreateRadioWavesOptions {
+    /**
+     * Contour [range 0..100].
+     */
+    imageContourContour?: number | null;
+    /**
+     * Invert Input.
+     */
+    imageContourInvertInput?: boolean | null;
+    /**
+     * Pre-Blur [range 0..100].
+     */
+    imageContourPreBlur?: number | null;
+    /**
+     * Source Center.
+     */
+    imageContourSourceCenter?: Vector2 | null;
+    /**
+     * Source Layer.
+     */
+    imageContourSourceLayer?: number | null;
+    /**
+     * Tolerance [range 0..100].
+     */
+    imageContourTolerance?: number | null;
+    /**
+     * Value Channel (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+     */
+    imageContourValueChannel?: number | null;
+    /**
+     * Value Threshold [range 0..255].
+     */
+    imageContourValueThreshold?: number | null;
+    /**
+     * Parameters Are Set At (0: Birth, 1: Each Frame).
+     */
+    parametersAreSetAt?: number | null;
+    /**
+     * Curve Size [range 0..100].
+     */
+    polygonCurveSize?: number | null;
+    /**
+     * Curvyness [range -100..100].
+     */
+    polygonCurvyness?: number | null;
+    /**
+     * Sides [range 3..64].
+     */
+    polygonSides?: number | null;
+    /**
+     * Star.
+     */
+    polygonStar?: boolean | null;
+    /**
+     * Star Depth [range -1..1].
+     */
+    polygonStarDepth?: number | null;
+    /**
+     * Producer Point.
+     */
+    producerPoint?: Vector2 | null;
+    /**
+     * Render Quality [range 1..10].
+     */
+    renderQuality?: number | null;
+    /**
+     * Mask.
+     */
+    waveMaskMask?: number | null;
+    /**
+     * Direction.
+     */
+    waveMotionDirection?: number | null;
+    /**
+     * Expansion [range 0..10000].
+     */
+    waveMotionExpansion?: number | null;
+    /**
+     * Frequency [range 0.01..100].
+     */
+    waveMotionFrequency?: number | null;
+    /**
+     * Lifespan (sec) [range 0.01..100].
+     */
+    waveMotionLifespan?: number | null;
+    /**
+     * Orientation.
+     */
+    waveMotionOrientation?: number | null;
+    /**
+     * Reflection.
+     */
+    waveMotionReflection?: boolean | null;
+    /**
+     * Spin [range -3600..3600].
+     */
+    waveMotionSpin?: number | null;
+    /**
+     * Velocity [range 0..10000].
+     */
+    waveMotionVelocity?: number | null;
+    /**
+     * Color.
+     */
+    waveStrokeColor?: Color4 | null;
+    /**
+     * End Width [range 0..1000].
+     */
+    waveStrokeEndWidth?: number | null;
+    /**
+     * Fade-in Time [range 0..100].
+     */
+    waveStrokeFadeInTime?: number | null;
+    /**
+     * Fade-out Time [range 0..100].
+     */
+    waveStrokeFadeOutTime?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    waveStrokeOpacity?: number | null;
+    /**
+     * Profile (0: Square, 1: Taper Front, 2: Taper Back, 3: Taper Both, 4: Sine, 5: Sawtooth Out, 6: Sawtooth In).
+     */
+    waveStrokeProfile?: number | null;
+    /**
+     * Start Width [range 0..1000].
+     */
+    waveStrokeStartWidth?: number | null;
+    /**
+     * Wave Type (0: Polygon, 1: Image Contours, 2: Mask).
+     */
+    waveType?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRadioWavesOptions}. */
+export function isCreateRadioWavesOptions(value: unknown): value is CreateRadioWavesOptions {
+    return typeof value === 'object' && value !== null && ('imageContourContour' in value || 'imageContourInvertInput' in value || 'imageContourPreBlur' in value || 'imageContourSourceCenter' in value || 'imageContourSourceLayer' in value || 'imageContourTolerance' in value || 'imageContourValueChannel' in value || 'imageContourValueThreshold' in value || 'parametersAreSetAt' in value || 'polygonCurveSize' in value || 'polygonCurvyness' in value || 'polygonSides' in value || 'polygonStar' in value || 'polygonStarDepth' in value || 'producerPoint' in value || 'renderQuality' in value || 'waveMaskMask' in value || 'waveMotionDirection' in value || 'waveMotionExpansion' in value || 'waveMotionFrequency' in value || 'waveMotionLifespan' in value || 'waveMotionOrientation' in value || 'waveMotionReflection' in value || 'waveMotionSpin' in value || 'waveMotionVelocity' in value || 'waveStrokeColor' in value || 'waveStrokeEndWidth' in value || 'waveStrokeFadeInTime' in value || 'waveStrokeFadeOutTime' in value || 'waveStrokeOpacity' in value || 'waveStrokeProfile' in value || 'waveStrokeStartWidth' in value || 'waveType' in value);
+}
+
+/**
+ * Request to create the `Rainfall` Simulation effect.
+ */
+export interface CreateRainfallOptions {
+    /**
+     * Influence % [range 0..100].
+     */
+    backgroundReflectionInfluence?: number | null;
+    /**
+     * Spread Height [range 0..1000].
+     */
+    backgroundReflectionSpreadHeight?: number | null;
+    /**
+     * Spread Width [range 0..1000].
+     */
+    backgroundReflectionSpreadWidth?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Composite With Original.
+     */
+    compositeWithOriginal?: boolean | null;
+    /**
+     * Drops [range 0..100000].
+     */
+    drops?: number | null;
+    /**
+     * Appearance (0: Refracting, 1: Soft Solid).
+     */
+    extrasAppearance?: number | null;
+    /**
+     * Embed Depth % [range 0..100].
+     */
+    extrasEmbedDepth?: number | null;
+    /**
+     * Ground Level % [range 0..100].
+     */
+    extrasGroundLevel?: number | null;
+    /**
+     * Offset.
+     */
+    extrasOffset?: Vector2 | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    extrasRandomSeed?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Scene Depth [range 0..20000].
+     */
+    sceneDepth?: number | null;
+    /**
+     * Size [range 0..50].
+     */
+    size?: number | null;
+    /**
+     * Speed [range 0..20000].
+     */
+    speed?: number | null;
+    /**
+     * Spread [range 0..1000].
+     */
+    spread?: number | null;
+    /**
+     * Transfer Mode (0: Composite, 1: Lighten).
+     */
+    transferMode?: number | null;
+    /**
+     * Wind [range -10000..10000].
+     */
+    wind?: number | null;
+    /**
+     * Variation % (Wind) [range 0..100].
+     */
+    windVariation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRainfallOptions}. */
+export function isCreateRainfallOptions(value: unknown): value is CreateRainfallOptions {
+    return typeof value === 'object' && value !== null && ('backgroundReflectionInfluence' in value || 'backgroundReflectionSpreadHeight' in value || 'backgroundReflectionSpreadWidth' in value || 'color' in value || 'compositeWithOriginal' in value || 'drops' in value || 'extrasAppearance' in value || 'extrasEmbedDepth' in value || 'extrasGroundLevel' in value || 'extrasOffset' in value || 'extrasRandomSeed' in value || 'opacity' in value || 'sceneDepth' in value || 'size' in value || 'speed' in value || 'spread' in value || 'transferMode' in value || 'wind' in value || 'windVariation' in value);
+}
+
+/**
+ * Request to create the `Reduce Interlace Flicker` Obsolete effect.
+ */
+export interface CreateReduceInterlaceFlickerOptions {
+    /**
+     * Softness [range 0..100].
+     */
+    softness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateReduceInterlaceFlickerOptions}. */
+export function isCreateReduceInterlaceFlickerOptions(value: unknown): value is CreateReduceInterlaceFlickerOptions {
+    return typeof value === 'object' && value !== null && ('softness' in value);
+}
+
+/**
+ * Request to create the `Refine Hard Matte` Matte effect.
+ */
+export interface CreateRefineHardMatteOptions {
+    /**
+     * Alpha Contrast [range 100..1000].
+     */
+    alphaContrast?: number | null;
+    /**
+     * Choke [range -100..100].
+     */
+    choke?: number | null;
+    /**
+     * Decontaminate Edge Colors.
+     */
+    decontaminate?: boolean | null;
+    /**
+     * Decontamination Amount [range 0..100].
+     */
+    decontaminationAmount?: number | null;
+    /**
+     * Extend Where Smoothed.
+     */
+    extendWhereSmoothed?: boolean | null;
+    /**
+     * Feather [range 0..100].
+     */
+    feather?: number | null;
+    /**
+     * Increase Decontamination Radius [range 0..100].
+     */
+    increaseDecontaminationRadius?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Higher Quality.
+     */
+    motionBlurHigherQuality?: boolean | null;
+    /**
+     * Motion Blur Samples [range 1..64].
+     */
+    motionBlurMotionBlurSamples?: number | null;
+    /**
+     * Shutter Angle [range 0..720].
+     */
+    motionBlurShutterAngle?: number | null;
+    /**
+     * Additional Edge Radius [range 1..200].
+     */
+    radius?: number | null;
+    /**
+     * Reduce Chatter [range 0..100].
+     */
+    reduceChatter?: number | null;
+    /**
+     * Smooth [range 0..100].
+     */
+    smooth?: number | null;
+    /**
+     * Use Motion Blur.
+     */
+    useMotionBlur?: boolean | null;
+    /**
+     * View Decontamination Map.
+     */
+    viewDecontaminationMap?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRefineHardMatteOptions}. */
+export function isCreateRefineHardMatteOptions(value: unknown): value is CreateRefineHardMatteOptions {
+    return typeof value === 'object' && value !== null && ('alphaContrast' in value || 'choke' in value || 'decontaminate' in value || 'decontaminationAmount' in value || 'extendWhereSmoothed' in value || 'feather' in value || 'increaseDecontaminationRadius' in value || 'invert' in value || 'motionBlurHigherQuality' in value || 'motionBlurMotionBlurSamples' in value || 'motionBlurShutterAngle' in value || 'radius' in value || 'reduceChatter' in value || 'smooth' in value || 'useMotionBlur' in value || 'viewDecontaminationMap' in value);
+}
+
+/**
+ * Request to create the `Refine Soft Matte` Matte effect.
+ */
+export interface CreateRefineSoftMatteOptions {
+    /**
+     * Calculate Edge Details.
+     */
+    calculateEdgeDetails?: boolean | null;
+    /**
+     * Chatter Reduction [range 1..4].
+     */
+    chatterReduction?: number | null;
+    /**
+     * Contrast [range 0..100].
+     */
+    contrast?: number | null;
+    /**
+     * Decontaminate Edge Colors.
+     */
+    decontaminate?: boolean | null;
+    /**
+     * Decontamination Amount [range 0..100].
+     */
+    decontaminationDecontaminationAmount?: number | null;
+    /**
+     * Extend Where Smoothed.
+     */
+    decontaminationExtendWhereSmoothed?: boolean | null;
+    /**
+     * Increase Decontamination Radius [range 0..100].
+     */
+    decontaminationIncreaseDecontaminationRadius?: number | null;
+    /**
+     * View Decontamination Map.
+     */
+    decontaminationViewDecontaminationMap?: boolean | null;
+    /**
+     * Feather [range 0..100].
+     */
+    feather?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Higher Quality.
+     */
+    motionBlurHigherQuality?: boolean | null;
+    /**
+     * Motion Blur Samples [range 1..64].
+     */
+    motionBlurMotionBlurSamples?: number | null;
+    /**
+     * Shutter Angle [range 0..720].
+     */
+    motionBlurShutterAngle?: number | null;
+    /**
+     * Additional Edge Radius [range 1..200].
+     */
+    radius?: number | null;
+    /**
+     * Reduce Chatter [range 0..100].
+     */
+    reduceChatter?: number | null;
+    /**
+     * Shift Edge [range -100..100].
+     */
+    shiftEdge?: number | null;
+    /**
+     * Smooth [range 0..100].
+     */
+    smooth?: number | null;
+    /**
+     * Use Motion Blur.
+     */
+    useMotionBlur?: boolean | null;
+    /**
+     * View Edge Region.
+     */
+    viewEdgeRegion?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRefineSoftMatteOptions}. */
+export function isCreateRefineSoftMatteOptions(value: unknown): value is CreateRefineSoftMatteOptions {
+    return typeof value === 'object' && value !== null && ('calculateEdgeDetails' in value || 'chatterReduction' in value || 'contrast' in value || 'decontaminate' in value || 'decontaminationDecontaminationAmount' in value || 'decontaminationExtendWhereSmoothed' in value || 'decontaminationIncreaseDecontaminationRadius' in value || 'decontaminationViewDecontaminationMap' in value || 'feather' in value || 'invert' in value || 'motionBlurHigherQuality' in value || 'motionBlurMotionBlurSamples' in value || 'motionBlurShutterAngle' in value || 'radius' in value || 'reduceChatter' in value || 'shiftEdge' in value || 'smooth' in value || 'useMotionBlur' in value || 'viewEdgeRegion' in value);
+}
+
+/**
+ * Request to create the `Remove Color Matting` Channel effect.
+ */
+export interface CreateRemoveColorMattingOptions {
+    /**
+     * Background Color.
+     */
+    backgroundColor?: Color4 | null;
+    /**
+     * Clip HDR Values.
+     */
+    clipHdr?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRemoveColorMattingOptions}. */
+export function isCreateRemoveColorMattingOptions(value: unknown): value is CreateRemoveColorMattingOptions {
+    return typeof value === 'object' && value !== null && ('backgroundColor' in value || 'clipHdr' in value);
+}
+
+/**
+ * Request to create the `Remove Grain` Noise & Grain effect.
+ */
+export interface CreateRemoveGrainOptions {
+    /**
+     * Amount [range 0..100].
+     */
+    blendWithOriginalAmount?: number | null;
+    /**
+     * Blur Matte [range 0..1000].
+     */
+    blendWithOriginalBlurMatte?: number | null;
+    /**
+     * Invert Match.
+     */
+    blendWithOriginalColorMatchingInvertMatch?: boolean | null;
+    /**
+     * Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+     */
+    blendWithOriginalColorMatchingMatchColorUsing?: number | null;
+    /**
+     * Matching Color.
+     */
+    blendWithOriginalColorMatchingMatchingColor?: Color4 | null;
+    /**
+     * Matching Softness [range 0..100].
+     */
+    blendWithOriginalColorMatchingMatchingSoftness?: number | null;
+    /**
+     * Matching Tolerance [range 0..100].
+     */
+    blendWithOriginalColorMatchingMatchingTolerance?: number | null;
+    /**
+     * Combine Match and Mask Using (0: Add, 1: Multiply).
+     */
+    blendWithOriginalCombineMatchAndMaskUsing?: number | null;
+    /**
+     * If Mask Size Differs (0: Center, 1: Stretch to Fit).
+     */
+    blendWithOriginalMaskingLayerIfMaskSizeDiffers?: number | null;
+    /**
+     * Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+     */
+    blendWithOriginalMaskingLayerMaskingMode?: number | null;
+    /**
+     * Mask Layer.
+     */
+    blendWithOriginalMaskingLayerMaskLayer?: number | null;
+    /**
+     * Chroma Suppression [range 0..10].
+     */
+    fineTuningChromaSuppression?: number | null;
+    /**
+     * Clean Solid Areas [range 0..1].
+     */
+    fineTuningCleanSolidAreas?: number | null;
+    /**
+     * Noise Size Bias [range -1..1].
+     */
+    fineTuningNoiseSizeBias?: number | null;
+    /**
+     * Texture [range 0..1].
+     */
+    fineTuningTexture?: number | null;
+    /**
+     * Blue Noise Reduction [range 0..100].
+     */
+    noiseReductionSettingsChannelNoiseReductionBlueNoiseReduction?: number | null;
+    /**
+     * Green Noise Reduction [range 0..100].
+     */
+    noiseReductionSettingsChannelNoiseReductionGreenNoiseReduction?: number | null;
+    /**
+     * Red Noise Reduction [range 0..100].
+     */
+    noiseReductionSettingsChannelNoiseReductionRedNoiseReduction?: number | null;
+    /**
+     * Mode (0: Multichannel, 1: Single Channel).
+     */
+    noiseReductionSettingsMode?: number | null;
+    /**
+     * Noise Reduction [range 0..100].
+     */
+    noiseReductionSettingsNoiseReduction?: number | null;
+    /**
+     * Passes [range 1..8].
+     */
+    noiseReductionSettingsPasses?: number | null;
+    /**
+     * Box Color.
+     */
+    previewRegionBoxColor?: Color4 | null;
+    /**
+     * Center.
+     */
+    previewRegionCenter?: Vector2 | null;
+    /**
+     * Height [range 1..10000].
+     */
+    previewRegionHeight?: number | null;
+    /**
+     * Show Box.
+     */
+    previewRegionShowBox?: boolean | null;
+    /**
+     * Width [range 1..10000].
+     */
+    previewRegionWidth?: number | null;
+    /**
+     * 1.
+     */
+    samplingNoiseSamplePointsPoint1?: Vector2 | null;
+    /**
+     * 10.
+     */
+    samplingNoiseSamplePointsPoint10?: Vector2 | null;
+    /**
+     * 2.
+     */
+    samplingNoiseSamplePointsPoint2?: Vector2 | null;
+    /**
+     * 3.
+     */
+    samplingNoiseSamplePointsPoint3?: Vector2 | null;
+    /**
+     * 4.
+     */
+    samplingNoiseSamplePointsPoint4?: Vector2 | null;
+    /**
+     * 5.
+     */
+    samplingNoiseSamplePointsPoint5?: Vector2 | null;
+    /**
+     * 6.
+     */
+    samplingNoiseSamplePointsPoint6?: Vector2 | null;
+    /**
+     * 7.
+     */
+    samplingNoiseSamplePointsPoint7?: Vector2 | null;
+    /**
+     * 8.
+     */
+    samplingNoiseSamplePointsPoint8?: Vector2 | null;
+    /**
+     * 9.
+     */
+    samplingNoiseSamplePointsPoint9?: Vector2 | null;
+    /**
+     * Number of Samples [range 1..500].
+     */
+    samplingNumberOfSamples?: number | null;
+    /**
+     * Sample Box Color.
+     */
+    samplingSampleBoxColor?: Color4 | null;
+    /**
+     * Sample Size [range 3..256].
+     */
+    samplingSampleSize?: number | null;
+    /**
+     * Sampling Process (0: Automatic, 1: Manual).
+     */
+    samplingSamplingProcess?: number | null;
+    /**
+     * Source Frame [range -1..100000].
+     */
+    samplingSourceFrame?: number | null;
+    /**
+     * Amount [range 0..100].
+     */
+    temporalFilteringAmount?: number | null;
+    /**
+     * Enabled.
+     */
+    temporalFilteringEnabled?: boolean | null;
+    /**
+     * Motion Sensitivity [range 0..1].
+     */
+    temporalFilteringMotionSensitivity?: number | null;
+    /**
+     * Amount [range 0..500].
+     */
+    unsharpMaskAmount?: number | null;
+    /**
+     * Radius [range 0.1..100].
+     */
+    unsharpMaskRadius?: number | null;
+    /**
+     * Threshold [range 0..255].
+     */
+    unsharpMaskThreshold?: number | null;
+    /**
+     * Viewing Mode (0: Preview, 1: Noise Samples, 2: Blending Matte, 3: Final Output).
+     */
+    viewingMode?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRemoveGrainOptions}. */
+export function isCreateRemoveGrainOptions(value: unknown): value is CreateRemoveGrainOptions {
+    return typeof value === 'object' && value !== null && ('blendWithOriginalAmount' in value || 'blendWithOriginalBlurMatte' in value || 'blendWithOriginalColorMatchingInvertMatch' in value || 'blendWithOriginalColorMatchingMatchColorUsing' in value || 'blendWithOriginalColorMatchingMatchingColor' in value || 'blendWithOriginalColorMatchingMatchingSoftness' in value || 'blendWithOriginalColorMatchingMatchingTolerance' in value || 'blendWithOriginalCombineMatchAndMaskUsing' in value || 'blendWithOriginalMaskingLayerIfMaskSizeDiffers' in value || 'blendWithOriginalMaskingLayerMaskingMode' in value || 'blendWithOriginalMaskingLayerMaskLayer' in value || 'fineTuningChromaSuppression' in value || 'fineTuningCleanSolidAreas' in value || 'fineTuningNoiseSizeBias' in value || 'fineTuningTexture' in value || 'noiseReductionSettingsChannelNoiseReductionBlueNoiseReduction' in value || 'noiseReductionSettingsChannelNoiseReductionGreenNoiseReduction' in value || 'noiseReductionSettingsChannelNoiseReductionRedNoiseReduction' in value || 'noiseReductionSettingsMode' in value || 'noiseReductionSettingsNoiseReduction' in value || 'noiseReductionSettingsPasses' in value || 'previewRegionBoxColor' in value || 'previewRegionCenter' in value || 'previewRegionHeight' in value || 'previewRegionShowBox' in value || 'previewRegionWidth' in value || 'samplingNoiseSamplePointsPoint1' in value || 'samplingNoiseSamplePointsPoint10' in value || 'samplingNoiseSamplePointsPoint2' in value || 'samplingNoiseSamplePointsPoint3' in value || 'samplingNoiseSamplePointsPoint4' in value || 'samplingNoiseSamplePointsPoint5' in value || 'samplingNoiseSamplePointsPoint6' in value || 'samplingNoiseSamplePointsPoint7' in value || 'samplingNoiseSamplePointsPoint8' in value || 'samplingNoiseSamplePointsPoint9' in value || 'samplingNumberOfSamples' in value || 'samplingSampleBoxColor' in value || 'samplingSampleSize' in value || 'samplingSamplingProcess' in value || 'samplingSourceFrame' in value || 'temporalFilteringAmount' in value || 'temporalFilteringEnabled' in value || 'temporalFilteringMotionSensitivity' in value || 'unsharpMaskAmount' in value || 'unsharpMaskRadius' in value || 'unsharpMaskThreshold' in value || 'viewingMode' in value);
+}
+
+/**
+ * Request to create the `Reshape` Distort effect.
+ */
+export interface CreateReshapeOptions {
+    /**
+     * Boundary Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+     */
+    boundaryMask?: number | null;
+    /**
+     * Destination Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+     */
+    destinationMask?: number | null;
+    /**
+     * Elasticity (0: Stiff, 1: Less Stiff, 2: Below Normal, 3: Absolutely Normal, 4: Above Average, 5: Loose, 6: Liquid, 7: Super Fluid).
+     */
+    elasticity?: number | null;
+    /**
+     * Interpolation Method (0: Discrete, 1: Linear, 2: Smooth).
+     */
+    interpolation?: number | null;
+    /**
+     * Percent [range 0..100].
+     */
+    percent?: number | null;
+    /**
+     * Source Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+     */
+    sourceMask?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateReshapeOptions}. */
+export function isCreateReshapeOptions(value: unknown): value is CreateReshapeOptions {
+    return typeof value === 'object' && value !== null && ('boundaryMask' in value || 'destinationMask' in value || 'elasticity' in value || 'interpolation' in value || 'percent' in value || 'sourceMask' in value);
+}
+
+/**
+ * Request to create the `Reverb` Audio effect.
+ */
+export interface CreateReverbOptions {
+    /**
+     * Brightness [range 0..100].
+     */
+    brightness?: number | null;
+    /**
+     * Decay [range 0..100].
+     */
+    decay?: number | null;
+    /**
+     * Diffusion [range 0..100].
+     */
+    diffusion?: number | null;
+    /**
+     * Dry Out [range 0..100].
+     */
+    dryOut?: number | null;
+    /**
+     * Reverb Time (milliseconds) [range 1..5000].
+     */
+    reverbTime?: number | null;
+    /**
+     * Wet Out [range 0..100].
+     */
+    wetOut?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateReverbOptions}. */
+export function isCreateReverbOptions(value: unknown): value is CreateReverbOptions {
+    return typeof value === 'object' && value !== null && ('brightness' in value || 'decay' in value || 'diffusion' in value || 'dryOut' in value || 'reverbTime' in value || 'wetOut' in value);
+}
+
+/**
+ * Request to create the `Ripple` Distort effect.
+ */
+export interface CreateRippleOptions {
+    /**
+     * Center of Ripple.
+     */
+    center?: Vector2 | null;
+    /**
+     * Type of Conversion (0: Asymmetric, 1: Symmetric).
+     */
+    conversion?: number | null;
+    /**
+     * Ripple Phase.
+     */
+    phase?: number | null;
+    /**
+     * Radius [range 0..100].
+     */
+    radius?: number | null;
+    /**
+     * Wave Speed [range -15..15].
+     */
+    speed?: number | null;
+    /**
+     * Wave Height [range 0..400].
+     */
+    waveHeight?: number | null;
+    /**
+     * Wave Width [range 1..1000].
+     */
+    waveWidth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRippleOptions}. */
+export function isCreateRippleOptions(value: unknown): value is CreateRippleOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'conversion' in value || 'phase' in value || 'radius' in value || 'speed' in value || 'waveHeight' in value || 'waveWidth' in value);
+}
+
+/**
+ * Request to create the `Rolling Shutter Repair` Distort effect.
+ */
+export interface CreateRollingShutterRepairOptions {
+    /**
+     * Detailed Analysis.
+     */
+    advancedDetailedAnalysis?: boolean | null;
+    /**
+     * Method (0: Warp, 1: Pixel Motion).
+     */
+    advancedMethod?: number | null;
+    /**
+     * Pixel Motion Detail [range 0..100].
+     */
+    advancedPixelMotionDetail?: number | null;
+    /**
+     * Rolling Shutter Rate [range 0..100].
+     */
+    rollingShutterRate?: number | null;
+    /**
+     * Scan Direction (0: Top → Bottom, 1: Bottom → Top, 2: Left → Right, 3: Right → Left).
+     */
+    scanDirection?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRollingShutterRepairOptions}. */
+export function isCreateRollingShutterRepairOptions(value: unknown): value is CreateRollingShutterRepairOptions {
+    return typeof value === 'object' && value !== null && ('advancedDetailedAnalysis' in value || 'advancedMethod' in value || 'advancedPixelMotionDetail' in value || 'rollingShutterRate' in value || 'scanDirection' in value);
+}
+
+/**
+ * Request to create the `Roto Brush & Refine Edge` Matte effect.
+ */
+export interface CreateRotoBrushRefineEdgeOptions {
+    /**
+     * Quality (0: Standard, 1: Best).
+     */
+    quality?: number | null;
+    /**
+     * Contrast [range 0..100].
+     */
+    refineEdgeMatteContrast?: number | null;
+    /**
+     * Decontaminate Edge Colors.
+     */
+    refineEdgeMatteDecontaminateEdgeColors?: boolean | null;
+    /**
+     * Decontamination Amount [range 0..100].
+     */
+    refineEdgeMatteDecontaminationDecontaminationAmount?: number | null;
+    /**
+     * Extend Where Smoothed.
+     */
+    refineEdgeMatteDecontaminationExtendWhereSmoothed?: boolean | null;
+    /**
+     * Increase Decontamination Radius [range 0..100].
+     */
+    refineEdgeMatteDecontaminationIncreaseDecontaminationRadius?: number | null;
+    /**
+     * View Decontamination Map.
+     */
+    refineEdgeMatteDecontaminationViewDecontaminationMap?: boolean | null;
+    /**
+     * Feather [range 0..100].
+     */
+    refineEdgeMatteFeather?: number | null;
+    /**
+     * Higher Quality.
+     */
+    refineEdgeMatteMotionBlurHigherQuality?: boolean | null;
+    /**
+     * Samples [range 1..64].
+     */
+    refineEdgeMatteMotionBlurMotionBlurSamples?: number | null;
+    /**
+     * Shutter Angle [range 0..720].
+     */
+    refineEdgeMatteMotionBlurShutterAngle?: number | null;
+    /**
+     * Reduce Chatter [range 0..100].
+     */
+    refineEdgeMatteReduceChatter?: number | null;
+    /**
+     * Shift Edge [range -100..100].
+     */
+    refineEdgeMatteShiftEdge?: number | null;
+    /**
+     * Smooth [range 0..100].
+     */
+    refineEdgeMatteSmooth?: number | null;
+    /**
+     * Use Motion Blur.
+     */
+    refineEdgeMatteUseMotionBlur?: boolean | null;
+    /**
+     * Contrast [range 0..100].
+     */
+    rotoBrushMatteContrast?: number | null;
+    /**
+     * Feather [range 0..100].
+     */
+    rotoBrushMatteFeather?: number | null;
+    /**
+     * Show Object [range 0..32].
+     */
+    rotoBrushMatteObject?: number | null;
+    /**
+     * Reduce Chatter [range 0..100].
+     */
+    rotoBrushMatteReduceChatter?: number | null;
+    /**
+     * Shift Edge [range -100..100].
+     */
+    rotoBrushMatteShiftEdge?: number | null;
+    /**
+     * Motion Damping [range 0..100].
+     */
+    rotoBrushPropagationMotionDamping?: number | null;
+    /**
+     * Motion Threshold [range 0..100].
+     */
+    rotoBrushPropagationMotionThreshold?: number | null;
+    /**
+     * Search Radius [range 0..100].
+     */
+    rotoBrushPropagationSearchRadius?: number | null;
+    /**
+     * View Search Region.
+     */
+    rotoBrushPropagationViewSearchRegion?: boolean | null;
+    /**
+     * Version (0: 1.0, 1: 2.0, 2: 3.0).
+     */
+    version?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRotoBrushRefineEdgeOptions}. */
+export function isCreateRotoBrushRefineEdgeOptions(value: unknown): value is CreateRotoBrushRefineEdgeOptions {
+    return typeof value === 'object' && value !== null && ('quality' in value || 'refineEdgeMatteContrast' in value || 'refineEdgeMatteDecontaminateEdgeColors' in value || 'refineEdgeMatteDecontaminationDecontaminationAmount' in value || 'refineEdgeMatteDecontaminationExtendWhereSmoothed' in value || 'refineEdgeMatteDecontaminationIncreaseDecontaminationRadius' in value || 'refineEdgeMatteDecontaminationViewDecontaminationMap' in value || 'refineEdgeMatteFeather' in value || 'refineEdgeMatteMotionBlurHigherQuality' in value || 'refineEdgeMatteMotionBlurMotionBlurSamples' in value || 'refineEdgeMatteMotionBlurShutterAngle' in value || 'refineEdgeMatteReduceChatter' in value || 'refineEdgeMatteShiftEdge' in value || 'refineEdgeMatteSmooth' in value || 'refineEdgeMatteUseMotionBlur' in value || 'rotoBrushMatteContrast' in value || 'rotoBrushMatteFeather' in value || 'rotoBrushMatteObject' in value || 'rotoBrushMatteReduceChatter' in value || 'rotoBrushMatteShiftEdge' in value || 'rotoBrushPropagationMotionDamping' in value || 'rotoBrushPropagationMotionThreshold' in value || 'rotoBrushPropagationSearchRadius' in value || 'rotoBrushPropagationViewSearchRegion' in value || 'version' in value);
+}
+
+/**
+ * Request to create the `Roughen Edges` Stylize effect.
+ */
+export interface CreateRoughenEdgesOptions {
+    /**
+     * Border [range 0..500].
+     */
+    border?: number | null;
+    /**
+     * Complexity [range 1..10].
+     */
+    complexity?: number | null;
+    /**
+     * Edge Color.
+     */
+    edgeColor?: Color4 | null;
+    /**
+     * Edge Sharpness [range 0..10].
+     */
+    edgeSharpness?: number | null;
+    /**
+     * Edge Type (0: Roughen, 1: Roughen Color, 2: Cut, 3: Spiky, 4: Rusty, 5: Rusty Color, 6: Photocopy, 7: Photocopy Color).
+     */
+    edgeType?: number | null;
+    /**
+     * Evolution.
+     */
+    evolution?: number | null;
+    /**
+     * Cycle (in Revolutions) [range 1..1000].
+     */
+    evolutionOptionsCycle?: number | null;
+    /**
+     * Cycle Evolution.
+     */
+    evolutionOptionsCycleEvolution?: boolean | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    evolutionOptionsRandomSeed?: number | null;
+    /**
+     * Fractal Influence [range 0..1].
+     */
+    fractalInfluence?: number | null;
+    /**
+     * Offset (Turbulence).
+     */
+    offset?: Vector2 | null;
+    /**
+     * Scale [range 10..1000].
+     */
+    scale?: number | null;
+    /**
+     * Stretch Width or Height [range -10..10].
+     */
+    stretch?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateRoughenEdgesOptions}. */
+export function isCreateRoughenEdgesOptions(value: unknown): value is CreateRoughenEdgesOptions {
+    return typeof value === 'object' && value !== null && ('border' in value || 'complexity' in value || 'edgeColor' in value || 'edgeSharpness' in value || 'edgeType' in value || 'evolution' in value || 'evolutionOptionsCycle' in value || 'evolutionOptionsCycleEvolution' in value || 'evolutionOptionsRandomSeed' in value || 'fractalInfluence' in value || 'offset' in value || 'scale' in value || 'stretch' in value);
 }
 
 /**
@@ -2803,11 +15594,1635 @@ export interface CreateSampleOptions {
      * The sample volume (`0..=100`).
      */
     volume?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CreateSampleOptions}. */
 export function isCreateSampleOptions(value: unknown): value is CreateSampleOptions {
     return typeof value === 'object' && value !== null && ('path' in value && 'time' in value);
+}
+
+/**
+ * Request to create the `Scale Wipe` Transition effect.
+ */
+export interface CreateScaleWipeOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Stretch [range 0..1000].
+     */
+    stretch?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateScaleWipeOptions}. */
+export function isCreateScaleWipeOptions(value: unknown): value is CreateScaleWipeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'direction' in value || 'stretch' in value);
+}
+
+/**
+ * Request to create the `Scaled Tiles` Distort effect.
+ */
+export interface CreateScaledTilesOptions {
+    /**
+     * Blend w. Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Scale [range 1..10000].
+     */
+    scale?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateScaledTilesOptions}. */
+export function isCreateScaledTilesOptions(value: unknown): value is CreateScaledTilesOptions {
+    return typeof value === 'object' && value !== null && ('blendWithOriginal' in value || 'center' in value || 'scale' in value);
+}
+
+/**
+ * Request to create the `Scatter` Stylize effect.
+ */
+export interface CreateScatterOptions {
+    /**
+     * Scatter Amount [range 0..1000].
+     */
+    amount?: number | null;
+    /**
+     * Grain (0: Both, 1: Horizontal, 2: Vertical).
+     */
+    grain?: number | null;
+    /**
+     * Scatter Randomness.
+     */
+    randomizeEveryFrame?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateScatterOptions}. */
+export function isCreateScatterOptions(value: unknown): value is CreateScatterOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'grain' in value || 'randomizeEveryFrame' in value);
+}
+
+/**
+ * Request to create the `Screen Color Key` Keying effect.
+ */
+export interface CreateScreenColorKeyOptions {
+    /**
+     * Alpha Bias.
+     */
+    alphaBias?: Color4 | null;
+    /**
+     * Despill Bias.
+     */
+    despillBias?: Color4 | null;
+    /**
+     * Brightness [range -100..100].
+     */
+    edgeColourCorrectionEdgeBrightness?: number | null;
+    /**
+     * Colour Balance Hue.
+     */
+    edgeColourCorrectionEdgeColourBalanceHue?: number | null;
+    /**
+     * Colour Balance Saturation [range 0..100].
+     */
+    edgeColourCorrectionEdgeColourBalanceSaturation?: number | null;
+    /**
+     * Colour Suppression (0: None, 1: Red, 2: Green, 3: Blue, 4: Cyan, 5: Magenta, 6: Yellow).
+     */
+    edgeColourCorrectionEdgeColourSuppression?: number | null;
+    /**
+     * Contrast [range -100..100].
+     */
+    edgeColourCorrectionEdgeContrast?: number | null;
+    /**
+     * Edge Grow [range 0..100].
+     */
+    edgeColourCorrectionEdgeGrow?: number | null;
+    /**
+     * Edge Hardness [range 0..100].
+     */
+    edgeColourCorrectionEdgeHardness?: number | null;
+    /**
+     * Saturation [range 0..400].
+     */
+    edgeColourCorrectionEdgeSaturation?: number | null;
+    /**
+     * Edge Softness [range 0..100].
+     */
+    edgeColourCorrectionEdgeSoftness?: number | null;
+    /**
+     * Suppression Amount [range 0..100].
+     */
+    edgeColourCorrectionEdgeSuppressionAmount?: number | null;
+    /**
+     * Suppression Balance [range 0..100].
+     */
+    edgeColourCorrectionEdgeSuppressionBalance?: number | null;
+    /**
+     * Enable Edge Colour Correction.
+     */
+    edgeColourCorrectionEnableEdgeColourCorrection?: boolean | null;
+    /**
+     * Brightness [range -100..100].
+     */
+    foregroundColourCorrectionBrightness?: number | null;
+    /**
+     * Colour Balance Hue.
+     */
+    foregroundColourCorrectionColourBalanceHue?: number | null;
+    /**
+     * Colour Balance Saturation [range 0..100].
+     */
+    foregroundColourCorrectionColourBalanceSaturation?: number | null;
+    /**
+     * Colour Suppression (0: None, 1: Red, 2: Green, 3: Blue, 4: Cyan, 5: Magenta, 6: Yellow).
+     */
+    foregroundColourCorrectionColourSuppression?: number | null;
+    /**
+     * Contrast [range -100..100].
+     */
+    foregroundColourCorrectionContrast?: number | null;
+    /**
+     * Enable Colour Correction.
+     */
+    foregroundColourCorrectionEnableColourCorrection?: boolean | null;
+    /**
+     * Saturation [range 0..400].
+     */
+    foregroundColourCorrectionSaturation?: number | null;
+    /**
+     * Suppression Amount [range 0..100].
+     */
+    foregroundColourCorrectionSuppressionAmount?: number | null;
+    /**
+     * Suppression Balance [range 0..100].
+     */
+    foregroundColourCorrectionSuppressionBalance?: number | null;
+    /**
+     * Inside Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    insideMaskInsideMask?: number | null;
+    /**
+     * Inside Mask Softness [range 0..100].
+     */
+    insideMaskInsideMaskSoftness?: number | null;
+    /**
+     * Replace Colour.
+     */
+    insideMaskInsideReplaceColour?: Color4 | null;
+    /**
+     * Replace Method (0: None, 1: Source, 2: Hard Colour, 3: Soft Colour).
+     */
+    insideMaskInsideReplaceMethod?: number | null;
+    /**
+     * Invert.
+     */
+    insideMaskInvertInsideMask?: boolean | null;
+    /**
+     * Source Alpha (0: Ignore, 1: Add to Inside Mask, 2: Normal).
+     */
+    insideMaskSourceAlpha?: number | null;
+    /**
+     * Lock Biases Together.
+     */
+    lockBiasesTogether?: boolean | null;
+    /**
+     * Invert.
+     */
+    outsideMaskInvertOutsideMask?: boolean | null;
+    /**
+     * Outside Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+     */
+    outsideMaskOutsideMask?: number | null;
+    /**
+     * Outside Mask Softness [range 0..100].
+     */
+    outsideMaskOutsideMaskSoftness?: number | null;
+    /**
+     * Screen Balance [range 0..100].
+     */
+    screenBalance?: number | null;
+    /**
+     * Screen Colour.
+     */
+    screenColour?: Color4 | null;
+    /**
+     * Screen Gain [range 0..200].
+     */
+    screenGain?: number | null;
+    /**
+     * Clip Black [range 0..100].
+     */
+    screenMatteClipBlack?: number | null;
+    /**
+     * Clip Rollback [range 0..100].
+     */
+    screenMatteClipRollback?: number | null;
+    /**
+     * Clip White [range 0..100].
+     */
+    screenMatteClipWhite?: number | null;
+    /**
+     * Replace Colour.
+     */
+    screenMatteReplaceColour?: Color4 | null;
+    /**
+     * Replace Method (0: None, 1: Source, 2: Hard Colour, 3: Soft Colour).
+     */
+    screenMatteReplaceMethod?: number | null;
+    /**
+     * Screen Despot Black [range 0..100].
+     */
+    screenMatteScreenDespotBlack?: number | null;
+    /**
+     * Screen Despot White [range 0..100].
+     */
+    screenMatteScreenDespotWhite?: number | null;
+    /**
+     * Screen Shrink/Grow [range -100..100].
+     */
+    screenMatteScreenShrinkGrow?: number | null;
+    /**
+     * Screen Softness [range 0..100].
+     */
+    screenMatteScreenSoftness?: number | null;
+    /**
+     * Screen Pre-blur [range 0..100].
+     */
+    screenPreblur?: number | null;
+    /**
+     * Bottom [range 0..100].
+     */
+    sourceCropsCropBottom?: number | null;
+    /**
+     * Left [range 0..100].
+     */
+    sourceCropsCropLeft?: number | null;
+    /**
+     * Right [range 0..100].
+     */
+    sourceCropsCropRight?: number | null;
+    /**
+     * Top [range 0..100].
+     */
+    sourceCropsCropTop?: number | null;
+    /**
+     * Edge Colour.
+     */
+    sourceCropsEdgeColour?: Color4 | null;
+    /**
+     * Edge Colour Alpha [range 0..100].
+     */
+    sourceCropsEdgeColourAlpha?: number | null;
+    /**
+     * X Method (0: Colour, 1: Repeat, 2: Reflect, 3: Wrap).
+     */
+    sourceCropsXMethod?: number | null;
+    /**
+     * Y Method (0: Colour, 1: Repeat, 2: Reflect, 3: Wrap).
+     */
+    sourceCropsYMethod?: number | null;
+    /**
+     * Unpremultiply Result.
+     */
+    unpremultiplyResult?: boolean | null;
+    /**
+     * View (0: Source, 1: Source Alpha, 2: Corrected Source, 3: Colour Correction Edges, 4: Screen Matte, 5: Inside Mask, 6: Outside Mask, 7: Combined Matte, 8: Status, 9: Intermediate Result, 10: Final Result).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateScreenColorKeyOptions}. */
+export function isCreateScreenColorKeyOptions(value: unknown): value is CreateScreenColorKeyOptions {
+    return typeof value === 'object' && value !== null && ('alphaBias' in value || 'despillBias' in value || 'edgeColourCorrectionEdgeBrightness' in value || 'edgeColourCorrectionEdgeColourBalanceHue' in value || 'edgeColourCorrectionEdgeColourBalanceSaturation' in value || 'edgeColourCorrectionEdgeColourSuppression' in value || 'edgeColourCorrectionEdgeContrast' in value || 'edgeColourCorrectionEdgeGrow' in value || 'edgeColourCorrectionEdgeHardness' in value || 'edgeColourCorrectionEdgeSaturation' in value || 'edgeColourCorrectionEdgeSoftness' in value || 'edgeColourCorrectionEdgeSuppressionAmount' in value || 'edgeColourCorrectionEdgeSuppressionBalance' in value || 'edgeColourCorrectionEnableEdgeColourCorrection' in value || 'foregroundColourCorrectionBrightness' in value || 'foregroundColourCorrectionColourBalanceHue' in value || 'foregroundColourCorrectionColourBalanceSaturation' in value || 'foregroundColourCorrectionColourSuppression' in value || 'foregroundColourCorrectionContrast' in value || 'foregroundColourCorrectionEnableColourCorrection' in value || 'foregroundColourCorrectionSaturation' in value || 'foregroundColourCorrectionSuppressionAmount' in value || 'foregroundColourCorrectionSuppressionBalance' in value || 'insideMaskInsideMask' in value || 'insideMaskInsideMaskSoftness' in value || 'insideMaskInsideReplaceColour' in value || 'insideMaskInsideReplaceMethod' in value || 'insideMaskInvertInsideMask' in value || 'insideMaskSourceAlpha' in value || 'lockBiasesTogether' in value || 'outsideMaskInvertOutsideMask' in value || 'outsideMaskOutsideMask' in value || 'outsideMaskOutsideMaskSoftness' in value || 'screenBalance' in value || 'screenColour' in value || 'screenGain' in value || 'screenMatteClipBlack' in value || 'screenMatteClipRollback' in value || 'screenMatteClipWhite' in value || 'screenMatteReplaceColour' in value || 'screenMatteReplaceMethod' in value || 'screenMatteScreenDespotBlack' in value || 'screenMatteScreenDespotWhite' in value || 'screenMatteScreenShrinkGrow' in value || 'screenMatteScreenSoftness' in value || 'screenPreblur' in value || 'sourceCropsCropBottom' in value || 'sourceCropsCropLeft' in value || 'sourceCropsCropRight' in value || 'sourceCropsCropTop' in value || 'sourceCropsEdgeColour' in value || 'sourceCropsEdgeColourAlpha' in value || 'sourceCropsXMethod' in value || 'sourceCropsYMethod' in value || 'unpremultiplyResult' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Screen Key` Keying effect.
+ */
+export interface CreateScreenKeyOptions {
+    /**
+     * Clip Black [range 0..100].
+     */
+    clipBlack?: number | null;
+    /**
+     * Clip White [range 0..100].
+     */
+    clipWhite?: number | null;
+    /**
+     * Despill [range 0..100].
+     */
+    despill?: number | null;
+    /**
+     * Edge Colour (0: Screen Subtract, 1: Source).
+     */
+    edgeColor?: number | null;
+    /**
+     * Screen Balance [range 0..100].
+     */
+    screenBalance?: number | null;
+    /**
+     * Screen Colour.
+     */
+    screenColor?: Color4 | null;
+    /**
+     * Screen Gain [range 0..200].
+     */
+    screenGain?: number | null;
+    /**
+     * Screen Pre-blur [range 0..100].
+     */
+    screenPreblur?: number | null;
+    /**
+     * Screen Shrink/Grow [range -50..50].
+     */
+    screenShrinkGrow?: number | null;
+    /**
+     * Screen Softness [range 0..100].
+     */
+    screenSoftness?: number | null;
+    /**
+     * View (0: Final Result, 1: Screen Matte, 2: Status, 3: Source).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateScreenKeyOptions}. */
+export function isCreateScreenKeyOptions(value: unknown): value is CreateScreenKeyOptions {
+    return typeof value === 'object' && value !== null && ('clipBlack' in value || 'clipWhite' in value || 'despill' in value || 'edgeColor' in value || 'screenBalance' in value || 'screenColor' in value || 'screenGain' in value || 'screenPreblur' in value || 'screenShrinkGrow' in value || 'screenSoftness' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Scribble` Generate effect.
+ */
+export interface CreateScribbleOptions {
+    /**
+     * Angle.
+     */
+    angle?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Composite (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+     */
+    composite?: number | null;
+    /**
+     * Edge Width [range 0..1000].
+     */
+    edgeOptionsEdgeWidth?: number | null;
+    /**
+     * End Cap (0: Round, 1: Butt, 2: Projecting).
+     */
+    edgeOptionsEndCap?: number | null;
+    /**
+     * Join (0: Round, 1: Miter, 2: Bevel).
+     */
+    edgeOptionsJoin?: number | null;
+    /**
+     * Miter Limit [range 1..100].
+     */
+    edgeOptionsMiterLimit?: number | null;
+    /**
+     * End [range 0..100].
+     */
+    end?: number | null;
+    /**
+     * Fill Paths Sequentially.
+     */
+    fillPathsSequentially?: boolean | null;
+    /**
+     * Fill Type (0: Inside, 1: Centered Edge, 2: Inside Edge, 3: Outside Edge, 4: Left Edge, 5: Right Edge).
+     */
+    fillType?: number | null;
+    /**
+     * Mask.
+     */
+    mask?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Scribble (0: Single Mask, 1: All Masks, 2: All Masks Using Modes).
+     */
+    scribble?: number | null;
+    /**
+     * Start [range 0..100].
+     */
+    start?: number | null;
+    /**
+     * Start/End Apply To (0: All Strokes, 1: Each Stroke).
+     */
+    startEndApplyTo?: number | null;
+    /**
+     * Curviness [range 0..100].
+     */
+    strokeOptionsCurviness?: number | null;
+    /**
+     * Curviness Variation [range 0..100].
+     */
+    strokeOptionsCurvinessVariation?: number | null;
+    /**
+     * Path Overlap [range -100..100].
+     */
+    strokeOptionsPathOverlap?: number | null;
+    /**
+     * Path Overlap Variation [range 0..100].
+     */
+    strokeOptionsPathOverlapVariation?: number | null;
+    /**
+     * Spacing [range 0.1..100].
+     */
+    strokeOptionsSpacing?: number | null;
+    /**
+     * Spacing Variation [range 0..100].
+     */
+    strokeOptionsSpacingVariation?: number | null;
+    /**
+     * Stroke Width [range 0.1..50].
+     */
+    strokeWidth?: number | null;
+    /**
+     * Wiggles/Second [range 0..100].
+     */
+    wigglesPerSecond?: number | null;
+    /**
+     * Wiggle Type (0: Static, 1: Jumpy, 2: Smooth).
+     */
+    wiggleType?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateScribbleOptions}. */
+export function isCreateScribbleOptions(value: unknown): value is CreateScribbleOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value || 'color' in value || 'composite' in value || 'edgeOptionsEdgeWidth' in value || 'edgeOptionsEndCap' in value || 'edgeOptionsJoin' in value || 'edgeOptionsMiterLimit' in value || 'end' in value || 'fillPathsSequentially' in value || 'fillType' in value || 'mask' in value || 'opacity' in value || 'randomSeed' in value || 'scribble' in value || 'start' in value || 'startEndApplyTo' in value || 'strokeOptionsCurviness' in value || 'strokeOptionsCurvinessVariation' in value || 'strokeOptionsPathOverlap' in value || 'strokeOptionsPathOverlapVariation' in value || 'strokeOptionsSpacing' in value || 'strokeOptionsSpacingVariation' in value || 'strokeWidth' in value || 'wigglesPerSecond' in value || 'wiggleType' in value);
+}
+
+/**
+ * Request to create the `Selective Color` Color Correction effect.
+ */
+export interface CreateSelectiveColorOptions {
+    /**
+     * Colors (0: Reds, 1: Yellows, 2: Greens, 3: Cyans, 4: Blues, 5: Magentas, 6: Whites, 7: Neutrals, 8: Blacks).
+     */
+    colors?: number | null;
+    /**
+     * Blacks Black [range -100..100].
+     */
+    detailsBlacksBlacksBlack?: number | null;
+    /**
+     * Blacks Cyan [range -100..100].
+     */
+    detailsBlacksBlacksCyan?: number | null;
+    /**
+     * Blacks Magenta [range -100..100].
+     */
+    detailsBlacksBlacksMagenta?: number | null;
+    /**
+     * Blacks Yellow [range -100..100].
+     */
+    detailsBlacksBlacksYellow?: number | null;
+    /**
+     * Blues Black [range -100..100].
+     */
+    detailsBluesBluesBlack?: number | null;
+    /**
+     * Blues Cyan [range -100..100].
+     */
+    detailsBluesBluesCyan?: number | null;
+    /**
+     * Blues Magenta [range -100..100].
+     */
+    detailsBluesBluesMagenta?: number | null;
+    /**
+     * Blues Yellow [range -100..100].
+     */
+    detailsBluesBluesYellow?: number | null;
+    /**
+     * Cyans Black [range -100..100].
+     */
+    detailsCyansCyansBlack?: number | null;
+    /**
+     * Cyans Cyan [range -100..100].
+     */
+    detailsCyansCyansCyan?: number | null;
+    /**
+     * Cyans Magenta [range -100..100].
+     */
+    detailsCyansCyansMagenta?: number | null;
+    /**
+     * Cyans Yellow [range -100..100].
+     */
+    detailsCyansCyansYellow?: number | null;
+    /**
+     * Greens Black [range -100..100].
+     */
+    detailsGreensGreensBlack?: number | null;
+    /**
+     * Greens Cyan [range -100..100].
+     */
+    detailsGreensGreensCyan?: number | null;
+    /**
+     * Greens Magenta [range -100..100].
+     */
+    detailsGreensGreensMagenta?: number | null;
+    /**
+     * Greens Yellow [range -100..100].
+     */
+    detailsGreensGreensYellow?: number | null;
+    /**
+     * Magentas Black [range -100..100].
+     */
+    detailsMagentasMagentasBlack?: number | null;
+    /**
+     * Magentas Cyan [range -100..100].
+     */
+    detailsMagentasMagentasCyan?: number | null;
+    /**
+     * Magentas Magenta [range -100..100].
+     */
+    detailsMagentasMagentasMagenta?: number | null;
+    /**
+     * Magentas Yellow [range -100..100].
+     */
+    detailsMagentasMagentasYellow?: number | null;
+    /**
+     * Neutrals Black [range -100..100].
+     */
+    detailsNeutralsNeutralsBlack?: number | null;
+    /**
+     * Neutrals Cyan [range -100..100].
+     */
+    detailsNeutralsNeutralsCyan?: number | null;
+    /**
+     * Neutrals Magenta [range -100..100].
+     */
+    detailsNeutralsNeutralsMagenta?: number | null;
+    /**
+     * Neutrals Yellow [range -100..100].
+     */
+    detailsNeutralsNeutralsYellow?: number | null;
+    /**
+     * Reds Black [range -100..100].
+     */
+    detailsRedsRedsBlack?: number | null;
+    /**
+     * Reds Cyan [range -100..100].
+     */
+    detailsRedsRedsCyan?: number | null;
+    /**
+     * Reds Magenta [range -100..100].
+     */
+    detailsRedsRedsMagenta?: number | null;
+    /**
+     * Reds Yellow [range -100..100].
+     */
+    detailsRedsRedsYellow?: number | null;
+    /**
+     * Whites Black [range -100..100].
+     */
+    detailsWhitesWhitesBlack?: number | null;
+    /**
+     * Whites Cyan [range -100..100].
+     */
+    detailsWhitesWhitesCyan?: number | null;
+    /**
+     * Whites Magenta [range -100..100].
+     */
+    detailsWhitesWhitesMagenta?: number | null;
+    /**
+     * Whites Yellow [range -100..100].
+     */
+    detailsWhitesWhitesYellow?: number | null;
+    /**
+     * Yellows Black [range -100..100].
+     */
+    detailsYellowsYellowsBlack?: number | null;
+    /**
+     * Yellows Cyan [range -100..100].
+     */
+    detailsYellowsYellowsCyan?: number | null;
+    /**
+     * Yellows Magenta [range -100..100].
+     */
+    detailsYellowsYellowsMagenta?: number | null;
+    /**
+     * Yellows Yellow [range -100..100].
+     */
+    detailsYellowsYellowsYellow?: number | null;
+    /**
+     * Method (0: Relative, 1: Absolute).
+     */
+    method?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSelectiveColorOptions}. */
+export function isCreateSelectiveColorOptions(value: unknown): value is CreateSelectiveColorOptions {
+    return typeof value === 'object' && value !== null && ('colors' in value || 'detailsBlacksBlacksBlack' in value || 'detailsBlacksBlacksCyan' in value || 'detailsBlacksBlacksMagenta' in value || 'detailsBlacksBlacksYellow' in value || 'detailsBluesBluesBlack' in value || 'detailsBluesBluesCyan' in value || 'detailsBluesBluesMagenta' in value || 'detailsBluesBluesYellow' in value || 'detailsCyansCyansBlack' in value || 'detailsCyansCyansCyan' in value || 'detailsCyansCyansMagenta' in value || 'detailsCyansCyansYellow' in value || 'detailsGreensGreensBlack' in value || 'detailsGreensGreensCyan' in value || 'detailsGreensGreensMagenta' in value || 'detailsGreensGreensYellow' in value || 'detailsMagentasMagentasBlack' in value || 'detailsMagentasMagentasCyan' in value || 'detailsMagentasMagentasMagenta' in value || 'detailsMagentasMagentasYellow' in value || 'detailsNeutralsNeutralsBlack' in value || 'detailsNeutralsNeutralsCyan' in value || 'detailsNeutralsNeutralsMagenta' in value || 'detailsNeutralsNeutralsYellow' in value || 'detailsRedsRedsBlack' in value || 'detailsRedsRedsCyan' in value || 'detailsRedsRedsMagenta' in value || 'detailsRedsRedsYellow' in value || 'detailsWhitesWhitesBlack' in value || 'detailsWhitesWhitesCyan' in value || 'detailsWhitesWhitesMagenta' in value || 'detailsWhitesWhitesYellow' in value || 'detailsYellowsYellowsBlack' in value || 'detailsYellowsYellowsCyan' in value || 'detailsYellowsYellowsMagenta' in value || 'detailsYellowsYellowsYellow' in value || 'method' in value);
+}
+
+/**
+ * Request to create the `Serrated Wipe` Transition effect.
+ */
+export interface CreateSerratedWipeOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Height [range 0..100].
+     */
+    height?: number | null;
+    /**
+     * Shape (0: Spikes, 1: RoboJaw, 2: Block, 3: Waves).
+     */
+    shape?: number | null;
+    /**
+     * Width [range 1..1000].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSerratedWipeOptions}. */
+export function isCreateSerratedWipeOptions(value: unknown): value is CreateSerratedWipeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'completion' in value || 'direction' in value || 'height' in value || 'shape' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Set Channels` Channel effect.
+ */
+export interface CreateSetChannelsOptions {
+    /**
+     * Set Alpha To Source 4's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+     */
+    setAlphaTo?: number | null;
+    /**
+     * Set Blue To Source 3's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+     */
+    setBlueTo?: number | null;
+    /**
+     * Set Green To Source 2's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+     */
+    setGreenTo?: number | null;
+    /**
+     * Set Red To Source 1's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+     */
+    setRedTo?: number | null;
+    /**
+     * Source Layer 1.
+     */
+    sourceLayer1?: number | null;
+    /**
+     * Source Layer 2.
+     */
+    sourceLayer2?: number | null;
+    /**
+     * Source Layer 3.
+     */
+    sourceLayer3?: number | null;
+    /**
+     * Source Layer 4.
+     */
+    sourceLayer4?: number | null;
+    /**
+     * Stretch Layers to Fit.
+     */
+    stretchLayersToFit?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSetChannelsOptions}. */
+export function isCreateSetChannelsOptions(value: unknown): value is CreateSetChannelsOptions {
+    return typeof value === 'object' && value !== null && ('setAlphaTo' in value || 'setBlueTo' in value || 'setGreenTo' in value || 'setRedTo' in value || 'sourceLayer1' in value || 'sourceLayer2' in value || 'sourceLayer3' in value || 'sourceLayer4' in value || 'stretchLayersToFit' in value);
+}
+
+/**
+ * Request to create the `Set Matte` Channel effect.
+ */
+export interface CreateSetMatteOptions {
+    /**
+     * Composite Matte with Original.
+     */
+    compositeMatteWithOriginal?: boolean | null;
+    /**
+     * Invert Matte.
+     */
+    invertMatte?: boolean | null;
+    /**
+     * Premultiply Matte Layer.
+     */
+    premultiplyMatteLayer?: boolean | null;
+    /**
+     * Stretch Matte to Fit.
+     */
+    stretchMatteToFit?: boolean | null;
+    /**
+     * Use For Matte (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Off).
+     */
+    takeMatteFrom?: number | null;
+    /**
+     * Take Matte From Layer.
+     */
+    takeMatteFromLayer?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSetMatteOptions}. */
+export function isCreateSetMatteOptions(value: unknown): value is CreateSetMatteOptions {
+    return typeof value === 'object' && value !== null && ('compositeMatteWithOriginal' in value || 'invertMatte' in value || 'premultiplyMatteLayer' in value || 'stretchMatteToFit' in value || 'takeMatteFrom' in value || 'takeMatteFromLayer' in value);
+}
+
+/**
+ * Request to create the `Shadow/Highlight` Color Correction effect.
+ */
+export interface CreateShadowHighlightOptions {
+    /**
+     * Auto Amounts.
+     */
+    autoAmounts?: boolean | null;
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Highlight Amount [range 0..100].
+     */
+    highlightAmount?: number | null;
+    /**
+     * Black Clip [range 0..49].
+     */
+    moreOptionsBlackClip?: number | null;
+    /**
+     * Color Correction [range -100..100].
+     */
+    moreOptionsColorCorrection?: number | null;
+    /**
+     * Highlight Radius [range 0..2500].
+     */
+    moreOptionsHighlightRadius?: number | null;
+    /**
+     * Highlight Tonal Width [range 0..100].
+     */
+    moreOptionsHighlightTonalWidth?: number | null;
+    /**
+     * Midtone Contrast [range -100..100].
+     */
+    moreOptionsMidtoneContrast?: number | null;
+    /**
+     * Shadow Radius [range 0..2500].
+     */
+    moreOptionsShadowRadius?: number | null;
+    /**
+     * Shadow Tonal Width [range 0..100].
+     */
+    moreOptionsShadowTonalWidth?: number | null;
+    /**
+     * White Clip [range 0..49].
+     */
+    moreOptionsWhiteClip?: number | null;
+    /**
+     * Scene Detect.
+     */
+    sceneDetect?: boolean | null;
+    /**
+     * Shadow Amount [range 0..100].
+     */
+    shadowAmount?: number | null;
+    /**
+     * Temporal Smoothing (seconds) [range 0..4].
+     */
+    temporalSmoothing?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateShadowHighlightOptions}. */
+export function isCreateShadowHighlightOptions(value: unknown): value is CreateShadowHighlightOptions {
+    return typeof value === 'object' && value !== null && ('autoAmounts' in value || 'blend' in value || 'highlightAmount' in value || 'moreOptionsBlackClip' in value || 'moreOptionsColorCorrection' in value || 'moreOptionsHighlightRadius' in value || 'moreOptionsHighlightTonalWidth' in value || 'moreOptionsMidtoneContrast' in value || 'moreOptionsShadowRadius' in value || 'moreOptionsShadowTonalWidth' in value || 'moreOptionsWhiteClip' in value || 'sceneDetect' in value || 'shadowAmount' in value || 'temporalSmoothing' in value);
+}
+
+/**
+ * Request to create the `Sharpen` Blur & Sharpen effect.
+ */
+export interface CreateSharpenOptions {
+    /**
+     * Sharpen Amount [range 0..4000].
+     */
+    amount?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSharpenOptions}. */
+export function isCreateSharpenOptions(value: unknown): value is CreateSharpenOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value);
+}
+
+/**
+ * Request to create the `Shatter` Simulation effect.
+ */
+export interface CreateShatterOptions {
+    /**
+     * Z Position [range 0.05..10].
+     */
+    cameraPositionCameraZ?: number | null;
+    /**
+     * Focal Length [range 1..500].
+     */
+    cameraPositionFocalLength?: number | null;
+    /**
+     * Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+     */
+    cameraPositionTransformOrder?: number | null;
+    /**
+     * X Rotation.
+     */
+    cameraPositionXRotation?: number | null;
+    /**
+     * X, Y Position.
+     */
+    cameraPositionXyPosition?: Vector2 | null;
+    /**
+     * Y Rotation.
+     */
+    cameraPositionYRotation?: number | null;
+    /**
+     * Z Rotation.
+     */
+    cameraPositionZRotation?: number | null;
+    /**
+     * Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+     */
+    cameraSystem?: number | null;
+    /**
+     * Auto Focal Length.
+     */
+    cornerPinsAutoFocalLength?: boolean | null;
+    /**
+     * Focal Length [range 1..500].
+     */
+    cornerPinsFocalLength?: number | null;
+    /**
+     * Lower Left Corner.
+     */
+    cornerPinsLowerLeftCorner?: Vector2 | null;
+    /**
+     * Lower Right Corner.
+     */
+    cornerPinsLowerRightCorner?: Vector2 | null;
+    /**
+     * Upper Left Corner.
+     */
+    cornerPinsUpperLeftCorner?: Vector2 | null;
+    /**
+     * Upper Right Corner.
+     */
+    cornerPinsUpperRightCorner?: Vector2 | null;
+    /**
+     * Depth [range -1..1].
+     */
+    force1Force1Depth?: number | null;
+    /**
+     * Position.
+     */
+    force1Force1Position?: Vector2 | null;
+    /**
+     * Radius [range 0..4].
+     */
+    force1Force1Radius?: number | null;
+    /**
+     * Strength [range -20..20].
+     */
+    force1Force1Strength?: number | null;
+    /**
+     * Depth [range -1..1].
+     */
+    force2Force2Depth?: number | null;
+    /**
+     * Position.
+     */
+    force2Force2Position?: Vector2 | null;
+    /**
+     * Radius [range 0..4].
+     */
+    force2Force2Radius?: number | null;
+    /**
+     * Strength [range -20..20].
+     */
+    force2Force2Strength?: number | null;
+    /**
+     * Gradient Layer.
+     */
+    gradientGradientLayer?: number | null;
+    /**
+     * Invert Gradient.
+     */
+    gradientInvertGradient?: boolean | null;
+    /**
+     * Shatter Threshold [range 0..100].
+     */
+    gradientShatterThreshold?: number | null;
+    /**
+     * Ambient Light [range 0..2].
+     */
+    lightingAmbientLight?: number | null;
+    /**
+     * Light Color.
+     */
+    lightingLightColor?: Color4 | null;
+    /**
+     * Light Depth [range -10..10].
+     */
+    lightingLightDepth?: number | null;
+    /**
+     * Light Intensity [range 0..4].
+     */
+    lightingLightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightingLightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+     */
+    lightingLightType?: number | null;
+    /**
+     * Diffuse Reflection [range 0..2].
+     */
+    materialDiffuse?: number | null;
+    /**
+     * Highlight Sharpness [range 1..100].
+     */
+    materialHighlightSharpness?: number | null;
+    /**
+     * Specular Reflection [range 0..2].
+     */
+    materialSpecular?: number | null;
+    /**
+     * Gravity [range 0..100].
+     */
+    physicsGravity?: number | null;
+    /**
+     * Gravity Direction.
+     */
+    physicsGravityDirection?: number | null;
+    /**
+     * Gravity Inclination [range -90..90].
+     */
+    physicsGravityInclination?: number | null;
+    /**
+     * Mass Variance [range 0..100].
+     */
+    physicsMassVariance?: number | null;
+    /**
+     * Randomness [range 0..1].
+     */
+    physicsRandomness?: number | null;
+    /**
+     * Rotation Speed [range 0..5].
+     */
+    physicsRotationSpeed?: number | null;
+    /**
+     * Tumble Axis (0: Free, 1: None, 2: X, 3: Y, 4: Z, 5: XY, 6: XZ, 7: YZ).
+     */
+    physicsTumbleAxis?: number | null;
+    /**
+     * Viscosity [range 0..1].
+     */
+    physicsViscosity?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Render (0: All, 1: Layer, 2: Pieces).
+     */
+    render?: number | null;
+    /**
+     * Custom Shatter Map.
+     */
+    shapeCustomShatterMap?: number | null;
+    /**
+     * Direction.
+     */
+    shapeDirection?: number | null;
+    /**
+     * Extrusion Depth [range 0..1].
+     */
+    shapeExtrusionDepth?: number | null;
+    /**
+     * Origin.
+     */
+    shapeOrigin?: Vector2 | null;
+    /**
+     * Pattern (0: Bricks, 1: Glass, 2: Hexagons, 3: Squares, 4: Triangles, 5: Custom).
+     */
+    shapePattern?: number | null;
+    /**
+     * Repetitions [range 1..500].
+     */
+    shapeRepetitions?: number | null;
+    /**
+     * White Tiles Fixed.
+     */
+    shapeWhiteTilesFixed?: boolean | null;
+    /**
+     * Back Layer.
+     */
+    texturesBackLayer?: number | null;
+    /**
+     * Back Mode (0: Color, 1: Layer, 2: Tinted Layer).
+     */
+    texturesBackMode?: number | null;
+    /**
+     * Color.
+     */
+    texturesColor?: Color4 | null;
+    /**
+     * Front Layer.
+     */
+    texturesFrontLayer?: number | null;
+    /**
+     * Front Mode (0: Color, 1: Layer, 2: Tinted Layer).
+     */
+    texturesFrontMode?: number | null;
+    /**
+     * Opacity [range 0..1].
+     */
+    texturesOpacity?: number | null;
+    /**
+     * Side Layer.
+     */
+    texturesSideLayer?: number | null;
+    /**
+     * Side Mode (0: Color, 1: Layer, 2: Tinted Layer).
+     */
+    texturesSideMode?: number | null;
+    /**
+     * View (0: Rendered, 1: Wireframe Front View, 2: Wireframe, 3: Wireframe Front View + Forces, 4: Wireframe + Forces).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateShatterOptions}. */
+export function isCreateShatterOptions(value: unknown): value is CreateShatterOptions {
+    return typeof value === 'object' && value !== null && ('cameraPositionCameraZ' in value || 'cameraPositionFocalLength' in value || 'cameraPositionTransformOrder' in value || 'cameraPositionXRotation' in value || 'cameraPositionXyPosition' in value || 'cameraPositionYRotation' in value || 'cameraPositionZRotation' in value || 'cameraSystem' in value || 'cornerPinsAutoFocalLength' in value || 'cornerPinsFocalLength' in value || 'cornerPinsLowerLeftCorner' in value || 'cornerPinsLowerRightCorner' in value || 'cornerPinsUpperLeftCorner' in value || 'cornerPinsUpperRightCorner' in value || 'force1Force1Depth' in value || 'force1Force1Position' in value || 'force1Force1Radius' in value || 'force1Force1Strength' in value || 'force2Force2Depth' in value || 'force2Force2Position' in value || 'force2Force2Radius' in value || 'force2Force2Strength' in value || 'gradientGradientLayer' in value || 'gradientInvertGradient' in value || 'gradientShatterThreshold' in value || 'lightingAmbientLight' in value || 'lightingLightColor' in value || 'lightingLightDepth' in value || 'lightingLightIntensity' in value || 'lightingLightPosition' in value || 'lightingLightType' in value || 'materialDiffuse' in value || 'materialHighlightSharpness' in value || 'materialSpecular' in value || 'physicsGravity' in value || 'physicsGravityDirection' in value || 'physicsGravityInclination' in value || 'physicsMassVariance' in value || 'physicsRandomness' in value || 'physicsRotationSpeed' in value || 'physicsTumbleAxis' in value || 'physicsViscosity' in value || 'randomSeed' in value || 'render' in value || 'shapeCustomShatterMap' in value || 'shapeDirection' in value || 'shapeExtrusionDepth' in value || 'shapeOrigin' in value || 'shapePattern' in value || 'shapeRepetitions' in value || 'shapeWhiteTilesFixed' in value || 'texturesBackLayer' in value || 'texturesBackMode' in value || 'texturesColor' in value || 'texturesFrontLayer' in value || 'texturesFrontMode' in value || 'texturesOpacity' in value || 'texturesSideLayer' in value || 'texturesSideMode' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Shift Channels` Channel effect.
+ */
+export interface CreateShiftChannelsOptions {
+    /**
+     * Take Alpha From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+     */
+    takeAlphaFrom?: number | null;
+    /**
+     * Take Blue From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+     */
+    takeBlueFrom?: number | null;
+    /**
+     * Take Green From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+     */
+    takeGreenFrom?: number | null;
+    /**
+     * Take Red From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+     */
+    takeRedFrom?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateShiftChannelsOptions}. */
+export function isCreateShiftChannelsOptions(value: unknown): value is CreateShiftChannelsOptions {
+    return typeof value === 'object' && value !== null && ('takeAlphaFrom' in value || 'takeBlueFrom' in value || 'takeGreenFrom' in value || 'takeRedFrom' in value);
+}
+
+/**
+ * Request to create the `Simple Choker` Matte effect.
+ */
+export interface CreateSimpleChokerOptions {
+    /**
+     * Choke Matte [range -100..100].
+     */
+    chokeMatte?: number | null;
+    /**
+     * View (0: Final Output, 1: Matte).
+     */
+    view?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSimpleChokerOptions}. */
+export function isCreateSimpleChokerOptions(value: unknown): value is CreateSimpleChokerOptions {
+    return typeof value === 'object' && value !== null && ('chokeMatte' in value || 'view' in value);
+}
+
+/**
+ * Request to create the `Slant` Distort effect.
+ */
+export interface CreateSlantOptions {
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Floor.
+     */
+    floor?: Vector2 | null;
+    /**
+     * Height [range -1000..1000].
+     */
+    height?: number | null;
+    /**
+     * Set Color.
+     */
+    setColor?: boolean | null;
+    /**
+     * Slant [range -1000..1000].
+     */
+    slant?: number | null;
+    /**
+     * Stretching.
+     */
+    stretching?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSlantOptions}. */
+export function isCreateSlantOptions(value: unknown): value is CreateSlantOptions {
+    return typeof value === 'object' && value !== null && ('color' in value || 'floor' in value || 'height' in value || 'setColor' in value || 'slant' in value || 'stretching' in value);
+}
+
+/**
+ * Request to create the `Slider Control` Expression Controls effect.
+ */
+export interface CreateSliderControlOptions {
+    /**
+     * Slider [range -1000000..1000000].
+     */
+    slider?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSliderControlOptions}. */
+export function isCreateSliderControlOptions(value: unknown): value is CreateSliderControlOptions {
+    return typeof value === 'object' && value !== null && ('slider' in value);
+}
+
+/**
+ * Request to create the `Smart Blur` Blur & Sharpen effect.
+ */
+export interface CreateSmartBlurOptions {
+    /**
+     * Mode (0: Normal, 1: Edge Only, 2: Overlay Edge).
+     */
+    mode?: number | null;
+    /**
+     * Radius [range 0..100].
+     */
+    radius?: number | null;
+    /**
+     * Threshold [range 0..100].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSmartBlurOptions}. */
+export function isCreateSmartBlurOptions(value: unknown): value is CreateSmartBlurOptions {
+    return typeof value === 'object' && value !== null && ('mode' in value || 'radius' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `Smear` Distort effect.
+ */
+export interface CreateSmearOptions {
+    /**
+     * Boundary Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+     */
+    boundaryMask?: number | null;
+    /**
+     * Elasticity (0: Stiff, 1: Less Stiff, 2: Below Normal, 3: Absolutely Normal, 4: Above Average, 5: Loose, 6: Liquid, 7: Super Fluid).
+     */
+    elasticity?: number | null;
+    /**
+     * Interpolation Method (0: Discrete, 1: Linear, 2: Smooth).
+     */
+    interpolation?: number | null;
+    /**
+     * Mask Offset.
+     */
+    maskOffset?: Vector2 | null;
+    /**
+     * Mask Rotation.
+     */
+    maskRotation?: number | null;
+    /**
+     * Mask Scale [range 1..1000].
+     */
+    maskScale?: number | null;
+    /**
+     * Percent [range 0..100].
+     */
+    percent?: number | null;
+    /**
+     * Source Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+     */
+    sourceMask?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSmearOptions}. */
+export function isCreateSmearOptions(value: unknown): value is CreateSmearOptions {
+    return typeof value === 'object' && value !== null && ('boundaryMask' in value || 'elasticity' in value || 'interpolation' in value || 'maskOffset' in value || 'maskRotation' in value || 'maskScale' in value || 'percent' in value || 'sourceMask' in value);
+}
+
+/**
+ * Request to create the `Snowfall` Simulation effect.
+ */
+export interface CreateSnowfallOptions {
+    /**
+     * Influence % [range 0..100].
+     */
+    backgroundIlluminationInfluence?: number | null;
+    /**
+     * Spread Height [range 0..1000].
+     */
+    backgroundIlluminationSpreadHeight?: number | null;
+    /**
+     * Spread Width [range 0..1000].
+     */
+    backgroundIlluminationSpreadWidth?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Composite With Original.
+     */
+    compositeWithOriginal?: boolean | null;
+    /**
+     * Embed Depth % [range 0..100].
+     */
+    extrasEmbedDepth?: number | null;
+    /**
+     * Ground Level % [range 0..100].
+     */
+    extrasGroundLevel?: number | null;
+    /**
+     * Offset.
+     */
+    extrasOffset?: Vector2 | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    extrasRandomSeed?: number | null;
+    /**
+     * Flakes [range 0..200000].
+     */
+    flakes?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Scene Depth [range 0..20000].
+     */
+    sceneDepth?: number | null;
+    /**
+     * Size [range 0..50].
+     */
+    size?: number | null;
+    /**
+     * Variation % (Size) [range 0..100].
+     */
+    sizeVariation?: number | null;
+    /**
+     * Speed [range 0..5000].
+     */
+    speed?: number | null;
+    /**
+     * Variation % (Speed) [range 0..100].
+     */
+    speedVariation?: number | null;
+    /**
+     * Spread [range 0..1000].
+     */
+    spread?: number | null;
+    /**
+     * Transfer Mode (0: Composite, 1: Lighten).
+     */
+    transferMode?: number | null;
+    /**
+     * Flake Flatness % [range 0..100].
+     */
+    wiggleFlakeFlatness?: number | null;
+    /**
+     * Stochastic Wiggle.
+     */
+    wiggleStochasticWiggle?: boolean | null;
+    /**
+     * Amount [range 0..100].
+     */
+    wiggleWiggleAmount?: number | null;
+    /**
+     * Variation % (Amount) [range 0..100].
+     */
+    wiggleWiggleAmountVariation?: number | null;
+    /**
+     * Frequency [range 0..20].
+     */
+    wiggleWiggleFrequency?: number | null;
+    /**
+     * Variation % (Frequency) [range 0..100].
+     */
+    wiggleWiggleFrequencyVariation?: number | null;
+    /**
+     * Wind [range -5000..5000].
+     */
+    wind?: number | null;
+    /**
+     * Variation % (Wind) [range 0..100].
+     */
+    windVariation?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSnowfallOptions}. */
+export function isCreateSnowfallOptions(value: unknown): value is CreateSnowfallOptions {
+    return typeof value === 'object' && value !== null && ('backgroundIlluminationInfluence' in value || 'backgroundIlluminationSpreadHeight' in value || 'backgroundIlluminationSpreadWidth' in value || 'color' in value || 'compositeWithOriginal' in value || 'extrasEmbedDepth' in value || 'extrasGroundLevel' in value || 'extrasOffset' in value || 'extrasRandomSeed' in value || 'flakes' in value || 'opacity' in value || 'sceneDepth' in value || 'size' in value || 'sizeVariation' in value || 'speed' in value || 'speedVariation' in value || 'spread' in value || 'transferMode' in value || 'wiggleFlakeFlatness' in value || 'wiggleStochasticWiggle' in value || 'wiggleWiggleAmount' in value || 'wiggleWiggleAmountVariation' in value || 'wiggleWiggleFrequency' in value || 'wiggleWiggleFrequencyVariation' in value || 'wind' in value || 'windVariation' in value);
+}
+
+/**
+ * Request to create the `Solid Composite` Channel effect.
+ */
+export interface CreateSolidCompositeOptions {
+    /**
+     * Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Darken, 8: Lighten, 9: Difference, 10: Color, 11: Luminosity).
+     */
+    blendingMode?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Source Opacity [range 0..100].
+     */
+    sourceOpacity?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSolidCompositeOptions}. */
+export function isCreateSolidCompositeOptions(value: unknown): value is CreateSolidCompositeOptions {
+    return typeof value === 'object' && value !== null && ('blendingMode' in value || 'color' in value || 'opacity' in value || 'sourceOpacity' in value);
+}
+
+/**
+ * Request to create the `Source Composite` Channel effect.
+ */
+export interface CreateSourceCompositeOptions {
+    /**
+     * Composite Original (0: In Front, 1: In Back, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Darken, 9: Lighten, 10: Difference, 11: Hue, 12: Saturation, 13: Color, 14: Luminosity, 15: Stencil Alpha).
+     */
+    compositeOriginal?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * RGB Only.
+     */
+    rgbOnly?: boolean | null;
+    /**
+     * Top Layer.
+     */
+    topLayer?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSourceCompositeOptions}. */
+export function isCreateSourceCompositeOptions(value: unknown): value is CreateSourceCompositeOptions {
+    return typeof value === 'object' && value !== null && ('compositeOriginal' in value || 'opacity' in value || 'rgbOnly' in value || 'topLayer' in value);
+}
+
+/**
+ * Request to create the `Sphere Wrap` Perspective effect.
+ */
+export interface CreateSphereWrapOptions {
+    /**
+     * Ambient [range 0..200].
+     */
+    ambient?: number | null;
+    /**
+     * Diffuse [range 0..200].
+     */
+    diffuse?: number | null;
+    /**
+     * Internal Shadows [range 0..100].
+     */
+    internalShadows?: number | null;
+    /**
+     * Light Color.
+     */
+    lightColor?: Color4 | null;
+    /**
+     * Light Direction.
+     */
+    lightDirection?: number | null;
+    /**
+     * Light Height [range -90..90].
+     */
+    lightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..400].
+     */
+    lightIntensity?: number | null;
+    /**
+     * Metal [range 0..100].
+     */
+    metal?: number | null;
+    /**
+     * Offset.
+     */
+    offset?: Vector2 | null;
+    /**
+     * Radius [range 0..4000].
+     */
+    radius?: number | null;
+    /**
+     * Reflection Map.
+     */
+    reflectionMap?: number | null;
+    /**
+     * Reflective [range 0..100].
+     */
+    reflective?: number | null;
+    /**
+     * Render (0: Full, 1: Outside, 2: Inside).
+     */
+    render?: number | null;
+    /**
+     * Rotation Order (0: X, Y, Z, 1: X, Z, Y, 2: Y, X, Z, 3: Y, Z, X, 4: Z, X, Y, 5: Z, Y, X).
+     */
+    rotationOrder?: number | null;
+    /**
+     * Rotation X.
+     */
+    rotationX?: number | null;
+    /**
+     * Rotation Y.
+     */
+    rotationY?: number | null;
+    /**
+     * Rotation Z.
+     */
+    rotationZ?: number | null;
+    /**
+     * Roughness [range 0.001..0.5].
+     */
+    roughness?: number | null;
+    /**
+     * Specular [range 0..200].
+     */
+    specular?: number | null;
+    /**
+     * Transparency Falloff [range 0..100].
+     */
+    transparencyFalloff?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSphereWrapOptions}. */
+export function isCreateSphereWrapOptions(value: unknown): value is CreateSphereWrapOptions {
+    return typeof value === 'object' && value !== null && ('ambient' in value || 'diffuse' in value || 'internalShadows' in value || 'lightColor' in value || 'lightDirection' in value || 'lightHeight' in value || 'lightIntensity' in value || 'metal' in value || 'offset' in value || 'radius' in value || 'reflectionMap' in value || 'reflective' in value || 'render' in value || 'rotationOrder' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'roughness' in value || 'specular' in value || 'transparencyFalloff' in value);
+}
+
+/**
+ * Request to create the `Spherize` Distort effect.
+ */
+export interface CreateSpherizeOptions {
+    /**
+     * Center of Sphere.
+     */
+    center?: Vector2 | null;
+    /**
+     * Radius [range 0..2500].
+     */
+    radius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSpherizeOptions}. */
+export function isCreateSpherizeOptions(value: unknown): value is CreateSpherizeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'radius' in value);
+}
+
+/**
+ * Request to create the `Spill Suppressor` Obsolete effect.
+ */
+export interface CreateSpillSuppressorOptions {
+    /**
+     * Color Accuracy (0: Faster, 1: Better).
+     */
+    colorAccuracy?: number | null;
+    /**
+     * Color To Suppress.
+     */
+    colorToSuppress?: Color4 | null;
+    /**
+     * Suppression [range 0..200].
+     */
+    suppression?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSpillSuppressorOptions}. */
+export function isCreateSpillSuppressorOptions(value: unknown): value is CreateSpillSuppressorOptions {
+    return typeof value === 'object' && value !== null && ('colorAccuracy' in value || 'colorToSuppress' in value || 'suppression' in value);
+}
+
+/**
+ * Request to create the `Split Warp` Distort effect.
+ */
+export interface CreateSplitWarpOptions {
+    /**
+     * Point A.
+     */
+    pointA?: Vector2 | null;
+    /**
+     * Point B.
+     */
+    pointB?: Vector2 | null;
+    /**
+     * Split [range 0..1000].
+     */
+    split?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSplitWarpOptions}. */
+export function isCreateSplitWarpOptions(value: unknown): value is CreateSplitWarpOptions {
+    return typeof value === 'object' && value !== null && ('pointA' in value || 'pointB' in value || 'split' in value);
 }
 
 /**
@@ -2830,11 +17245,2977 @@ export interface CreateSpriteOptions {
      * The initial position; omitted means the sprite's default.
      */
     position?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CreateSpriteOptions}. */
 export function isCreateSpriteOptions(value: unknown): value is CreateSpriteOptions {
     return typeof value === 'object' && value !== null && ('origin' in value && 'path' in value);
+}
+
+/**
+ * Request to create the `Starfield` Simulation effect.
+ */
+export interface CreateStarfieldOptions {
+    /**
+     * Blend w. Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Grid Spacing [range 1..100].
+     */
+    gridSpacing?: number | null;
+    /**
+     * Phase.
+     */
+    phase?: number | null;
+    /**
+     * Scatter [range 0..1000].
+     */
+    scatter?: number | null;
+    /**
+     * Shading [range -100..100].
+     */
+    shading?: number | null;
+    /**
+     * Size [range 0..1000].
+     */
+    size?: number | null;
+    /**
+     * Speed [range -10..10].
+     */
+    speed?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateStarfieldOptions}. */
+export function isCreateStarfieldOptions(value: unknown): value is CreateStarfieldOptions {
+    return typeof value === 'object' && value !== null && ('blendWithOriginal' in value || 'gridSpacing' in value || 'phase' in value || 'scatter' in value || 'shading' in value || 'size' in value || 'speed' in value);
+}
+
+/**
+ * Request to create the `Stereo 3D Controls` Expression Controls effect.
+ */
+export interface CreateStereo3DControlsOptions {
+    /**
+     * Configuration (0: Stereo Pair (Left & Right), 1: Center & Right, 2: Center & Left).
+     */
+    configuration?: number | null;
+    /**
+     * Enable Convergence.
+     */
+    convergence?: boolean | null;
+    /**
+     * Convergence Of (0: Camera Point of Interest, 1: Camera Zoom Plane).
+     */
+    convergenceOf?: number | null;
+    /**
+     * Stereo Scene Depth [range 0..100].
+     */
+    sceneDepth?: number | null;
+    /**
+     * Convergence Z Offset [range -100000..100000].
+     */
+    zOffset?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateStereo3DControlsOptions}. */
+export function isCreateStereo3DControlsOptions(value: unknown): value is CreateStereo3DControlsOptions {
+    return typeof value === 'object' && value !== null && ('configuration' in value || 'convergence' in value || 'convergenceOf' in value || 'sceneDepth' in value || 'zOffset' in value);
+}
+
+/**
+ * Request to create the `Stereo Mixer` Audio effect.
+ */
+export interface CreateStereoMixerOptions {
+    /**
+     * Invert Phase.
+     */
+    invertPhase?: boolean | null;
+    /**
+     * Left Level [range 0..400].
+     */
+    leftLevel?: number | null;
+    /**
+     * Left Pan [range -100..100].
+     */
+    leftPan?: number | null;
+    /**
+     * Right Level [range 0..400].
+     */
+    rightLevel?: number | null;
+    /**
+     * Right Pan [range -100..100].
+     */
+    rightPan?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateStereoMixerOptions}. */
+export function isCreateStereoMixerOptions(value: unknown): value is CreateStereoMixerOptions {
+    return typeof value === 'object' && value !== null && ('invertPhase' in value || 'leftLevel' in value || 'leftPan' in value || 'rightLevel' in value || 'rightPan' in value);
+}
+
+/**
+ * Request to create the `Strobe Light` Stylize effect.
+ */
+export interface CreateStrobeLightOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blendWithOriginal?: number | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Random Strobe Probability [range 0..100].
+     */
+    randomStrobeProbability?: number | null;
+    /**
+     * Strobe (0: Operates On Color Only, 1: Makes Layer Transparent).
+     */
+    strobe?: number | null;
+    /**
+     * Strobe Color.
+     */
+    strobeColor?: Color4 | null;
+    /**
+     * Strobe Duration (secs) [range 0..30].
+     */
+    strobeDuration?: number | null;
+    /**
+     * Strobe Operator (0: Copy, 1: Add, 2: Subtract, 3: Multiply, 4: Difference, 5: Screen, 6: Lighten, 7: Darken).
+     */
+    strobeOperator?: number | null;
+    /**
+     * Strobe Period (secs) [range 0..30].
+     */
+    strobePeriod?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateStrobeLightOptions}. */
+export function isCreateStrobeLightOptions(value: unknown): value is CreateStrobeLightOptions {
+    return typeof value === 'object' && value !== null && ('blendWithOriginal' in value || 'randomSeed' in value || 'randomStrobeProbability' in value || 'strobe' in value || 'strobeColor' in value || 'strobeDuration' in value || 'strobeOperator' in value || 'strobePeriod' in value);
+}
+
+/**
+ * Request to create the `Stroke` Generate effect.
+ */
+export interface CreateStrokeOptions {
+    /**
+     * All Masks.
+     */
+    allMasks?: boolean | null;
+    /**
+     * Brush Hardness [range 0..100].
+     */
+    brushHardness?: number | null;
+    /**
+     * Brush Size [range 0..200].
+     */
+    brushSize?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * End [range 0..100].
+     */
+    end?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Paint Style (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+     */
+    paintStyle?: number | null;
+    /**
+     * Path.
+     */
+    path?: number | null;
+    /**
+     * Spacing [range 0..100].
+     */
+    spacing?: number | null;
+    /**
+     * Start [range 0..100].
+     */
+    start?: number | null;
+    /**
+     * Stroke Sequentially.
+     */
+    strokeSequentially?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateStrokeOptions}. */
+export function isCreateStrokeOptions(value: unknown): value is CreateStrokeOptions {
+    return typeof value === 'object' && value !== null && ('allMasks' in value || 'brushHardness' in value || 'brushSize' in value || 'color' in value || 'end' in value || 'opacity' in value || 'paintStyle' in value || 'path' in value || 'spacing' in value || 'start' in value || 'strokeSequentially' in value);
+}
+
+/**
+ * Request to create the `Surface Fibers` Simulation effect.
+ */
+export interface CreateSurfaceFibersOptions {
+    /**
+     * Constant Mass.
+     */
+    constantMass?: boolean | null;
+    /**
+     * Density [range 0..10000].
+     */
+    density?: number | null;
+    /**
+     * Brightness [range 0..4000].
+     */
+    hairColorBrightness?: number | null;
+    /**
+     * Color Inheritance [range 0..100].
+     */
+    hairColorColorInheritance?: number | null;
+    /**
+     * Color.
+     */
+    hairColorHairColor?: Color4 | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    hairColorOpacity?: number | null;
+    /**
+     * Add Noise [range 0..100].
+     */
+    hairfallMapAddNoise?: number | null;
+    /**
+     * Map Layer.
+     */
+    hairfallMapMapLayer?: number | null;
+    /**
+     * Map Property (0: Length, 1: Thickness, 2: Density).
+     */
+    hairfallMapMapProperty?: number | null;
+    /**
+     * Map Softness [range 0..1000].
+     */
+    hairfallMapMapSoftness?: number | null;
+    /**
+     * Map Strength [range 0..100].
+     */
+    hairfallMapMapStrength?: number | null;
+    /**
+     * Length [range 0..2000].
+     */
+    length?: number | null;
+    /**
+     * Light Direction.
+     */
+    lightLightDirection?: number | null;
+    /**
+     * Light Intensity [range 0..4000].
+     */
+    lightLightIntensity?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Ambient [range 0..100].
+     */
+    shadingAmbient?: number | null;
+    /**
+     * Diffuse [range 0..100].
+     */
+    shadingDiffuse?: number | null;
+    /**
+     * Roughness [range 0..100].
+     */
+    shadingRoughness?: number | null;
+    /**
+     * Specular [range 0..100].
+     */
+    shadingSpecular?: number | null;
+    /**
+     * Thickness [range 0.05..20].
+     */
+    thickness?: number | null;
+    /**
+     * Weight [range -10..10].
+     */
+    weight?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSurfaceFibersOptions}. */
+export function isCreateSurfaceFibersOptions(value: unknown): value is CreateSurfaceFibersOptions {
+    return typeof value === 'object' && value !== null && ('constantMass' in value || 'density' in value || 'hairColorBrightness' in value || 'hairColorColorInheritance' in value || 'hairColorHairColor' in value || 'hairColorOpacity' in value || 'hairfallMapAddNoise' in value || 'hairfallMapMapLayer' in value || 'hairfallMapMapProperty' in value || 'hairfallMapMapSoftness' in value || 'hairfallMapMapStrength' in value || 'length' in value || 'lightLightDirection' in value || 'lightLightIntensity' in value || 'randomSeed' in value || 'shadingAmbient' in value || 'shadingDiffuse' in value || 'shadingRoughness' in value || 'shadingSpecular' in value || 'thickness' in value || 'weight' in value);
+}
+
+/**
+ * Request to create the `Surface Spotlight` Perspective effect.
+ */
+export interface CreateSurfaceSpotlightOptions {
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Cone Angle [range 0.1..89.9].
+     */
+    coneAngle?: number | null;
+    /**
+     * Edge Softness [range 0..100].
+     */
+    edgeSoftness?: number | null;
+    /**
+     * From.
+     */
+    from?: Vector2 | null;
+    /**
+     * Gel Layer.
+     */
+    gelLayer?: number | null;
+    /**
+     * Height [range 0..1000].
+     */
+    height?: number | null;
+    /**
+     * Intensity [range 0..400].
+     */
+    intensity?: number | null;
+    /**
+     * Render (0: Light, 1: Light Only).
+     */
+    render?: number | null;
+    /**
+     * To.
+     */
+    to?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateSurfaceSpotlightOptions}. */
+export function isCreateSurfaceSpotlightOptions(value: unknown): value is CreateSurfaceSpotlightOptions {
+    return typeof value === 'object' && value !== null && ('color' in value || 'coneAngle' in value || 'edgeSoftness' in value || 'from' in value || 'gelLayer' in value || 'height' in value || 'intensity' in value || 'render' in value || 'to' in value);
+}
+
+/**
+ * Request to create the `Temporal Blend` Time effect.
+ */
+export interface CreateTemporalBlendOptions {
+    /**
+     * Backward Steps [range 0..45].
+     */
+    backwardSteps?: number | null;
+    /**
+     * Forward Steps [range 0..45].
+     */
+    forwardSteps?: number | null;
+    /**
+     * Native Motion Blur (0: Off, 1: On).
+     */
+    nativeMotionBlur?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTemporalBlendOptions}. */
+export function isCreateTemporalBlendOptions(value: unknown): value is CreateTemporalBlendOptions {
+    return typeof value === 'object' && value !== null && ('backwardSteps' in value || 'forwardSteps' in value || 'nativeMotionBlur' in value);
+}
+
+/**
+ * Request to create the `Temporal Motion Blur` Time effect.
+ */
+export interface CreateTemporalMotionBlurOptions {
+    /**
+     * Motion Blur Levels [range 2..64].
+     */
+    motionBlurLevels?: number | null;
+    /**
+     * Native Motion Blur (0: Off, 1: On).
+     */
+    nativeMotionBlur?: number | null;
+    /**
+     * Override Shutter Angle.
+     */
+    overrideShutterAngle?: boolean | null;
+    /**
+     * Shutter Angle [range 0..3600].
+     */
+    shutterAngle?: number | null;
+    /**
+     * Shutter Phase [range -3600..3600].
+     */
+    shutterPhase?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTemporalMotionBlurOptions}. */
+export function isCreateTemporalMotionBlurOptions(value: unknown): value is CreateTemporalMotionBlurOptions {
+    return typeof value === 'object' && value !== null && ('motionBlurLevels' in value || 'nativeMotionBlur' in value || 'overrideShutterAngle' in value || 'shutterAngle' in value || 'shutterPhase' in value);
+}
+
+/**
+ * Request to create the `Texturize` Stylize effect.
+ */
+export interface CreateTexturizeOptions {
+    /**
+     * Light Direction.
+     */
+    lightDirection?: number | null;
+    /**
+     * Texture Contrast [range 0..2].
+     */
+    textureContrast?: number | null;
+    /**
+     * Texture Layer.
+     */
+    textureLayer?: number | null;
+    /**
+     * Texture Placement (0: Tile Texture, 1: Center Texture, 2: Stretch Texture to Fit).
+     */
+    texturePlacement?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTexturizeOptions}. */
+export function isCreateTexturizeOptions(value: unknown): value is CreateTexturizeOptions {
+    return typeof value === 'object' && value !== null && ('lightDirection' in value || 'textureContrast' in value || 'textureLayer' in value || 'texturePlacement' in value);
+}
+
+/**
+ * Request to create the `Threshold` Stylize effect.
+ */
+export interface CreateThresholdOptions {
+    /**
+     * Level [range 0..255].
+     */
+    level?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateThresholdOptions}. */
+export function isCreateThresholdOptions(value: unknown): value is CreateThresholdOptions {
+    return typeof value === 'object' && value !== null && ('level' in value);
+}
+
+/**
+ * Request to create the `Tile Grid` Distort effect.
+ */
+export interface CreateTileGridOptions {
+    /**
+     * Cut Tiles.
+     */
+    cutTiles?: boolean | null;
+    /**
+     * Horizontal Scale [range 1..1000].
+     */
+    horizontalScale?: number | null;
+    /**
+     * Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Tile Size [range 0.5..100].
+     */
+    tileSize?: number | null;
+    /**
+     * Vertical Scale [range 1..1000].
+     */
+    verticalScale?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTileGridOptions}. */
+export function isCreateTileGridOptions(value: unknown): value is CreateTileGridOptions {
+    return typeof value === 'object' && value !== null && ('cutTiles' in value || 'horizontalScale' in value || 'rotation' in value || 'tileSize' in value || 'verticalScale' in value);
+}
+
+/**
+ * Request to create the `Time Difference` Time effect.
+ */
+export interface CreateTimeDifferenceOptions {
+    /**
+     * Absolute Difference.
+     */
+    absoluteDifference?: boolean | null;
+    /**
+     * Alpha Channel (0: Original, 1: Target, 2: Blend, 3: Max, 4: Full On, 5: Lightness Of Result, 6: Max Of Result, 7: Alpha Difference, 8: Alpha Difference Only).
+     */
+    alphaChannel?: number | null;
+    /**
+     * Contrast [range 0..100].
+     */
+    contrast?: number | null;
+    /**
+     * Target.
+     */
+    targetLayer?: number | null;
+    /**
+     * Time Offset (sec) [range -30..30].
+     */
+    timeOffset?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTimeDifferenceOptions}. */
+export function isCreateTimeDifferenceOptions(value: unknown): value is CreateTimeDifferenceOptions {
+    return typeof value === 'object' && value !== null && ('absoluteDifference' in value || 'alphaChannel' in value || 'contrast' in value || 'targetLayer' in value || 'timeOffset' in value);
+}
+
+/**
+ * Request to create the `Time Displacement` Time effect.
+ */
+export interface CreateTimeDisplacementOptions {
+    /**
+     * Time Displacement Layer.
+     */
+    displacementMapLayer?: number | null;
+    /**
+     * Max Displacement Time (sec) [range -30..30].
+     */
+    maxDisplacementTime?: number | null;
+    /**
+     * Stretch Map To Fit.
+     */
+    stretchMap?: boolean | null;
+    /**
+     * Time Resolution (fps) [range 1..999].
+     */
+    timeResolution?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTimeDisplacementOptions}. */
+export function isCreateTimeDisplacementOptions(value: unknown): value is CreateTimeDisplacementOptions {
+    return typeof value === 'object' && value !== null && ('displacementMapLayer' in value || 'maxDisplacementTime' in value || 'stretchMap' in value || 'timeResolution' in value);
+}
+
+/**
+ * Request to create the `Timecode` Text effect.
+ */
+export interface CreateTimecodeOptions {
+    /**
+     * Box Color.
+     */
+    boxColor?: Color4 | null;
+    /**
+     * Display Format (0: SMPTE HH:MM:SS:FF, 1: Frames, 2: Feet + Frames (35mm), 3: Feet + Frames (16mm)).
+     */
+    displayFormat?: number | null;
+    /**
+     * Drop Frame.
+     */
+    dropFrame?: boolean | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Composite on Original.
+     */
+    renderOnOriginal?: boolean | null;
+    /**
+     * Show Box.
+     */
+    showBox?: boolean | null;
+    /**
+     * Starting Frame [range -1000000..1000000].
+     */
+    startingFrame?: number | null;
+    /**
+     * Text Color.
+     */
+    textColor?: Color4 | null;
+    /**
+     * Text Position.
+     */
+    textPosition?: Vector2 | null;
+    /**
+     * Text Size [range 0..512].
+     */
+    textSize?: number | null;
+    /**
+     * Time Source (0: Layer Source, 1: Composition, 2: Custom).
+     */
+    timeSource?: number | null;
+    /**
+     * Time Units [range 1..120].
+     */
+    timeUnits?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTimecodeOptions}. */
+export function isCreateTimecodeOptions(value: unknown): value is CreateTimecodeOptions {
+    return typeof value === 'object' && value !== null && ('boxColor' in value || 'displayFormat' in value || 'dropFrame' in value || 'opacity' in value || 'renderOnOriginal' in value || 'showBox' in value || 'startingFrame' in value || 'textColor' in value || 'textPosition' in value || 'textSize' in value || 'timeSource' in value || 'timeUnits' in value);
+}
+
+/**
+ * Request to create the `Timewarp` Time effect.
+ */
+export interface CreateTimewarpOptions {
+    /**
+     * Adjust Time By (0: Speed, 1: Source Frame).
+     */
+    adjustTimeBy?: number | null;
+    /**
+     * Matte Channel (0: Alpha, 1: Inverted Alpha, 2: Luminance, 3: Inverted Luminance).
+     */
+    matteChannel?: number | null;
+    /**
+     * Matte Layer.
+     */
+    matteLayer?: number | null;
+    /**
+     * Method (0: Whole Frames, 1: Frame Mix, 2: Pixel Motion).
+     */
+    method?: number | null;
+    /**
+     * Enable Motion Blur.
+     */
+    motionBlurEnableMotionBlur?: boolean | null;
+    /**
+     * Shutter Angle [range 0..720].
+     */
+    motionBlurShutterAngle?: number | null;
+    /**
+     * Shutter Control (0: Automatic, 1: Manual).
+     */
+    motionBlurShutterControl?: number | null;
+    /**
+     * Shutter Samples [range 1..64].
+     */
+    motionBlurShutterSamples?: number | null;
+    /**
+     * Show (0: Normal, 1: Foreground Only, 2: Background Only, 3: Matte).
+     */
+    show?: number | null;
+    /**
+     * Bottom Crop [range 0..4000].
+     */
+    sourceCropsBottomCrop?: number | null;
+    /**
+     * Left Crop [range 0..4000].
+     */
+    sourceCropsLeftCrop?: number | null;
+    /**
+     * Right Crop [range 0..4000].
+     */
+    sourceCropsRightCrop?: number | null;
+    /**
+     * Top Crop [range 0..4000].
+     */
+    sourceCropsTopCrop?: number | null;
+    /**
+     * Source Frame [range -100000..100000].
+     */
+    sourceFrame?: number | null;
+    /**
+     * Speed [range -10000..10000].
+     */
+    speed?: number | null;
+    /**
+     * Block Size [range 4..64].
+     */
+    tuningBlockSize?: number | null;
+    /**
+     * Build From One Image.
+     */
+    tuningBuildFromOneImage?: boolean | null;
+    /**
+     * Correct Luminance Changes.
+     */
+    tuningCorrectLuminanceChanges?: boolean | null;
+    /**
+     * Error Threshold [range 0..100].
+     */
+    tuningErrorThreshold?: number | null;
+    /**
+     * Filtering (0: Normal, 1: Extreme).
+     */
+    tuningFiltering?: number | null;
+    /**
+     * Global Smoothness [range 0..1].
+     */
+    tuningSmoothingGlobalSmoothness?: number | null;
+    /**
+     * Local Smoothness [range 0..1].
+     */
+    tuningSmoothingLocalSmoothness?: number | null;
+    /**
+     * Smoothing Iterations [range 0..200].
+     */
+    tuningSmoothingSmoothingIterations?: number | null;
+    /**
+     * Vector Detail [range 0..100].
+     */
+    tuningVectorDetail?: number | null;
+    /**
+     * Blue Weighting [range 0..1].
+     */
+    tuningWeightingBlueWeighting?: number | null;
+    /**
+     * Green Weighting [range 0..1].
+     */
+    tuningWeightingGreenWeighting?: number | null;
+    /**
+     * Red Weighting [range 0..1].
+     */
+    tuningWeightingRedWeighting?: number | null;
+    /**
+     * Warp Layer.
+     */
+    warpLayer?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTimewarpOptions}. */
+export function isCreateTimewarpOptions(value: unknown): value is CreateTimewarpOptions {
+    return typeof value === 'object' && value !== null && ('adjustTimeBy' in value || 'matteChannel' in value || 'matteLayer' in value || 'method' in value || 'motionBlurEnableMotionBlur' in value || 'motionBlurShutterAngle' in value || 'motionBlurShutterControl' in value || 'motionBlurShutterSamples' in value || 'show' in value || 'sourceCropsBottomCrop' in value || 'sourceCropsLeftCrop' in value || 'sourceCropsRightCrop' in value || 'sourceCropsTopCrop' in value || 'sourceFrame' in value || 'speed' in value || 'tuningBlockSize' in value || 'tuningBuildFromOneImage' in value || 'tuningCorrectLuminanceChanges' in value || 'tuningErrorThreshold' in value || 'tuningFiltering' in value || 'tuningSmoothingGlobalSmoothness' in value || 'tuningSmoothingLocalSmoothness' in value || 'tuningSmoothingSmoothingIterations' in value || 'tuningVectorDetail' in value || 'tuningWeightingBlueWeighting' in value || 'tuningWeightingGreenWeighting' in value || 'tuningWeightingRedWeighting' in value || 'warpLayer' in value);
+}
+
+/**
+ * Request to create the `Tint` Color Correction effect.
+ */
+export interface CreateTintOptions {
+    /**
+     * Amount to Tint [range 0..100].
+     */
+    amount?: number | null;
+    /**
+     * Map Black To.
+     */
+    black?: Color4 | null;
+    /**
+     * Map White To.
+     */
+    white?: Color4 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTintOptions}. */
+export function isCreateTintOptions(value: unknown): value is CreateTintOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'black' in value || 'white' in value);
+}
+
+/**
+ * Request to create the `Tone` Audio effect.
+ */
+export interface CreateToneOptions {
+    /**
+     * Frequency 1 [range 0..22000].
+     */
+    frequency1?: number | null;
+    /**
+     * Frequency 2 [range 0..22000].
+     */
+    frequency2?: number | null;
+    /**
+     * Frequency 3 [range 0..22000].
+     */
+    frequency3?: number | null;
+    /**
+     * Frequency 4 [range 0..22000].
+     */
+    frequency4?: number | null;
+    /**
+     * Frequency 5 [range 0..22000].
+     */
+    frequency5?: number | null;
+    /**
+     * Level [range 0..100].
+     */
+    level?: number | null;
+    /**
+     * Waveform Options (0: Sine, 1: Triangle, 2: Saw, 3: Square, 4: White Noise).
+     */
+    waveformOptions?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateToneOptions}. */
+export function isCreateToneOptions(value: unknown): value is CreateToneOptions {
+    return typeof value === 'object' && value !== null && ('frequency1' in value || 'frequency2' in value || 'frequency3' in value || 'frequency4' in value || 'frequency5' in value || 'level' in value || 'waveformOptions' in value);
+}
+
+/**
+ * Request to create the `Tracked Shape Matte` Matte effect.
+ */
+export interface CreateTrackedShapeMatteOptions {
+    /**
+     * Blend mode (0: Add, 1: Subtract, 2: Intersect, 3: Difference).
+     */
+    blendMode?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Render edge width.
+     */
+    renderEdgeWidth?: boolean | null;
+    /**
+     * Render type (0: Shape cutout, 1: Color composite, 2: Color shape cutout).
+     */
+    renderType?: number | null;
+    /**
+     * Shape colour.
+     */
+    shapeColour?: Color4 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTrackedShapeMatteOptions}. */
+export function isCreateTrackedShapeMatteOptions(value: unknown): value is CreateTrackedShapeMatteOptions {
+    return typeof value === 'object' && value !== null && ('blendMode' in value || 'invert' in value || 'opacity' in value || 'renderEdgeWidth' in value || 'renderType' in value || 'shapeColour' in value);
+}
+
+/**
+ * Request to create the `Transform` Distort effect.
+ */
+export interface CreateTransformOptions {
+    /**
+     * Anchor Point.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Position.
+     */
+    position?: Vector2 | null;
+    /**
+     * Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Sampling (0: Bilinear, 1: Bicubic).
+     */
+    sampling?: number | null;
+    /**
+     * Scale Height [range -30000..30000].
+     */
+    scaleHeight?: number | null;
+    /**
+     * Scale Width [range -30000..30000].
+     */
+    scaleWidth?: number | null;
+    /**
+     * Shutter Angle [range 0..720].
+     */
+    shutterAngle?: number | null;
+    /**
+     * Skew [range -70..70].
+     */
+    skew?: number | null;
+    /**
+     * Skew Axis.
+     */
+    skewAxis?: number | null;
+    /**
+     * Uniform Scale.
+     */
+    uniform?: boolean | null;
+    /**
+     * Use Composition's Shutter Angle.
+     */
+    useCompositionShutterAngle?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTransformOptions}. */
+export function isCreateTransformOptions(value: unknown): value is CreateTransformOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value || 'opacity' in value || 'position' in value || 'rotation' in value || 'sampling' in value || 'scaleHeight' in value || 'scaleWidth' in value || 'shutterAngle' in value || 'skew' in value || 'skewAxis' in value || 'uniform' in value || 'useCompositionShutterAngle' in value);
+}
+
+/**
+ * Request to create the `Tritone` Color Correction effect.
+ */
+export interface CreateTritoneOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Highlights.
+     */
+    highlights?: Color4 | null;
+    /**
+     * Midtones.
+     */
+    midtones?: Color4 | null;
+    /**
+     * Shadows.
+     */
+    shadows?: Color4 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTritoneOptions}. */
+export function isCreateTritoneOptions(value: unknown): value is CreateTritoneOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'highlights' in value || 'midtones' in value || 'shadows' in value);
+}
+
+/**
+ * Request to create the `Turbulent Displace` Distort effect.
+ */
+export interface CreateTurbulentDisplaceOptions {
+    /**
+     * Amount [range -10000..10000].
+     */
+    amount?: number | null;
+    /**
+     * Antialiasing for Best Quality (0: Low, 1: High).
+     */
+    antialiasing?: number | null;
+    /**
+     * Complexity [range 1..10].
+     */
+    complexity?: number | null;
+    /**
+     * Displacement (0: Turbulent, 1: Bulge, 2: Twist, 3: Turbulent Smoother, 4: Bulge Smoother, 5: Twist Smoother, 6: Vertical Displacement, 7: Horizontal Displacement, 8: Cross Displacement).
+     */
+    displacement?: number | null;
+    /**
+     * Evolution.
+     */
+    evolution?: number | null;
+    /**
+     * Cycle (in Revolutions) [range 1..1000].
+     */
+    evolutionOptionsCycle?: number | null;
+    /**
+     * Cycle Evolution.
+     */
+    evolutionOptionsCycleEvolution?: boolean | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    evolutionOptionsRandomSeed?: number | null;
+    /**
+     * Offset (Turbulence).
+     */
+    offset?: Vector2 | null;
+    /**
+     * Pinning (0: None, 1: Pin All, 2: Pin Horizontal, 3: Pin Vertical, 4: Pin Left, 5: Pin Top, 6: Pin Right, 7: Pin Bottom, 8: Pin All Locked, 9: Pin Horizontal Locked, 10: Pin Vertical Locked, 11: Pin Left Locked, 12: Pin Top Locked, 13: Pin Right Locked, 14: Pin Bottom Locked).
+     */
+    pinning?: number | null;
+    /**
+     * Resize Layer.
+     */
+    resizeLayer?: boolean | null;
+    /**
+     * Size [range 2..4000].
+     */
+    size?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTurbulentDisplaceOptions}. */
+export function isCreateTurbulentDisplaceOptions(value: unknown): value is CreateTurbulentDisplaceOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'antialiasing' in value || 'complexity' in value || 'displacement' in value || 'evolution' in value || 'evolutionOptionsCycle' in value || 'evolutionOptionsCycleEvolution' in value || 'evolutionOptionsRandomSeed' in value || 'offset' in value || 'pinning' in value || 'resizeLayer' in value || 'size' in value);
+}
+
+/**
+ * Request to create the `Turbulent Noise` Noise & Grain effect.
+ */
+export interface CreateTurbulentNoiseOptions {
+    /**
+     * Blend With Original [range 0..100].
+     */
+    blend?: number | null;
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Stencil Luma, 20: Silhouette Alpha, 21: Silhouette Luma, 22: Alpha Add, 23: Luminescent Premul).
+     */
+    blendingMode?: number | null;
+    /**
+     * Brightness [range -10000..10000].
+     */
+    brightness?: number | null;
+    /**
+     * Complexity [range 1..20].
+     */
+    complexity?: number | null;
+    /**
+     * Contrast [range 0..10000].
+     */
+    contrast?: number | null;
+    /**
+     * Evolution.
+     */
+    evolution?: number | null;
+    /**
+     * Random Seed [range 0..100000].
+     */
+    evolutionOptionsRandomSeed?: number | null;
+    /**
+     * Turbulence Factor [range 0..10].
+     */
+    evolutionOptionsTurbulenceFactor?: number | null;
+    /**
+     * Fractal Type (0: Basic, 1: Turbulent Smooth, 2: Turbulent Basic, 3: Turbulent Sharp, 4: Dynamic, 5: Dynamic Twist, 6: Dynamic Progressive, 7: Max, 8: Strings).
+     */
+    fractalType?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Noise Type (0: Block, 1: Linear, 2: Soft Linear, 3: Spline).
+     */
+    noiseType?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back, 3: Allow HDR Results).
+     */
+    overflow?: number | null;
+    /**
+     * Sub Influence (%) [range 0..100].
+     */
+    subSettingsSubInfluence?: number | null;
+    /**
+     * Sub Scaling [range 10..10000].
+     */
+    subSettingsSubScaling?: number | null;
+    /**
+     * Offset Turbulence.
+     */
+    transformOffset?: Vector2 | null;
+    /**
+     * Perspective Offset.
+     */
+    transformPerspectiveOffset?: boolean | null;
+    /**
+     * Rotation.
+     */
+    transformRotation?: number | null;
+    /**
+     * Scale [range 1..10000].
+     */
+    transformScale?: number | null;
+    /**
+     * Scale Height [range 1..10000].
+     */
+    transformScaleHeight?: number | null;
+    /**
+     * Scale Width [range 1..10000].
+     */
+    transformScaleWidth?: number | null;
+    /**
+     * Uniform Scaling.
+     */
+    transformUniformScaling?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTurbulentNoiseOptions}. */
+export function isCreateTurbulentNoiseOptions(value: unknown): value is CreateTurbulentNoiseOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'blendingMode' in value || 'brightness' in value || 'complexity' in value || 'contrast' in value || 'evolution' in value || 'evolutionOptionsRandomSeed' in value || 'evolutionOptionsTurbulenceFactor' in value || 'fractalType' in value || 'invert' in value || 'noiseType' in value || 'opacity' in value || 'overflow' in value || 'subSettingsSubInfluence' in value || 'subSettingsSubScaling' in value || 'transformOffset' in value || 'transformPerspectiveOffset' in value || 'transformRotation' in value || 'transformScale' in value || 'transformScaleHeight' in value || 'transformScaleWidth' in value || 'transformUniformScaling' in value);
+}
+
+/**
+ * Request to create the `Twirl (Legacy)` Distort effect.
+ */
+export interface CreateTwirlLegacyOptions {
+    /**
+     * Angle.
+     */
+    angle?: number | null;
+    /**
+     * Twirl Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Twirl Radius [range 0..100].
+     */
+    radius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTwirlLegacyOptions}. */
+export function isCreateTwirlLegacyOptions(value: unknown): value is CreateTwirlLegacyOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value || 'center' in value || 'radius' in value);
+}
+
+/**
+ * Request to create the `Twirl` Distort effect.
+ */
+export interface CreateTwirlOptions {
+    /**
+     * Angle.
+     */
+    angle?: number | null;
+    /**
+     * Twirl Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Twirl Radius [range 0..100].
+     */
+    radius?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTwirlOptions}. */
+export function isCreateTwirlOptions(value: unknown): value is CreateTwirlOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value || 'center' in value || 'radius' in value);
+}
+
+/**
+ * Request to create the `Twist Wipe` Transition effect.
+ */
+export interface CreateTwistWipeOptions {
+    /**
+     * Axis.
+     */
+    axis?: number | null;
+    /**
+     * Backside.
+     */
+    backside?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Shading.
+     */
+    shading?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTwistWipeOptions}. */
+export function isCreateTwistWipeOptions(value: unknown): value is CreateTwistWipeOptions {
+    return typeof value === 'object' && value !== null && ('axis' in value || 'backside' in value || 'center' in value || 'completion' in value || 'shading' in value);
+}
+
+/**
+ * Request to create the `Two-Point Bend` Distort effect.
+ */
+export interface CreateTwoPointBendOptions {
+    /**
+     * Bend.
+     */
+    bend?: number | null;
+    /**
+     * Distort (0: Normal, 1: Preserve Length).
+     */
+    distort?: number | null;
+    /**
+     * End.
+     */
+    end?: Vector2 | null;
+    /**
+     * Render Prestart (0: None, 1: Static).
+     */
+    renderPrestart?: number | null;
+    /**
+     * Start.
+     */
+    start?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateTwoPointBendOptions}. */
+export function isCreateTwoPointBendOptions(value: unknown): value is CreateTwoPointBendOptions {
+    return typeof value === 'object' && value !== null && ('bend' in value || 'distort' in value || 'end' in value || 'renderPrestart' in value || 'start' in value);
+}
+
+/**
+ * Request to create the `Unmult` Keying effect.
+ */
+export interface CreateUnmultOptions {
+    /**
+     * Background Color (0: Black, 1: White).
+     */
+    backgroundColor?: number | null;
+    /**
+     * Black Level [range 0..100].
+     */
+    blackLevel?: number | null;
+    /**
+     * Clip HDR Results.
+     */
+    clipHdrResults?: boolean | null;
+    /**
+     * Remove Color Matting.
+     */
+    removeColorMatting?: boolean | null;
+    /**
+     * Softness [range 0..100].
+     */
+    softness?: number | null;
+    /**
+     * White Level [range 0..100].
+     */
+    whiteLevel?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateUnmultOptions}. */
+export function isCreateUnmultOptions(value: unknown): value is CreateUnmultOptions {
+    return typeof value === 'object' && value !== null && ('backgroundColor' in value || 'blackLevel' in value || 'clipHdrResults' in value || 'removeColorMatting' in value || 'softness' in value || 'whiteLevel' in value);
+}
+
+/**
+ * Request to create the `Unsharp Mask` Blur & Sharpen effect.
+ */
+export interface CreateUnsharpMaskOptions {
+    /**
+     * Amount [range 0..500].
+     */
+    amount?: number | null;
+    /**
+     * Radius [range 0.1..500].
+     */
+    radius?: number | null;
+    /**
+     * Threshold [range 0..255].
+     */
+    threshold?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateUnsharpMaskOptions}. */
+export function isCreateUnsharpMaskOptions(value: unknown): value is CreateUnsharpMaskOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'radius' in value || 'threshold' in value);
+}
+
+/**
+ * Request to create the `VR Blur` Immersive Video effect.
+ */
+export interface CreateVRBlurOptions {
+    /**
+     * Blurriness [range 0..1000].
+     */
+    blurriness?: number | null;
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRBlurOptions}. */
+export function isCreateVRBlurOptions(value: unknown): value is CreateVRBlurOptions {
+    return typeof value === 'object' && value !== null && ('blurriness' in value || 'frameLayout' in value || 'horizontalFieldOfView' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Chromatic Aberrations` Immersive Video effect.
+ */
+export interface CreateVRChromaticAberrationsOptions {
+    /**
+     * Aberration (Blue) [range -100..100].
+     */
+    aberrationBlue?: number | null;
+    /**
+     * Aberration (Green) [range -100..100].
+     */
+    aberrationGreen?: number | null;
+    /**
+     * Aberration (Red) [range -100..100].
+     */
+    aberrationRed?: number | null;
+    /**
+     * Center Pan.
+     */
+    centerPan?: number | null;
+    /**
+     * Center Tilt.
+     */
+    centerTilt?: number | null;
+    /**
+     * Falloff Distance [range 0..100].
+     */
+    falloff?: number | null;
+    /**
+     * Falloff Invert.
+     */
+    falloffInvert?: boolean | null;
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRChromaticAberrationsOptions}. */
+export function isCreateVRChromaticAberrationsOptions(value: unknown): value is CreateVRChromaticAberrationsOptions {
+    return typeof value === 'object' && value !== null && ('aberrationBlue' in value || 'aberrationGreen' in value || 'aberrationRed' in value || 'centerPan' in value || 'centerTilt' in value || 'falloff' in value || 'falloffInvert' in value || 'frameLayout' in value || 'horizontalFieldOfView' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Color Gradients` Immersive Video effect.
+ */
+export interface CreateVRColorGradientsOptions {
+    /**
+     * Gradient Power [range 0.1..10].
+     */
+    blend?: number | null;
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay).
+     */
+    blendingMode?: number | null;
+    /**
+     * Color 1.
+     */
+    color1?: Color4 | null;
+    /**
+     * Color 2.
+     */
+    color2?: Color4 | null;
+    /**
+     * Color 3.
+     */
+    color3?: Color4 | null;
+    /**
+     * Color 4.
+     */
+    color4?: Color4 | null;
+    /**
+     * Color 5.
+     */
+    color5?: Color4 | null;
+    /**
+     * Color 6.
+     */
+    color6?: Color4 | null;
+    /**
+     * Color 7.
+     */
+    color7?: Color4 | null;
+    /**
+     * Color 8.
+     */
+    color8?: Color4 | null;
+    /**
+     * Enable Point 1.
+     */
+    enablePoint1?: boolean | null;
+    /**
+     * Enable Point 2.
+     */
+    enablePoint2?: boolean | null;
+    /**
+     * Enable Point 3.
+     */
+    enablePoint3?: boolean | null;
+    /**
+     * Enable Point 4.
+     */
+    enablePoint4?: boolean | null;
+    /**
+     * Enable Point 5.
+     */
+    enablePoint5?: boolean | null;
+    /**
+     * Enable Point 6.
+     */
+    enablePoint6?: boolean | null;
+    /**
+     * Enable Point 7.
+     */
+    enablePoint7?: boolean | null;
+    /**
+     * Enable Point 8.
+     */
+    enablePoint8?: boolean | null;
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Gradient Blend [range 0..100].
+     */
+    gradientBlend?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Point 1.
+     */
+    point1?: Vector2 | null;
+    /**
+     * Point 2.
+     */
+    point2?: Vector2 | null;
+    /**
+     * Point 3.
+     */
+    point3?: Vector2 | null;
+    /**
+     * Point 4.
+     */
+    point4?: Vector2 | null;
+    /**
+     * Point 5.
+     */
+    point5?: Vector2 | null;
+    /**
+     * Point 6.
+     */
+    point6?: Vector2 | null;
+    /**
+     * Point 7.
+     */
+    point7?: Vector2 | null;
+    /**
+     * Point 8.
+     */
+    point8?: Vector2 | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRColorGradientsOptions}. */
+export function isCreateVRColorGradientsOptions(value: unknown): value is CreateVRColorGradientsOptions {
+    return typeof value === 'object' && value !== null && ('blend' in value || 'blendingMode' in value || 'color1' in value || 'color2' in value || 'color3' in value || 'color4' in value || 'color5' in value || 'color6' in value || 'color7' in value || 'color8' in value || 'enablePoint1' in value || 'enablePoint2' in value || 'enablePoint3' in value || 'enablePoint4' in value || 'enablePoint5' in value || 'enablePoint6' in value || 'enablePoint7' in value || 'enablePoint8' in value || 'frameLayout' in value || 'gradientBlend' in value || 'horizontalFieldOfView' in value || 'opacity' in value || 'point1' in value || 'point2' in value || 'point3' in value || 'point4' in value || 'point5' in value || 'point6' in value || 'point7' in value || 'point8' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Converter` Immersive Video effect.
+ */
+export interface CreateVRConverterOptions {
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Invert Rotation.
+     */
+    invertRotation?: boolean | null;
+    /**
+     * Output Frame Width [range 0..16384].
+     */
+    outputFrameWidth?: number | null;
+    /**
+     * Pan (Y Axis).
+     */
+    pan?: number | null;
+    /**
+     * Roll (Z Axis).
+     */
+    roll?: number | null;
+    /**
+     * Source FullDome FOV [range 1..360].
+     */
+    sourceFullDomeFov?: number | null;
+    /**
+     * Source Horizontal FOV [range 1..360].
+     */
+    sourceHorizontalFov?: number | null;
+    /**
+     * Source Projection (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+     */
+    sourceProjection?: number | null;
+    /**
+     * Target FullDome FOV [range 1..360].
+     */
+    targetFullDomeFov?: number | null;
+    /**
+     * Target Horizontal FOV [range 1..360].
+     */
+    targetHorizontalFov?: number | null;
+    /**
+     * Target Projection (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+     */
+    targetProjection?: number | null;
+    /**
+     * Tilt (X Axis).
+     */
+    tilt?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRConverterOptions}. */
+export function isCreateVRConverterOptions(value: unknown): value is CreateVRConverterOptions {
+    return typeof value === 'object' && value !== null && ('frameLayout' in value || 'invertRotation' in value || 'outputFrameWidth' in value || 'pan' in value || 'roll' in value || 'sourceFullDomeFov' in value || 'sourceHorizontalFov' in value || 'sourceProjection' in value || 'targetFullDomeFov' in value || 'targetHorizontalFov' in value || 'targetProjection' in value || 'tilt' in value);
+}
+
+/**
+ * Request to create the `VR De-Noise` Immersive Video effect.
+ */
+export interface CreateVRDeNoiseOptions {
+    /**
+     * Detail [range 0..100].
+     */
+    detail?: number | null;
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Noise Level [range 0..100].
+     */
+    noiseLevel?: number | null;
+    /**
+     * Noise Type (0: Random Valued, 1: Salt-and-Pepper).
+     */
+    noiseType?: number | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRDeNoiseOptions}. */
+export function isCreateVRDeNoiseOptions(value: unknown): value is CreateVRDeNoiseOptions {
+    return typeof value === 'object' && value !== null && ('detail' in value || 'frameLayout' in value || 'horizontalFieldOfView' in value || 'noiseLevel' in value || 'noiseType' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Digital Glitch` Immersive Video effect.
+ */
+export interface CreateVRDigitalGlitchOptions {
+    /**
+     * Blue Offset [range -10..10].
+     */
+    colorBlueOffset?: number | null;
+    /**
+     * Color Distortion [range 0..100].
+     */
+    colorDistortion?: number | null;
+    /**
+     * Color Evolution.
+     */
+    colorEvolution?: number | null;
+    /**
+     * Green Offset [range -10..10].
+     */
+    colorGreenOffset?: number | null;
+    /**
+     * Red Offset [range -10..10].
+     */
+    colorRedOffset?: number | null;
+    /**
+     * Distortion Complexity [range 1..100].
+     */
+    distortionComplexity?: number | null;
+    /**
+     * Distortion Evolution.
+     */
+    distortionEvolution?: number | null;
+    /**
+     * Distortion Rate [range 0..60].
+     */
+    distortionRate?: number | null;
+    /**
+     * Cycle (in Revolutions) [range 1..1000].
+     */
+    evolutionOptionsCycle?: number | null;
+    /**
+     * Cycle Evolution.
+     */
+    evolutionOptionsCycleEvolution?: boolean | null;
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Geometric Distortion [range 0..100].
+     */
+    geometricDistortion?: number | null;
+    /**
+     * Horizontal Displacement [range 0..400].
+     */
+    geometricHorizontalDisplacement?: number | null;
+    /**
+     * Vertical Displacement [range 0..400].
+     */
+    geometricVerticalDisplacement?: number | null;
+    /**
+     * Geometry Distortion X [range 0..400].
+     */
+    geometryDistortionX?: number | null;
+    /**
+     * Geometry Distortion Y [range 0..400].
+     */
+    geometryDistortionY?: number | null;
+    /**
+     * Geometry Distortion Z [range 0..400].
+     */
+    geometryDistortionZ?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Master Amplitude [range 0..500].
+     */
+    masterAmplitude?: number | null;
+    /**
+     * Color Noise [range 0..100].
+     */
+    noiseColorNoise?: number | null;
+    /**
+     * Noise Evolution.
+     */
+    noiseEvolution?: number | null;
+    /**
+     * Noise Quantity [range 0..100].
+     */
+    noiseQuantity?: number | null;
+    /**
+     * Noise Scale [range 1..100].
+     */
+    noiseScale?: number | null;
+    /**
+     * Noise Strength [range 0..100].
+     */
+    noiseStrength?: number | null;
+    /**
+     * POI Aspect [range 0.01..100].
+     */
+    poiAspect?: number | null;
+    /**
+     * POI Scale [range 0..1000].
+     */
+    poiScale?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Scanlines [range 0..100].
+     */
+    scanlines?: number | null;
+    /**
+     * Scanline Spacing [range 2..100].
+     */
+    scanlineSpacing?: number | null;
+    /**
+     * Sub Influence [range 0..100].
+     */
+    subSettingsSubInfluence?: number | null;
+    /**
+     * Sub Scaling [range 10..100].
+     */
+    subSettingsSubScaling?: number | null;
+    /**
+     * Target Feather [range 0..180].
+     */
+    targetFeather?: number | null;
+    /**
+     * Target Pan.
+     */
+    targetPan?: number | null;
+    /**
+     * Target Radius [range 0..180].
+     */
+    targetRadius?: number | null;
+    /**
+     * Target Tilt.
+     */
+    targetTilt?: number | null;
+    /**
+     * Scale X [range 1..10000].
+     */
+    transformScaleX?: number | null;
+    /**
+     * Scale Y [range 1..10000].
+     */
+    transformScaleY?: number | null;
+    /**
+     * Scale Z [range 1..10000].
+     */
+    transformScaleZ?: number | null;
+    /**
+     * Translate X [range -10000..10000].
+     */
+    transformTranslateX?: number | null;
+    /**
+     * Translate Y [range -10000..10000].
+     */
+    transformTranslateY?: number | null;
+    /**
+     * Translate Z [range -10000..10000].
+     */
+    transformTranslateZ?: number | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRDigitalGlitchOptions}. */
+export function isCreateVRDigitalGlitchOptions(value: unknown): value is CreateVRDigitalGlitchOptions {
+    return typeof value === 'object' && value !== null && ('colorBlueOffset' in value || 'colorDistortion' in value || 'colorEvolution' in value || 'colorGreenOffset' in value || 'colorRedOffset' in value || 'distortionComplexity' in value || 'distortionEvolution' in value || 'distortionRate' in value || 'evolutionOptionsCycle' in value || 'evolutionOptionsCycleEvolution' in value || 'frameLayout' in value || 'geometricDistortion' in value || 'geometricHorizontalDisplacement' in value || 'geometricVerticalDisplacement' in value || 'geometryDistortionX' in value || 'geometryDistortionY' in value || 'geometryDistortionZ' in value || 'horizontalFieldOfView' in value || 'masterAmplitude' in value || 'noiseColorNoise' in value || 'noiseEvolution' in value || 'noiseQuantity' in value || 'noiseScale' in value || 'noiseStrength' in value || 'poiAspect' in value || 'poiScale' in value || 'randomSeed' in value || 'scanlines' in value || 'scanlineSpacing' in value || 'subSettingsSubInfluence' in value || 'subSettingsSubScaling' in value || 'targetFeather' in value || 'targetPan' in value || 'targetRadius' in value || 'targetTilt' in value || 'transformScaleX' in value || 'transformScaleY' in value || 'transformScaleZ' in value || 'transformTranslateX' in value || 'transformTranslateY' in value || 'transformTranslateZ' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Fractal Noise` Immersive Video effect.
+ */
+export interface CreateVRFractalNoiseOptions {
+    /**
+     * Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay).
+     */
+    blendingMode?: number | null;
+    /**
+     * Brightness [range -10000..10000].
+     */
+    brightness?: number | null;
+    /**
+     * Complexity [range 1..20].
+     */
+    complexity?: number | null;
+    /**
+     * Contrast [range 0..10000].
+     */
+    contrast?: number | null;
+    /**
+     * Evolution.
+     */
+    evolution?: number | null;
+    /**
+     * Fractal Type (0: Basic, 1: Turbulent Sharp, 2: Max, 3: Strings).
+     */
+    fractalType?: number | null;
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Invert.
+     */
+    invert?: boolean | null;
+    /**
+     * Opacity [range 0..100].
+     */
+    opacity?: number | null;
+    /**
+     * Random Seed [range 0..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Sub Influence [range 0..100].
+     */
+    subSettingsSubInfluence?: number | null;
+    /**
+     * Sub Pan (Y Axis).
+     */
+    subSettingsSubPan?: number | null;
+    /**
+     * Sub Roll (Z Axis).
+     */
+    subSettingsSubRoll?: number | null;
+    /**
+     * Sub Scaling [range 10..100].
+     */
+    subSettingsSubScaling?: number | null;
+    /**
+     * Sub Tilt (X Axis).
+     */
+    subSettingsSubTilt?: number | null;
+    /**
+     * Pan (Y Axis).
+     */
+    transformPan?: number | null;
+    /**
+     * Roll (Z Axis).
+     */
+    transformRoll?: number | null;
+    /**
+     * Scale [range 1..10000].
+     */
+    transformScale?: number | null;
+    /**
+     * Tilt (X Axis).
+     */
+    transformTilt?: number | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRFractalNoiseOptions}. */
+export function isCreateVRFractalNoiseOptions(value: unknown): value is CreateVRFractalNoiseOptions {
+    return typeof value === 'object' && value !== null && ('blendingMode' in value || 'brightness' in value || 'complexity' in value || 'contrast' in value || 'evolution' in value || 'fractalType' in value || 'frameLayout' in value || 'horizontalFieldOfView' in value || 'invert' in value || 'opacity' in value || 'randomSeed' in value || 'subSettingsSubInfluence' in value || 'subSettingsSubPan' in value || 'subSettingsSubRoll' in value || 'subSettingsSubScaling' in value || 'subSettingsSubTilt' in value || 'transformPan' in value || 'transformRoll' in value || 'transformScale' in value || 'transformTilt' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Glow` Immersive Video effect.
+ */
+export interface CreateVRGlowOptions {
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Glow Brightness [range 0..1000].
+     */
+    glowBrightness?: number | null;
+    /**
+     * Glow Radius [range 0..1000].
+     */
+    glowRadius?: number | null;
+    /**
+     * Glow Saturation [range 0..400].
+     */
+    glowSaturation?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Luma Threshold [range 0..100].
+     */
+    luminanceThreshold?: number | null;
+    /**
+     * Tint Color.
+     */
+    tintColor?: Color4 | null;
+    /**
+     * Use Tint Color.
+     */
+    useTintColor?: boolean | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRGlowOptions}. */
+export function isCreateVRGlowOptions(value: unknown): value is CreateVRGlowOptions {
+    return typeof value === 'object' && value !== null && ('frameLayout' in value || 'glowBrightness' in value || 'glowRadius' in value || 'glowSaturation' in value || 'horizontalFieldOfView' in value || 'luminanceThreshold' in value || 'tintColor' in value || 'useTintColor' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Plane to Sphere` Immersive Video effect.
+ */
+export interface CreateVRPlaneToSphereOptions {
+    /**
+     * Feather [range 0..100].
+     */
+    feather?: number | null;
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Pan (Y Axis).
+     */
+    pan?: number | null;
+    /**
+     * Roll (Z Axis).
+     */
+    roll?: number | null;
+    /**
+     * Projection Pan (Y Axis).
+     */
+    rotateProjectionPan?: number | null;
+    /**
+     * Projection Roll (Z Axis).
+     */
+    rotateProjectionRoll?: number | null;
+    /**
+     * Projection Tilt (X Axis).
+     */
+    rotateProjectionTilt?: number | null;
+    /**
+     * Scale (Degrees) [range 1..179].
+     */
+    scale?: number | null;
+    /**
+     * Stereo Disparity (Degrees) [range -90..90].
+     */
+    stereoDisparity?: number | null;
+    /**
+     * Tilt (X Axis).
+     */
+    tilt?: number | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRPlaneToSphereOptions}. */
+export function isCreateVRPlaneToSphereOptions(value: unknown): value is CreateVRPlaneToSphereOptions {
+    return typeof value === 'object' && value !== null && ('feather' in value || 'frameLayout' in value || 'horizontalFieldOfView' in value || 'pan' in value || 'roll' in value || 'rotateProjectionPan' in value || 'rotateProjectionRoll' in value || 'rotateProjectionTilt' in value || 'scale' in value || 'stereoDisparity' in value || 'tilt' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Rotate Sphere` Immersive Video effect.
+ */
+export interface CreateVRRotateSphereOptions {
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Invert Rotation.
+     */
+    invertRotation?: boolean | null;
+    /**
+     * Pan (Y Axis).
+     */
+    pan?: number | null;
+    /**
+     * Roll (Z Axis).
+     */
+    roll?: number | null;
+    /**
+     * Tilt (X Axis).
+     */
+    tilt?: number | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRRotateSphereOptions}. */
+export function isCreateVRRotateSphereOptions(value: unknown): value is CreateVRRotateSphereOptions {
+    return typeof value === 'object' && value !== null && ('frameLayout' in value || 'horizontalFieldOfView' in value || 'invertRotation' in value || 'pan' in value || 'roll' in value || 'tilt' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Sharpen` Immersive Video effect.
+ */
+export interface CreateVRSharpenOptions {
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Horizontal Field of View [range 1..360].
+     */
+    horizontalFieldOfView?: number | null;
+    /**
+     * Sharpen Amount [range 0..100].
+     */
+    sharpenAmount?: number | null;
+    /**
+     * Vertical Field of View [range 1..180].
+     */
+    verticalFieldOfView?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRSharpenOptions}. */
+export function isCreateVRSharpenOptions(value: unknown): value is CreateVRSharpenOptions {
+    return typeof value === 'object' && value !== null && ('frameLayout' in value || 'horizontalFieldOfView' in value || 'sharpenAmount' in value || 'verticalFieldOfView' in value);
+}
+
+/**
+ * Request to create the `VR Sphere to Plane` Immersive Video effect.
+ */
+export interface CreateVRSphereToPlaneOptions {
+    /**
+     * Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+     */
+    frameLayout?: number | null;
+    /**
+     * Horizontal FOV [range 1..179].
+     */
+    horizontalFov?: number | null;
+    /**
+     * Input Format (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+     */
+    inputFormat?: number | null;
+    /**
+     * Invert Rotation.
+     */
+    invertRotation?: boolean | null;
+    /**
+     * Output Frame Ratio [range 0..20].
+     */
+    outputFrameRatio?: number | null;
+    /**
+     * Output Frame Width [range 0..16384].
+     */
+    outputFrameWidth?: number | null;
+    /**
+     * Pan (Y Axis).
+     */
+    pan?: number | null;
+    /**
+     * Roll (Z Axis).
+     */
+    roll?: number | null;
+    /**
+     * Tilt (X Axis).
+     */
+    tilt?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVRSphereToPlaneOptions}. */
+export function isCreateVRSphereToPlaneOptions(value: unknown): value is CreateVRSphereToPlaneOptions {
+    return typeof value === 'object' && value !== null && ('frameLayout' in value || 'horizontalFov' in value || 'inputFormat' in value || 'invertRotation' in value || 'outputFrameRatio' in value || 'outputFrameWidth' in value || 'pan' in value || 'roll' in value || 'tilt' in value);
+}
+
+/**
+ * Request to create the `Variable Radial Blur` Blur & Sharpen effect.
+ */
+export interface CreateVariableRadialBlurOptions {
+    /**
+     * Amount [range -100..100].
+     */
+    amount?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Quality [range 1..100].
+     */
+    quality?: number | null;
+    /**
+     * Type (0: Straight Zoom, 1: Fading Zoom, 2: Centered, 3: Rotate, 4: Rotate Fading).
+     */
+    type?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVariableRadialBlurOptions}. */
+export function isCreateVariableRadialBlurOptions(value: unknown): value is CreateVariableRadialBlurOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'center' in value || 'quality' in value || 'type' in value);
+}
+
+/**
+ * Request to create the `Vector Blur` Blur & Sharpen effect.
+ */
+export interface CreateVectorBlurOptions {
+    /**
+     * Amount [range 0..500].
+     */
+    amount?: number | null;
+    /**
+     * Angle Offset.
+     */
+    angleOffset?: number | null;
+    /**
+     * Map Softness [range 0..100].
+     */
+    mapSoftness?: number | null;
+    /**
+     * Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+     */
+    property?: number | null;
+    /**
+     * Ridge Smoothness [range 0..100].
+     */
+    ridgeSmoothness?: number | null;
+    /**
+     * Type (0: Natural, 1: Constant Length, 2: Perpendicular, 3: Direction Center, 4: Direction Fading).
+     */
+    type?: number | null;
+    /**
+     * Vector Map.
+     */
+    vectorMap?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVectorBlurOptions}. */
+export function isCreateVectorBlurOptions(value: unknown): value is CreateVectorBlurOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'angleOffset' in value || 'mapSoftness' in value || 'property' in value || 'ridgeSmoothness' in value || 'type' in value || 'vectorMap' in value);
+}
+
+/**
+ * Request to create the `Vegas` Generate effect.
+ */
+export interface CreateVegasOptions {
+    /**
+     * Rendering: Blend Mode (0: Transparent, 1: Over, 2: Under, 3: Stencil).
+     */
+    blendMode?: number | null;
+    /**
+     * Image Contours: Channel (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+     */
+    channel?: number | null;
+    /**
+     * Rendering: Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Rendering: End Opacity [range 0..1].
+     */
+    endOpacity?: number | null;
+    /**
+     * Rendering: Hardness [range 0..1].
+     */
+    hardness?: number | null;
+    /**
+     * Image Contours: If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+     */
+    ifLayerSizesDiffer?: number | null;
+    /**
+     * Image Contours: Input Layer.
+     */
+    inputLayer?: number | null;
+    /**
+     * Image Contours: Invert Input.
+     */
+    invertInput?: boolean | null;
+    /**
+     * Segments: Length [range 0..1].
+     */
+    length?: number | null;
+    /**
+     * Rendering: Mid-point Opacity [range 0..1].
+     */
+    midpointOpacity?: number | null;
+    /**
+     * Rendering: Mid-point Position [range 0..1].
+     */
+    midpointPosition?: number | null;
+    /**
+     * Mask/Path: Path.
+     */
+    path?: number | null;
+    /**
+     * Image Contours: Pre-Blur [range 0..100].
+     */
+    preBlur?: number | null;
+    /**
+     * Segments: Random Phase.
+     */
+    randomPhase?: boolean | null;
+    /**
+     * Segments: Random Seed [range 1..10000].
+     */
+    randomSeed?: number | null;
+    /**
+     * Image Contours: Render (0: All Contours, 1: Selected Contour).
+     */
+    renderMode?: number | null;
+    /**
+     * Segments: Rotation.
+     */
+    rotation?: number | null;
+    /**
+     * Segments: Segment Distribution (0: Bunched, 1: Even).
+     */
+    segmentDistribution?: number | null;
+    /**
+     * Segments: Segments [range 1..1000].
+     */
+    segments?: number | null;
+    /**
+     * Image Contours: Selected Contour [range 1..1000].
+     */
+    selectedContour?: number | null;
+    /**
+     * Image Contours: Shorter Contours Have (0: Same Number of Segments, 1: Fewer Segments).
+     */
+    shorterContoursHave?: number | null;
+    /**
+     * Rendering: Start Opacity [range 0..1].
+     */
+    startOpacity?: number | null;
+    /**
+     * Stroke (0: Image Contours, 1: Mask/Path).
+     */
+    stroke?: number | null;
+    /**
+     * Image Contours: Threshold [range 0..100].
+     */
+    threshold?: number | null;
+    /**
+     * Image Contours: Tolerance [range 0..1].
+     */
+    tolerance?: number | null;
+    /**
+     * Rendering: Width [range 0..100].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVegasOptions}. */
+export function isCreateVegasOptions(value: unknown): value is CreateVegasOptions {
+    return typeof value === 'object' && value !== null && ('blendMode' in value || 'channel' in value || 'color' in value || 'endOpacity' in value || 'hardness' in value || 'ifLayerSizesDiffer' in value || 'inputLayer' in value || 'invertInput' in value || 'length' in value || 'midpointOpacity' in value || 'midpointPosition' in value || 'path' in value || 'preBlur' in value || 'randomPhase' in value || 'randomSeed' in value || 'renderMode' in value || 'rotation' in value || 'segmentDistribution' in value || 'segments' in value || 'selectedContour' in value || 'shorterContoursHave' in value || 'startOpacity' in value || 'stroke' in value || 'threshold' in value || 'tolerance' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Venetian Blinds` Transition effect.
+ */
+export interface CreateVenetianBlindsOptions {
+    /**
+     * Transition Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Feather [range 0..32000].
+     */
+    feather?: number | null;
+    /**
+     * Width [range 1..32000].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVenetianBlindsOptions}. */
+export function isCreateVenetianBlindsOptions(value: unknown): value is CreateVenetianBlindsOptions {
+    return typeof value === 'object' && value !== null && ('completion' in value || 'direction' in value || 'feather' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Vibrance` Color Correction effect.
+ */
+export interface CreateVibranceOptions {
+    /**
+     * Saturation [range -100..100].
+     */
+    saturation?: number | null;
+    /**
+     * Vibrance [range -100..100].
+     */
+    vibrance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVibranceOptions}. */
+export function isCreateVibranceOptions(value: unknown): value is CreateVibranceOptions {
+    return typeof value === 'object' && value !== null && ('saturation' in value || 'vibrance' in value);
+}
+
+/**
+ * Request to create the `Video Limiter` Color Correction effect.
+ */
+export interface CreateVideoLimiterOptions {
+    /**
+     * Clip Level (0: 90%, 1: 95%, 2: 100%, 3: 105%, 4: 109%).
+     */
+    clipLevel?: number | null;
+    /**
+     * Clip Method (0: Luma, 1: Chroma, 2: Smart Limit).
+     */
+    clipMethod?: number | null;
+    /**
+     * Compression before Clipping (0: None, 1: 3%, 2: 5%, 3: 10%, 4: 20%).
+     */
+    compressionBeforeClipping?: number | null;
+    /**
+     * Gamut Warning.
+     */
+    gamutWarning?: boolean | null;
+    /**
+     * Gamut Warning Color.
+     */
+    gamutWarningColor?: Color4 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVideoLimiterOptions}. */
+export function isCreateVideoLimiterOptions(value: unknown): value is CreateVideoLimiterOptions {
+    return typeof value === 'object' && value !== null && ('clipLevel' in value || 'clipMethod' in value || 'compressionBeforeClipping' in value || 'gamutWarning' in value || 'gamutWarningColor' in value);
+}
+
+/**
+ * Request to create the `Vignette` Stylize effect.
+ */
+export interface CreateVignetteOptions {
+    /**
+     * Amount [range -100..100].
+     */
+    amount?: number | null;
+    /**
+     * Angle of View [range 0..179].
+     */
+    angleOfView?: number | null;
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Pin Highlights [range 0..100].
+     */
+    pinHighlights?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateVignetteOptions}. */
+export function isCreateVignetteOptions(value: unknown): value is CreateVignetteOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'angleOfView' in value || 'center' in value || 'pinHighlights' in value);
+}
+
+/**
+ * Request to create the `Warp Dissolve` Transition effect.
+ */
+export interface CreateWarpDissolveOptions {
+    /**
+     * Blend Span [range 0..100].
+     */
+    blendSpan?: number | null;
+    /**
+     * Completion [range 0..100].
+     */
+    completion?: number | null;
+    /**
+     * Layer to Reveal.
+     */
+    layerToReveal?: number | null;
+    /**
+     * Reactor (0: Brightness, 1: Contrast Differences, 2: Local Differences).
+     */
+    reactor?: number | null;
+    /**
+     * Reactor Layer.
+     */
+    reactorLayer?: number | null;
+    /**
+     * Smoothness [range 0..200].
+     */
+    smoothness?: number | null;
+    /**
+     * Warp Amount [range -1000..1000].
+     */
+    warpAmount?: number | null;
+    /**
+     * Warp Direction (0: Joint, 1: Opposing, 2: Twisting).
+     */
+    warpDirection?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateWarpDissolveOptions}. */
+export function isCreateWarpDissolveOptions(value: unknown): value is CreateWarpDissolveOptions {
+    return typeof value === 'object' && value !== null && ('blendSpan' in value || 'completion' in value || 'layerToReveal' in value || 'reactor' in value || 'reactorLayer' in value || 'smoothness' in value || 'warpAmount' in value || 'warpDirection' in value);
+}
+
+/**
+ * Request to create the `Warp` Distort effect.
+ */
+export interface CreateWarpOptions {
+    /**
+     * Bend [range -100..100].
+     */
+    bend?: number | null;
+    /**
+     * Horizontal Distortion [range -100..100].
+     */
+    horizontalDistortion?: number | null;
+    /**
+     * Vertical Distortion [range -100..100].
+     */
+    verticalDistortion?: number | null;
+    /**
+     * Warp Axis (0: Horizontal, 1: Vertical).
+     */
+    warpAxis?: number | null;
+    /**
+     * Warp Style (0: Arc, 1: Arc Lower, 2: Arc Upper, 3: Arch, 4: Bulge, 5: Shell Lower, 6: Shell Upper, 7: Flag, 8: Wave, 9: Fish, 10: Rise, 11: Fisheye, 12: Inflate, 13: Squeeze, 14: Twist).
+     */
+    warpStyle?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateWarpOptions}. */
+export function isCreateWarpOptions(value: unknown): value is CreateWarpOptions {
+    return typeof value === 'object' && value !== null && ('bend' in value || 'horizontalDistortion' in value || 'verticalDistortion' in value || 'warpAxis' in value || 'warpStyle' in value);
+}
+
+/**
+ * Request to create the `Warp Stabilizer` Distort effect.
+ */
+export interface CreateWarpStabilizerOptions {
+    /**
+     * Auto-delete Points Across Time.
+     */
+    advancedAutoDeletePoints?: boolean | null;
+    /**
+     * Crop Less <-> Smooth More [range 0..100].
+     */
+    advancedCropLessSmoothMore?: number | null;
+    /**
+     * Detailed Analysis.
+     */
+    advancedDetailedAnalysis?: boolean | null;
+    /**
+     * Bottom [range 0..1000].
+     */
+    advancedEdgeCroppingBottom?: number | null;
+    /**
+     * Left [range 0..1000].
+     */
+    advancedEdgeCroppingLeft?: number | null;
+    /**
+     * Right [range 0..1000].
+     */
+    advancedEdgeCroppingRight?: number | null;
+    /**
+     * Top [range 0..1000].
+     */
+    advancedEdgeCroppingTop?: number | null;
+    /**
+     * Fast Analysis.
+     */
+    advancedFastAnalysis?: boolean | null;
+    /**
+     * Hide Warning Banner.
+     */
+    advancedHideWarningBanner?: boolean | null;
+    /**
+     * Objective (0: Stabilize This Layer, 1: Stabilize Target Layer).
+     */
+    advancedObjective?: number | null;
+    /**
+     * Rolling Shutter Ripple (0: Automatic Reduction, 1: Enhanced Reduction).
+     */
+    advancedRollingShutterRipple?: number | null;
+    /**
+     * Show Track Points.
+     */
+    advancedShowTrackPoints?: boolean | null;
+    /**
+     * Synthesis Edge Feather [range 0..100].
+     */
+    advancedSynthesizeEdgeFeather?: number | null;
+    /**
+     * Synthesis Input Range (seconds) [range 0..10].
+     */
+    advancedSynthesizeInputRange?: number | null;
+    /**
+     * Target Layer.
+     */
+    advancedTargetLayer?: number | null;
+    /**
+     * Track Point Size [range 0..1000].
+     */
+    advancedTrackPointSize?: number | null;
+    /**
+     * Additional Scale [range 1..1000].
+     */
+    bordersAdditionalScale?: number | null;
+    /**
+     * Action-safe Margin [range 0..45].
+     */
+    bordersAutoScaleActionSafeMargin?: number | null;
+    /**
+     * Maximum Scale [range 100..1000].
+     */
+    bordersAutoScaleMaximumScale?: number | null;
+    /**
+     * Framing (0: Stabilize Only, 1: Stabilize, Crop, 2: Stabilize, Crop, Auto-scale, 3: Stabilize, Synthesize Edges).
+     */
+    bordersFraming?: number | null;
+    /**
+     * Method (0: Position, 1: Position, Scale, Rotation, 2: Perspective, 3: Subspace Warp).
+     */
+    stabilizationMethod?: number | null;
+    /**
+     * Preserve Scale.
+     */
+    stabilizationPreserveScale?: boolean | null;
+    /**
+     * Result (0: Smooth Motion, 1: No Motion).
+     */
+    stabilizationResult?: number | null;
+    /**
+     * Smoothness [range 0..1000].
+     */
+    stabilizationSmoothness?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateWarpStabilizerOptions}. */
+export function isCreateWarpStabilizerOptions(value: unknown): value is CreateWarpStabilizerOptions {
+    return typeof value === 'object' && value !== null && ('advancedAutoDeletePoints' in value || 'advancedCropLessSmoothMore' in value || 'advancedDetailedAnalysis' in value || 'advancedEdgeCroppingBottom' in value || 'advancedEdgeCroppingLeft' in value || 'advancedEdgeCroppingRight' in value || 'advancedEdgeCroppingTop' in value || 'advancedFastAnalysis' in value || 'advancedHideWarningBanner' in value || 'advancedObjective' in value || 'advancedRollingShutterRipple' in value || 'advancedShowTrackPoints' in value || 'advancedSynthesizeEdgeFeather' in value || 'advancedSynthesizeInputRange' in value || 'advancedTargetLayer' in value || 'advancedTrackPointSize' in value || 'bordersAdditionalScale' in value || 'bordersAutoScaleActionSafeMargin' in value || 'bordersAutoScaleMaximumScale' in value || 'bordersFraming' in value || 'stabilizationMethod' in value || 'stabilizationPreserveScale' in value || 'stabilizationResult' in value || 'stabilizationSmoothness' in value);
+}
+
+/**
+ * Request to create the `Water Ripples` Simulation effect.
+ */
+export interface CreateWaterRipplesOptions {
+    /**
+     * Displacement [range 0..100].
+     */
+    displacement?: number | null;
+    /**
+     * Drip Rate [range 0..200].
+     */
+    dripRate?: number | null;
+    /**
+     * Light Color.
+     */
+    lightLightColor?: Color4 | null;
+    /**
+     * Light Direction.
+     */
+    lightLightDirection?: number | null;
+    /**
+     * Light Height [range -100..100].
+     */
+    lightLightHeight?: number | null;
+    /**
+     * Light Intensity [range 0..400].
+     */
+    lightLightIntensity?: number | null;
+    /**
+     * Light Position.
+     */
+    lightLightPosition?: Vector2 | null;
+    /**
+     * Light Type (0: Distant Light, 1: Point Light).
+     */
+    lightLightType?: number | null;
+    /**
+     * Using (0: Effect Light, 1: Comp Lights).
+     */
+    lightUsing?: number | null;
+    /**
+     * Longevity (sec) [range 0..30].
+     */
+    longevity?: number | null;
+    /**
+     * Ripple Height [range 0..200].
+     */
+    rippleHeight?: number | null;
+    /**
+     * Rippling.
+     */
+    rippling?: number | null;
+    /**
+     * Ambient [range -200..200].
+     */
+    shadingAmbient?: number | null;
+    /**
+     * Diffuse [range 0..200].
+     */
+    shadingDiffuse?: number | null;
+    /**
+     * Metal [range 0..100].
+     */
+    shadingMetal?: number | null;
+    /**
+     * Roughness [range 0.001..1].
+     */
+    shadingRoughness?: number | null;
+    /**
+     * Specular [range 0..200].
+     */
+    shadingSpecular?: number | null;
+    /**
+     * Spreading [range 0..1000].
+     */
+    spreading?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateWaterRipplesOptions}. */
+export function isCreateWaterRipplesOptions(value: unknown): value is CreateWaterRipplesOptions {
+    return typeof value === 'object' && value !== null && ('displacement' in value || 'dripRate' in value || 'lightLightColor' in value || 'lightLightDirection' in value || 'lightLightHeight' in value || 'lightLightIntensity' in value || 'lightLightPosition' in value || 'lightLightType' in value || 'lightUsing' in value || 'longevity' in value || 'rippleHeight' in value || 'rippling' in value || 'shadingAmbient' in value || 'shadingDiffuse' in value || 'shadingMetal' in value || 'shadingRoughness' in value || 'shadingSpecular' in value || 'spreading' in value);
+}
+
+/**
+ * Request to create the `Wave Warp` Distort effect.
+ */
+export interface CreateWaveWarpOptions {
+    /**
+     * Antialiasing (Best Quality) (0: Low, 1: High).
+     */
+    antialiasing?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Wave Height [range -1000..1000].
+     */
+    height?: number | null;
+    /**
+     * Phase.
+     */
+    phase?: number | null;
+    /**
+     * Pinning (0: None, 1: All Edges, 2: Center, 3: Left Edge, 4: Top Edge, 5: Right Edge, 6: Bottom Edge, 7: Horizontal Edges, 8: Vertical Edges).
+     */
+    pinning?: number | null;
+    /**
+     * Wave Speed [range -100..100].
+     */
+    speed?: number | null;
+    /**
+     * Wave Type (0: Sine, 1: Square, 2: Triangle, 3: Sawtooth, 4: Circle, 5: Semicircle, 6: Uncircle, 7: Noise, 8: Smooth Noise).
+     */
+    waveType?: number | null;
+    /**
+     * Wave Width [range 1..10000].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateWaveWarpOptions}. */
+export function isCreateWaveWarpOptions(value: unknown): value is CreateWaveWarpOptions {
+    return typeof value === 'object' && value !== null && ('antialiasing' in value || 'direction' in value || 'height' in value || 'phase' in value || 'pinning' in value || 'speed' in value || 'waveType' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Wave World` Simulation effect.
+ */
+export interface CreateWaveWorldOptions {
+    /**
+     * Ground.
+     */
+    groundGround?: number | null;
+    /**
+     * Height [range 0..2].
+     */
+    groundHeight?: number | null;
+    /**
+     * Steepness [range 0..2].
+     */
+    groundSteepness?: number | null;
+    /**
+     * Wave Strength [range 0..1].
+     */
+    groundWaveStrength?: number | null;
+    /**
+     * Brightness [range -1..2].
+     */
+    heightMapControlsBrightness?: number | null;
+    /**
+     * Contrast [range 0..4].
+     */
+    heightMapControlsContrast?: number | null;
+    /**
+     * Gamma Adjustment [range 0.01..10].
+     */
+    heightMapControlsGamma?: number | null;
+    /**
+     * Render Dry Areas As (0: Solid, 1: Transparent).
+     */
+    heightMapControlsRenderDryAreasAs?: number | null;
+    /**
+     * Transparency [range 0..1].
+     */
+    heightMapControlsTransparency?: number | null;
+    /**
+     * Amplitude [range -5..5].
+     */
+    producer1Producer1Amplitude?: number | null;
+    /**
+     * Angle.
+     */
+    producer1Producer1Angle?: number | null;
+    /**
+     * Frequency [range 0..30].
+     */
+    producer1Producer1Frequency?: number | null;
+    /**
+     * Height/Length [range 0..2].
+     */
+    producer1Producer1Length?: number | null;
+    /**
+     * Phase.
+     */
+    producer1Producer1Phase?: number | null;
+    /**
+     * Position.
+     */
+    producer1Producer1Position?: Vector2 | null;
+    /**
+     * Type (0: Ring, 1: Line).
+     */
+    producer1Producer1Type?: number | null;
+    /**
+     * Width [range 0..2].
+     */
+    producer1Producer1Width?: number | null;
+    /**
+     * Amplitude [range -5..5].
+     */
+    producer2Producer2Amplitude?: number | null;
+    /**
+     * Angle.
+     */
+    producer2Producer2Angle?: number | null;
+    /**
+     * Frequency [range 0..30].
+     */
+    producer2Producer2Frequency?: number | null;
+    /**
+     * Height/Length [range 0..2].
+     */
+    producer2Producer2Length?: number | null;
+    /**
+     * Phase.
+     */
+    producer2Producer2Phase?: number | null;
+    /**
+     * Position.
+     */
+    producer2Producer2Position?: Vector2 | null;
+    /**
+     * Type (0: Ring, 1: Line).
+     */
+    producer2Producer2Type?: number | null;
+    /**
+     * Width [range 0..2].
+     */
+    producer2Producer2Width?: number | null;
+    /**
+     * Damping [range 0..5].
+     */
+    simulationDamping?: number | null;
+    /**
+     * Grid Res Downsamples.
+     */
+    simulationGridResDownsamples?: boolean | null;
+    /**
+     * Grid Resolution [range 1..400].
+     */
+    simulationGridResolution?: number | null;
+    /**
+     * Pre-roll (seconds) [range 0..30].
+     */
+    simulationPreRoll?: number | null;
+    /**
+     * Reflect Edges (0: None, 1: Left, 2: Top, 3: Right, 4: Bottom, 5: All).
+     */
+    simulationReflectEdges?: number | null;
+    /**
+     * Wave Speed [range 0..5].
+     */
+    simulationWaveSpeed?: number | null;
+    /**
+     * View (0: Wireframe Preview, 1: Height Map).
+     */
+    view?: number | null;
+    /**
+     * Horizontal Rotation.
+     */
+    wireframeControlsHorizontalRotation?: number | null;
+    /**
+     * Vertical Rotation [range 0..90].
+     */
+    wireframeControlsVerticalRotation?: number | null;
+    /**
+     * Vertical Scale [range 0..10].
+     */
+    wireframeControlsVerticalScale?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateWaveWorldOptions}. */
+export function isCreateWaveWorldOptions(value: unknown): value is CreateWaveWorldOptions {
+    return typeof value === 'object' && value !== null && ('groundGround' in value || 'groundHeight' in value || 'groundSteepness' in value || 'groundWaveStrength' in value || 'heightMapControlsBrightness' in value || 'heightMapControlsContrast' in value || 'heightMapControlsGamma' in value || 'heightMapControlsRenderDryAreasAs' in value || 'heightMapControlsTransparency' in value || 'producer1Producer1Amplitude' in value || 'producer1Producer1Angle' in value || 'producer1Producer1Frequency' in value || 'producer1Producer1Length' in value || 'producer1Producer1Phase' in value || 'producer1Producer1Position' in value || 'producer1Producer1Type' in value || 'producer1Producer1Width' in value || 'producer2Producer2Amplitude' in value || 'producer2Producer2Angle' in value || 'producer2Producer2Frequency' in value || 'producer2Producer2Length' in value || 'producer2Producer2Phase' in value || 'producer2Producer2Position' in value || 'producer2Producer2Type' in value || 'producer2Producer2Width' in value || 'simulationDamping' in value || 'simulationGridResDownsamples' in value || 'simulationGridResolution' in value || 'simulationPreRoll' in value || 'simulationReflectEdges' in value || 'simulationWaveSpeed' in value || 'view' in value || 'wireframeControlsHorizontalRotation' in value || 'wireframeControlsVerticalRotation' in value || 'wireframeControlsVerticalScale' in value);
+}
+
+/**
+ * Request to create the `Woven Threads` Generate effect.
+ */
+export interface CreateWovenThreadsOptions {
+    /**
+     * Center.
+     */
+    center?: Vector2 | null;
+    /**
+     * Coverage [range 0..100].
+     */
+    coverage?: number | null;
+    /**
+     * Direction.
+     */
+    direction?: number | null;
+    /**
+     * Height [range 1..1000].
+     */
+    height?: number | null;
+    /**
+     * Overlaps [range 1..20].
+     */
+    overlaps?: number | null;
+    /**
+     * Shadowing [range 0..100].
+     */
+    shadowing?: number | null;
+    /**
+     * Texture [range 0..100].
+     */
+    texture?: number | null;
+    /**
+     * Width [range 1..1000].
+     */
+    width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateWovenThreadsOptions}. */
+export function isCreateWovenThreadsOptions(value: unknown): value is CreateWovenThreadsOptions {
+    return typeof value === 'object' && value !== null && ('center' in value || 'coverage' in value || 'direction' in value || 'height' in value || 'overlaps' in value || 'shadowing' in value || 'texture' in value || 'width' in value);
+}
+
+/**
+ * Request to create the `Write-on` Generate effect.
+ */
+export interface CreateWriteOnOptions {
+    /**
+     * Brush Hardness [range 0..100].
+     */
+    brushHardness?: number | null;
+    /**
+     * Brush Opacity [range 0..100].
+     */
+    brushOpacity?: number | null;
+    /**
+     * Brush Position.
+     */
+    brushPosition?: Vector2 | null;
+    /**
+     * Brush Size [range 0..200].
+     */
+    brushSize?: number | null;
+    /**
+     * Brush Spacing (secs) [range 0.001..5].
+     */
+    brushSpacing?: number | null;
+    /**
+     * Brush Time Properties (0: None, 1: Size, 2: Hardness, 3: Size & Hardness).
+     */
+    brushTimeProperties?: number | null;
+    /**
+     * Color.
+     */
+    color?: Color4 | null;
+    /**
+     * Paint Style (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+     */
+    paintStyle?: number | null;
+    /**
+     * Paint Time Properties (0: None, 1: Opacity, 2: Color).
+     */
+    paintTimeProperties?: number | null;
+    /**
+     * Stroke Length (secs) [range 0..30].
+     */
+    strokeLength?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link CreateWriteOnOptions}. */
+export function isCreateWriteOnOptions(value: unknown): value is CreateWriteOnOptions {
+    return typeof value === 'object' && value !== null && ('brushHardness' in value || 'brushOpacity' in value || 'brushPosition' in value || 'brushSize' in value || 'brushSpacing' in value || 'brushTimeProperties' in value || 'color' in value || 'paintStyle' in value || 'paintTimeProperties' in value || 'strokeLength' in value);
 }
 
 /**
@@ -2849,6 +20230,8 @@ export interface CurveDistanceOptions {
      * The query point.
      */
     point: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CurveDistanceOptions}. */
@@ -2868,6 +20251,8 @@ export interface CurveOffsetOptions {
      * The signed offset along the curve's local normal.
      */
     distance: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CurveOffsetOptions}. */
@@ -2891,6 +20276,8 @@ export interface CurvePointOptions {
      * The position in `0.0..=1.0`.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CurvePointOptions}. */
@@ -2906,6 +20293,8 @@ export interface CurveOptions {
      * The curve.
      */
     curve: CurveSpec;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CurveOptions}. */
@@ -2929,6 +20318,8 @@ export interface CurveSampleOptions {
      * The curve.
      */
     curve: CurveSpec;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link CurveSampleOptions}. */
@@ -2944,6 +20335,8 @@ export interface DiagnoseBeatmapOptions {
      * The beatmap model.
      */
     beatmap: Beatmap;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link DiagnoseBeatmapOptions}. */
@@ -2959,6 +20352,8 @@ export interface DiagnoseStoryboardOptions {
      * The storyboard model.
      */
     storyboard: Storyboard;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link DiagnoseStoryboardOptions}. */
@@ -2986,6 +20381,8 @@ export interface DifficultyRangeOptions {
      * The output value at difficulty `0`.
      */
     min: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link DifficultyRangeOptions}. */
@@ -3021,6 +20418,8 @@ export interface EasingAmplifyBezierOptions {
      * The cubic-bezier y2 control point.
      */
     y2: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingAmplifyBezierOptions}. */
@@ -3044,6 +20443,8 @@ export interface EasingAmplifyEasingOptions {
      * The normalized time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingAmplifyEasingOptions}. */
@@ -3075,6 +20476,8 @@ export interface EasingBezierValueOptions {
      * The cubic-bezier y2 control point.
      */
     y2: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingBezierValueOptions}. */
@@ -3102,6 +20505,8 @@ export interface EasingBlendEasingOptions {
      * The normalized time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingBlendEasingOptions}. */
@@ -3125,6 +20530,8 @@ export interface EasingComposeEasingOptions {
      * The normalized time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingComposeEasingOptions}. */
@@ -3144,6 +20551,8 @@ export interface EasingIntensityCreateOptions {
      * The command kinds to re-ease (default: every command).
      */
     kinds?: StoryboardCommandKind[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingIntensityCreateOptions}. */
@@ -3163,6 +20572,8 @@ export interface EasingMirrorEasingOptions {
      * The normalized time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingMirrorEasingOptions}. */
@@ -3182,6 +20593,8 @@ export interface EasingPingPongEasingOptions {
      * The normalized time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingPingPongEasingOptions}. */
@@ -3201,6 +20614,8 @@ export interface EasingRemapEasingOptions {
      * The normalized time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingRemapEasingOptions}. */
@@ -3224,6 +20639,8 @@ export interface EasingRepeatEasingOptions {
      * The normalized time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingRepeatEasingOptions}. */
@@ -3243,6 +20660,8 @@ export interface EasingReverseEasingOptions {
      * The normalized time.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingReverseEasingOptions}. */
@@ -3274,6 +20693,8 @@ export interface EasingSampleBezierOptions {
      * The cubic-bezier y2 control point.
      */
     y2: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingSampleBezierOptions}. */
@@ -3293,6 +20714,8 @@ export interface EasingSampleEasingOptions {
      * The easing function.
      */
     easing: OsbEasing;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingSampleEasingOptions}. */
@@ -3312,6 +20735,8 @@ export interface EasingStaggerEasingOptions {
      * The stagger step.
      */
     step: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingStaggerEasingOptions}. */
@@ -3339,6 +20764,8 @@ export interface EasingStretchEasingOptions {
      * The remap range end.
      */
     to: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingStretchEasingOptions}. */
@@ -3358,11 +20785,307 @@ export interface EasingValueOptions {
      * The normalized time in `0.0..=1.0`.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EasingValueOptions}. */
 export function isEasingValueOptions(value: unknown): value is EasingValueOptions {
     return typeof value === 'object' && value !== null && ('t' in value);
+}
+
+/**
+ * Add several effects to a 2D layer (`EffectLayer2d.addEffects`).
+ */
+export interface EffectLayer2dAddEffectsOptions {
+    /**
+     * The effects to add.
+     */
+    effects: Effect[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer2dAddEffectsOptions}. */
+export function isEffectLayer2dAddEffectsOptions(value: unknown): value is EffectLayer2dAddEffectsOptions {
+    return typeof value === 'object' && value !== null && ('effects' in value);
+}
+
+/**
+ * Add one effect to a 2D layer (`EffectLayer2d.addEffect`).
+ */
+export interface EffectLayer2dAddOptions {
+    /**
+     * The effect to add.
+     */
+    effect: Effect;
+    /**
+     * An optional insertion index (appends when omitted).
+     */
+    index?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer2dAddOptions}. */
+export function isEffectLayer2dAddOptions(value: unknown): value is EffectLayer2dAddOptions {
+    return typeof value === 'object' && value !== null && ('effect' in value);
+}
+
+/**
+ * Look up one effect on a 2D layer (`EffectLayer2d.getEffect`).
+ */
+export interface EffectLayer2dGetOptions {
+    /**
+     * The effect index to look up.
+     */
+    index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer2dGetOptions}. */
+export function isEffectLayer2dGetOptions(value: unknown): value is EffectLayer2dGetOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Remove several effects from a 2D layer (`EffectLayer2d.removeEffects`).
+ */
+export interface EffectLayer2dRemoveEffectsOptions {
+    /**
+     * The effect indexes to remove.
+     */
+    indexes: number[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer2dRemoveEffectsOptions}. */
+export function isEffectLayer2dRemoveEffectsOptions(value: unknown): value is EffectLayer2dRemoveEffectsOptions {
+    return typeof value === 'object' && value !== null && ('indexes' in value);
+}
+
+/**
+ * Remove one effect from a 2D layer (`EffectLayer2d.removeEffect`).
+ */
+export interface EffectLayer2dRemoveOptions {
+    /**
+     * The effect index to remove.
+     */
+    index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer2dRemoveOptions}. */
+export function isEffectLayer2dRemoveOptions(value: unknown): value is EffectLayer2dRemoveOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Add several effects to a 3D layer (`EffectLayer3d.addEffects`).
+ */
+export interface EffectLayer3dAddEffectsOptions {
+    /**
+     * The effects to add.
+     */
+    effects: Effect[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer3dAddEffectsOptions}. */
+export function isEffectLayer3dAddEffectsOptions(value: unknown): value is EffectLayer3dAddEffectsOptions {
+    return typeof value === 'object' && value !== null && ('effects' in value);
+}
+
+/**
+ * Add one effect to a 3D layer (`EffectLayer3d.addEffect`).
+ */
+export interface EffectLayer3dAddOptions {
+    /**
+     * The effect to add.
+     */
+    effect: Effect;
+    /**
+     * An optional insertion index (appends when omitted).
+     */
+    index?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer3dAddOptions}. */
+export function isEffectLayer3dAddOptions(value: unknown): value is EffectLayer3dAddOptions {
+    return typeof value === 'object' && value !== null && ('effect' in value);
+}
+
+/**
+ * Look up one effect on a 3D layer (`EffectLayer3d.getEffect`).
+ */
+export interface EffectLayer3dGetOptions {
+    /**
+     * The effect index to look up.
+     */
+    index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer3dGetOptions}. */
+export function isEffectLayer3dGetOptions(value: unknown): value is EffectLayer3dGetOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Remove several effects from a 3D layer (`EffectLayer3d.removeEffects`).
+ */
+export interface EffectLayer3dRemoveEffectsOptions {
+    /**
+     * The effect indexes to remove.
+     */
+    indexes: number[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer3dRemoveEffectsOptions}. */
+export function isEffectLayer3dRemoveEffectsOptions(value: unknown): value is EffectLayer3dRemoveEffectsOptions {
+    return typeof value === 'object' && value !== null && ('indexes' in value);
+}
+
+/**
+ * Remove one effect from a 3D layer (`EffectLayer3d.removeEffect`).
+ */
+export interface EffectLayer3dRemoveOptions {
+    /**
+     * The effect index to remove.
+     */
+    index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayer3dRemoveOptions}. */
+export function isEffectLayer3dRemoveOptions(value: unknown): value is EffectLayer3dRemoveOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Add several effects to a layer handle (`EffectLayer.addEffects`).
+ */
+export interface EffectLayerAddEffectsOptions {
+    /**
+     * The effects to add.
+     */
+    effects: Effect[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayerAddEffectsOptions}. */
+export function isEffectLayerAddEffectsOptions(value: unknown): value is EffectLayerAddEffectsOptions {
+    return typeof value === 'object' && value !== null && ('effects' in value);
+}
+
+/**
+ * Add one effect to a layer handle (`EffectLayer.addEffect`).
+ */
+export interface EffectLayerAddOptions {
+    /**
+     * The effect to add.
+     */
+    effect: Effect;
+    /**
+     * An optional insertion index (appends when omitted).
+     */
+    index?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayerAddOptions}. */
+export function isEffectLayerAddOptions(value: unknown): value is EffectLayerAddOptions {
+    return typeof value === 'object' && value !== null && ('effect' in value);
+}
+
+/**
+ * Create an effect layer (or resolve an existing layer bound to the
+ * effect-layer model).
+ */
+export interface EffectLayerCreateOptions {
+    /**
+     * The layer index to look up.
+     */
+    index?: number | null;
+    /**
+     * The layer name. When supplied without an index, the layer is created on
+     * first use.
+     */
+    name?: string | null;
+    /**
+     * The standard osu! layer to assign when creating a custom layer.
+     */
+    osbLayer?: OsbLayer | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayerCreateOptions}. */
+export function isEffectLayerCreateOptions(value: unknown): value is EffectLayerCreateOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value || 'osbLayer' in value);
+}
+
+/**
+ * Look up one effect on a layer handle (`EffectLayer.getEffect`).
+ */
+export interface EffectLayerGetOptions {
+    /**
+     * The effect index to look up.
+     */
+    index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayerGetOptions}. */
+export function isEffectLayerGetOptions(value: unknown): value is EffectLayerGetOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Remove several effects from a layer handle (`EffectLayer.removeEffects`).
+ */
+export interface EffectLayerRemoveEffectsOptions {
+    /**
+     * The effect indexes to remove.
+     */
+    indexes: number[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayerRemoveEffectsOptions}. */
+export function isEffectLayerRemoveEffectsOptions(value: unknown): value is EffectLayerRemoveEffectsOptions {
+    return typeof value === 'object' && value !== null && ('indexes' in value);
+}
+
+/**
+ * Remove one effect from a layer handle (`EffectLayer.removeEffect`).
+ */
+export interface EffectLayerRemoveOptions {
+    /**
+     * The effect index to remove.
+     */
+    index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EffectLayerRemoveOptions}. */
+export function isEffectLayerRemoveOptions(value: unknown): value is EffectLayerRemoveOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
 }
 
 /**
@@ -3385,6 +21108,8 @@ export interface EllipseOptions {
      * The vertical radius.
      */
     radiusY: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EllipseOptions}. */
@@ -3429,6 +21154,8 @@ export interface EncodeVideoOptions {
      * The output pixel format (default `yuv420p`).
      */
     pixelFormat?: PixelFormat | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link EncodeVideoOptions}. */
@@ -3448,6 +21175,8 @@ export interface ExportOsbOptions {
      * The `.osb` storyboard text to re-export.
      */
     text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ExportOsbOptions}. */
@@ -3463,6 +21192,8 @@ export interface ExportOsuOptions {
      * The beatmap to serialize.
      */
     beatmap: Beatmap;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ExportOsuOptions}. */
@@ -3482,6 +21213,8 @@ export interface ExportStoryboardOptions {
      * The storyboard model to export.
      */
     storyboard: Storyboard;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ExportStoryboardOptions}. */
@@ -3505,6 +21238,8 @@ export interface ExtractAudioOptions {
      * The output audio path (its extension selects the format).
      */
     output: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ExtractAudioOptions}. */
@@ -3556,6 +21291,8 @@ export interface ExtractFramesOptions {
      * Scale frames to this width.
      */
     width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ExtractFramesOptions}. */
@@ -3575,6 +21312,8 @@ export interface FftFrequencyOptions {
      * Optional audio path (relative to the mapset root) to inspect.
      */
     path?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link FftFrequencyOptions}. */
@@ -3626,6 +21365,8 @@ export interface FftOptions {
      * Sample time in milliseconds.
      */
     time?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link FftOptions}. */
@@ -3645,6 +21386,8 @@ export interface FitOptions {
      * The maximum allowed deviation.
      */
     tolerance: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link FitOptions}. */
@@ -3664,6 +21407,8 @@ export interface FrameStatsRequestOptions {
      * The storyboard model.
      */
     storyboard: Storyboard;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link FrameStatsRequestOptions}. */
@@ -3695,6 +21440,8 @@ export interface GenerateFilterCreateOptions {
      * Sprite texture paths.
      */
     texturePaths?: string[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GenerateFilterCreateOptions}. */
@@ -3797,6 +21544,11 @@ export interface GenerateOptionsCreateOptions {
      */
     multithreaded?: boolean;
     /**
+     * Occlusion culling / hidden-surface removal / visible-surface
+     * determination options applied to the bake.
+     */
+    occlusion?: OcclusionOptions | null;
+    /**
      * Time offsets, from `Generator.createCommandOffset`.
      */
     offsets?: CommandOffset[];
@@ -3826,11 +21578,13 @@ export interface GenerateOptionsCreateOptions {
      * The sample step in milliseconds for baked objects.
      */
     timeStep?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GenerateOptionsCreateOptions}. */
 export function isGenerateOptionsCreateOptions(value: unknown): value is GenerateOptionsCreateOptions {
-    return typeof value === 'object' && value !== null && ('adobeDiskCache' in value || 'adobeDiskCacheDirectories' in value || 'adobeDiskCacheDirectory' in value || 'animationScale' in value || 'backend' in value || 'cache' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'hardwareAcceleration' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'offsets' in value || 'projection' in value || 'projectionDepthFade' in value || 'projectionWarp' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('adobeDiskCache' in value || 'adobeDiskCacheDirectories' in value || 'adobeDiskCacheDirectory' in value || 'animationScale' in value || 'backend' in value || 'cache' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'hardwareAcceleration' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'occlusion' in value || 'offsets' in value || 'projection' in value || 'projectionDepthFade' in value || 'projectionWarp' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
 }
 
 /**
@@ -3853,6 +21607,8 @@ export interface GeneratorAssignDifficultyOptions {
      * The target timeline index (defaults to the active timeline).
      */
     timeline?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorAssignDifficultyOptions}. */
@@ -3876,6 +21632,8 @@ export interface GeneratorAssignMapsetOptions {
      * The target timeline index (defaults to the active timeline).
      */
     timeline?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorAssignMapsetOptions}. */
@@ -3895,6 +21653,8 @@ export interface GeneratorCamera2dCreateOptions {
      * An optional camera name for generator lookups.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorCamera2dCreateOptions}. */
@@ -3918,11 +21678,17 @@ export interface GeneratorCamera3dCreateOptions {
      * An optional camera name for generator lookups.
      */
     name?: string | null;
+    /**
+     * Occlusion culling / hidden-surface removal options.
+     */
+    occlusion?: OcclusionOptions | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorCamera3dCreateOptions}. */
 export function isGeneratorCamera3dCreateOptions(value: unknown): value is GeneratorCamera3dCreateOptions {
-    return typeof value === 'object' && value !== null && ('index' in value || 'kind' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('index' in value || 'kind' in value || 'name' in value || 'occlusion' in value);
 }
 
 /**
@@ -3969,6 +21735,8 @@ export interface GeneratorContextOptions {
      * The storyboard width in pixels (default `640`).
      */
     width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorContextOptions}. */
@@ -3985,6 +21753,8 @@ export interface GeneratorGenerateOptions {
      * offsets and loops), from `Generator.createGenerateOptions`.
      */
     options?: GenerateOptions | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorGenerateOptions}. */
@@ -4008,6 +21778,8 @@ export interface GeneratorSelectDifficultyOptions {
      * The target timeline index (defaults to the active timeline).
      */
     timeline?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorSelectDifficultyOptions}. */
@@ -4027,6 +21799,8 @@ export interface GeneratorSelectMapsetOptions {
      * The target timeline index (defaults to the active timeline).
      */
     timeline?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorSelectMapsetOptions}. */
@@ -4046,6 +21820,8 @@ export interface GeneratorTimelineCreateOptions {
      * An optional label for the timeline.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorTimelineCreateOptions}. */
@@ -4065,6 +21841,8 @@ export interface GeneratorTimelineInfoOptions {
      * The target timeline index (defaults to the active timeline).
      */
     timeline?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorTimelineInfoOptions}. */
@@ -4084,6 +21862,8 @@ export interface GeneratorTimelineSelectOptions {
      * The timeline name to select.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GeneratorTimelineSelectOptions}. */
@@ -4136,6 +21916,8 @@ export interface GetFftOptions {
      * Sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GetFftOptions}. */
@@ -4159,6 +21941,8 @@ export interface GetOriginVectorOptions {
      * The sprite width.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GetOriginVectorOptions}. */
@@ -4174,6 +21958,8 @@ export interface GroupAddIndexOptions {
      * The index to record.
      */
     index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupAddIndexOptions}. */
@@ -4201,6 +21987,8 @@ export interface GroupBoundsOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupBoundsOptions}. */
@@ -4216,6 +22004,8 @@ export interface GroupChangePositionOptions {
      * The destination osu! layer.
      */
     osbLayer: OsbLayer;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupChangePositionOptions}. */
@@ -4243,6 +22033,8 @@ export interface GroupClearCommandsOptions {
      * The range end in milliseconds (unbounded when omitted).
      */
     toTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupClearCommandsOptions}. */
@@ -4266,6 +22058,8 @@ export interface GroupClearOptions {
      * The range end in milliseconds (unbounded when omitted).
      */
     toTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupClearOptions}. */
@@ -4305,6 +22099,8 @@ export interface GroupCommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupCommandOptions}. */
@@ -4352,6 +22148,8 @@ export interface GroupInitialStateOptions {
      * The new initial scale.
      */
     scale?: Vector2 | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupInitialStateOptions}. */
@@ -4367,6 +22165,8 @@ export interface GroupReverseDepthOptions {
      * Whether children are emitted in reverse order.
      */
     value: boolean;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupReverseDepthOptions}. */
@@ -4382,6 +22182,8 @@ export interface GroupTimeOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link GroupTimeOptions}. */
@@ -4401,6 +22203,8 @@ export interface HelperOptions {
      * The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      */
     name: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link HelperOptions}. */
@@ -4424,6 +22228,8 @@ export interface ImageAdjustOptions {
      * The input image path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageAdjustOptions}. */
@@ -4447,6 +22253,8 @@ export interface ImageBevelCreateOptions {
      * The bevel strength in `0..=255`.
      */
     strength: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageBevelCreateOptions}. */
@@ -4478,6 +22286,8 @@ export interface ImageBevelOptions {
      * The bevel strength in `0..=255`.
      */
     strength: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageBevelOptions}. */
@@ -4505,6 +22315,8 @@ export interface ImageColorCreateOptions {
      * The red channel.
      */
     r: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageColorCreateOptions}. */
@@ -4532,6 +22344,8 @@ export interface ImageDropShadowCreateOptions {
      * The vertical offset in pixels.
      */
     offsetY: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageDropShadowCreateOptions}. */
@@ -4567,6 +22381,8 @@ export interface ImageDropShadowOptions {
      * The input image path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageDropShadowOptions}. */
@@ -4586,6 +22402,8 @@ export interface ImageFilterOptions {
      * The input image path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageFilterOptions}. */
@@ -4605,6 +22423,8 @@ export interface ImageGlowCreateOptions {
      * The Gaussian blur radius.
      */
     radius: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageGlowCreateOptions}. */
@@ -4632,6 +22452,8 @@ export interface ImageGlowOptions {
      * The Gaussian blur radius.
      */
     radius: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageGlowOptions}. */
@@ -4651,6 +22473,8 @@ export interface ImageGradientMapCreateOptions {
      * The colour mapped to white.
      */
     white: ImageColor;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageGradientMapCreateOptions}. */
@@ -4678,6 +22502,8 @@ export interface ImageGradientMapOptions {
      * The colour mapped to white.
      */
     white: ImageColor;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageGradientMapOptions}. */
@@ -4697,6 +22523,8 @@ export interface ImageOutlineCreateOptions {
      * The outline width in pixels.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageOutlineCreateOptions}. */
@@ -4724,6 +22552,8 @@ export interface ImageOutlineOptions {
      * The outline width in pixels.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageOutlineOptions}. */
@@ -4751,6 +22581,8 @@ export interface ImagePatternCreateOptions {
      * The cell size in pixels.
      */
     size: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImagePatternCreateOptions}. */
@@ -4786,6 +22618,8 @@ export interface ImagePatternOptions {
      * The cell size in pixels.
      */
     size: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImagePatternOptions}. */
@@ -4809,6 +22643,8 @@ export interface ImageProcessOptions {
      * The input file path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageProcessOptions}. */
@@ -4836,6 +22672,8 @@ export interface ImageResizeOptions {
      * The target width in pixels.
      */
     width?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImageResizeOptions}. */
@@ -4859,6 +22697,8 @@ export interface ImportPlanBaseNameOptions {
      * The beatmap title.
      */
     title?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImportPlanBaseNameOptions}. */
@@ -4878,6 +22718,8 @@ export interface ImportPlanCreateOptions {
      * The storyboard to import (e.g. from `Parsing.parseStoryboard`).
      */
     storyboard: Storyboard;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImportPlanCreateOptions}. */
@@ -4897,6 +22739,8 @@ export interface ImportPlanEstimateOptions {
      * The plan to estimate.
      */
     plan: ImportPlan;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImportPlanEstimateOptions}. */
@@ -4921,6 +22765,8 @@ export interface ImportPlanFromAeProjectOptions {
      * The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
      */
     project: AeProject;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImportPlanFromAeProjectOptions}. */
@@ -4949,6 +22795,8 @@ export interface InScreenBoundsOptions {
      * The sprite size.
      */
     size: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link InScreenBoundsOptions}. */
@@ -4977,6 +22825,8 @@ export interface InjectOsuEventsOptions {
      * The storyboard whose events are written.
      */
     storyboard: Storyboard;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link InjectOsuEventsOptions}. */
@@ -4992,6 +22842,8 @@ export interface IoCreateTempDirOptions {
      * The directory-name prefix (default `osbtk`).
      */
     prefix?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoCreateTempDirOptions}. */
@@ -5011,6 +22863,8 @@ export interface IoListEntriesOptions {
      * Whether to include everything below the directory (default `false`).
      */
     recursive?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoListEntriesOptions}. */
@@ -5030,6 +22884,8 @@ export interface IoReadStreamChunkOptions {
      * The maximum number of bytes to return (default 65536).
      */
     maxBytes?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoReadStreamChunkOptions}. */
@@ -5049,6 +22905,8 @@ export interface IoSetModifiedOptions {
      * The file path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoSetModifiedOptions}. */
@@ -5064,6 +22922,8 @@ export interface IoStreamIdOptions {
      * The stream session id.
      */
     id: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoStreamIdOptions}. */
@@ -5079,6 +22939,8 @@ export interface IoTempPathOptions {
      * The file-name prefix (default `osbtk`).
      */
     prefix?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoTempPathOptions}. */
@@ -5098,6 +22960,8 @@ export interface IoTransferOptions {
      * The destination path.
      */
     to: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoTransferOptions}. */
@@ -5117,6 +22981,8 @@ export interface IoWriteBlobOptions {
      * The destination file path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoWriteBlobOptions}. */
@@ -5136,6 +23002,8 @@ export interface IoWriteBufferOptions {
      * The destination file path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoWriteBufferOptions}. */
@@ -5155,6 +23023,8 @@ export interface IoWriteOptions {
      * The destination file path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoWriteOptions}. */
@@ -5174,6 +23044,8 @@ export interface IoWriteStreamChunkOptions {
      * The stream session id returned by `IO.openWriteStream`.
      */
     id: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoWriteStreamChunkOptions}. */
@@ -5193,6 +23065,8 @@ export interface IoWriteTextOptions {
      * The destination file path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link IoWriteTextOptions}. */
@@ -5228,6 +23102,8 @@ export interface KeyframeAlignKeyframesOptions {
      * The alignment subdivision.
      */
     subdivision?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeAlignKeyframesOptions}. */
@@ -5259,6 +23135,8 @@ export interface KeyframeEaseKeyframesOptions {
      * The sample count.
      */
     samples?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeEaseKeyframesOptions}. */
@@ -5294,6 +23172,8 @@ export interface KeyframeFlattenOptions {
      * The constant value when `mode` is `value`.
      */
     value?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeFlattenOptions}. */
@@ -5333,6 +23213,8 @@ export interface KeyframeLoopKeyframesOptions {
      * The range start time.
      */
     start?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeLoopKeyframesOptions}. */
@@ -5364,6 +23246,8 @@ export interface KeyframeMergeKeyframesOptions {
      * The second keyframe channel.
      */
     other: Channel2d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeMergeKeyframesOptions}. */
@@ -5395,6 +23279,8 @@ export interface KeyframeMirrorOptions {
      * The mirror pivot value.
      */
     pivot?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeMirrorOptions}. */
@@ -5426,6 +23312,8 @@ export interface KeyframeOffsetKeyframesOptions {
      * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeOffsetKeyframesOptions}. */
@@ -5461,6 +23349,8 @@ export interface KeyframePulseOptions {
      * The sample step.
      */
     step?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframePulseOptions}. */
@@ -5504,6 +23394,8 @@ export interface KeyframeRandomizeOptions {
      * The sample step.
      */
     step?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeRandomizeOptions}. */
@@ -5543,6 +23435,8 @@ export interface KeyframeRepeatKeyframesOptions {
      * The range start time.
      */
     start?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeRepeatKeyframesOptions}. */
@@ -5574,6 +23468,8 @@ export interface KeyframeResampleKeyframesOptions {
      * The sample step.
      */
     step?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeResampleKeyframesOptions}. */
@@ -5605,6 +23501,8 @@ export interface KeyframeReverseKeyframesOptions {
      * The range start time.
      */
     start?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeReverseKeyframesOptions}. */
@@ -5632,6 +23530,8 @@ export interface KeyframeScaleKeyframesOptions {
      * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeScaleKeyframesOptions}. */
@@ -5663,6 +23563,8 @@ export interface KeyframeScatterOptions {
      * The scatter spread.
      */
     spread?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeScatterOptions}. */
@@ -5694,6 +23596,8 @@ export interface KeyframeSimplifyKeyframesOptions {
      * The simplification tolerance.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeSimplifyKeyframesOptions}. */
@@ -5721,6 +23625,8 @@ export interface KeyframeSmoothKeyframesOptions {
      * The smoothing window size.
      */
     window?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeSmoothKeyframesOptions}. */
@@ -5740,6 +23646,8 @@ export interface KeyframeStaggerOptions {
      * The stagger step.
      */
     step: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link KeyframeStaggerOptions}. */
@@ -5785,6 +23693,8 @@ export interface Layer2dAutopilotCursorCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dAutopilotCursorCreateOptions}. */
@@ -5821,6 +23731,8 @@ export interface Layer2dHitobjectsCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dHitobjectsCreateOptions}. */
@@ -5848,6 +23760,8 @@ export interface Layer2dLineCreateOptions {
      * The line texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dLineCreateOptions}. */
@@ -5875,6 +23789,8 @@ export interface Layer2dMeshCreateOptions {
      * The default texture path.
      */
     texturePath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dMeshCreateOptions}. */
@@ -5894,6 +23810,8 @@ export interface Layer2dObjectOptions {
      * The object name. Objects without a name never match.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dObjectOptions}. */
@@ -5930,6 +23848,8 @@ export interface Layer2dSpinnerCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dSpinnerCreateOptions}. */
@@ -5993,6 +23913,8 @@ export interface Layer2dSpriteCreateOptions {
      * The sprite texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dSpriteCreateOptions}. */
@@ -6033,6 +23955,8 @@ export interface Layer2dTextCreateOptions {
      * Which units become separate sprites.
      */
     unit?: TextUnit;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dTextCreateOptions}. */
@@ -6060,6 +23984,8 @@ export interface Layer2dTriangleCreateOptions {
      * The triangle texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer2dTriangleCreateOptions}. */
@@ -6105,6 +24031,8 @@ export interface Layer3dAutopilotCursorCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dAutopilotCursorCreateOptions}. */
@@ -6141,6 +24069,8 @@ export interface Layer3dHitobjectsCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dHitobjectsCreateOptions}. */
@@ -6168,6 +24098,8 @@ export interface Layer3dLineCreateOptions {
      * The line texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dLineCreateOptions}. */
@@ -6227,6 +24159,8 @@ export interface Layer3dLineExCreateOptions {
      * The body texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dLineExCreateOptions}. */
@@ -6242,6 +24176,8 @@ export interface Layer3dMeshCreateOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dMeshCreateOptions}. */
@@ -6261,6 +24197,8 @@ export interface Layer3dObjectOptions {
      * The object name. Objects without a name never match.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dObjectOptions}. */
@@ -6297,6 +24235,8 @@ export interface Layer3dSpinnerCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dSpinnerCreateOptions}. */
@@ -6360,6 +24300,8 @@ export interface Layer3dSpriteCreateOptions {
      * The sprite texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dSpriteCreateOptions}. */
@@ -6401,6 +24343,8 @@ export interface Layer3dTextCreateOptions {
      * Which units become separate sprites.
      */
     unit?: TextUnit;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dTextCreateOptions}. */
@@ -6428,6 +24372,8 @@ export interface Layer3dTriangleCreateOptions {
      * The triangle texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Layer3dTriangleCreateOptions}. */
@@ -6473,6 +24419,8 @@ export interface LayerAutopilotCursorCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LayerAutopilotCursorCreateOptions}. */
@@ -6496,6 +24444,8 @@ export interface LayerConfigureOptions {
      * Whether children are emitted in reverse order.
      */
     reverseDepth?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LayerConfigureOptions}. */
@@ -6523,6 +24473,8 @@ export interface LayerHandleOptions {
      * to `Foreground`.
      */
     osbLayer?: OsbLayer | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LayerHandleOptions}. */
@@ -6559,6 +24511,8 @@ export interface LayerHitobjectsCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LayerHitobjectsCreateOptions}. */
@@ -6574,6 +24528,8 @@ export interface LayerObjectOptions {
      * The index among the layer's sprites, animations or samples.
      */
     index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LayerObjectOptions}. */
@@ -6610,6 +24566,8 @@ export interface LayerSpinnerCreateOptions {
      * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LayerSpinnerCreateOptions}. */
@@ -6647,6 +24605,8 @@ export interface LayerTextCreateOptions {
      * How the text is split into sprites.
      */
     unit?: TextUnit;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LayerTextCreateOptions}. */
@@ -6685,6 +24645,10 @@ export interface Line2dConfigureOptions {
      * Depth-of-field fallback textures.
      */
     dofSprites?: DOFSpriteInfo[] | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
     /**
      * The line end channel.
      */
@@ -6729,11 +24693,13 @@ export interface Line2dConfigureOptions {
      * The line thickness channel.
      */
     thickness?: Channel2d | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Line2dConfigureOptions}. */
 export function isLine2dConfigureOptions(value: unknown): value is Line2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'end' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'end' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
 }
 
 /**
@@ -6756,6 +24722,8 @@ export interface Line2dCreateOptions {
      * The line texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Line2dCreateOptions}. */
@@ -6810,6 +24778,10 @@ export interface Line3dConfigureOptions {
      * The optional extended-line edge sprite.
      */
     edgeSprite?: string | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
     /**
      * Whether the extended-line end cap is enabled.
      */
@@ -6890,11 +24862,13 @@ export interface Line3dConfigureOptions {
      * The painter's-algorithm depth.
      */
     zDepth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Line3dConfigureOptions}. */
 export function isLine3dConfigureOptions(value: unknown): value is Line3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'orientedCaps' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'effects' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'orientedCaps' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
 }
 
 /**
@@ -6917,6 +24891,8 @@ export interface Line3dCreateOptions {
      * The line texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Line3dCreateOptions}. */
@@ -6976,6 +24952,8 @@ export interface Line3dExCreateOptions {
      * The body texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Line3dExCreateOptions}. */
@@ -7003,6 +24981,8 @@ export interface LineIntersectOptions {
      * The second segment's end.
      */
     b2: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LineIntersectOptions}. */
@@ -7030,6 +25010,8 @@ export interface LoopDetectOptions {
      * Maximum allowed mismatch.
      */
     tolerance: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link LoopDetectOptions}. */
@@ -7057,6 +25039,8 @@ export interface MaskLayerOptions {
      * The storyboard.
      */
     storyboard: Storyboard;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MaskLayerOptions}. */
@@ -7080,6 +25064,8 @@ export interface MaskSpriteOptions {
      * The sprite to mask.
      */
     sprite: StoryboardSprite;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MaskSpriteOptions}. */
@@ -7095,6 +25081,8 @@ export interface MathAbsOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathAbsOptions}. */
@@ -7110,6 +25098,8 @@ export interface MathAcosOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathAcosOptions}. */
@@ -7125,6 +25115,8 @@ export interface MathAsinOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathAsinOptions}. */
@@ -7144,6 +25136,8 @@ export interface MathAtan2Options {
      * The numerator (Y coordinate).
      */
     y: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathAtan2Options}. */
@@ -7159,6 +25153,8 @@ export interface MathAtanOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathAtanOptions}. */
@@ -7174,6 +25170,8 @@ export interface MathCeilOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathCeilOptions}. */
@@ -7189,6 +25187,8 @@ export interface MathClamp01Options {
      * The value to clamp.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathClamp01Options}. */
@@ -7212,6 +25212,8 @@ export interface MathClampOptions {
      * The value to clamp.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathClampOptions}. */
@@ -7227,6 +25229,8 @@ export interface MathCosOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathCosOptions}. */
@@ -7242,6 +25246,8 @@ export interface MathDegreesOptions {
      * The angle in radians.
      */
     radians: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathDegreesOptions}. */
@@ -7257,6 +25263,8 @@ export interface MathExpOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathExpOptions}. */
@@ -7272,6 +25280,8 @@ export interface MathFloorOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathFloorOptions}. */
@@ -7291,6 +25301,8 @@ export interface MathHypotOptions {
      * The second leg.
      */
     b: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathHypotOptions}. */
@@ -7314,6 +25326,8 @@ export interface MathLerpOptions {
      * The interpolation factor.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathLerpOptions}. */
@@ -7329,6 +25343,8 @@ export interface MathLog10Options {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathLog10Options}. */
@@ -7344,6 +25360,8 @@ export interface MathLog2Options {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathLog2Options}. */
@@ -7359,6 +25377,8 @@ export interface MathLogOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathLogOptions}. */
@@ -7390,6 +25410,8 @@ export interface MathMapRangeOptions {
      * The value to remap.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathMapRangeOptions}. */
@@ -7409,6 +25431,8 @@ export interface MathMaxOptions {
      * The second scalar operand.
      */
     b: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathMaxOptions}. */
@@ -7428,6 +25452,8 @@ export interface MathMinOptions {
      * The second scalar operand.
      */
     b: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathMinOptions}. */
@@ -7447,6 +25473,8 @@ export interface MathPowOptions {
      * The exponent.
      */
     b: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathPowOptions}. */
@@ -7462,6 +25490,8 @@ export interface MathRadiansOptions {
      * The angle in degrees.
      */
     degrees: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathRadiansOptions}. */
@@ -7477,6 +25507,8 @@ export interface MathRoundOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathRoundOptions}. */
@@ -7496,6 +25528,8 @@ export interface MathRoundToOptions {
      * The value to round.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathRoundToOptions}. */
@@ -7511,6 +25545,8 @@ export interface MathSignOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathSignOptions}. */
@@ -7526,6 +25562,8 @@ export interface MathSinOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathSinOptions}. */
@@ -7549,6 +25587,8 @@ export interface MathSmoothstepOptions {
      * The sample point.
      */
     x: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathSmoothstepOptions}. */
@@ -7564,6 +25604,8 @@ export interface MathSqrtOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathSqrtOptions}. */
@@ -7579,6 +25621,8 @@ export interface MathTanOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathTanOptions}. */
@@ -7594,6 +25638,8 @@ export interface MathTruncOptions {
      * The scalar operand.
      */
     value: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MathTruncOptions}. */
@@ -7609,6 +25655,8 @@ export interface Matrix4DeterminantOptions {
      * The input matrix.
      */
     value: Matrix4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4DeterminantOptions}. */
@@ -7632,6 +25680,8 @@ export interface Matrix4FromEulerOptions {
      * The Z rotation in radians.
      */
     z: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4FromEulerOptions}. */
@@ -7647,6 +25697,8 @@ export interface Matrix4FromQuaternionOptions {
      * The quaternion to convert.
      */
     quaternion: Quaternion;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4FromQuaternionOptions}. */
@@ -7670,6 +25722,8 @@ export interface Matrix4LookAtOptions {
      * The up vector.
      */
     up: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4LookAtOptions}. */
@@ -7689,6 +25743,8 @@ export interface Matrix4MultiplyOptions {
      * The right matrix.
      */
     b: Matrix4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4MultiplyOptions}. */
@@ -7724,6 +25780,8 @@ export interface Matrix4OrthographicOptions {
      * The top clip plane.
      */
     top: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4OrthographicOptions}. */
@@ -7751,6 +25809,8 @@ export interface Matrix4PerspectiveOptions {
      * The near clip distance.
      */
     near: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4PerspectiveOptions}. */
@@ -7766,6 +25826,8 @@ export interface Matrix4RotationXOptions {
      * The rotation angle in radians.
      */
     angle: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4RotationXOptions}. */
@@ -7781,6 +25843,8 @@ export interface Matrix4RotationYOptions {
      * The rotation angle in radians.
      */
     angle: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4RotationYOptions}. */
@@ -7796,6 +25860,8 @@ export interface Matrix4RotationZOptions {
      * The rotation angle in radians.
      */
     angle: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4RotationZOptions}. */
@@ -7811,6 +25877,8 @@ export interface Matrix4ScaleOptions {
      * The per-axis scale.
      */
     scale: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4ScaleOptions}. */
@@ -7830,6 +25898,8 @@ export interface Matrix4TransformPointOptions {
      * The point to transform.
      */
     point: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4TransformPointOptions}. */
@@ -7849,6 +25919,8 @@ export interface Matrix4TransformVectorOptions {
      * The vector to transform.
      */
     vector: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4TransformVectorOptions}. */
@@ -7864,6 +25936,8 @@ export interface Matrix4TranslationOptions {
      * The translation vector.
      */
     translation: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4TranslationOptions}. */
@@ -7879,6 +25953,8 @@ export interface Matrix4TransposeOptions {
      * The matrix to transpose.
      */
     value: Matrix4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Matrix4TransposeOptions}. */
@@ -7899,6 +25975,8 @@ export interface MediaInfoOptions {
      * The media file to read.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MediaInfoOptions}. */
@@ -7919,6 +25997,8 @@ export interface MediaSetToolsOptions {
      * The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.
      */
     ffprobe?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link MediaSetToolsOptions}. */
@@ -7957,6 +26037,10 @@ export interface Mesh2dConfigureOptions {
      * Depth-of-field fallback textures.
      */
     dofSprites?: DOFSpriteInfo[] | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
     /**
      * Whether the object is excluded from output.
      */
@@ -8005,11 +26089,13 @@ export interface Mesh2dConfigureOptions {
      * The mesh vertices.
      */
     vertices?: Vector2[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Mesh2dConfigureOptions}. */
 export function isMesh2dConfigureOptions(value: unknown): value is Mesh2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'materials' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value || 'vertices' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'materials' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value || 'vertices' in value);
 }
 
 /**
@@ -8032,6 +26118,8 @@ export interface Mesh2dCreateOptions {
      * The default texture path.
      */
     texturePath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Mesh2dCreateOptions}. */
@@ -8051,6 +26139,8 @@ export interface Mesh2dRotationFlipOptions {
      * The state to update.
      */
     state: Object2dState;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Mesh2dRotationFlipOptions}. */
@@ -8089,6 +26179,10 @@ export interface Mesh3dConfigureOptions {
      * Depth-of-field fallback textures.
      */
     dofSprites?: DOFSpriteInfo[] | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
     /**
      * Whether the object is excluded from output.
      */
@@ -8153,11 +26247,13 @@ export interface Mesh3dConfigureOptions {
      * The painter's-algorithm depth.
      */
     zDepth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Mesh3dConfigureOptions}. */
 export function isMesh3dConfigureOptions(value: unknown): value is Mesh3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'materials' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'materials' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
 }
 
 /**
@@ -8168,6 +26264,8 @@ export interface Mesh3dCreateOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Mesh3dCreateOptions}. */
@@ -8187,6 +26285,8 @@ export interface Mesh3dRotationFlipOptions {
      * The state to update.
      */
     state: Object3dState;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Mesh3dRotationFlipOptions}. */
@@ -8207,6 +26307,8 @@ export interface Node2dAddChildOptions {
      * The node to update.
      */
     node: Node2d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dAddChildOptions}. */
@@ -8227,6 +26329,8 @@ export interface Node2dAddChildrenOptions {
      * The node to update.
      */
     node: Node2d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dAddChildrenOptions}. */
@@ -8254,6 +26358,8 @@ export interface Node2dBoundsOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dBoundsOptions}. */
@@ -8281,6 +26387,8 @@ export interface Node2dClearOptions {
      * The range end in milliseconds.
      */
     toTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dClearOptions}. */
@@ -8320,6 +26428,8 @@ export interface Node2dCommandOptions {
      * The command start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dCommandOptions}. */
@@ -8355,6 +26465,10 @@ export interface Node2dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -8382,11 +26496,13 @@ export interface Node2dConfigureOptions {
      * The sprite anchor origin.
      */
     origin?: OsbOrigin | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dConfigureOptions}. */
 export function isNode2dConfigureOptions(value: unknown): value is Node2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value);
 }
 
 /**
@@ -8401,6 +26517,8 @@ export interface Node2dCreateOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dCreateOptions}. */
@@ -8420,6 +26538,8 @@ export interface Node2dLoopOptions {
      * The loop start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dLoopOptions}. */
@@ -8435,6 +26555,8 @@ export interface Node2dNameOptions {
      * The new display name.
      */
     name?: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dNameOptions}. */
@@ -8470,6 +26592,8 @@ export interface Node2dOrientationOptions {
      * The command start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dOrientationOptions}. */
@@ -8505,6 +26629,8 @@ export interface Node2dParameterCommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dParameterCommandOptions}. */
@@ -8536,6 +26662,8 @@ export interface Node2dScalarCommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dScalarCommandOptions}. */
@@ -8551,6 +26679,8 @@ export interface Node2dTimeRangeOptions {
      * The node to inspect.
      */
     node: Node2d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dTimeRangeOptions}. */
@@ -8570,6 +26700,8 @@ export interface Node2dToggleCommandOptions {
      * The time the toggle starts in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dToggleCommandOptions}. */
@@ -8597,6 +26729,8 @@ export interface Node2dTriggerOptions {
      * The trigger start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dTriggerOptions}. */
@@ -8628,6 +26762,8 @@ export interface Node2dVectorCommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node2dVectorCommandOptions}. */
@@ -8648,6 +26784,8 @@ export interface Node3dAddChildOptions {
      * The node to update.
      */
     node: Node3d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dAddChildOptions}. */
@@ -8668,6 +26806,8 @@ export interface Node3dAddChildrenOptions {
      * The node to update.
      */
     node: Node3d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dAddChildrenOptions}. */
@@ -8695,6 +26835,8 @@ export interface Node3dBoundsOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dBoundsOptions}. */
@@ -8722,6 +26864,8 @@ export interface Node3dClearOptions {
      * The range end in milliseconds.
      */
     toTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dClearOptions}. */
@@ -8761,6 +26905,8 @@ export interface Node3dCommandOptions {
      * The command start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dCommandOptions}. */
@@ -8795,6 +26941,10 @@ export interface Node3dConfigureOptions {
      * Depth-of-field fallback textures.
      */
     dofSprites?: DOFSpriteInfo[] | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
     /**
      * Whether the object is excluded from output.
      */
@@ -8839,11 +26989,13 @@ export interface Node3dConfigureOptions {
      * The painter's-algorithm depth.
      */
     zDepth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dConfigureOptions}. */
 export function isNode3dConfigureOptions(value: unknown): value is Node3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
 }
 
 /**
@@ -8858,6 +27010,8 @@ export interface Node3dCreateOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dCreateOptions}. */
@@ -8877,6 +27031,8 @@ export interface Node3dLoopOptions {
      * The loop start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dLoopOptions}. */
@@ -8892,6 +27048,8 @@ export interface Node3dNameOptions {
      * The new display name.
      */
     name?: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dNameOptions}. */
@@ -8927,6 +27085,8 @@ export interface Node3dOrientationOptions {
      * The command start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dOrientationOptions}. */
@@ -8962,6 +27122,8 @@ export interface Node3dParameterCommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dParameterCommandOptions}. */
@@ -8993,6 +27155,8 @@ export interface Node3dScalarCommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dScalarCommandOptions}. */
@@ -9008,6 +27172,8 @@ export interface Node3dTimeRangeOptions {
      * The node to inspect.
      */
     node: Node3d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dTimeRangeOptions}. */
@@ -9027,6 +27193,8 @@ export interface Node3dToggleCommandOptions {
      * The time the toggle starts in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dToggleCommandOptions}. */
@@ -9054,6 +27222,8 @@ export interface Node3dTriggerOptions {
      * The trigger start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dTriggerOptions}. */
@@ -9085,6 +27255,8 @@ export interface Node3dVectorCommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Node3dVectorCommandOptions}. */
@@ -9100,6 +27272,8 @@ export interface Object2dAddChildOptions {
      * The child node, storyboard sprite or storyboard layer/group to append.
      */
     child: Node2dChild;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dAddChildOptions}. */
@@ -9115,6 +27289,8 @@ export interface Object2dAddChildrenOptions {
      * The child nodes, storyboard sprites and storyboard layers/groups to append.
      */
     children: Node2dChild[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dAddChildrenOptions}. */
@@ -9142,6 +27318,8 @@ export interface Object2dAdditiveOptions {
      * The command start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dAdditiveOptions}. */
@@ -9177,6 +27355,8 @@ export interface Object2dColorOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dColorOptions}. */
@@ -9214,6 +27394,10 @@ export interface Object2dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -9237,11 +27421,13 @@ export interface Object2dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dConfigureOptions}. */
 export function isObject2dConfigureOptions(value: unknown): value is Object2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
 }
 
 /**
@@ -9252,6 +27438,8 @@ export interface Object2dExcludeOptions {
      * Whether the object is excluded from output.
      */
     exclude: boolean;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dExcludeOptions}. */
@@ -9287,6 +27475,8 @@ export interface Object2dFadeOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dFadeOptions}. */
@@ -9302,6 +27492,8 @@ export interface Object2dGetChildOptions {
      * The zero-based child index.
      */
     index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dGetChildOptions}. */
@@ -9317,6 +27509,8 @@ export interface Object2dRemoveChildOptions {
      * The zero-based child index.
      */
     index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dRemoveChildOptions}. */
@@ -9332,6 +27526,8 @@ export interface Object2dRemoveChildrenOptions {
      * The zero-based child indexes.
      */
     indexes: number[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dRemoveChildrenOptions}. */
@@ -9347,6 +27543,8 @@ export interface Object2dStateOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dStateOptions}. */
@@ -9362,6 +27560,8 @@ export interface Object2dTimeOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dTimeOptions}. */
@@ -9377,6 +27577,8 @@ export interface Object2dWriteOsbOptions {
      * Optional writer/export settings.
      */
     exportSettings?: ExportSettings | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object2dWriteOsbOptions}. */
@@ -9392,6 +27594,8 @@ export interface Object3dAddChildOptions {
      * The child node, storyboard sprite or storyboard layer/group to append.
      */
     child: Node3dChild;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dAddChildOptions}. */
@@ -9407,6 +27611,8 @@ export interface Object3dAddChildrenOptions {
      * The child nodes, storyboard sprites and storyboard layers/groups to append.
      */
     children: Node3dChild[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dAddChildrenOptions}. */
@@ -9434,6 +27640,8 @@ export interface Object3dAdditiveOptions {
      * The command start time in milliseconds.
      */
     startTime?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dAdditiveOptions}. */
@@ -9469,6 +27677,8 @@ export interface Object3dColorOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dColorOptions}. */
@@ -9506,6 +27716,10 @@ export interface Object3dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -9529,11 +27743,13 @@ export interface Object3dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dConfigureOptions}. */
 export function isObject3dConfigureOptions(value: unknown): value is Object3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
 }
 
 /**
@@ -9544,6 +27760,8 @@ export interface Object3dExcludeOptions {
      * Whether the object is excluded from output.
      */
     exclude: boolean;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dExcludeOptions}. */
@@ -9579,6 +27797,8 @@ export interface Object3dFadeOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dFadeOptions}. */
@@ -9594,6 +27814,8 @@ export interface Object3dGetChildOptions {
      * The zero-based child index.
      */
     index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dGetChildOptions}. */
@@ -9609,6 +27831,8 @@ export interface Object3dRemoveChildOptions {
      * The zero-based child index.
      */
     index: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dRemoveChildOptions}. */
@@ -9624,6 +27848,8 @@ export interface Object3dRemoveChildrenOptions {
      * The zero-based child indexes.
      */
     indexes: number[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dRemoveChildrenOptions}. */
@@ -9643,6 +27869,8 @@ export interface Object3dRotationFlipOptions {
      * The state to update.
      */
     state: Object3dState;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dRotationFlipOptions}. */
@@ -9658,6 +27886,8 @@ export interface Object3dStateOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dStateOptions}. */
@@ -9673,6 +27903,8 @@ export interface Object3dTimeOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dTimeOptions}. */
@@ -9688,6 +27920,8 @@ export interface Object3dWriteOsbOptions {
      * Optional writer/export settings.
      */
     exportSettings?: ExportSettings | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Object3dWriteOsbOptions}. */
@@ -9703,6 +27937,8 @@ export interface OptimizeOsuOptions {
      * The `.osu` beatmap text.
      */
     text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OptimizeOsuOptions}. */
@@ -9731,6 +27967,8 @@ export interface OptimizeReduceCommandsOptions {
      * The sample step in milliseconds when the sampling sets none (default `16`).
      */
     timeStep?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OptimizeReduceCommandsOptions}. */
@@ -9754,6 +27992,8 @@ export interface OptimizeReduceKeyframesOptions {
      * How they are reduced.
      */
     sampling?: KeyframeSampling | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OptimizeReduceKeyframesOptions}. */
@@ -9777,6 +28017,8 @@ export interface OptimizeRequestOptions {
      * The `.osb` storyboard text.
      */
     text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OptimizeRequestOptions}. */
@@ -9801,6 +28043,8 @@ export interface OptimizeSmoothKeyframesOptions {
      * The One Euro filter settings (defaults when absent).
      */
     smoothing?: MotionSmoothing | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OptimizeSmoothKeyframesOptions}. */
@@ -9824,6 +28068,8 @@ export interface OptimizeStoryboardOptions {
      * The storyboard model (`Generator.storyboard` shape).
      */
     storyboard: Storyboard;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OptimizeStoryboardOptions}. */
@@ -9843,6 +28089,8 @@ export interface OrientationResolveOptions {
      * The orientation algorithm.
      */
     orientation: SpriteOrientation;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OrientationResolveOptions}. */
@@ -9866,6 +28114,8 @@ export interface OriginGetOriginVectorOptions {
      * The image width.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OriginGetOriginVectorOptions}. */
@@ -9893,6 +28143,8 @@ export interface OriginInScreenBoundsOptions {
      * The sprite size.
      */
     size: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OriginInScreenBoundsOptions}. */
@@ -9920,6 +28172,8 @@ export interface OriginResolveAnchor3dOptions {
      * The image width.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OriginResolveAnchor3dOptions}. */
@@ -9947,6 +28201,8 @@ export interface OriginResolveAnchorOptions {
      * The image width.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OriginResolveAnchorOptions}. */
@@ -9966,6 +28222,8 @@ export interface OszExportOptions {
      * The output `.osz` path.
      */
     output: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OszExportOptions}. */
@@ -9985,6 +28243,8 @@ export interface OszImportOptions {
      * The `.osz` path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link OszImportOptions}. */
@@ -10004,6 +28264,8 @@ export interface ParentOptions {
      * The root 3D scene, when resolving a scene child parent.
      */
     scene3d?: Scene3d | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ParentOptions}. */
@@ -10023,6 +28285,8 @@ export interface ParseBytesOptions {
      * Parsing/material options.
      */
     parseOptions?: ObjParseOptions;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ParseBytesOptions}. */
@@ -10042,6 +28306,8 @@ export interface ParseObjOptions {
      * The OBJ text.
      */
     text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ParseObjOptions}. */
@@ -10057,6 +28323,8 @@ export interface PathOptions {
      * The input file path.
      */
     path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link PathOptions}. */
@@ -10072,6 +28340,8 @@ export interface ProjectBytesOptions {
      * The archive bytes.
      */
     bytes: number[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ProjectBytesOptions}. */
@@ -10091,6 +28361,8 @@ export interface ProjectFolderOptions {
      * The project root.
      */
     root: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ProjectFolderOptions}. */
@@ -10106,6 +28378,8 @@ export interface ProjectManifestOptions {
      * The manifest.
      */
     manifest: ProjectManifest;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ProjectManifestOptions}. */
@@ -10138,6 +28412,8 @@ export interface ProjectPackFolderOptions {
      * The project root.
      */
     root: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ProjectPackFolderOptions}. */
@@ -10157,6 +28433,8 @@ export interface ProjectPackOptions {
      * The gzip level (0-9, default 6).
      */
     level?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ProjectPackOptions}. */
@@ -10180,6 +28458,8 @@ export interface ProjectSetExtensionOptions {
      * The adapter's data (`null` removes it).
      */
     value: unknown;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ProjectSetExtensionOptions}. */
@@ -10207,6 +28487,8 @@ export interface ProjectUnpackFolderOptions {
      * The folder to extract into.
      */
     target: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ProjectUnpackFolderOptions}. */
@@ -10222,6 +28504,8 @@ export interface QuaternionConjugateOptions {
      * The input quaternion.
      */
     quaternion: Quaternion;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionConjugateOptions}. */
@@ -10241,6 +28525,8 @@ export interface QuaternionDotOptions {
      * The second quaternion.
      */
     b: Quaternion;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionDotOptions}. */
@@ -10260,6 +28546,8 @@ export interface QuaternionFromAxisAngleOptions {
      * The rotation axis.
      */
     axis: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionFromAxisAngleOptions}. */
@@ -10283,6 +28571,8 @@ export interface QuaternionFromEulerOptions {
      * The Z rotation in radians.
      */
     z: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionFromEulerOptions}. */
@@ -10298,6 +28588,8 @@ export interface QuaternionLengthOptions {
      * The input quaternion.
      */
     quaternion: Quaternion;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionLengthOptions}. */
@@ -10317,6 +28609,8 @@ export interface QuaternionMultiplyOptions {
      * The right quaternion.
      */
     b: Quaternion;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionMultiplyOptions}. */
@@ -10332,6 +28626,8 @@ export interface QuaternionNormalizeOptions {
      * The quaternion to normalize.
      */
     quaternion: Quaternion;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionNormalizeOptions}. */
@@ -10351,6 +28647,8 @@ export interface QuaternionRotateVectorOptions {
      * The vector to rotate.
      */
     vector: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionRotateVectorOptions}. */
@@ -10374,6 +28672,8 @@ export interface QuaternionSlerpOptions {
      * The interpolation factor.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionSlerpOptions}. */
@@ -10389,6 +28689,8 @@ export interface QuaternionToMatrixOptions {
      * The quaternion to convert.
      */
     quaternion: Quaternion;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link QuaternionToMatrixOptions}. */
@@ -10408,6 +28710,8 @@ export interface RandomIntOptions {
      * The inclusive lower bound.
      */
     min: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link RandomIntOptions}. */
@@ -10427,6 +28731,8 @@ export interface RandomOptions {
      * The inclusive lower bound.
      */
     min: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link RandomOptions}. */
@@ -10442,6 +28748,8 @@ export interface RandomSeedOptions {
      * The new RNG seed.
      */
     seed: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link RandomSeedOptions}. */
@@ -10461,6 +28769,8 @@ export interface RenderPlanBakesOptions {
      * The After Effects project.
      */
     project: AeProject;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link RenderPlanBakesOptions}. */
@@ -10496,6 +28806,8 @@ export interface RenderShapesOptions {
      * The canvas width in pixels.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link RenderShapesOptions}. */
@@ -10515,6 +28827,8 @@ export interface RuntimeObjectLookupOptions {
      * The object name to look up.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link RuntimeObjectLookupOptions}. */
@@ -10538,6 +28852,8 @@ export interface SampleConfigureOptions {
      * Whether the sample is excluded from output.
      */
     exclude?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SampleConfigureOptions}. */
@@ -10553,6 +28869,8 @@ export interface SampleExcludeOptions {
      * Whether the sample is excluded from output.
      */
     exclude: boolean;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SampleExcludeOptions}. */
@@ -10568,6 +28886,8 @@ export interface SampleWriteOsbOptions {
      * Optional writer/export settings.
      */
     exportSettings?: ExportSettings | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SampleWriteOsbOptions}. */
@@ -10621,6 +28941,8 @@ export interface SamplingColorOptions {
      * The largest error a reduced command may have, in this kind's units.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingColorOptions}. */
@@ -10674,6 +28996,8 @@ export interface SamplingFadeOptions {
      * The largest error a reduced command may have, in this kind's units.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingFadeOptions}. */
@@ -10727,6 +29051,8 @@ export interface SamplingMoveOptions {
      * The largest error a reduced command may have, in this kind's units.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingMoveOptions}. */
@@ -10780,6 +29106,8 @@ export interface SamplingMoveXOptions {
      * The largest error a reduced command may have, in this kind's units.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingMoveXOptions}. */
@@ -10833,6 +29161,8 @@ export interface SamplingMoveYOptions {
      * The largest error a reduced command may have, in this kind's units.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingMoveYOptions}. */
@@ -10912,6 +29242,8 @@ export interface SamplingOptions {
      * The default sample step in milliseconds for every kind.
      */
     timeStep?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingOptions}. */
@@ -10965,6 +29297,8 @@ export interface SamplingRotateOptions {
      * The largest error a reduced command may have, in this kind's units.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingRotateOptions}. */
@@ -11018,6 +29352,8 @@ export interface SamplingScaleOptions {
      * The largest error a reduced command may have, in this kind's units.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingScaleOptions}. */
@@ -11071,6 +29407,8 @@ export interface SamplingScaleVecOptions {
      * The largest error a reduced command may have, in this kind's units.
      */
     tolerance?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SamplingScaleVecOptions}. */
@@ -11091,6 +29429,8 @@ export interface Scene2dAddChildOptions {
      * The scene to update.
      */
     scene: Scene2d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene2dAddChildOptions}. */
@@ -11110,6 +29450,8 @@ export interface Scene2dAddChildrenOptions {
      * The scene to update.
      */
     scene: Scene2d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene2dAddChildrenOptions}. */
@@ -11125,6 +29467,8 @@ export interface Scene2dAddTimelineOptions {
      * The timeline to add.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene2dAddTimelineOptions}. */
@@ -11160,6 +29504,10 @@ export interface Scene2dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -11183,11 +29531,13 @@ export interface Scene2dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene2dConfigureOptions}. */
 export function isScene2dConfigureOptions(value: unknown): value is Scene2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
 }
 
 /**
@@ -11202,6 +29552,8 @@ export interface Scene2dCreateNodeOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene2dCreateNodeOptions}. */
@@ -11217,6 +29569,8 @@ export interface Scene2dGenerateOptions {
      * The 2D scene.
      */
     input: Scene2d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene2dGenerateOptions}. */
@@ -11232,6 +29586,8 @@ export interface Scene2dStateOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene2dStateOptions}. */
@@ -11247,6 +29603,8 @@ export interface Scene2dTimeRangeOptions {
      * The scene to inspect.
      */
     scene: Scene2d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene2dTimeRangeOptions}. */
@@ -11267,6 +29625,8 @@ export interface Scene3dAddChildOptions {
      * The scene to update.
      */
     scene: Scene3d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene3dAddChildOptions}. */
@@ -11286,6 +29646,8 @@ export interface Scene3dAddChildrenOptions {
      * The scene to update.
      */
     scene: Scene3d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene3dAddChildrenOptions}. */
@@ -11301,6 +29663,8 @@ export interface Scene3dAddTimelineOptions {
      * The timeline to add.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene3dAddTimelineOptions}. */
@@ -11336,6 +29700,10 @@ export interface Scene3dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -11359,11 +29727,13 @@ export interface Scene3dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene3dConfigureOptions}. */
 export function isScene3dConfigureOptions(value: unknown): value is Scene3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
 }
 
 /**
@@ -11374,6 +29744,8 @@ export interface Scene3dGenerateOptions {
      * The 3D scene.
      */
     input: Scene3d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene3dGenerateOptions}. */
@@ -11389,6 +29761,8 @@ export interface Scene3dStateOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene3dStateOptions}. */
@@ -11404,6 +29778,8 @@ export interface Scene3dTimeRangeOptions {
      * The scene to inspect.
      */
     scene: Scene3d;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Scene3dTimeRangeOptions}. */
@@ -11427,11 +29803,17 @@ export interface SceneCamera3dCreateOptions {
      * An optional camera name.
      */
     name?: string | null;
+    /**
+     * Occlusion culling / hidden-surface removal options.
+     */
+    occlusion?: OcclusionOptions | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SceneCamera3dCreateOptions}. */
 export function isSceneCamera3dCreateOptions(value: unknown): value is SceneCamera3dCreateOptions {
-    return typeof value === 'object' && value !== null && ('index' in value || 'kind' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('index' in value || 'kind' in value || 'name' in value || 'occlusion' in value);
 }
 
 /**
@@ -11446,6 +29828,8 @@ export interface SceneCameraCreateOptions {
      * An optional camera name.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SceneCameraCreateOptions}. */
@@ -11465,6 +29849,8 @@ export interface SceneCameraLookupOptions {
      * The camera name to look up.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SceneCameraLookupOptions}. */
@@ -11484,6 +29870,8 @@ export interface SceneCreateOptions {
      * An optional scene name for generator lookups.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SceneCreateOptions}. */
@@ -11504,6 +29892,8 @@ export interface SceneGenerateOptions {
      * The 2D or 3D scene.
      */
     scene: Scene;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SceneGenerateOptions}. */
@@ -11531,6 +29921,8 @@ export interface SceneTargetOptions {
      * The target 3D scene.
      */
     scene3d?: Scene3d | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SceneTargetOptions}. */
@@ -11562,6 +29954,8 @@ export interface ScriptgenAeBrewOptions {
      * The storyboard to mirror.
      */
     storyboard?: Storyboard | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ScriptgenAeBrewOptions}. */
@@ -11585,6 +29979,8 @@ export interface ScriptgenSdkOptions {
      * The After Effects project.
      */
     project: AeProject;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ScriptgenSdkOptions}. */
@@ -11617,6 +30013,8 @@ export interface ScriptgenStorybrewOptions {
      * The storyboard to mirror.
      */
     storyboard?: Storyboard | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ScriptgenStorybrewOptions}. */
@@ -11636,6 +30034,8 @@ export interface SimplifyOptions {
      * The maximum deviation to allow.
      */
     tolerance: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SimplifyOptions}. */
@@ -11671,6 +30071,10 @@ export interface Sprite2dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -11702,11 +30106,13 @@ export interface Sprite2dConfigureOptions {
      * The sprite texture path.
      */
     texturePath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Sprite2dConfigureOptions}. */
 export function isSprite2dConfigureOptions(value: unknown): value is Sprite2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
 }
 
 /**
@@ -11765,6 +30171,8 @@ export interface Sprite2dCreateOptions {
      * The sprite texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Sprite2dCreateOptions}. */
@@ -11799,6 +30207,10 @@ export interface Sprite3dConfigureOptions {
      * Depth-of-field fallback textures.
      */
     dofSprites?: DOFSpriteInfo[] | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
     /**
      * Whether the object is excluded from output.
      */
@@ -11847,11 +30259,13 @@ export interface Sprite3dConfigureOptions {
      * The painter's-algorithm depth.
      */
     zDepth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Sprite3dConfigureOptions}. */
 export function isSprite3dConfigureOptions(value: unknown): value is Sprite3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -11910,6 +30324,8 @@ export interface Sprite3dCreateOptions {
      * The sprite texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Sprite3dCreateOptions}. */
@@ -11937,6 +30353,8 @@ export interface SpriteBoundsOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteBoundsOptions}. */
@@ -11964,6 +30382,8 @@ export interface SpriteClearCommandsOptions {
      * The range end in milliseconds (unbounded when omitted).
      */
     toTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteClearCommandsOptions}. */
@@ -11987,6 +30407,8 @@ export interface SpriteClearOptions {
      * The range end in milliseconds (unbounded when omitted).
      */
     toTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteClearOptions}. */
@@ -12020,6 +30442,8 @@ export interface SpriteConfigureOptions {
      * The sprite's name.
      */
     name?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteConfigureOptions}. */
@@ -12035,6 +30459,8 @@ export interface SpriteExcludeOptions {
      * Whether the sprite is excluded from output.
      */
     exclude: boolean;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteExcludeOptions}. */
@@ -12070,6 +30496,8 @@ export interface SpriteGenerateOptions {
      * The source sprite path.
      */
     sourcePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteGenerateOptions}. */
@@ -12133,6 +30561,8 @@ export interface SpriteInitialStateOptions {
      * The new texture path.
      */
     texturePath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteInitialStateOptions}. */
@@ -12148,6 +30578,8 @@ export interface SpriteNameOptions {
      * The new sprite name.
      */
     name: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteNameOptions}. */
@@ -12171,6 +30603,8 @@ export interface SpriteSwitchTextureOptions {
      * The switch time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteSwitchTextureOptions}. */
@@ -12186,6 +30620,8 @@ export interface SpriteTimeOptions {
      * The sample time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteTimeOptions}. */
@@ -12201,6 +30637,8 @@ export interface SpriteWriteOsbOptions {
      * Optional writer/export settings.
      */
     exportSettings?: ExportSettings | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SpriteWriteOsbOptions}. */
@@ -12220,6 +30658,8 @@ export interface SqliteBatchOptions {
      * The SQL statements.
      */
     sql: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SqliteBatchOptions}. */
@@ -12235,6 +30675,8 @@ export interface SqliteHandleOptions {
      * The database handle from `Sqlite.open`.
      */
     handle: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SqliteHandleOptions}. */
@@ -12259,6 +30701,8 @@ export interface SqliteMigrateOptions {
      * The version to end at (default: the highest migration version).
      */
     targetVersion?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SqliteMigrateOptions}. */
@@ -12284,6 +30728,8 @@ export interface SqliteMountOptions {
      * digits and `_`, not starting with a digit or `sqlite_`.
      */
     table?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SqliteMountOptions}. */
@@ -12309,6 +30755,8 @@ export interface SqliteOpenOptions {
      * Open the database read-only (default `false`).
      */
     readonly?: boolean | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SqliteOpenOptions}. */
@@ -12337,6 +30785,8 @@ export interface SqliteSetDefaultsOptions {
      * stamps nothing.
      */
     userVersion?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SqliteSetDefaultsOptions}. */
@@ -12363,6 +30813,8 @@ export interface SqliteStatementOptions {
      * The SQL statement.
      */
     sql: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SqliteStatementOptions}. */
@@ -12382,6 +30834,8 @@ export interface SqliteUserVersionOptions {
      * The schema version (`PRAGMA user_version`).
      */
     version: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SqliteUserVersionOptions}. */
@@ -12401,6 +30855,8 @@ export interface StartLoopGroupOptions {
      * The loop start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link StartLoopGroupOptions}. */
@@ -12428,6 +30884,8 @@ export interface StartTriggerGroupOptions {
      * The trigger start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link StartTriggerGroupOptions}. */
@@ -12452,6 +30910,10 @@ export interface StoryboardVideoOptions {
      */
     audioPath?: string | null;
     /**
+     * Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+     */
+    backend?: ProcessingBackend;
+    /**
      * An optional beatmap model: its audio timeline, metadata, background,
      * hit objects and replay timing are used for the export.
      */
@@ -12463,6 +30925,10 @@ export interface StoryboardVideoOptions {
      * HEVC, VP8, VP9, AV1 or ProRes).
      */
     codec?: VideoCodec | null;
+    /**
+     * Explicit logical CPU core indices to use.
+     */
+    cpuCores?: number[];
     /**
      * The constant-rate-factor quality (`0`-`51`; lower is better). In the
      * browser it is the encoder's quantizer.
@@ -12504,6 +30970,18 @@ export interface StoryboardVideoOptions {
      */
     gameplay?: GameplayOptions | null;
     /**
+     * Preferred GPU adapter name substring.
+     */
+    gpuAdapter?: string | null;
+    /**
+     * Explicit GPU adapter index.
+     */
+    gpuIndex?: number | null;
+    /**
+     * Use GPU hardware acceleration for frame rendering when available (default `true`).
+     */
+    hardwareAcceleration?: boolean;
+    /**
      * The output height in pixels.
      */
     height: number;
@@ -12526,6 +31004,22 @@ export interface StoryboardVideoOptions {
      * beatmap hitsound samples and default audio/background assets.
      */
     mapsetPath?: string | null;
+    /**
+     * Maximum CPU worker threads used while rendering frames.
+     */
+    maxCpuCores?: number | null;
+    /**
+     * Maximum number of GPU frames in flight.
+     */
+    maxGpuFrames?: number | null;
+    /**
+     * Maximum GPU VRAM budget in MiB.
+     */
+    maxGpuVramMb?: number | null;
+    /**
+     * Maximum CPU memory budget in MiB.
+     */
+    maxMemoryMb?: number | null;
     /**
      * Enabled osu!standard mods by acronym or name (for example `["HD",
      * "HR"]`). Defaults to `["CN"]` (Cinema, which auto-plays and hides
@@ -12614,6 +31108,8 @@ export interface StoryboardVideoOptions {
      * The output width in pixels.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link StoryboardVideoOptions}. */
@@ -12637,6 +31133,8 @@ export interface StrokeOptions {
      * The total stroke width.
      */
     width: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link StrokeOptions}. */
@@ -12664,6 +31162,8 @@ export interface SubdivisionOptions {
      * The subdivision strategy.
      */
     projection: SpriteProjection;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link SubdivisionOptions}. */
@@ -12687,6 +31187,8 @@ export interface TextLayoutOptions {
      * The text.
      */
     text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TextLayoutOptions}. */
@@ -12706,6 +31208,8 @@ export interface TextMeasureOptions {
      * The text.
      */
     text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TextMeasureOptions}. */
@@ -12729,6 +31233,8 @@ export interface TextRenderOptions {
      * The text.
      */
     text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TextRenderOptions}. */
@@ -12744,6 +31250,8 @@ export interface TextRequestOptions {
      * The text payload.
      */
     text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TextRequestOptions}. */
@@ -12819,6 +31327,8 @@ export interface TextStyleCreateOptions {
      * Extra space added to whitespace characters in pixels.
      */
     wordSpacing?: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TextStyleCreateOptions}. */
@@ -12858,6 +31368,8 @@ export interface TextUnitsOptions {
      * How the text is split.
      */
     unit?: TextUnit;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TextUnitsOptions}. */
@@ -12873,6 +31385,8 @@ export interface TimeOptions {
      * The time in milliseconds.
      */
     time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimeOptions}. */
@@ -12896,6 +31410,8 @@ export interface TimelineAddOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineAddOptions}. */
@@ -12911,6 +31427,8 @@ export interface TimelineAllClipsOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineAllClipsOptions}. */
@@ -12926,6 +31444,8 @@ export interface TimelineChildCountOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineChildCountOptions}. */
@@ -12941,6 +31461,8 @@ export interface TimelineClipCountOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineClipCountOptions}. */
@@ -12960,6 +31482,8 @@ export interface TimelineContextAddSceneOptions {
      * The timeline to update.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineContextAddSceneOptions}. */
@@ -12987,6 +31511,8 @@ export interface TimelineContextAssignDifficultyOptions {
      * The timeline to update.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineContextAssignDifficultyOptions}. */
@@ -13010,6 +31536,8 @@ export interface TimelineContextAssignMapsetOptions {
      * The timeline to update.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineContextAssignMapsetOptions}. */
@@ -13037,6 +31565,8 @@ export interface TimelineContextCreateOptions {
      * The timeline's start time in milliseconds.
      */
     startTime?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineContextCreateOptions}. */
@@ -13052,6 +31582,8 @@ export interface TimelineContextOptions {
      * The timeline to inspect.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineContextOptions}. */
@@ -13075,6 +31607,8 @@ export interface TimelineContextSelectDifficultyOptions {
      * The timeline to update.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineContextSelectDifficultyOptions}. */
@@ -13094,6 +31628,8 @@ export interface TimelineContextSelectMapsetOptions {
      * The timeline to update.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineContextSelectMapsetOptions}. */
@@ -13113,6 +31649,8 @@ export interface TimelineContextTimeOptions {
      * The timeline to inspect.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineContextTimeOptions}. */
@@ -13128,6 +31666,8 @@ export interface TimelineDurationOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineDurationOptions}. */
@@ -13143,6 +31683,8 @@ export interface TimelineFlushOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineFlushOptions}. */
@@ -13162,6 +31704,8 @@ export interface TimelineGroupOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineGroupOptions}. */
@@ -13181,6 +31725,8 @@ export interface TimelineMergeOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineMergeOptions}. */
@@ -13204,6 +31750,8 @@ export interface TimelineRepeatOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineRepeatOptions}. */
@@ -13227,6 +31775,8 @@ export interface TimelineReverseOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineReverseOptions}. */
@@ -13250,6 +31800,8 @@ export interface TimelineScaleOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineScaleOptions}. */
@@ -13269,6 +31821,8 @@ export interface TimelineShiftOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineShiftOptions}. */
@@ -13292,6 +31846,8 @@ export interface TimelineSliceOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineSliceOptions}. */
@@ -13311,6 +31867,8 @@ export interface TimelineStaggerOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineStaggerOptions}. */
@@ -13326,6 +31884,8 @@ export interface TimelineTimeRangeOptions {
      * The timeline tree.
      */
     timeline: TimelineTree;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimelineTimeRangeOptions}. */
@@ -13349,6 +31909,8 @@ export interface TimingTickOptions {
      * The range start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimingTickOptions}. */
@@ -13372,6 +31934,8 @@ export interface TimingTickSpanOptions {
      * The range start time in milliseconds.
      */
     startTime: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link TimingTickSpanOptions}. */
@@ -13411,6 +31975,10 @@ export interface Triangle2dConfigureOptions {
      */
     dofSprites?: DOFSpriteInfo[] | null;
     /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -13446,11 +32014,13 @@ export interface Triangle2dConfigureOptions {
      * The sprite texture path.
      */
     texturePath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Triangle2dConfigureOptions}. */
 export function isTriangle2dConfigureOptions(value: unknown): value is Triangle2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value);
 }
 
 /**
@@ -13473,6 +32043,8 @@ export interface Triangle2dCreateOptions {
      * The triangle texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Triangle2dCreateOptions}. */
@@ -13511,6 +32083,10 @@ export interface Triangle3dConfigureOptions {
      * Depth-of-field fallback textures.
      */
     dofSprites?: DOFSpriteInfo[] | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Effect[] | null;
     /**
      * Whether the object is excluded from output.
      */
@@ -13563,11 +32139,13 @@ export interface Triangle3dConfigureOptions {
      * The painter's-algorithm depth.
      */
     zDepth?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Triangle3dConfigureOptions}. */
 export function isTriangle3dConfigureOptions(value: unknown): value is Triangle3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'effects' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -13590,6 +32168,8 @@ export interface Triangle3dCreateOptions {
      * The triangle texture path.
      */
     texturePath: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Triangle3dCreateOptions}. */
@@ -13609,6 +32189,8 @@ export interface Vector2AddOptions {
      * The second 2D vector.
      */
     b: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2AddOptions}. */
@@ -13628,6 +32210,8 @@ export interface Vector2DistanceOptions {
      * The second 2D vector.
      */
     b: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2DistanceOptions}. */
@@ -13647,6 +32231,8 @@ export interface Vector2DotOptions {
      * The second 2D vector.
      */
     b: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2DotOptions}. */
@@ -13662,6 +32248,8 @@ export interface Vector2LengthOptions {
      * The input vector.
      */
     value: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2LengthOptions}. */
@@ -13677,6 +32265,8 @@ export interface Vector2LengthSquaredOptions {
      * The input vector.
      */
     value: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2LengthSquaredOptions}. */
@@ -13700,6 +32290,8 @@ export interface Vector2LerpOptions {
      * The interpolation factor.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2LerpOptions}. */
@@ -13719,6 +32311,8 @@ export interface Vector2MaxOptions {
      * The second 2D vector.
      */
     b: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2MaxOptions}. */
@@ -13738,6 +32332,8 @@ export interface Vector2MinOptions {
      * The second 2D vector.
      */
     b: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2MinOptions}. */
@@ -13757,6 +32353,8 @@ export interface Vector2MultiplyOptions {
      * The second 2D vector.
      */
     b: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2MultiplyOptions}. */
@@ -13772,6 +32370,8 @@ export interface Vector2NegateOptions {
      * The vector to negate.
      */
     value: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2NegateOptions}. */
@@ -13787,6 +32387,8 @@ export interface Vector2NormalizeOptions {
      * The vector to normalize.
      */
     value: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2NormalizeOptions}. */
@@ -13802,6 +32404,8 @@ export interface Vector2PerpendicularOptions {
      * The input vector.
      */
     value: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2PerpendicularOptions}. */
@@ -13821,6 +32425,8 @@ export interface Vector2ReflectOptions {
      * The vector to reflect.
      */
     vector: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2ReflectOptions}. */
@@ -13840,6 +32446,8 @@ export interface Vector2ScaleOptions {
      * The vector to scale.
      */
     value: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2ScaleOptions}. */
@@ -13859,6 +32467,8 @@ export interface Vector2SubtractOptions {
      * The second 2D vector.
      */
     b: Vector2;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector2SubtractOptions}. */
@@ -13878,6 +32488,8 @@ export interface Vector3AddOptions {
      * The second 3D vector.
      */
     b: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3AddOptions}. */
@@ -13897,6 +32509,8 @@ export interface Vector3CrossOptions {
      * The second 3D vector.
      */
     b: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3CrossOptions}. */
@@ -13916,6 +32530,8 @@ export interface Vector3DotOptions {
      * The second 3D vector.
      */
     b: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3DotOptions}. */
@@ -13931,6 +32547,8 @@ export interface Vector3LengthOptions {
      * The input vector.
      */
     value: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3LengthOptions}. */
@@ -13954,6 +32572,8 @@ export interface Vector3LerpOptions {
      * The interpolation factor.
      */
     t: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3LerpOptions}. */
@@ -13973,6 +32593,8 @@ export interface Vector3MultiplyOptions {
      * The second 3D vector.
      */
     b: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3MultiplyOptions}. */
@@ -13988,6 +32610,8 @@ export interface Vector3NegateOptions {
      * The vector to negate.
      */
     value: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3NegateOptions}. */
@@ -14003,6 +32627,8 @@ export interface Vector3NormalizeOptions {
      * The vector to normalize.
      */
     value: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3NormalizeOptions}. */
@@ -14022,6 +32648,8 @@ export interface Vector3ScaleOptions {
      * The vector to scale.
      */
     value: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3ScaleOptions}. */
@@ -14041,6 +32669,8 @@ export interface Vector3SubtractOptions {
      * The second 3D vector.
      */
     b: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3SubtractOptions}. */
@@ -14056,6 +32686,8 @@ export interface Vector3XyOptions {
      * The input vector.
      */
     value: Vector3;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector3XyOptions}. */
@@ -14075,6 +32707,8 @@ export interface Vector4AddOptions {
      * The second 4D vector.
      */
     b: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector4AddOptions}. */
@@ -14094,6 +32728,8 @@ export interface Vector4DotOptions {
      * The second 4D vector.
      */
     b: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector4DotOptions}. */
@@ -14109,6 +32745,8 @@ export interface Vector4LengthOptions {
      * The input vector.
      */
     value: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector4LengthOptions}. */
@@ -14124,6 +32762,8 @@ export interface Vector4NormalizeOptions {
      * The vector to normalize.
      */
     value: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector4NormalizeOptions}. */
@@ -14143,6 +32783,8 @@ export interface Vector4ScaleOptions {
      * The vector to scale.
      */
     value: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector4ScaleOptions}. */
@@ -14162,6 +32804,8 @@ export interface Vector4SubtractOptions {
      * The second 4D vector.
      */
     b: Vector4;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link Vector4SubtractOptions}. */
@@ -14177,6 +32821,8 @@ export interface WorldAddCameraOptions {
      * The camera to add.
      */
     camera: SceneCameraValue;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link WorldAddCameraOptions}. */
@@ -14192,6 +32838,8 @@ export interface WorldAddSceneOptions {
      * The scene to add.
      */
     scene: Scene;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link WorldAddSceneOptions}. */
@@ -14207,6 +32855,8 @@ export interface WorldAddTimelineOptions {
      * The timeline to add.
      */
     timeline: TimelineContext;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link WorldAddTimelineOptions}. */
@@ -14278,6 +32928,8 @@ export interface WorldCreateOptions {
      * World-root depth-offset keyframes applied to elements in the world.
      */
     zDepth?: Keyframe1[];
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link WorldCreateOptions}. */
@@ -14293,6 +32945,8 @@ export interface WorldGenerateOptions {
      * The bake options.
      */
     options?: BakeOptions;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link WorldGenerateOptions}. */
@@ -14308,6 +32962,8 @@ export interface WorldTimeOptions {
      * The query time in milliseconds (any time when omitted).
      */
     time?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link WorldTimeOptions}. */

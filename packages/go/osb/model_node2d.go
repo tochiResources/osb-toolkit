@@ -31,6 +31,8 @@ type Node2d struct {
 	DofLevel *int32 `json:"dofLevel,omitempty"`
 	// Depth-of-field fallback textures.
 	DofSprites []DOFSpriteInfo `json:"dofSprites,omitempty"`
+	// The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
+	Effects []Effect `json:"effects,omitempty"`
 	// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
 	Id NullableInt64 `json:"id,omitempty"`
 	// The node's zero-based index among its parent's children (`0` for a root node).
@@ -242,6 +244,38 @@ func (o *Node2d) HasDofSprites() bool {
 // SetDofSprites gets a reference to the given []DOFSpriteInfo and assigns it to the DofSprites field.
 func (o *Node2d) SetDofSprites(v []DOFSpriteInfo) {
 	o.DofSprites = v
+}
+
+// GetEffects returns the Effects field value if set, zero value otherwise.
+func (o *Node2d) GetEffects() []Effect {
+	if o == nil || IsNil(o.Effects) {
+		var ret []Effect
+		return ret
+	}
+	return o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node2d) GetEffectsOk() ([]Effect, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *Node2d) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given []Effect and assigns it to the Effects field.
+func (o *Node2d) SetEffects(v []Effect) {
+	o.Effects = v
 }
 
 // GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -884,6 +918,9 @@ func (o Node2d) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DofSprites) {
 		toSerialize["dofSprites"] = o.DofSprites
+	}
+	if !IsNil(o.Effects) {
+		toSerialize["effects"] = o.Effects
 	}
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()

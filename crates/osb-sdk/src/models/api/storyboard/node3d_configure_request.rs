@@ -54,6 +54,14 @@ pub struct Node3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub dof_sprites: Option<Option<Vec<models::DofSpriteInfo>>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(
+        rename = "effects",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effects: Option<Option<Vec<models::Effect>>>,
     /// Whether the object is excluded from output.
     #[serde(
         rename = "exclude",
@@ -161,6 +169,7 @@ impl Node3dConfigureRequest {
             dof_disabled: None,
             dof_level: None,
             dof_sprites: None,
+            effects: None,
             exclude: None,
             layer: None,
             lod_disabled: None,

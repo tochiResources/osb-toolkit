@@ -27,6 +27,13 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { Effect } from '../../effects/Effect';
+import {
+    EffectFromJSON,
+    EffectFromJSONTyped,
+    EffectToJSON,
+    EffectToJSONTyped,
+} from '../../effects/Effect';
 import type { Keyframe1 } from '../../keyframe/Keyframe1';
 import {
     Keyframe1FromJSON,
@@ -113,6 +120,10 @@ export interface Line3dConfigureRequest {
      * Depth-of-field fallback textures.
      */
     dofSprites?: Array<DOFSpriteInfo> | null;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    effects?: Array<Effect> | null;
     /**
      * Whether the object is excluded from output.
      */
@@ -250,6 +261,7 @@ export function Line3dConfigureRequestFromJSONTyped(json: any, ignoreDiscriminat
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
         'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
+        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ((json['effects'] as Array<any>).map(EffectFromJSON)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
@@ -301,6 +313,7 @@ export function Line3dConfigureRequestToJSONTyped(value?: Line3dConfigureRequest
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
         'exclude': value['exclude'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],

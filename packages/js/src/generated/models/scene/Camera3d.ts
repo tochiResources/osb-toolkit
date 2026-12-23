@@ -48,6 +48,13 @@ import {
     Node3dToJSON,
     Node3dToJSONTyped,
 } from '../storyboard/Node3d';
+import type { OcclusionOptions } from './OcclusionOptions';
+import {
+    OcclusionOptionsFromJSON,
+    OcclusionOptionsFromJSONTyped,
+    OcclusionOptionsToJSON,
+    OcclusionOptionsToJSONTyped,
+} from './OcclusionOptions';
 import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
 import {
     TransformTimeline3dFromJSON,
@@ -116,6 +123,10 @@ export interface Camera3d {
      * Near-fade keyframes.
      */
     nearFade?: Array<Keyframe1>;
+    /**
+     * Occlusion culling / hidden-surface removal options for this camera.
+     */
+    occlusion?: OcclusionOptions | null;
     /**
      * Node-local opacity keyframes.
      */
@@ -201,6 +212,7 @@ export function Camera3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'nearClip': json['nearClip'] == null ? undefined : ((json['nearClip'] as Array<any>).map(Keyframe1FromJSON)),
         'nearFade': json['nearFade'] == null ? undefined : ((json['nearFade'] as Array<any>).map(Keyframe1FromJSON)),
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
         'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromJSON)),
         'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
         'resolution': json['resolution'] === undefined ? undefined : json['resolution'] === null ? null : json['resolution'],
@@ -245,6 +257,7 @@ export function Camera3dToJSONTyped(value?: Camera3d | null, ignoreDiscriminator
         'name': value['name'],
         'nearClip': value['nearClip'] == null ? undefined : ((value['nearClip'] as Array<any>).map(Keyframe1ToJSON)),
         'nearFade': value['nearFade'] == null ? undefined : ((value['nearFade'] as Array<any>).map(Keyframe1ToJSON)),
+        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
         'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToJSON)),
         'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),
         'resolution': value['resolution'],

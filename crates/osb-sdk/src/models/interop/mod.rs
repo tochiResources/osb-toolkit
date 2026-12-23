@@ -18,6 +18,8 @@ mod ae_brew_composition;
 pub use self::ae_brew_composition::AeBrewComposition;
 mod ae_brew_script_options;
 pub use self::ae_brew_script_options::AeBrewScriptOptions;
+mod ae_build_options;
+pub use self::ae_build_options::AeBuildOptions;
 mod ae_camera;
 pub use self::ae_camera::AeCamera;
 mod ae_camera_row;

@@ -43,6 +43,13 @@ namespace tochiRes.osbTK.Model
         public AudioCodec? AudioCodec { get; set; }
 
         /// <summary>
+        /// Processing backend preference for frame rendering (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;).
+        /// </summary>
+        /// <value>Processing backend preference for frame rendering (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;).</value>
+        [DataMember(Name = "backend", EmitDefaultValue = false)]
+        public ProcessingBackend? Backend { get; set; }
+
+        /// <summary>
         /// The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
         /// </summary>
         /// <value>The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).</value>
@@ -87,8 +94,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="audioBitrate">The audio bitrate in kbit/s (unset: the encoder&#39;s default)..</param>
         /// <param name="audioCodec">The audio codec. Default: &#x60;aac&#x60;, or &#x60;opus&#x60; for &#x60;.webm&#x60; and &#x60;.mkv&#x60;..</param>
         /// <param name="audioPath">An optional audio track to mux..</param>
+        /// <param name="backend">Processing backend preference for frame rendering (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;)..</param>
         /// <param name="beatmap">An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export..</param>
         /// <param name="codec">The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes)..</param>
+        /// <param name="cpuCores">Explicit logical CPU core indices to use..</param>
         /// <param name="crf">The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer..</param>
         /// <param name="embedMetadata">Embed the beatmap metadata as video metadata (default when a beatmap is given)..</param>
         /// <param name="embedThumbnail">Embed a thumbnail in the video (default when a beatmap or thumbnail is available)..</param>
@@ -98,11 +107,18 @@ namespace tochiRes.osbTK.Model
         /// <param name="format">The image format for &#x60;Media.exportStoryboardFrames&#x60; (default PNG)..</param>
         /// <param name="fps">The frame rate (default &#x60;60&#x60;)..</param>
         /// <param name="gameplay">Gameplay rendering options and per-element visibility toggles..</param>
+        /// <param name="gpuAdapter">Preferred GPU adapter name substring..</param>
+        /// <param name="gpuIndex">Explicit GPU adapter index..</param>
+        /// <param name="hardwareAcceleration">Use GPU hardware acceleration for frame rendering when available (default &#x60;true&#x60;). (default to true).</param>
         /// <param name="height">The output height in pixels. (required).</param>
         /// <param name="hitobjects">Draw the beatmap&#39;s osu! hit objects (default when a beatmap is given)..</param>
         /// <param name="hitsounds">Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from &#x60;mapsetPath&#x60; when given, otherwise from the skin..</param>
         /// <param name="jpegQuality">The JPEG quality for exported frames (&#x60;1&#x60;-&#x60;100&#x60;, default &#x60;90&#x60;)..</param>
         /// <param name="mapsetPath">The mapset folder (or &#x60;.osz&#x60; archive / &#x60;.osu&#x60; file) used to load beatmap hitsound samples and default audio/background assets..</param>
+        /// <param name="maxCpuCores">Maximum CPU worker threads used while rendering frames..</param>
+        /// <param name="maxGpuFrames">Maximum number of GPU frames in flight..</param>
+        /// <param name="maxGpuVramMb">Maximum GPU VRAM budget in MiB..</param>
+        /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB..</param>
         /// <param name="mods">Enabled osu!standard mods by acronym or name (for example &#x60;[\&quot;HD\&quot;, \&quot;HR\&quot;]&#x60;). Defaults to &#x60;[\&quot;CN\&quot;]&#x60; (Cinema, which auto-plays and hides gameplay for storyboard showcases) when neither &#x60;replayPath&#x60; nor &#x60;replayMode&#x60; is given; an empty list enables NoMod (visible gameplay)..</param>
         /// <param name="output">The output path: the video/GIF file, or the output directory for exported frames. (required).</param>
         /// <param name="outputDir">The output directory for &#x60;Media.exportStoryboardFrames&#x60; (overrides &#x60;output&#x60; when set)..</param>
@@ -122,7 +138,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="thumbnailTime">The thumbnail frame time in seconds (overrides &#x60;PreviewTime + 5s&#x60;)..</param>
         /// <param name="videoBitrate">The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;)..</param>
         /// <param name="width">The output width in pixels. (required).</param>
-        public StoryboardVideoRequest(int? audioBitrate = default, AudioCodec? audioCodec = default, string audioPath = default, Beatmap beatmap = default, VideoCodec? codec = default, int? crf = default, bool? embedMetadata = default, bool? embedThumbnail = default, double? end = default, string ffmpegPath = default, string ffprobePath = default, FrameImageFormat? format = default, double? fps = default, GameplayOptions gameplay = default, int height = default, bool? hitobjects = default, bool? hitsounds = default, int? jpegQuality = default, string mapsetPath = default, List<string> mods = default, string output = default, string outputDir = default, PixelFormat? pixelFormat = default, VideoPreset? preset = default, ReplayMode? replayMode = default, string replayPath = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, bool? skinHitsounds = default, string skinPath = default, double? start = default, double? storyboardDim = default, string text = default, string thumbnailPath = default, double? thumbnailTime = default, int? videoBitrate = default, int width = default)
+        public StoryboardVideoRequest(int? audioBitrate = default, AudioCodec? audioCodec = default, string audioPath = default, ProcessingBackend? backend = default, Beatmap beatmap = default, VideoCodec? codec = default, List<int> cpuCores = default, int? crf = default, bool? embedMetadata = default, bool? embedThumbnail = default, double? end = default, string ffmpegPath = default, string ffprobePath = default, FrameImageFormat? format = default, double? fps = default, GameplayOptions gameplay = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, int height = default, bool? hitobjects = default, bool? hitsounds = default, int? jpegQuality = default, string mapsetPath = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, List<string> mods = default, string output = default, string outputDir = default, PixelFormat? pixelFormat = default, VideoPreset? preset = default, ReplayMode? replayMode = default, string replayPath = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, bool? skinHitsounds = default, string skinPath = default, double? start = default, double? storyboardDim = default, string text = default, string thumbnailPath = default, double? thumbnailTime = default, int? videoBitrate = default, int width = default)
         {
             this.Height = height;
             // to ensure "output" is required (not null)
@@ -147,8 +163,10 @@ namespace tochiRes.osbTK.Model
             this.AudioBitrate = audioBitrate;
             this.AudioCodec = audioCodec;
             this.AudioPath = audioPath;
+            this.Backend = backend;
             this.Beatmap = beatmap;
             this.Codec = codec;
+            this.CpuCores = cpuCores;
             this.Crf = crf;
             this.EmbedMetadata = embedMetadata;
             this.EmbedThumbnail = embedThumbnail;
@@ -158,10 +176,17 @@ namespace tochiRes.osbTK.Model
             this.Format = format;
             this.Fps = fps;
             this.Gameplay = gameplay;
+            this.GpuAdapter = gpuAdapter;
+            this.GpuIndex = gpuIndex;
+            this.HardwareAcceleration = hardwareAcceleration;
             this.Hitobjects = hitobjects;
             this.Hitsounds = hitsounds;
             this.JpegQuality = jpegQuality;
             this.MapsetPath = mapsetPath;
+            this.MaxCpuCores = maxCpuCores;
+            this.MaxGpuFrames = maxGpuFrames;
+            this.MaxGpuVramMb = maxGpuVramMb;
+            this.MaxMemoryMb = maxMemoryMb;
             this.Mods = mods;
             this.OutputDir = outputDir;
             this.PixelFormat = pixelFormat;
@@ -216,6 +241,13 @@ namespace tochiRes.osbTK.Model
         /// <value>An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.</value>
         [DataMember(Name = "beatmap", EmitDefaultValue = true)]
         public Beatmap Beatmap { get; set; }
+
+        /// <summary>
+        /// Explicit logical CPU core indices to use.
+        /// </summary>
+        /// <value>Explicit logical CPU core indices to use.</value>
+        [DataMember(Name = "cpuCores", EmitDefaultValue = false)]
+        public List<int> CpuCores { get; set; }
 
         /// <summary>
         /// The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer.
@@ -274,6 +306,27 @@ namespace tochiRes.osbTK.Model
         public GameplayOptions Gameplay { get; set; }
 
         /// <summary>
+        /// Preferred GPU adapter name substring.
+        /// </summary>
+        /// <value>Preferred GPU adapter name substring.</value>
+        [DataMember(Name = "gpuAdapter", EmitDefaultValue = true)]
+        public string GpuAdapter { get; set; }
+
+        /// <summary>
+        /// Explicit GPU adapter index.
+        /// </summary>
+        /// <value>Explicit GPU adapter index.</value>
+        [DataMember(Name = "gpuIndex", EmitDefaultValue = true)]
+        public int? GpuIndex { get; set; }
+
+        /// <summary>
+        /// Use GPU hardware acceleration for frame rendering when available (default &#x60;true&#x60;).
+        /// </summary>
+        /// <value>Use GPU hardware acceleration for frame rendering when available (default &#x60;true&#x60;).</value>
+        [DataMember(Name = "hardwareAcceleration", EmitDefaultValue = true)]
+        public bool HardwareAcceleration { get; set; }
+
+        /// <summary>
         /// The output height in pixels.
         /// </summary>
         /// <value>The output height in pixels.</value>
@@ -307,6 +360,34 @@ namespace tochiRes.osbTK.Model
         /// <value>The mapset folder (or &#x60;.osz&#x60; archive / &#x60;.osu&#x60; file) used to load beatmap hitsound samples and default audio/background assets.</value>
         [DataMember(Name = "mapsetPath", EmitDefaultValue = true)]
         public string MapsetPath { get; set; }
+
+        /// <summary>
+        /// Maximum CPU worker threads used while rendering frames.
+        /// </summary>
+        /// <value>Maximum CPU worker threads used while rendering frames.</value>
+        [DataMember(Name = "maxCpuCores", EmitDefaultValue = true)]
+        public int? MaxCpuCores { get; set; }
+
+        /// <summary>
+        /// Maximum number of GPU frames in flight.
+        /// </summary>
+        /// <value>Maximum number of GPU frames in flight.</value>
+        [DataMember(Name = "maxGpuFrames", EmitDefaultValue = true)]
+        public int? MaxGpuFrames { get; set; }
+
+        /// <summary>
+        /// Maximum GPU VRAM budget in MiB.
+        /// </summary>
+        /// <value>Maximum GPU VRAM budget in MiB.</value>
+        [DataMember(Name = "maxGpuVramMb", EmitDefaultValue = true)]
+        public int? MaxGpuVramMb { get; set; }
+
+        /// <summary>
+        /// Maximum CPU memory budget in MiB.
+        /// </summary>
+        /// <value>Maximum CPU memory budget in MiB.</value>
+        [DataMember(Name = "maxMemoryMb", EmitDefaultValue = true)]
+        public int? MaxMemoryMb { get; set; }
 
         /// <summary>
         /// Enabled osu!standard mods by acronym or name (for example &#x60;[\&quot;HD\&quot;, \&quot;HR\&quot;]&#x60;). Defaults to &#x60;[\&quot;CN\&quot;]&#x60; (Cinema, which auto-plays and hides gameplay for storyboard showcases) when neither &#x60;replayPath&#x60; nor &#x60;replayMode&#x60; is given; an empty list enables NoMod (visible gameplay).
@@ -431,8 +512,10 @@ namespace tochiRes.osbTK.Model
             sb.Append("  AudioBitrate: ").Append(AudioBitrate).Append("\n");
             sb.Append("  AudioCodec: ").Append(AudioCodec).Append("\n");
             sb.Append("  AudioPath: ").Append(AudioPath).Append("\n");
+            sb.Append("  Backend: ").Append(Backend).Append("\n");
             sb.Append("  Beatmap: ").Append(Beatmap).Append("\n");
             sb.Append("  Codec: ").Append(Codec).Append("\n");
+            sb.Append("  CpuCores: ").Append(CpuCores).Append("\n");
             sb.Append("  Crf: ").Append(Crf).Append("\n");
             sb.Append("  EmbedMetadata: ").Append(EmbedMetadata).Append("\n");
             sb.Append("  EmbedThumbnail: ").Append(EmbedThumbnail).Append("\n");
@@ -442,11 +525,18 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Format: ").Append(Format).Append("\n");
             sb.Append("  Fps: ").Append(Fps).Append("\n");
             sb.Append("  Gameplay: ").Append(Gameplay).Append("\n");
+            sb.Append("  GpuAdapter: ").Append(GpuAdapter).Append("\n");
+            sb.Append("  GpuIndex: ").Append(GpuIndex).Append("\n");
+            sb.Append("  HardwareAcceleration: ").Append(HardwareAcceleration).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Hitobjects: ").Append(Hitobjects).Append("\n");
             sb.Append("  Hitsounds: ").Append(Hitsounds).Append("\n");
             sb.Append("  JpegQuality: ").Append(JpegQuality).Append("\n");
             sb.Append("  MapsetPath: ").Append(MapsetPath).Append("\n");
+            sb.Append("  MaxCpuCores: ").Append(MaxCpuCores).Append("\n");
+            sb.Append("  MaxGpuFrames: ").Append(MaxGpuFrames).Append("\n");
+            sb.Append("  MaxGpuVramMb: ").Append(MaxGpuVramMb).Append("\n");
+            sb.Append("  MaxMemoryMb: ").Append(MaxMemoryMb).Append("\n");
             sb.Append("  Mods: ").Append(Mods).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");
             sb.Append("  OutputDir: ").Append(OutputDir).Append("\n");
@@ -498,6 +588,12 @@ namespace tochiRes.osbTK.Model
                 yield return new ValidationResult("Invalid value for Crf, must be a value greater than or equal to 0.", new [] { "Crf" });
             }
 
+            // GpuIndex (int?) minimum
+            if (this.GpuIndex < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for GpuIndex, must be a value greater than or equal to 0.", new [] { "GpuIndex" });
+            }
+
             // Height (int) minimum
             if (this.Height < (int)0)
             {
@@ -508,6 +604,30 @@ namespace tochiRes.osbTK.Model
             if (this.JpegQuality < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for JpegQuality, must be a value greater than or equal to 0.", new [] { "JpegQuality" });
+            }
+
+            // MaxCpuCores (int?) minimum
+            if (this.MaxCpuCores < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxCpuCores, must be a value greater than or equal to 0.", new [] { "MaxCpuCores" });
+            }
+
+            // MaxGpuFrames (int?) minimum
+            if (this.MaxGpuFrames < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxGpuFrames, must be a value greater than or equal to 0.", new [] { "MaxGpuFrames" });
+            }
+
+            // MaxGpuVramMb (int?) minimum
+            if (this.MaxGpuVramMb < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxGpuVramMb, must be a value greater than or equal to 0.", new [] { "MaxGpuVramMb" });
+            }
+
+            // MaxMemoryMb (int?) minimum
+            if (this.MaxMemoryMb < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxMemoryMb, must be a value greater than or equal to 0.", new [] { "MaxMemoryMb" });
             }
 
             // VideoBitrate (int?) minimum

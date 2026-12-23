@@ -73,6 +73,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="maxGpuVramMb">Maximum GPU VRAM budget in MiB..</param>
         /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB..</param>
         /// <param name="multithreaded">Generate concurrently with multiple threads (default &#x60;true&#x60;). (default to true).</param>
+        /// <param name="occlusion">Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake..</param>
         /// <param name="offsets">Time offsets, from &#x60;Generator.createCommandOffset&#x60;..</param>
         /// <param name="projection">How 3D layers and cameras are projected (&#x60;auto&#x60;/&#x60;flat2d&#x60;/ &#x60;orthographic&#x60;/&#x60;perspective&#x60;)..</param>
         /// <param name="projectionDepthFade">Fade/clip layers near or behind the camera (default true). (default to true).</param>
@@ -80,7 +81,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="sampling">The command sampling, from &#x60;Generator.createSampling&#x60;..</param>
         /// <param name="spriteScale">Render resolution multiplier for generated sprites..</param>
         /// <param name="timeStep">The sample step in milliseconds for baked objects..</param>
-        public GenerateOptionsCreateRequest(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationScale = default, ProcessingBackend? backend = default, bool cache = true, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, List<CommandOffset> offsets = default, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
+        public GenerateOptionsCreateRequest(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationScale = default, ProcessingBackend? backend = default, bool cache = true, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, OcclusionOptions occlusion = default, List<CommandOffset> offsets = default, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
         {
             this.AdobeDiskCache = adobeDiskCache;
             this.AdobeDiskCacheDirectories = adobeDiskCacheDirectories;
@@ -104,6 +105,7 @@ namespace tochiRes.osbTK.Model
             this.MaxGpuVramMb = maxGpuVramMb;
             this.MaxMemoryMb = maxMemoryMb;
             this.Multithreaded = multithreaded;
+            this.Occlusion = occlusion;
             this.Offsets = offsets;
             this.Projection = projection;
             this.ProjectionDepthFade = projectionDepthFade;
@@ -261,6 +263,13 @@ namespace tochiRes.osbTK.Model
         public bool Multithreaded { get; set; }
 
         /// <summary>
+        /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+        /// </summary>
+        /// <value>Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.</value>
+        [DataMember(Name = "occlusion", EmitDefaultValue = true)]
+        public OcclusionOptions Occlusion { get; set; }
+
+        /// <summary>
         /// Time offsets, from &#x60;Generator.createCommandOffset&#x60;.
         /// </summary>
         /// <value>Time offsets, from &#x60;Generator.createCommandOffset&#x60;.</value>
@@ -332,6 +341,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  MaxGpuVramMb: ").Append(MaxGpuVramMb).Append("\n");
             sb.Append("  MaxMemoryMb: ").Append(MaxMemoryMb).Append("\n");
             sb.Append("  Multithreaded: ").Append(Multithreaded).Append("\n");
+            sb.Append("  Occlusion: ").Append(Occlusion).Append("\n");
             sb.Append("  Offsets: ").Append(Offsets).Append("\n");
             sb.Append("  Projection: ").Append(Projection).Append("\n");
             sb.Append("  ProjectionDepthFade: ").Append(ProjectionDepthFade).Append("\n");

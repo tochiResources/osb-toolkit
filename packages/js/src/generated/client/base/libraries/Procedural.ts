@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { ProceduralAPI } from '../../../api/procedural/ProceduralAPI';
 import type { ProjectionContext } from '../../../models/orientation/ProjectionContext';
 import type { SpriteManifestResult } from '../../../models/api/procedural/SpriteManifestResult';
@@ -58,6 +59,6 @@ export abstract class Procedural {
             : (() => {
                   throw new TypeError(`generate: unsupported arguments`);
               })();
-        return new ProceduralAPI(this.configuration).generate(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ProceduralAPI(this.configuration).generate(options));
     }
 }

@@ -62,7 +62,11 @@ type ClientAPI struct {
 
 	AudioAPI *AudioService
 
+	AudioEffectsAPI *AudioEffectsService
+
 	BeatmapAPI *BeatmapService
+
+	BlurSharpenEffectsAPI *BlurSharpenEffectsService
 
 	Box2API *Box2Service
 
@@ -70,7 +74,11 @@ type ClientAPI struct {
 
 	Camera3dAPI *Camera3dService
 
+	ChannelEffectsAPI *ChannelEffectsService
+
 	ColorAPI *ColorService
+
+	ColorCorrectionEffectsAPI *ColorCorrectionEffectsService
 
 	CommandAPI *CommandService
 
@@ -80,9 +88,21 @@ type ClientAPI struct {
 
 	DiagnosticsAPI *DiagnosticsService
 
+	DistortEffectsAPI *DistortEffectsService
+
 	EasingAPI *EasingService
 
+	EffectLayerAPI *EffectLayerService
+
+	EffectLayer2dAPI *EffectLayer2dService
+
+	EffectLayer3dAPI *EffectLayer3dService
+
 	EngineAPI *EngineService
+
+	ExpressionControlsEffectsAPI *ExpressionControlsEffectsService
+
+	GenerateEffectsAPI *GenerateEffectsService
 
 	GeneratorAPI *GeneratorService
 
@@ -96,9 +116,13 @@ type ClientAPI struct {
 
 	ImageGenAPI *ImageGenService
 
+	ImmersiveVideoEffectsAPI *ImmersiveVideoEffectsService
+
 	ImportPlanAPI *ImportPlanService
 
 	KeyframeAPI *KeyframeService
+
+	KeyingEffectsAPI *KeyingEffectsService
 
 	LayerAPI *LayerService
 
@@ -118,6 +142,8 @@ type ClientAPI struct {
 
 	Matrix4API *Matrix4Service
 
+	MatteEffectsAPI *MatteEffectsService
+
 	MediaAPI *MediaService
 
 	Mesh2dAPI *Mesh2dService
@@ -128,9 +154,13 @@ type ClientAPI struct {
 
 	Node3dAPI *Node3dService
 
+	NoiseGrainEffectsAPI *NoiseGrainEffectsService
+
 	Object2dAPI *Object2dService
 
 	Object3dAPI *Object3dService
+
+	ObsoleteEffectsAPI *ObsoleteEffectsService
 
 	OptimizeAPI *OptimizeService
 
@@ -140,7 +170,11 @@ type ClientAPI struct {
 
 	OsuPlayfieldAPI *OsuPlayfieldService
 
+	PaintEffectsAPI *PaintEffectsService
+
 	ParsingAPI *ParsingService
+
+	PerspectiveEffectsAPI *PerspectiveEffectsService
 
 	ProceduralAPI *ProceduralService
 
@@ -158,6 +192,8 @@ type ClientAPI struct {
 
 	ScriptgenAPI *ScriptgenService
 
+	SimulationEffectsAPI *SimulationEffectsService
+
 	SpriteAPI *SpriteService
 
 	Sprite2dAPI *Sprite2dService
@@ -174,17 +210,29 @@ type ClientAPI struct {
 
 	StoryboardObjectScene3dAPI *StoryboardObjectScene3dService
 
+	StylizeEffectsAPI *StylizeEffectsService
+
 	SubdivisionAPI *SubdivisionService
 
 	TextAPI *TextService
+
+	TextEffectsAPI *TextEffectsService
+
+	ThreeDChannelEffectsAPI *ThreeDChannelEffectsService
+
+	TimeEffectsAPI *TimeEffectsService
 
 	TimelineAPI *TimelineService
 
 	TimelineContextAPI *TimelineContextService
 
+	TransitionEffectsAPI *TransitionEffectsService
+
 	Triangle2dAPI *Triangle2dService
 
 	Triangle3dAPI *Triangle3dService
+
+	UtilityEffectsAPI *UtilityEffectsService
 
 	Vector2API *Vector2Service
 
@@ -222,25 +270,37 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.Animation3dAPI = (*Animation3dService)(&c.common)
 	c.AssetsAPI = (*AssetsService)(&c.common)
 	c.AudioAPI = (*AudioService)(&c.common)
+	c.AudioEffectsAPI = (*AudioEffectsService)(&c.common)
 	c.BeatmapAPI = (*BeatmapService)(&c.common)
+	c.BlurSharpenEffectsAPI = (*BlurSharpenEffectsService)(&c.common)
 	c.Box2API = (*Box2Service)(&c.common)
 	c.Camera2dAPI = (*Camera2dService)(&c.common)
 	c.Camera3dAPI = (*Camera3dService)(&c.common)
+	c.ChannelEffectsAPI = (*ChannelEffectsService)(&c.common)
 	c.ColorAPI = (*ColorService)(&c.common)
+	c.ColorCorrectionEffectsAPI = (*ColorCorrectionEffectsService)(&c.common)
 	c.CommandAPI = (*CommandService)(&c.common)
 	c.ControlPointAPI = (*ControlPointService)(&c.common)
 	c.CurveAPI = (*CurveService)(&c.common)
 	c.DiagnosticsAPI = (*DiagnosticsService)(&c.common)
+	c.DistortEffectsAPI = (*DistortEffectsService)(&c.common)
 	c.EasingAPI = (*EasingService)(&c.common)
+	c.EffectLayerAPI = (*EffectLayerService)(&c.common)
+	c.EffectLayer2dAPI = (*EffectLayer2dService)(&c.common)
+	c.EffectLayer3dAPI = (*EffectLayer3dService)(&c.common)
 	c.EngineAPI = (*EngineService)(&c.common)
+	c.ExpressionControlsEffectsAPI = (*ExpressionControlsEffectsService)(&c.common)
+	c.GenerateEffectsAPI = (*GenerateEffectsService)(&c.common)
 	c.GeneratorAPI = (*GeneratorService)(&c.common)
 	c.GroupAPI = (*GroupService)(&c.common)
 	c.HelpersAPI = (*HelpersService)(&c.common)
 	c.IOAPI = (*IOService)(&c.common)
 	c.ImageAPI = (*ImageService)(&c.common)
 	c.ImageGenAPI = (*ImageGenService)(&c.common)
+	c.ImmersiveVideoEffectsAPI = (*ImmersiveVideoEffectsService)(&c.common)
 	c.ImportPlanAPI = (*ImportPlanService)(&c.common)
 	c.KeyframeAPI = (*KeyframeService)(&c.common)
+	c.KeyingEffectsAPI = (*KeyingEffectsService)(&c.common)
 	c.LayerAPI = (*LayerService)(&c.common)
 	c.Layer2dAPI = (*Layer2dService)(&c.common)
 	c.Layer3dAPI = (*Layer3dService)(&c.common)
@@ -250,18 +310,23 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.MaskAPI = (*MaskService)(&c.common)
 	c.MathAPI = (*MathService)(&c.common)
 	c.Matrix4API = (*Matrix4Service)(&c.common)
+	c.MatteEffectsAPI = (*MatteEffectsService)(&c.common)
 	c.MediaAPI = (*MediaService)(&c.common)
 	c.Mesh2dAPI = (*Mesh2dService)(&c.common)
 	c.Mesh3dAPI = (*Mesh3dService)(&c.common)
 	c.Node2dAPI = (*Node2dService)(&c.common)
 	c.Node3dAPI = (*Node3dService)(&c.common)
+	c.NoiseGrainEffectsAPI = (*NoiseGrainEffectsService)(&c.common)
 	c.Object2dAPI = (*Object2dService)(&c.common)
 	c.Object3dAPI = (*Object3dService)(&c.common)
+	c.ObsoleteEffectsAPI = (*ObsoleteEffectsService)(&c.common)
 	c.OptimizeAPI = (*OptimizeService)(&c.common)
 	c.OrientationAPI = (*OrientationService)(&c.common)
 	c.OriginAPI = (*OriginService)(&c.common)
 	c.OsuPlayfieldAPI = (*OsuPlayfieldService)(&c.common)
+	c.PaintEffectsAPI = (*PaintEffectsService)(&c.common)
 	c.ParsingAPI = (*ParsingService)(&c.common)
+	c.PerspectiveEffectsAPI = (*PerspectiveEffectsService)(&c.common)
 	c.ProceduralAPI = (*ProceduralService)(&c.common)
 	c.ProjectAPI = (*ProjectService)(&c.common)
 	c.QuaternionAPI = (*QuaternionService)(&c.common)
@@ -270,6 +335,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.Scene2dAPI = (*Scene2dService)(&c.common)
 	c.Scene3dAPI = (*Scene3dService)(&c.common)
 	c.ScriptgenAPI = (*ScriptgenService)(&c.common)
+	c.SimulationEffectsAPI = (*SimulationEffectsService)(&c.common)
 	c.SpriteAPI = (*SpriteService)(&c.common)
 	c.Sprite2dAPI = (*Sprite2dService)(&c.common)
 	c.Sprite3dAPI = (*Sprite3dService)(&c.common)
@@ -278,12 +344,18 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.StoryboardObjectGeneratorAPI = (*StoryboardObjectGeneratorService)(&c.common)
 	c.StoryboardObjectScene2dAPI = (*StoryboardObjectScene2dService)(&c.common)
 	c.StoryboardObjectScene3dAPI = (*StoryboardObjectScene3dService)(&c.common)
+	c.StylizeEffectsAPI = (*StylizeEffectsService)(&c.common)
 	c.SubdivisionAPI = (*SubdivisionService)(&c.common)
 	c.TextAPI = (*TextService)(&c.common)
+	c.TextEffectsAPI = (*TextEffectsService)(&c.common)
+	c.ThreeDChannelEffectsAPI = (*ThreeDChannelEffectsService)(&c.common)
+	c.TimeEffectsAPI = (*TimeEffectsService)(&c.common)
 	c.TimelineAPI = (*TimelineService)(&c.common)
 	c.TimelineContextAPI = (*TimelineContextService)(&c.common)
+	c.TransitionEffectsAPI = (*TransitionEffectsService)(&c.common)
 	c.Triangle2dAPI = (*Triangle2dService)(&c.common)
 	c.Triangle3dAPI = (*Triangle3dService)(&c.common)
+	c.UtilityEffectsAPI = (*UtilityEffectsService)(&c.common)
 	c.Vector2API = (*Vector2Service)(&c.common)
 	c.Vector3API = (*Vector3Service)(&c.common)
 	c.Vector4API = (*Vector4Service)(&c.common)

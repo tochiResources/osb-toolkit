@@ -20,6 +20,7 @@ inline std::string request_json(const Camera2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -83,12 +84,14 @@ inline std::string request_json(const Camera3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.lod_sprites) add("lodSprites", json(*value.lod_sprites));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     if (value.origin) add("origin", std::to_string(*value.origin));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
@@ -206,6 +209,7 @@ inline std::string request_json(const Scene2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -255,6 +259,7 @@ inline std::string request_json(const Scene3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
+    if (value.effects) add("effects", json(*value.effects));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
@@ -289,6 +294,7 @@ inline std::string request_json(const SceneCamera3dCreateOptions& value) {
     if (value.index) add("index", std::to_string(*value.index));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     body += "}";
     return body;
 }

@@ -38,6 +38,9 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub audio_path: Option<Option<String>>,
+    /// Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+    #[serde(rename = "backend", skip_serializing_if = "Option::is_none")]
+    pub backend: Option<models::ProcessingBackend>,
     /// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
     #[serde(
         rename = "beatmap",
@@ -54,6 +57,9 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub codec: Option<Option<models::VideoCodec>>,
+    /// Explicit logical CPU core indices to use.
+    #[serde(rename = "cpuCores", skip_serializing_if = "Option::is_none")]
+    pub cpu_cores: Option<Vec<i32>>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
     #[serde(
         rename = "crf",
@@ -126,6 +132,28 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub gameplay: Option<Option<Box<models::GameplayOptions>>>,
+    /// Preferred GPU adapter name substring.
+    #[serde(
+        rename = "gpuAdapter",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gpu_adapter: Option<Option<String>>,
+    /// Explicit GPU adapter index.
+    #[serde(
+        rename = "gpuIndex",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gpu_index: Option<Option<i32>>,
+    /// Use GPU hardware acceleration for frame rendering when available (default `true`).
+    #[serde(
+        rename = "hardwareAcceleration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hardware_acceleration: Option<bool>,
     /// The output height in pixels.
     #[serde(rename = "height")]
     pub height: i32,
@@ -161,6 +189,38 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub mapset_path: Option<Option<String>>,
+    /// Maximum CPU worker threads used while rendering frames.
+    #[serde(
+        rename = "maxCpuCores",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_cpu_cores: Option<Option<i32>>,
+    /// Maximum number of GPU frames in flight.
+    #[serde(
+        rename = "maxGpuFrames",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_gpu_frames: Option<Option<i32>>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(
+        rename = "maxGpuVramMb",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_gpu_vram_mb: Option<Option<i32>>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(
+        rename = "maxMemoryMb",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_memory_mb: Option<Option<i32>>,
     /// Enabled osu!standard mods by acronym or name (for example `[\"HD\", \"HR\"]`). Defaults to `[\"CN\"]` (Cinema, which auto-plays and hides gameplay for storyboard showcases) when neither `replayPath` nor `replayMode` is given; an empty list enables NoMod (visible gameplay).
     #[serde(
         rename = "mods",
@@ -308,8 +368,10 @@ impl StoryboardVideoRequest {
             audio_bitrate: None,
             audio_codec: None,
             audio_path: None,
+            backend: None,
             beatmap: None,
             codec: None,
+            cpu_cores: None,
             crf: None,
             embed_metadata: None,
             embed_thumbnail: None,
@@ -319,11 +381,18 @@ impl StoryboardVideoRequest {
             format: None,
             fps: None,
             gameplay: None,
+            gpu_adapter: None,
+            gpu_index: None,
+            hardware_acceleration: None,
             height,
             hitobjects: None,
             hitsounds: None,
             jpeg_quality: None,
             mapset_path: None,
+            max_cpu_cores: None,
+            max_gpu_frames: None,
+            max_gpu_vram_mb: None,
+            max_memory_mb: None,
             mods: None,
             output,
             output_dir: None,

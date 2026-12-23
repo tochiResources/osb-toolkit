@@ -5,8 +5,10 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.StoryboardObjectGeneratorAPI;
+import moe.tochi.osbtk.model.EffectLayerCreateRequest;
 import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.client.EffectLayerCreateOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import java.util.List;
 import java.util.Map;
@@ -73,6 +75,14 @@ public abstract class StoryboardObjectGenerator implements AutoCloseable {
         }
     }
 
+    /**
+     * Creates the public effect-layer client for a layer handle.
+     *
+     * @param handle the layer handle
+     * @return the public effect-layer client
+     */
+    protected abstract moe.tochi.osbtk.client.runtime.EffectLayer createEffectLayerClient(int handle);
+
     /** Wraps a runtime value factory result as its public client. */
     protected Object createValueClient(String tag, Object value) {
         return value;
@@ -108,6 +118,290 @@ public abstract class StoryboardObjectGenerator implements AutoCloseable {
             throw new IllegalStateException("Cannot bind runtime value to " + model.getName(), error);
         }
         return gson.fromJson(merged, model);
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     *
+     * @return Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer createEffectLayer() throws ApiException {
+        return createEffectLayer(EffectLayerCreateOptions.builder().build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     *
+     * @param index The layer index to look up.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer createEffectLayer(Integer index) throws ApiException {
+        return createEffectLayer(EffectLayerCreateOptions.builder().index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     *
+     * @param index The layer index to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer createEffectLayer(Integer index, EffectLayerCreateOptions.Builder options) throws ApiException {
+        return createEffectLayer(options.index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     *
+     * @param options Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+     *
+     * @return Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer createEffectLayer(EffectLayerCreateOptions options) throws ApiException {
+        moe.tochi.osbtk.model.EffectLayer handle = api.createEffectLayer(new EffectLayerCreateRequest()
+            .index(options.index)
+            .layerHandle(null)
+            .name(options.name)
+            .osbLayer(options.osbLayer));
+        return createEffectLayerClient(handle.getLayer());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer2d createEffectLayer2d() throws ApiException {
+        return createEffectLayer2d(EffectLayerCreateOptions.builder().build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     *
+     * @param index The layer index to look up.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer2d createEffectLayer2d(Integer index) throws ApiException {
+        return createEffectLayer2d(EffectLayerCreateOptions.builder().index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     *
+     * @param index The layer index to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer2d createEffectLayer2d(Integer index, EffectLayerCreateOptions.Builder options) throws ApiException {
+        return createEffectLayer2d(options.index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     *
+     * @param options Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer2d createEffectLayer2d(EffectLayerCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.EffectLayer2d) createValueClient("EffectLayer2d", api.createEffectLayer2d(new EffectLayerCreateRequest()
+            .index(options.index)
+            .layerHandle(null)
+            .name(options.name)
+            .osbLayer(options.osbLayer)));
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer3d createEffectLayer3d() throws ApiException {
+        return createEffectLayer3d(EffectLayerCreateOptions.builder().build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     *
+     * @param index The layer index to look up.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer3d createEffectLayer3d(Integer index) throws ApiException {
+        return createEffectLayer3d(EffectLayerCreateOptions.builder().index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     *
+     * @param index The layer index to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer3d createEffectLayer3d(Integer index, EffectLayerCreateOptions.Builder options) throws ApiException {
+        return createEffectLayer3d(options.index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     *
+     * @param options Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer3d createEffectLayer3d(EffectLayerCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.EffectLayer3d) createValueClient("EffectLayer3d", api.createEffectLayer3d(new EffectLayerCreateRequest()
+            .index(options.index)
+            .layerHandle(null)
+            .name(options.name)
+            .osbLayer(options.osbLayer)));
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer getEffectLayer() throws ApiException {
+        return getEffectLayer(EffectLayerCreateOptions.builder().build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model.
+     *
+     * @param index The layer index to look up.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer getEffectLayer(Integer index) throws ApiException {
+        return getEffectLayer(EffectLayerCreateOptions.builder().index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model.
+     *
+     * @param index The layer index to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer getEffectLayer(Integer index, EffectLayerCreateOptions.Builder options) throws ApiException {
+        return getEffectLayer(options.index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the effect-layer model.
+     *
+     * @param options Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+     *
+     * @return Resolve or create a storyboard layer and bind it to the effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer getEffectLayer(EffectLayerCreateOptions options) throws ApiException {
+        moe.tochi.osbtk.model.EffectLayer handle = api.getEffectLayer(new EffectLayerCreateRequest()
+            .index(options.index)
+            .layerHandle(null)
+            .name(options.name)
+            .osbLayer(options.osbLayer));
+        return createEffectLayerClient(handle.getLayer());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer2d getEffectLayer2d() throws ApiException {
+        return getEffectLayer2d(EffectLayerCreateOptions.builder().build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     *
+     * @param index The layer index to look up.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer2d getEffectLayer2d(Integer index) throws ApiException {
+        return getEffectLayer2d(EffectLayerCreateOptions.builder().index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     *
+     * @param index The layer index to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer2d getEffectLayer2d(Integer index, EffectLayerCreateOptions.Builder options) throws ApiException {
+        return getEffectLayer2d(options.index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     *
+     * @param options Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer2d getEffectLayer2d(EffectLayerCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.EffectLayer2d) createValueClient("EffectLayer2d", api.getEffectLayer2d(new EffectLayerCreateRequest()
+            .index(options.index)
+            .layerHandle(null)
+            .name(options.name)
+            .osbLayer(options.osbLayer)));
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer3d getEffectLayer3d() throws ApiException {
+        return getEffectLayer3d(EffectLayerCreateOptions.builder().build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     *
+     * @param index The layer index to look up.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer3d getEffectLayer3d(Integer index) throws ApiException {
+        return getEffectLayer3d(EffectLayerCreateOptions.builder().index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     *
+     * @param index The layer index to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer3d getEffectLayer3d(Integer index, EffectLayerCreateOptions.Builder options) throws ApiException {
+        return getEffectLayer3d(options.index(index).build());
+    }
+
+    /**
+     * Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     *
+     * @param options Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+     *
+     * @return Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+     */
+    public moe.tochi.osbtk.client.runtime.EffectLayer3d getEffectLayer3d(EffectLayerCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.EffectLayer3d) createValueClient("EffectLayer3d", api.getEffectLayer3d(new EffectLayerCreateRequest()
+            .index(options.index)
+            .layerHandle(null)
+            .name(options.name)
+            .osbLayer(options.osbLayer)));
     }
 
     /**

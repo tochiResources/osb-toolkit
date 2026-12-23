@@ -65,6 +65,28 @@ impl From<(models::AdapterDescriptor,)> for AdapterRegisterOptions {
     }
 }
 
+/// `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AeBuildAepOptions {
+    /// Build options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::AeBuildOptions>,
+    /// An already planned import (alternative to `storyboard`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plan: Option<models::ImportPlan>,
+    /// The storyboard model to plan and convert (alternative to `plan`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<models::Storyboard>,
+}
+
+impl AeBuildAepOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -234,6 +256,9 @@ pub struct Animation2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -286,6 +311,9 @@ pub struct Animation3dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -912,6 +940,9 @@ pub struct Camera2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -1042,6 +1073,9 @@ pub struct Camera3dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -1060,6 +1094,9 @@ pub struct Camera3dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<models::OcclusionOptions>,
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
@@ -3671,6 +3708,511 @@ impl ControlPointCreateOptions {
     }
 }
 
+/// Request to create the `3D Camera Tracker` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Create3DCameraTrackerOptions {
+    /// Shot Type (0: Fixed Angle of View, 1: Variable Zoom, 2: Specify Angle of View).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shot_type: Option<i32>,
+    /// Horizontal Angle of View [range 1..170].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_angle_of_view: Option<f64>,
+    /// Show Track Points (0: 2D Source, 1: 3D Solved).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub show_track_points: Option<i32>,
+    /// Render Track Points.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render_track_points: Option<bool>,
+    /// Track Point Size [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub track_point_size: Option<f64>,
+    /// Target Size [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_size: Option<f64>,
+    /// Solve Method (0: Auto Detect, 1: Typical, 2: Mostly Flat Scene, 3: Tripod Pan).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_solve_method: Option<i32>,
+    /// Detailed Analysis.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_detailed_analysis: Option<bool>,
+    /// Solve Lens Distortion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_lens_distortion: Option<bool>,
+    /// Undistort Footage.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_undistort: Option<bool>,
+    /// Auto-delete Points Across Time.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_auto_delete_points: Option<bool>,
+    /// Hide Warning Banner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_hide_warning_banner: Option<bool>,
+}
+
+impl Create3DCameraTrackerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `3D Channel Extract` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Create3DChannelExtractOptions {
+    /// 3D Channel (0: Z-Depth, 1: Object ID, 2: Texture UV, 3: Surface Normals, 4: Coverage, 5: Background RGB, 6: Unclamped RGB, 7: Material ID).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<i32>,
+    /// Black Point [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_point: Option<f64>,
+    /// White Point [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_point: Option<f64>,
+    /// Clamp Output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clamp_output: Option<bool>,
+    /// Invert Depth Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_depth_map: Option<bool>,
+    /// Anti-alias.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub antialias: Option<bool>,
+}
+
+impl Create3DChannelExtractOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `3D Glasses` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Create3DGlassesOptions {
+    /// Left View.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_view: Option<i32>,
+    /// Right View.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_view: Option<i32>,
+    /// Scene Convergence [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_convergence: Option<f64>,
+    /// Vertical Alignment [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_alignment: Option<f64>,
+    /// Units (0: Pixels, 1: % of Source).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub units: Option<i32>,
+    /// Swap Left-Right.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_right_swap: Option<bool>,
+    /// 3D View (0: Stereo Pair (Side by Side), 1: Over Under, 2: Interlace Upper L Lower R, 3: Red Green LR, 4: Red Blue LR, 5: Balanced Colored Red Blue, 6: Balanced Red Green LR, 7: Balanced Red Blue LR, 8: Difference).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view3d: Option<i32>,
+    /// Balance [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub balance: Option<f64>,
+}
+
+impl Create3DGlassesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `3D Layer Instance` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Create3DLayerInstanceOptions {
+    /// Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<i32>,
+}
+
+impl Create3DLayerInstanceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `3D Point Control` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Create3DPointControlOptions {
+    /// 3D Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point: Option<models::Vector3>,
+}
+
+impl Create3DPointControlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `4-Color Gradient` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Create4ColorGradientOptions {
+    /// Point 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub positions_colors_point1: Option<models::Vector2>,
+    /// Color 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub positions_colors_color1: Option<models::Color4>,
+    /// Point 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub positions_colors_point2: Option<models::Vector2>,
+    /// Color 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub positions_colors_color2: Option<models::Color4>,
+    /// Point 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub positions_colors_point3: Option<models::Vector2>,
+    /// Color 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub positions_colors_color3: Option<models::Color4>,
+    /// Point 4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub positions_colors_point4: Option<models::Vector2>,
+    /// Color 4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub positions_colors_color4: Option<models::Color4>,
+    /// Blend [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+    /// Jitter [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub jitter: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl Create4ColorGradientOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Add Grain` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAddGrainOptions {
+    /// Viewing Mode (0: Preview, 1: Blending Matte, 2: Final Output).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub viewing_mode: Option<i32>,
+    /// Preset (0: None, 1: Fine 35mm, 2: Coarse 16mm, 3: Vintage 8mm, 4: Video Noise, 5: Monochrome High Speed).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preset: Option<i32>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_center: Option<models::Vector2>,
+    /// Width [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_width: Option<f64>,
+    /// Height [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_height: Option<f64>,
+    /// Show Box.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_show_box: Option<bool>,
+    /// Box Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_box_color: Option<models::Color4>,
+    /// Intensity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_intensity: Option<f64>,
+    /// Size [range 0.05..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_size: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_softness: Option<f64>,
+    /// Aspect Ratio [range 0.05..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_aspect_ratio: Option<f64>,
+    /// Red Intensity [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_intensities_red_intensity: Option<f64>,
+    /// Green Intensity [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_intensities_green_intensity: Option<f64>,
+    /// Blue Intensity [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_intensities_blue_intensity: Option<f64>,
+    /// Red Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_size_red_size: Option<f64>,
+    /// Green Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_size_green_size: Option<f64>,
+    /// Blue Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_size_blue_size: Option<f64>,
+    /// Monochromatic.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_monochromatic: Option<bool>,
+    /// Saturation [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_saturation: Option<f64>,
+    /// Tint Amount [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_tint_amount: Option<f64>,
+    /// Tint Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_tint_color: Option<models::Color4>,
+    /// Red Balance [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_red_balance: Option<f64>,
+    /// Green Balance [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_green_balance: Option<f64>,
+    /// Blue Balance [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_blue_balance: Option<f64>,
+    /// Blending Mode (0: Film, 1: Multiply, 2: Add, 3: Screen, 4: Overlay).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_blending_mode: Option<i32>,
+    /// Shadows [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_shadows: Option<f64>,
+    /// Midtones [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_midtones: Option<f64>,
+    /// Highlights [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_highlights: Option<f64>,
+    /// Midpoint [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_midpoint: Option<f64>,
+    /// Red Shadows [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_red_shadows: Option<f64>,
+    /// Red Midtones [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_red_midtones: Option<f64>,
+    /// Red Highlights [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_red_highlights: Option<f64>,
+    /// Green Shadows [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_green_shadows: Option<f64>,
+    /// Green Midtones [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_green_midtones: Option<f64>,
+    /// Green Highlights [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_green_highlights: Option<f64>,
+    /// Blue Shadows [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_blue_shadows: Option<f64>,
+    /// Blue Midtones [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_blue_midtones: Option<f64>,
+    /// Blue Highlights [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_blue_highlights: Option<f64>,
+    /// Animation Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation_animation_speed: Option<f64>,
+    /// Animate Smoothly.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation_animate_smoothly: Option<bool>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation_random_seed: Option<f64>,
+    /// Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_amount: Option<f64>,
+    /// Combine Match and Mask Using (0: Add, 1: Multiply).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_combine_match_and_mask_using: Option<i32>,
+    /// Blur Matte [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_blur_matte: Option<f64>,
+    /// Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_match_color_using: Option<i32>,
+    /// Matching Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_color: Option<models::Color4>,
+    /// Matching Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_tolerance: Option<f64>,
+    /// Matching Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_softness: Option<f64>,
+    /// Invert Match.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_invert_match: Option<bool>,
+    /// Mask Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_mask_layer: Option<i32>,
+    /// Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_masking_mode: Option<i32>,
+    /// If Mask Size Differs (0: Center, 1: Stretch to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_if_mask_size_differs: Option<i32>,
+}
+
+impl CreateAddGrainOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Advanced Lightning` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAdvancedLightningOptions {
+    /// Lightning Type (0: Direction, 1: Strike, 2: Breaking, 3: Bouncy, 4: Omni, 5: Anywhere, 6: Vertical, 7: Two-Way Strike).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lightning_type: Option<i32>,
+    /// Origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::Vector2>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<models::Vector2>,
+    /// Conductivity State [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conductivity_state: Option<f64>,
+    /// Core Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub core_settings_core_radius: Option<f64>,
+    /// Core Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub core_settings_core_opacity: Option<f64>,
+    /// Core Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub core_settings_core_color: Option<models::Color4>,
+    /// Glow Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow_settings_glow_radius: Option<f64>,
+    /// Glow Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow_settings_glow_opacity: Option<f64>,
+    /// Glow Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow_settings_glow_color: Option<models::Color4>,
+    /// Turbulence [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub turbulence: Option<f64>,
+    /// Forking [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub forking: Option<f64>,
+    /// Decay [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decay: Option<f64>,
+    /// Decay Main Core.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decay_main_core: Option<bool>,
+    /// Alpha Obstacle [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_obstacle: Option<f64>,
+    /// Composite On Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_on_original: Option<bool>,
+    /// Complexity [range 1..12].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expert_settings_complexity: Option<f64>,
+    /// Min Fork Distance [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expert_settings_min_fork_distance: Option<f64>,
+    /// Termination Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expert_settings_termination_threshold: Option<f64>,
+    /// Main Core Collision Only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expert_settings_main_core_collision_only: Option<bool>,
+    /// Fractal Type (0: Linear, 1: Semi-Linear, 2: Spline).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expert_settings_fractal_type: Option<i32>,
+    /// Core Drain [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expert_settings_core_drain: Option<f64>,
+    /// Fork Strength [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expert_settings_fork_strength: Option<f64>,
+    /// Fork Variation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expert_settings_fork_variation: Option<f64>,
+}
+
+impl CreateAdvancedLightningOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Advanced Spill Suppressor` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAdvancedSpillSuppressorOptions {
+    /// Method (0: Standard, 1: Ultra).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub method: Option<i32>,
+    /// Suppression [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub suppression: Option<f64>,
+    /// Key Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ultra_settings_key_color: Option<models::Color4>,
+    /// Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ultra_settings_tolerance: Option<f64>,
+    /// Desaturate [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ultra_settings_desaturate: Option<f64>,
+    /// Spill Range [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ultra_settings_spill_range: Option<f64>,
+    /// Spill Color Correction [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ultra_settings_spill_color_correction: Option<f64>,
+    /// Luma Correction [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ultra_settings_luma_correction: Option<f64>,
+}
+
+impl CreateAdvancedSpillSuppressorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Angle Control` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAngleControlOptions {
+    /// Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f64>,
+}
+
+impl CreateAngleControlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create an animation sprite.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -3752,6 +4294,9635 @@ impl
     }
 }
 
+/// Request to create the `Apply Color LUT` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateApplyColorLUTOptions {
+    /// LUT.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lut: Option<String>,
+}
+
+impl CreateApplyColorLUTOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Arithmetic` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateArithmeticOptions {
+    /// Operator (0: And, 1: Or, 2: Xor, 3: Add, 4: Subtract, 5: Difference, 6: Min, 7: Max, 8: Block Above, 9: Block Below, 10: Slice, 11: Multiply, 12: Screen).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operator: Option<i32>,
+    /// Red Value [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_value: Option<f64>,
+    /// Green Value [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_value: Option<f64>,
+    /// Blue Value [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_value: Option<f64>,
+    /// Clip Result Values.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip: Option<bool>,
+}
+
+impl CreateArithmeticOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Audio Spectrum` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAudioSpectrumOptions {
+    /// Audio Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_layer: Option<i32>,
+    /// Start Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_point: Option<models::Vector2>,
+    /// End Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_point: Option<models::Vector2>,
+    /// Path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<f64>,
+    /// Use Polar Path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_polar_path: Option<bool>,
+    /// Start Frequency [range 1..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_frequency: Option<f64>,
+    /// End Frequency [range 1..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_frequency: Option<f64>,
+    /// Frequency bands [range 1..4096].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frequency_bands: Option<f64>,
+    /// Maximum Height [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub maximum_height: Option<f64>,
+    /// Audio Duration (milliseconds) [range 1..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_duration: Option<f64>,
+    /// Audio Offset (milliseconds) [range -30000..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_offset: Option<f64>,
+    /// Thickness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Inside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_color: Option<models::Color4>,
+    /// Outside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_color: Option<models::Color4>,
+    /// Blend Overlapping Colors.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_overlapping_colors: Option<bool>,
+    /// Hue Interpolation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hue_interpolation: Option<f64>,
+    /// Dynamic Hue Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dynamic_hue_phase: Option<bool>,
+    /// Color Symmetry.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_symmetry: Option<bool>,
+    /// Display Options (0: Digital, 1: Analog lines, 2: Analog dots).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub display_options: Option<i32>,
+    /// Side Options (0: Side A, 1: Side B, 2: Side A & B).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub side_options: Option<i32>,
+    /// Duration Averaging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duration_averaging: Option<bool>,
+    /// Composite On Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_on_original: Option<bool>,
+}
+
+impl CreateAudioSpectrumOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Audio Waveform` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAudioWaveformOptions {
+    /// Audio Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_layer: Option<i32>,
+    /// Start Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_point: Option<models::Vector2>,
+    /// End Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_point: Option<models::Vector2>,
+    /// Path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<f64>,
+    /// Use Polar Path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_polar_path: Option<bool>,
+    /// Displayed Samples [range 2..4096].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displayed_samples: Option<f64>,
+    /// Maximum Height [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub maximum_height: Option<f64>,
+    /// Audio Duration (milliseconds) [range 1..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_duration: Option<f64>,
+    /// Audio Offset (milliseconds) [range -30000..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_offset: Option<f64>,
+    /// Thickness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Random Seed (Analog) [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+    /// Inside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_color: Option<models::Color4>,
+    /// Outside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_color: Option<models::Color4>,
+    /// Waveform Options (0: Mono, 1: Left, 2: Right).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub waveform_options: Option<i32>,
+    /// Display Options (0: Digital, 1: Analog lines, 2: Analog dots).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub display_options: Option<i32>,
+    /// Composite On Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_on_original: Option<bool>,
+}
+
+impl CreateAudioWaveformOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Auto Color` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAutoColorOptions {
+    /// Temporal Smoothing (seconds) [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporal_smoothing: Option<f64>,
+    /// Scene Detect.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_detect: Option<bool>,
+    /// Black Clip [range 0..49].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_clip: Option<f64>,
+    /// White Clip [range 0..49].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_clip: Option<f64>,
+    /// Snap Neutral Midtones.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub snap_neutral_midtones: Option<bool>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateAutoColorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Auto Contrast` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAutoContrastOptions {
+    /// Temporal Smoothing (seconds) [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporal_smoothing: Option<f64>,
+    /// Scene Detect.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_detect: Option<bool>,
+    /// Black Clip [range 0..49].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_clip: Option<f64>,
+    /// White Clip [range 0..49].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_clip: Option<f64>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateAutoContrastOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Auto Levels` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateAutoLevelsOptions {
+    /// Temporal Smoothing (seconds) [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporal_smoothing: Option<f64>,
+    /// Scene Detect.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_detect: Option<bool>,
+    /// Black Clip [range 0..49].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_clip: Option<f64>,
+    /// White Clip [range 0..49].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_clip: Option<f64>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateAutoLevelsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Backwards` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBackwardsOptions {
+    /// Swap Channels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub swap_channels: Option<bool>,
+}
+
+impl CreateBackwardsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Ball Grid` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBallGridOptions {
+    /// Grid Spacing [range 1..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_spacing: Option<f64>,
+    /// Ball Size [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ball_size: Option<f64>,
+    /// Coloring (0: Crisp, 1: Medium, 2: Smooth).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub coloring: Option<i32>,
+    /// Shading [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading: Option<f64>,
+    /// Scatter [range 0..2000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scatter: Option<f64>,
+    /// Scatter Motion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scatter_motion: Option<f64>,
+    /// Displace [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displace: Option<f64>,
+    /// Displace Property (0: Red, 1: Green, 2: Blue, 3: Brightness, 4: Saturation, 5: RGB, 6: Radius, 7: Diamond, 8: Spherize).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displace_property: Option<i32>,
+    /// Twist Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub twist_angle: Option<f64>,
+    /// Twist Property (0: X Axis, 1: Y Axis, 2: Radius, 3: Brightness).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub twist_property: Option<i32>,
+    /// Rotation Axis (0: X Axis, 1: Y Axis, 2: Z Axis, 3: XY Axis, 4: XZ Axis, 5: YZ Axis, 6: XYZ Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_axis: Option<i32>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+}
+
+impl CreateBallGridOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Basic 3D` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBasic3DOptions {
+    /// Swivel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub swivel: Option<f64>,
+    /// Tilt.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tilt: Option<f64>,
+    /// Distance to Image [range -1000..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distance_to_image: Option<f64>,
+    /// Specular Highlight.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub specular_highlight: Option<bool>,
+    /// Draw Preview Wireframe.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_draw_preview_wireframe: Option<bool>,
+}
+
+impl CreateBasic3DOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Basic Text` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBasicTextOptions {
+    /// Text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    /// Alignment (0: Left, 1: Center, 2: Right).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alignment: Option<i32>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// Display Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_display_options: Option<i32>,
+    /// Fill Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_fill_color: Option<models::Color4>,
+    /// Stroke Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_stroke_color: Option<models::Color4>,
+    /// Stroke Width [range 0..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_stroke_width: Option<f64>,
+    /// Size [range 0..512].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Tracking [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tracking: Option<f64>,
+    /// Line Spacing [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line_spacing: Option<f64>,
+    /// Composite On Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_on_original: Option<bool>,
+}
+
+impl CreateBasicTextOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Bass & Treble` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBassTrebleOptions {
+    /// Bass [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bass: Option<f64>,
+    /// Treble [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub treble: Option<f64>,
+}
+
+impl CreateBassTrebleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Beam` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBeamOptions {
+    /// Starting Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_point: Option<models::Vector2>,
+    /// Ending Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_point: Option<models::Vector2>,
+    /// Length [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    /// Time [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time: Option<f64>,
+    /// Starting Thickness [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_thickness: Option<f64>,
+    /// Ending Thickness [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_thickness: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Inside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_color: Option<models::Color4>,
+    /// Outside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_color: Option<models::Color4>,
+    /// 3D Perspective.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub perspective3d: Option<bool>,
+    /// Composite On Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_on_original: Option<bool>,
+}
+
+impl CreateBeamOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Bevel Alpha` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBevelAlphaOptions {
+    /// Edge Thickness [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_thickness: Option<f64>,
+    /// Light Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_angle: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_color: Option<models::Color4>,
+    /// Light Intensity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_intensity: Option<f64>,
+}
+
+impl CreateBevelAlphaOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Bevel Edges` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBevelEdgesOptions {
+    /// Edge Thickness [range 0..0.5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_thickness: Option<f64>,
+    /// Light Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_angle: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_color: Option<models::Color4>,
+    /// Light Intensity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_intensity: Option<f64>,
+}
+
+impl CreateBevelEdgesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Bezier Warp` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBezierWarpOptions {
+    /// Top Left Vertex.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top_left_vertex: Option<models::Vector2>,
+    /// Top Left Tangent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top_left_tangent: Option<models::Vector2>,
+    /// Top Right Tangent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top_right_tangent: Option<models::Vector2>,
+    /// Right Top Vertex.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_top_vertex: Option<models::Vector2>,
+    /// Right Top Tangent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_top_tangent: Option<models::Vector2>,
+    /// Right Bottom Tangent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_bottom_tangent: Option<models::Vector2>,
+    /// Bottom Right Vertex.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_right_vertex: Option<models::Vector2>,
+    /// Bottom Right Tangent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_right_tangent: Option<models::Vector2>,
+    /// Bottom Left Tangent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_left_tangent: Option<models::Vector2>,
+    /// Left Bottom Vertex.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_bottom_vertex: Option<models::Vector2>,
+    /// Left Bottom Tangent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_bottom_tangent: Option<models::Vector2>,
+    /// Left Top Tangent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_top_tangent: Option<models::Vector2>,
+    /// Quality [range 1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quality: Option<f64>,
+}
+
+impl CreateBezierWarpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Bilateral Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBilateralBlurOptions {
+    /// Radius [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Colorize.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colorize: Option<bool>,
+}
+
+impl CreateBilateralBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Black & White` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBlackWhiteOptions {
+    /// Reds [range -200..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reds: Option<f64>,
+    /// Yellows [range -200..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yellows: Option<f64>,
+    /// Greens [range -200..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub greens: Option<f64>,
+    /// Cyans [range -200..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cyans: Option<f64>,
+    /// Blues [range -200..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blues: Option<f64>,
+    /// Magentas [range -200..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magentas: Option<f64>,
+    /// Tint.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tint: Option<bool>,
+    /// Tint Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tint_color: Option<models::Color4>,
+}
+
+impl CreateBlackWhiteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Blend` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBlendOptions {
+    /// Blend With Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_layer: Option<i32>,
+    /// Mode (0: Crossfade, 1: Color Only, 2: Tint Only, 3: Darken Only, 4: Lighten Only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mode: Option<i32>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+    /// If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub if_layer_sizes_differ: Option<i32>,
+}
+
+impl CreateBlendOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Block Dissolve` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBlockDissolveOptions {
+    /// Transition Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Block Width [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub block_width: Option<f64>,
+    /// Block Height [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub block_height: Option<f64>,
+    /// Feather [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+    /// Soft Edges (Best Quality).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub soft_edges: Option<bool>,
+}
+
+impl CreateBlockDissolveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Block Reveal` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBlockRevealOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Scans [range 1..32].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scans: Option<f64>,
+    /// Scanlines.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scanlines: Option<bool>,
+    /// Smoothing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<bool>,
+    /// Start Cleared.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_cleared: Option<bool>,
+    /// Bilinear.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bilinear: Option<bool>,
+}
+
+impl CreateBlockRevealOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Brightness & Contrast` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBrightnessContrastOptions {
+    /// Brightness [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brightness: Option<f64>,
+    /// Contrast [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Use Legacy.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_legacy: Option<bool>,
+}
+
+impl CreateBrightnessContrastOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Broadcast Colors` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBroadcastColorsOptions {
+    /// Broadcast Locale (0: NTSC, 1: PAL).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub locale: Option<i32>,
+    /// How To Make Color Safe (0: Reduce Luminance, 1: Reduce Saturation, 2: Key Out Unsafe, 3: Key Out Safe).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub how_to_make_safe: Option<i32>,
+    /// Maximum Signal Amplitude (IRE) [range 90..120].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_signal: Option<f64>,
+}
+
+impl CreateBroadcastColorsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Brush Strokes` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBrushStrokesOptions {
+    /// Stroke Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_angle: Option<f64>,
+    /// Brush Size [range 0..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_size: Option<f64>,
+    /// Stroke Length [range 0..40].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_length: Option<f64>,
+    /// Stroke Density [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_density: Option<f64>,
+    /// Stroke Randomness [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_randomness: Option<f64>,
+    /// Paint Surface (0: Paint On Original Image, 1: Paint On Transparent, 2: Paint On White, 3: Paint On Black).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paint_surface: Option<i32>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+}
+
+impl CreateBrushStrokesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Bubbles` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBubblesOptions {
+    /// Bubble Amount [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bubble_amount: Option<f64>,
+    /// Bubble Speed [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bubble_speed: Option<f64>,
+    /// Wobble Amplitude [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wobble_amplitude: Option<f64>,
+    /// Wobble Frequency [range 0..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wobble_frequency: Option<f64>,
+    /// Bubble Size [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bubble_size: Option<f64>,
+    /// Reflection Type (0: Liquid, 1: Metal).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reflection_type: Option<i32>,
+    /// Shading Type (0: None, 1: Lighten, 2: Darken, 3: Fade Inwards, 4: Fade Outwards).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_type: Option<i32>,
+}
+
+impl CreateBubblesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Bulge` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBulgeOptions {
+    /// Horizontal Radius [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hradius: Option<f64>,
+    /// Vertical Radius [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vradius: Option<f64>,
+    /// Bulge Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Bulge Height [range -4..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Taper Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub taper_radius: Option<f64>,
+    /// Antialiasing (Best Qual Only) (0: Low, 1: High).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub antialiasing: Option<i32>,
+    /// Pin All Edges.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pin_all_edges: Option<bool>,
+}
+
+impl CreateBulgeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Calculations` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCalculationsOptions {
+    /// Input Channel (0: RGBA, 1: Gray, 2: Red, 3: Green, 4: Blue, 5: Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_channel: Option<i32>,
+    /// Invert Input.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_input: Option<bool>,
+    /// Second Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub second_layer: Option<i32>,
+    /// Second Layer Channel (0: RGBA, 1: Gray, 2: Red, 3: Green, 4: Blue, 5: Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub second_layer_channel: Option<i32>,
+    /// Second Layer Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub second_layer_opacity: Option<f64>,
+    /// Invert Second Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_second_layer: Option<bool>,
+    /// Stretch Second Layer to Fit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch_second_layer_to_fit: Option<bool>,
+    /// Blending Mode (0: Normal, 1: Darken, 2: Multiply, 3: Color Burn, 4: Linear Burn, 5: Add, 6: Lighten, 7: Screen, 8: Color Dodge, 9: Linear Dodge, 10: Overlay, 11: Soft Light, 12: Hard Light, 13: Linear Light, 14: Vivid Light, 15: Pin Light, 16: Hard Mix, 17: Difference, 18: Exclusion, 19: Hue, 20: Saturation, 21: Luminosity).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+    /// Preserve Transparency.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preserve_transparency: Option<bool>,
+}
+
+impl CreateCalculationsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Camera Lens Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCameraLensBlurOptions {
+    /// Blur Radius [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_radius: Option<f64>,
+    /// Shape (0: Triangle, 1: Square, 2: Pentagon, 3: Hexagon, 4: Heptagon, 5: Octagon, 6: Nonagon, 7: Decagon, 8: Circle).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub iris_properties_iris_shape: Option<i32>,
+    /// Roundness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub iris_properties_iris_roundness: Option<f64>,
+    /// Aspect Ratio [range 0.01..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub iris_properties_iris_aspect_ratio: Option<f64>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub iris_properties_iris_rotation: Option<f64>,
+    /// Diffraction Fringe [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub iris_properties_diffraction_fringe: Option<f64>,
+    /// Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_map_blur_map_layer: Option<i32>,
+    /// Channel (0: Luminance, 1: Alpha, 2: Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_map_channel: Option<i32>,
+    /// Placement (0: Center, 1: Stretch).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_map_placement: Option<i32>,
+    /// Blur Focal Distance [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_map_blur_focal_distance: Option<f64>,
+    /// Invert Blur Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_map_invert_blur_map: Option<bool>,
+    /// Gain [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlight_specular_brightness: Option<f64>,
+    /// Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlight_specular_threshold: Option<f64>,
+    /// Saturation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlight_highlight_saturation: Option<f64>,
+    /// Repeat Edge Pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repeat_edge: Option<bool>,
+    /// Use Linear Working Space.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_linear: Option<bool>,
+}
+
+impl CreateCameraLensBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Camera-Shake Deblur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCameraShakeDeblurOptions {
+    /// Blur Duration [range 1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_duration: Option<f64>,
+    /// Deblur Method (0: High Quality (slower), 1: Standard).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deblur_method: Option<i32>,
+    /// Strength [range 100..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub strength: Option<f64>,
+    /// Shake Sensitivity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shake_sensitivity: Option<f64>,
+    /// Search Range [range 0..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub search_range: Option<f64>,
+    /// Patch Size [range 8..256].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub patch_size: Option<f64>,
+    /// Threshold [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Show Blurry Frames.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub show_blurry_frames: Option<bool>,
+}
+
+impl CreateCameraShakeDeblurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Card Dance` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCardDanceOptions {
+    /// Rows & Columns (0: Independent, 1: Columns Follows Rows).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rows_columns: Option<i32>,
+    /// Rows [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rows: Option<f64>,
+    /// Columns [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub columns: Option<f64>,
+    /// Back Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub back_layer: Option<i32>,
+    /// Gradient Layer 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_layer1: Option<i32>,
+    /// Gradient Layer 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_layer2: Option<i32>,
+    /// Rotation Order (0: XYZ, 1: XZY, 2: YXZ, 3: YZX, 4: ZXY, 5: ZYX).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_order: Option<i32>,
+    /// Transformation Order (0: Scale, Rotate, Position, 1: Scale, Position, Rotate, 2: Rotate, Position, Scale, 3: Rotate, Scale, Position, 4: Position, Scale, Rotate, 5: Position, Rotate, Scale).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transformation_order: Option<i32>,
+    /// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_position_x_pos_source: Option<i32>,
+    /// Multiplier [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_position_x_pos_multiplier: Option<f64>,
+    /// Offset [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_position_x_pos_offset: Option<f64>,
+    /// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_position_y_pos_source: Option<i32>,
+    /// Multiplier [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_position_y_pos_multiplier: Option<f64>,
+    /// Offset [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_position_y_pos_offset: Option<f64>,
+    /// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_position_z_pos_source: Option<i32>,
+    /// Multiplier [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_position_z_pos_multiplier: Option<f64>,
+    /// Offset [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_position_z_pos_offset: Option<f64>,
+    /// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_rotation_x_rot_source: Option<i32>,
+    /// Multiplier [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_rotation_x_rot_multiplier: Option<f64>,
+    /// Offset [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_rotation_x_rot_offset: Option<f64>,
+    /// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_rotation_y_rot_source: Option<i32>,
+    /// Multiplier [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_rotation_y_rot_multiplier: Option<f64>,
+    /// Offset [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_rotation_y_rot_offset: Option<f64>,
+    /// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_rotation_z_rot_source: Option<i32>,
+    /// Multiplier [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_rotation_z_rot_multiplier: Option<f64>,
+    /// Offset [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_rotation_z_rot_offset: Option<f64>,
+    /// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_scale_x_scale_source: Option<i32>,
+    /// Multiplier [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_scale_x_scale_multiplier: Option<f64>,
+    /// Offset [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x_scale_x_scale_offset: Option<f64>,
+    /// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_scale_y_scale_source: Option<i32>,
+    /// Multiplier [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_scale_y_scale_multiplier: Option<f64>,
+    /// Offset [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y_scale_y_scale_offset: Option<f64>,
+    /// Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_system: Option<i32>,
+    /// X Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_x_rotation: Option<f64>,
+    /// Y Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_y_rotation: Option<f64>,
+    /// Z Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_z_rotation: Option<f64>,
+    /// X, Y Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_xy_position: Option<models::Vector2>,
+    /// Z Position [range 0.05..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_camera_z: Option<f64>,
+    /// Focal Length [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_focal_length: Option<f64>,
+    /// Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_transform_order: Option<i32>,
+    /// Upper Left Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_upper_left_corner: Option<models::Vector2>,
+    /// Upper Right Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_upper_right_corner: Option<models::Vector2>,
+    /// Lower Left Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_lower_left_corner: Option<models::Vector2>,
+    /// Lower Right Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_lower_right_corner: Option<models::Vector2>,
+    /// Auto Focal Length.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_auto_focal_length: Option<bool>,
+    /// Focal Length [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_focal_length: Option<f64>,
+    /// Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_type: Option<i32>,
+    /// Light Intensity [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_color: Option<models::Color4>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_position: Option<models::Vector2>,
+    /// Light Depth [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_depth: Option<f64>,
+    /// Ambient Light [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_ambient_light: Option<f64>,
+    /// Diffuse Reflection [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_diffuse: Option<f64>,
+    /// Specular Reflection [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_specular: Option<f64>,
+    /// Highlight Sharpness [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_highlight_sharpness: Option<f64>,
+}
+
+impl CreateCardDanceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Card Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCardWipeOptions {
+    /// Transition Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Transition Width [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transition_width: Option<f64>,
+    /// Back Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub back_layer: Option<i32>,
+    /// Rows & Columns (0: Independent, 1: Columns Follows Rows).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rows_and_columns: Option<i32>,
+    /// Rows [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rows: Option<f64>,
+    /// Columns [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub columns: Option<f64>,
+    /// Card Scale [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub card_scale: Option<f64>,
+    /// Flip Axis (0: X, 1: Y, 2: Random).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_axis: Option<i32>,
+    /// Flip Direction (0: Positive, 1: Negative, 2: Random).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_direction: Option<i32>,
+    /// Flip Order (0: Left to Right, 1: Right to Left, 2: Top to Bottom, 3: Bottom to Top, 4: Top Left to Bottom Right, 5: Top Right to Bottom Left, 6: Bottom Left to Top Right, 7: Bottom Right to Top Left, 8: Gradient).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_order: Option<i32>,
+    /// Gradient Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_layer: Option<i32>,
+    /// Timing Randomness [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timing_randomness: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+    /// Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_system: Option<i32>,
+    /// X Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_x_rotation: Option<f64>,
+    /// Y Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_y_rotation: Option<f64>,
+    /// Z Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_z_rotation: Option<f64>,
+    /// X, Y Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_xy_position: Option<models::Vector2>,
+    /// Z Position [range 0.05..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_camera_z: Option<f64>,
+    /// Focal Length [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_focal_length: Option<f64>,
+    /// Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_transform_order: Option<i32>,
+    /// Upper Left Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_upper_left_corner: Option<models::Vector2>,
+    /// Upper Right Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_upper_right_corner: Option<models::Vector2>,
+    /// Lower Left Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_lower_left_corner: Option<models::Vector2>,
+    /// Lower Right Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_lower_right_corner: Option<models::Vector2>,
+    /// Auto Focal Length.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_auto_focal_length: Option<bool>,
+    /// Focal Length [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_focal_length: Option<f64>,
+    /// Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_type: Option<i32>,
+    /// Light Intensity [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_color: Option<models::Color4>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_position: Option<models::Vector2>,
+    /// Light Depth [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_depth: Option<f64>,
+    /// Ambient Light [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_ambient_light: Option<f64>,
+    /// Diffuse Reflection [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_diffuse: Option<f64>,
+    /// Specular Reflection [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_specular: Option<f64>,
+    /// Highlight Sharpness [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_highlight_sharpness: Option<f64>,
+    /// X Jitter Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position_jitter_x_jitter_amount: Option<f64>,
+    /// Jitter Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position_jitter_jitter_speed: Option<f64>,
+    /// Y Jitter Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position_jitter_y_jitter_amount: Option<f64>,
+    /// Y Jitter Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position_jitter_y_jitter_speed: Option<f64>,
+    /// Z Jitter Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position_jitter_z_jitter_amount: Option<f64>,
+    /// Z Jitter Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position_jitter_z_jitter_speed: Option<f64>,
+    /// X Rot Jitter Amount [range 0..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_jitter_x_rot_jitter_amount: Option<f64>,
+    /// Rot Jitter Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_jitter_rot_jitter_speed: Option<f64>,
+    /// Y Rot Jitter Amount [range 0..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_jitter_y_rot_jitter_amount: Option<f64>,
+    /// Y Rot Jitter Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_jitter_y_rot_jitter_speed: Option<f64>,
+    /// Z Rot Jitter Amount [range 0..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_jitter_z_rot_jitter_amount: Option<f64>,
+    /// Z Rot Jitter Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_jitter_z_rot_jitter_speed: Option<f64>,
+}
+
+impl CreateCardWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Cartoon` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCartoonOptions {
+    /// Render (0: Fill, 1: Edges, 2: Fill & Edges).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render: Option<i32>,
+    /// Detail Radius [range 0..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detail_radius: Option<f64>,
+    /// Detail Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detail_threshold: Option<f64>,
+    /// Shading Steps [range 1..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_shading_steps: Option<f64>,
+    /// Shading Smoothness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_shading_smoothness: Option<f64>,
+    /// Threshold [range 0..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_edge_threshold: Option<f64>,
+    /// Width [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_edge_width: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_edge_softness: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_edge_opacity: Option<f64>,
+    /// Edge Enhancement [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_edge_enhancement: Option<f64>,
+    /// Edge Black Level [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_edge_black_level: Option<f64>,
+    /// Edge Contrast [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_edge_contrast: Option<f64>,
+}
+
+impl CreateCartoonOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Caustics` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCausticsOptions {
+    /// Bottom.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_bottom: Option<i32>,
+    /// Scaling [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_scaling: Option<f64>,
+    /// Repeat Mode (0: Once, 1: Tiled, 2: Reflected).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_repeat_mode: Option<i32>,
+    /// If Layer Size Differs (0: Center, 1: Stretch to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_bottom_size_differs: Option<i32>,
+    /// Blur [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_blur: Option<f64>,
+    /// Water Surface.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub water_water_surface: Option<i32>,
+    /// Wave Height [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub water_wave_height: Option<f64>,
+    /// Smoothing [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub water_smoothing: Option<f64>,
+    /// Water Depth [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub water_water_depth: Option<f64>,
+    /// Refractive Index [range 1..3].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub water_refractive_index: Option<f64>,
+    /// Surface Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub water_surface_color: Option<models::Color4>,
+    /// Surface Opacity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub water_surface_opacity: Option<f64>,
+    /// Caustics Strength [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub water_caustics_strength: Option<f64>,
+    /// Sky.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sky_sky: Option<i32>,
+    /// Scaling [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sky_scaling: Option<f64>,
+    /// Repeat Mode (0: Once, 1: Tiled, 2: Reflected).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sky_repeat_mode: Option<i32>,
+    /// If Layer Size Differs (0: Center, 1: Stretch to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sky_sky_size_differs: Option<i32>,
+    /// Intensity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sky_intensity: Option<f64>,
+    /// Convergence [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sky_convergence: Option<f64>,
+    /// Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_type: Option<i32>,
+    /// Light Intensity [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_color: Option<models::Color4>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_position: Option<models::Vector2>,
+    /// Light Height [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_height: Option<f64>,
+    /// Ambient Light [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_ambient_light: Option<f64>,
+    /// Diffuse Reflection [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_diffuse: Option<f64>,
+    /// Specular Reflection [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_specular: Option<f64>,
+    /// Highlight Sharpness [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_highlight_sharpness: Option<f64>,
+}
+
+impl CreateCausticsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Cell Pattern` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCellPatternOptions {
+    /// Cell Pattern (0: Bubbles, 1: Crystals, 2: Plates, 3: Static Plates, 4: Crystallize, 5: Pillow, 6: Crystals HQ, 7: Plates HQ, 8: Static Plates HQ, 9: Crystallize HQ, 10: Mixed Crystals HQ, 11: Tubular).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cell_pattern: Option<i32>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Contrast [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overflow: Option<i32>,
+    /// Disperse [range 0..1.5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub disperse: Option<f64>,
+    /// Size [range 2..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<models::Vector2>,
+    /// Enable Tiling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tiling_options_enable_tiling: Option<bool>,
+    /// Cells Horizontal [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tiling_options_cells_horizontal: Option<f64>,
+    /// Cells Vertical [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tiling_options_cells_vertical: Option<f64>,
+    /// Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution: Option<f64>,
+    /// Cycle Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle_evolution: Option<bool>,
+    /// Cycle (in Revolutions) [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle: Option<f64>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_random_seed: Option<f64>,
+}
+
+impl CreateCellPatternOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Change Color` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateChangeColorOptions {
+    /// View (0: Corrected Layer, 1: Color Correction Mask).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Hue Transform [range -1800..1800].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hue_transform: Option<f64>,
+    /// Lightness Transform [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lightness_transform: Option<f64>,
+    /// Saturation Transform [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub saturation_transform: Option<f64>,
+    /// Color To Change.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_to_change: Option<models::Color4>,
+    /// Matching Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matching_tolerance: Option<f64>,
+    /// Matching Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matching_softness: Option<f64>,
+    /// Match Colors (0: Using RGB, 1: Using Hue, 2: Using Chroma).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub match_colors: Option<i32>,
+    /// Invert Color Correction Mask.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_color_correction_mask: Option<bool>,
+}
+
+impl CreateChangeColorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Change to Color` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateChangeToColorOptions {
+    /// From.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<models::Color4>,
+    /// To.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<models::Color4>,
+    /// Change (0: Hue, 1: Hue & Lightness, 2: Hue & Saturation, 3: Hue, Lightness & Saturation).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub change: Option<i32>,
+    /// Change By (0: Setting To Color, 1: Transforming To Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub change_by: Option<i32>,
+    /// Hue [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance_group_hue: Option<f64>,
+    /// Lightness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance_group_lightness: Option<f64>,
+    /// Saturation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance_group_saturation: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// View Correction Matte.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_correction_matte: Option<bool>,
+}
+
+impl CreateChangeToColorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Channel Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateChannelBlurOptions {
+    /// Red Blurriness [range 0..3000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_blurriness: Option<f64>,
+    /// Green Blurriness [range 0..3000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_blurriness: Option<f64>,
+    /// Blue Blurriness [range 0..3000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blurriness: Option<f64>,
+    /// Alpha Blurriness [range 0..3000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_blurriness: Option<f64>,
+    /// Repeat Edge Pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repeat_edge: Option<bool>,
+    /// Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<i32>,
+}
+
+impl CreateChannelBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Channel Combiner` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateChannelCombinerOptions {
+    /// Use 2nd Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_second_layer: Option<bool>,
+    /// Source Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_layer: Option<i32>,
+    /// From (0: RGB to HLS, 1: HLS to RGB, 2: RGB to YUV, 3: YUV to RGB, 4: Red, 5: Green, 6: Blue, 7: Alpha, 8: Lightness, 9: Hue, 10: Saturation, 11: Luminance, 12: Max RGB, 13: Min RGB).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<i32>,
+    /// To (0: Red Only, 1: Green Only, 2: Blue Only, 3: Alpha Only, 4: Lightness Only, 5: Hue Only, 6: Saturation Only, 7: Grayscale, 8: Saturation Multiplied).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<i32>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Solid Alpha.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub solid_alpha: Option<bool>,
+}
+
+impl CreateChannelCombinerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Channel Mixer` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateChannelMixerOptions {
+    /// Red-Red [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rr: Option<f64>,
+    /// Red-Green [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rg: Option<f64>,
+    /// Red-Blue [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rb: Option<f64>,
+    /// Red-Const [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rc: Option<f64>,
+    /// Green-Red [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gr: Option<f64>,
+    /// Green-Green [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gg: Option<f64>,
+    /// Green-Blue [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gb: Option<f64>,
+    /// Green-Const [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gc: Option<f64>,
+    /// Blue-Red [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub br: Option<f64>,
+    /// Blue-Green [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bg: Option<f64>,
+    /// Blue-Blue [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bb: Option<f64>,
+    /// Blue-Const [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bc: Option<f64>,
+    /// Monochrome.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub monochrome: Option<bool>,
+}
+
+impl CreateChannelMixerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Channel Offset` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateChannelOffsetOptions {
+    /// Red Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_phase: Option<f64>,
+    /// Green Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_phase: Option<f64>,
+    /// Blue Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_phase: Option<f64>,
+    /// Overflow (0: Wrap, 1: Solarize, 2: Polarize).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overflow: Option<i32>,
+}
+
+impl CreateChannelOffsetOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Channel Threshold` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateChannelThresholdOptions {
+    /// Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Channel (0: Luminance, 1: RGB, 2: Saturation, 3: Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<i32>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Blend w. Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateChannelThresholdOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Checkbox Control` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCheckboxControlOptions {
+    /// Checkbox.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub checkbox: Option<bool>,
+}
+
+impl CreateCheckboxControlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Checkerboard` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCheckerboardOptions {
+    /// Anchor.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// Size From (0: Corner Point, 1: Width Slider, 2: Width & Height Sliders).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size_from: Option<i32>,
+    /// Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner: Option<models::Vector2>,
+    /// Width [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Height [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Width [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather_feather_width: Option<f64>,
+    /// Height [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather_feather_height: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl CreateCheckerboardOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Cineon Converter` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCineonConverterOptions {
+    /// Conversion Type (0: Linear to Log, 1: Log to Linear, 2: Log to Log).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conversion_type: Option<i32>,
+    /// 10 Bit Black Point [range 0..1023].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ten_bit_black_point: Option<f64>,
+    /// Internal Black Point [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub internal_black_point: Option<f64>,
+    /// 10 Bit White Point [range 0..1023].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ten_bit_white_point: Option<f64>,
+    /// Internal White Point [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub internal_white_point: Option<f64>,
+    /// Gamma [range 0.05..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gamma: Option<f64>,
+    /// Highlight Rolloff [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlight_rolloff: Option<f64>,
+}
+
+impl CreateCineonConverterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Circle` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCircleOptions {
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Radius [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Edge (0: None, 1: Edge Radius, 2: Thickness, 3: Thickness * Radius, 4: Thickness & Feather * Radius).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge: Option<i32>,
+    /// Edge Radius [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_radius: Option<f64>,
+    /// Thickness [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<f64>,
+    /// Feather Outer Edge [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather_feather: Option<f64>,
+    /// Feather Inner Edge [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather_feather_inner: Option<f64>,
+    /// Invert Circle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl CreateCircleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Colorama` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColoramaOptions {
+    /// Get Phase From (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Alpha, 9: Zero).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_phase_mode: Option<i32>,
+    /// Add Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_phase_add_phase: Option<i32>,
+    /// Add Phase From (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Alpha, 9: Zero).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_phase_add_phase_from: Option<i32>,
+    /// Add Mode (0: Wrap, 1: Clamp, 2: Average, 3: Screen).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_phase_add_mode: Option<i32>,
+    /// Phase Shift.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_phase_phase_shift: Option<f64>,
+    /// Use Preset Palette (0: Hue Cycle, 1: Ramp Grayscale, 2: Fire, 3: Ice, 4: Ramp Red, 5: Ramp Green, 6: Ramp Blue, 7: Pastel Cycle, 8: Custom).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_cycle_use_preset_palette: Option<i32>,
+    /// Output Cycle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_cycle_palette: Option<String>,
+    /// Cycle Repetitions [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_cycle_cycles: Option<f64>,
+    /// Interpolate Palette.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_cycle_interpolate_palette: Option<bool>,
+    /// Modify (0: All, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Red & Green, 9: Green & Blue, 10: Blue & Red, 11: None).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modify_modify: Option<i32>,
+    /// Modify Alpha.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modify_modify_alpha: Option<bool>,
+    /// Change Empty Pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modify_change_empty_pixels: Option<bool>,
+    /// Matching Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixel_selection_matching_color: Option<models::Color4>,
+    /// Matching Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixel_selection_matching_tolerance: Option<f64>,
+    /// Matching Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixel_selection_matching_softness: Option<f64>,
+    /// Matching Mode (0: Off, 1: RGB, 2: Hue, 3: Chroma).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixel_selection_matching_mode: Option<i32>,
+    /// Mask Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub masking_mask_layer: Option<i32>,
+    /// Masking Mode (0: Off, 1: Luminance, 2: Inverted Luminance, 3: Alpha, 4: Inverted Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub masking_masking_mode: Option<i32>,
+    /// Composite Over Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub masking_composite_over_layer: Option<bool>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateColoramaOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Balance (HLS)` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorBalanceHLSOptions {
+    /// Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hue: Option<f64>,
+    /// Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lightness: Option<f64>,
+    /// Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub saturation: Option<f64>,
+}
+
+impl CreateColorBalanceHLSOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Balance` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorBalanceOptions {
+    /// Shadow Red Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadow_red: Option<f64>,
+    /// Shadow Green Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadow_green: Option<f64>,
+    /// Shadow Blue Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadow_blue: Option<f64>,
+    /// Midtone Red Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mid_red: Option<f64>,
+    /// Midtone Green Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mid_green: Option<f64>,
+    /// Midtone Blue Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mid_blue: Option<f64>,
+    /// Highlight Red Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hi_red: Option<f64>,
+    /// Highlight Green Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hi_green: Option<f64>,
+    /// Highlight Blue Balance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hi_blue: Option<f64>,
+    /// Preserve Luminosity.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preserve_luminosity: Option<bool>,
+}
+
+impl CreateColorBalanceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Control` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorControlOptions {
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+}
+
+impl CreateColorControlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Difference Key` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorDifferenceKeyOptions {
+    /// View (0: Source, 1: Uncorrected Matte Partial A, 2: Corrected Matte Partial A, 3: Uncorrected Matte Partial B, 4: Corrected Matte Partial B, 5: Uncorrected Matte, 6: Corrected Matte, 7: Final Output, 8: [A, B, Matte] Corrected, Final).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Key Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key_color: Option<models::Color4>,
+    /// Color Matching Accuracy (0: Faster, 1: More Accurate).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_matching_accuracy: Option<i32>,
+    /// Partial A In Black [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_a_in_black: Option<f64>,
+    /// Partial A In White [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_a_in_white: Option<f64>,
+    /// Partial A Gamma [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_a_gamma: Option<f64>,
+    /// Partial A Out Black [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_a_out_black: Option<f64>,
+    /// Partial A Out White [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_a_out_white: Option<f64>,
+    /// Partial B In Black [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_b_in_black: Option<f64>,
+    /// Partial B In White [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_b_in_white: Option<f64>,
+    /// Partial B Gamma [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_b_gamma: Option<f64>,
+    /// Partial B Out Black [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_b_out_black: Option<f64>,
+    /// Partial B Out White [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partial_b_out_white: Option<f64>,
+    /// Matte In Black [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_level: Option<f64>,
+    /// Matte In White [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_level: Option<f64>,
+    /// Matte Gamma [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gamma: Option<f64>,
+}
+
+impl CreateColorDifferenceKeyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Emboss` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorEmbossOptions {
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Relief [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub relief: Option<f64>,
+    /// Contrast [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateColorEmbossOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Grading` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorGradingOptions {
+    /// High Dynamic Range.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub high_dynamic_range: Option<bool>,
+    /// Input LUT (0: None, 1: Custom).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_input_lut: Option<i32>,
+    /// Input LUT File.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_input_lut_file: Option<String>,
+    /// Temperature [range -300..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_white_balance_temperature: Option<f64>,
+    /// Tint [range -300..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_white_balance_tint: Option<f64>,
+    /// Exposure [range -7..7].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_tone_exposure: Option<f64>,
+    /// Contrast [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_tone_contrast: Option<f64>,
+    /// Highlights [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_tone_highlights: Option<f64>,
+    /// Shadows [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_tone_shadows: Option<f64>,
+    /// Whites [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_tone_whites: Option<f64>,
+    /// Blacks [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_tone_blacks: Option<f64>,
+    /// HDR White [range 100..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_tone_hdr_white: Option<f64>,
+    /// HDR Specular [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_tone_hdr_specular: Option<f64>,
+    /// Saturation [range 0..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub basic_correction_saturation: Option<f64>,
+    /// Look (0: None, 1: Custom, 2: EC Warm Film, 3: EC Cool Night, 4: EC Bleach Bypass, 5: EC Teal & Orange, 6: EC Faded Matte, 7: EC Monochrome).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_look: Option<i32>,
+    /// Look File.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_look_file: Option<String>,
+    /// Intensity [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_look_intensity: Option<f64>,
+    /// Faded Film [range 0..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_adjustments_faded_film: Option<f64>,
+    /// Sharpen [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_adjustments_sharpen: Option<f64>,
+    /// Vibrance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_adjustments_vibrance: Option<f64>,
+    /// Saturation [range 0..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_adjustments_creative_saturation: Option<f64>,
+    /// Shadow Tint.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_adjustments_shadow_tint: Option<models::Color4>,
+    /// Highlight Tint.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_adjustments_highlight_tint: Option<models::Color4>,
+    /// Tint Balance [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creative_adjustments_tint_balance: Option<f64>,
+    /// RGB Curve Shadows [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_master_shadows: Option<f64>,
+    /// RGB Curve Midtones [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_master_midtones: Option<f64>,
+    /// RGB Curve Highlights [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_master_highlights: Option<f64>,
+    /// Red Curve Shadows [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_red_shadows: Option<f64>,
+    /// Red Curve Midtones [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_red_midtones: Option<f64>,
+    /// Red Curve Highlights [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_red_highlights: Option<f64>,
+    /// Green Curve Shadows [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_green_shadows: Option<f64>,
+    /// Green Curve Midtones [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_green_midtones: Option<f64>,
+    /// Green Curve Highlights [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_green_highlights: Option<f64>,
+    /// Blue Curve Shadows [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_blue_shadows: Option<f64>,
+    /// Blue Curve Midtones [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_blue_midtones: Option<f64>,
+    /// Blue Curve Highlights [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub curves_curve_blue_highlights: Option<f64>,
+    /// Shadows.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_wheels_shadows_wheel: Option<models::Color4>,
+    /// Midtones.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_wheels_midtones_wheel: Option<models::Color4>,
+    /// Highlights.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_wheels_highlights_wheel: Option<models::Color4>,
+    /// H.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_hue_enabled: Option<bool>,
+    /// Hue Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_hue_center: Option<f64>,
+    /// Hue Range [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_hue_range: Option<f64>,
+    /// Hue Softness [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_hue_softness: Option<f64>,
+    /// S.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_saturation_enabled: Option<bool>,
+    /// Saturation Low [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_saturation_low: Option<f64>,
+    /// Saturation High [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_saturation_high: Option<f64>,
+    /// Saturation Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_saturation_softness: Option<f64>,
+    /// L.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_lightness_enabled: Option<bool>,
+    /// Lightness Low [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_lightness_low: Option<f64>,
+    /// Lightness High [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_lightness_high: Option<f64>,
+    /// Lightness Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_lightness_softness: Option<f64>,
+    /// Show Mask.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_show_mask: Option<bool>,
+    /// Mask Style (0: Color/Gray, 1: Color/Black, 2: White/Black).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_mask_style: Option<i32>,
+    /// Invert Mask.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_key_invert_mask: Option<bool>,
+    /// Denoise [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_refine_denoise: Option<f64>,
+    /// Blur [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_refine_blur: Option<f64>,
+    /// Correction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_correction_correction_wheel: Option<models::Color4>,
+    /// Temperature [range -300..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_correction_temperature: Option<f64>,
+    /// Tint [range -300..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_correction_tint: Option<f64>,
+    /// Contrast [range -150..150].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_correction_contrast: Option<f64>,
+    /// Sharpen [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_correction_sharpen: Option<f64>,
+    /// Saturation [range 0..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hsl_secondary_correction_saturation: Option<f64>,
+    /// Amount [range -5..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vignette_vignette_amount: Option<f64>,
+    /// Midpoint [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vignette_vignette_midpoint: Option<f64>,
+    /// Roundness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vignette_vignette_roundness: Option<f64>,
+    /// Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vignette_vignette_feather: Option<f64>,
+}
+
+impl CreateColorGradingOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Key` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorKeyOptions {
+    /// Key Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key_color: Option<models::Color4>,
+    /// Color Tolerance [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_tolerance: Option<f64>,
+    /// Edge Thin [range -5..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_thin: Option<f64>,
+    /// Edge Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_feather: Option<f64>,
+}
+
+impl CreateColorKeyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Link` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorLinkOptions {
+    /// Source Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_layer: Option<i32>,
+    /// Sample (0: Average, 1: Median, 2: Brightest, 3: Darkest, 4: Max RGB, 5: Min RGB, 6: Average Alpha, 7: Median Alpha, 8: Max Alpha, 9: Min Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_source: Option<i32>,
+    /// Clip [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip: Option<f64>,
+    /// Stencil Original Alpha.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stencil_original_alpha: Option<bool>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Darken, 8: Lighten, 9: Difference, 10: Hue, 11: Color, 12: Luminosity).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl CreateColorLinkOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Neutralizer` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorNeutralizerOptions {
+    /// Shadows Unbalance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadows_unbalance: Option<models::Color4>,
+    /// Shadows Balance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadows_balance: Option<models::Color4>,
+    /// Midtones Unbalance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub midtones_unbalance: Option<models::Color4>,
+    /// Midtones Balance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub midtones_balance: Option<models::Color4>,
+    /// Highlights Unbalance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlights_unbalance: Option<models::Color4>,
+    /// Highlights Balance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlights_balance: Option<models::Color4>,
+    /// Pinning [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pinning: Option<f64>,
+    /// Blend w. Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_w_original: Option<f64>,
+    /// Darks [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub darks: Option<f64>,
+    /// Brights [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brights: Option<f64>,
+    /// Contrast [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// View (0: Final Output, 1: Correction).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+}
+
+impl CreateColorNeutralizerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Profile Converter` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorProfileConverterOptions {
+    /// Input Profile (0: Project Working Space, 1: sRGB IEC61966-2.1, 2: HDTV (Rec. 709), 3: Rec. 2020, 4: Display P3, 5: ACEScg, 6: ACES2065-1).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_profile: Option<i32>,
+    /// Linearize Input Profile.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub linearize_input_profile: Option<bool>,
+    /// Output Profile (0: Project Working Space, 1: sRGB IEC61966-2.1, 2: HDTV (Rec. 709), 3: Rec. 2020, 4: Display P3, 5: ACEScg, 6: ACES2065-1).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_profile: Option<i32>,
+    /// Linearize Output Profile.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub linearize_output_profile: Option<bool>,
+    /// Intent (0: Perceptual, 1: Relative Colorimetric, 2: Saturation, 3: Absolute Colorimetric).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub intent: Option<i32>,
+    /// Use Black Point Compensation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_black_point_compensation: Option<bool>,
+    /// Scene-ref. Profile Compensation (0: On, 1: Off, 2: Use Project Setting).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_ref_compensation: Option<i32>,
+}
+
+impl CreateColorProfileConverterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Range` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorRangeOptions {
+    /// Fuzziness [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fuzziness: Option<f64>,
+    /// Color Space (0: Lab, 1: YUV, 2: RGB).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_space: Option<i32>,
+    /// Min (L, Y, R) [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub min_l: Option<f64>,
+    /// Max (L, Y, R) [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_l: Option<f64>,
+    /// Min (a, U, G) [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub min_a: Option<f64>,
+    /// Max (a, U, G) [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_a: Option<f64>,
+    /// Min (b, V, B) [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub min_b: Option<f64>,
+    /// Max (b, V, B) [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_b: Option<f64>,
+}
+
+impl CreateColorRangeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Color Stabilizer` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateColorStabilizerOptions {
+    /// Reference Frame (s) [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reference_frame: Option<f64>,
+    /// Stabilize (0: Brightness, 1: Levels, 2: Curves).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stabilize: Option<i32>,
+    /// Black Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_point: Option<models::Vector2>,
+    /// Mid Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mid_point: Option<models::Vector2>,
+    /// White Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_point: Option<models::Vector2>,
+    /// Sample Size [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_size: Option<f64>,
+}
+
+impl CreateColorStabilizerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Compound Arithmetic` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCompoundArithmeticOptions {
+    /// Second Source Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub second_source: Option<i32>,
+    /// Operator (0: Copy, 1: Add, 2: Subtract, 3: Multiply, 4: Difference, 5: And, 6: Or, 7: Xor, 8: Lighten, 9: Darken, 10: Minimum, 11: Maximum, 12: Screen, 13: Overlay, 14: Hard Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operator: Option<i32>,
+    /// Operate On Channels (0: RGB, 1: ARGB, 2: Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operate_on_channels: Option<i32>,
+    /// Overflow Behavior (0: Clip, 1: Wrap, 2: Scale).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overflow_behavior: Option<i32>,
+    /// Stretch Second Source to Fit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch_second_source_to_fit: Option<bool>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+}
+
+impl CreateCompoundArithmeticOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Compound Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCompoundBlurOptions {
+    /// Blur Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_layer: Option<i32>,
+    /// Maximum Blur [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub maximum_blur: Option<f64>,
+    /// Stretch Map to Fit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch_map_to_fit: Option<bool>,
+    /// Invert Blur.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_blur: Option<bool>,
+}
+
+impl CreateCompoundBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Compressor` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCompressorOptions {
+    /// Threshold (dB) [range -60..0].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Ratio (x:1) [range 0.4..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ratio: Option<f64>,
+    /// Knee (dB) [range 0..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub knee: Option<f64>,
+    /// Attack (ms) [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub attack: Option<f64>,
+    /// Release (ms) [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub release: Option<f64>,
+    /// Auto Release.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub auto_release: Option<bool>,
+    /// Makeup Gain (dB) [range -30..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub makeup_gain: Option<f64>,
+    /// Output Limit (dB) [range -30..0].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_limit: Option<f64>,
+}
+
+impl CreateCompressorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Convolution Kernel` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateConvolutionKernelOptions {
+    /// Top Left [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k1: Option<f64>,
+    /// Top [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k2: Option<f64>,
+    /// Top Right [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k3: Option<f64>,
+    /// Left [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k4: Option<f64>,
+    /// Center [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k5: Option<f64>,
+    /// Right [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k6: Option<f64>,
+    /// Bottom Left [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k7: Option<f64>,
+    /// Bottom [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k8: Option<f64>,
+    /// Bottom Right [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub k9: Option<f64>,
+    /// Scale [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f64>,
+    /// Offset [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<f64>,
+    /// Absolute Value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub absolute: Option<bool>,
+    /// Blend w. Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+}
+
+impl CreateConvolutionKernelOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Corner Pin` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCornerPinOptions {
+    /// Upper Left.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ul: Option<models::Vector2>,
+    /// Upper Right.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ur: Option<models::Vector2>,
+    /// Lower Left.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ll: Option<models::Vector2>,
+    /// Lower Right.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lr: Option<models::Vector2>,
+}
+
+impl CreateCornerPinOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Cross Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCrossBlurOptions {
+    /// Radius X [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius_x: Option<f64>,
+    /// Radius Y [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius_y: Option<f64>,
+    /// Transfer Mode (0: Blend, 1: Add, 2: Screen, 3: Lighten).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transfer_mode: Option<i32>,
+    /// Repeat Edge Pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repeat_edge: Option<bool>,
+}
+
+impl CreateCrossBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Cryptomatte` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCryptomatteOptions {
+    /// Layer (0: CryptoObject, 1: CryptoMaterial, 2: CryptoAsset).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<i32>,
+    /// Selection.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub selection: Option<String>,
+    /// Display (0: Colors, 1: Matte, 2: Preview).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub display: Option<i32>,
+    /// Matte Only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matte_only: Option<bool>,
+    /// Layer Name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_name: Option<String>,
+}
+
+impl CreateCryptomatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Curl Noise` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCurlNoiseOptions {
+    /// View (0: Final Output, 1: Flow Field).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Displacement Amount [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displacement_amount: Option<f64>,
+    /// Scale [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f64>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Offset Turbulence.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<models::Vector2>,
+    /// Complexity [range 1..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub complexity: Option<f64>,
+    /// Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution: Option<f64>,
+    /// Flow Steps [range 1..16].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub steps: Option<f64>,
+    /// Edge Behavior (0: Clamp, 1: Wrap).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_behavior: Option<i32>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateCurlNoiseOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Cylinder Wrap` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCylinderWrapOptions {
+    /// Radius [range 0..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// Position Z [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position_z: Option<f64>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Rotation X.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// Rotation Y.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// Rotation Z.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// Rotation Order (0: X, Y, Z, 1: X, Z, Y, 2: Y, X, Z, 3: Y, Z, X, 4: Z, X, Y, 5: Z, Y, X).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_order: Option<i32>,
+    /// Render (0: Full, 1: Outside, 2: Inside).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render: Option<i32>,
+    /// Light Intensity [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_color: Option<models::Color4>,
+    /// Light Height [range -90..90].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_height: Option<f64>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_direction: Option<f64>,
+    /// Ambient [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ambient: Option<f64>,
+    /// Diffuse [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diffuse: Option<f64>,
+    /// Specular [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub specular: Option<f64>,
+    /// Roughness [range 0.001..0.5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roughness: Option<f64>,
+    /// Metal [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metal: Option<f64>,
+}
+
+impl CreateCylinderWrapOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Delay` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDelayOptions {
+    /// Delay Time (milliseconds) [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delay_time: Option<f64>,
+    /// Delay Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delay_amount: Option<f64>,
+    /// Feedback [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feedback: Option<f64>,
+    /// Dry Out [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dry_out: Option<f64>,
+    /// Wet Out [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wet_out: Option<f64>,
+}
+
+impl CreateDelayOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Depth Matte` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDepthMatteOptions {
+    /// Depth [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub depth: Option<f64>,
+    /// Feather [range 0..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+}
+
+impl CreateDepthMatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Depth of Field` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDepthOfFieldOptions {
+    /// Focal Plane [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub focal_plane: Option<f64>,
+    /// Maximum Radius [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub maximum_radius: Option<f64>,
+    /// Focal Plane Thickness [range 0..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub focal_plane_thickness: Option<f64>,
+    /// Focal Bias [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub focal_bias: Option<f64>,
+}
+
+impl CreateDepthOfFieldOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Detail-preserving Upscale` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDetailPreservingUpscaleOptions {
+    /// Scale [range 100..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f64>,
+    /// Reduce Noise [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reduce_noise: Option<f64>,
+    /// Detail [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detail: Option<f64>,
+    /// Alpha (0: Bilinear, 1: Bicubic).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha: Option<i32>,
+}
+
+impl CreateDetailPreservingUpscaleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Difference Matte` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDifferenceMatteOptions {
+    /// View (0: Final Output, 1: Source Only, 2: Matte Only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Difference Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub difference_layer: Option<i32>,
+    /// If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub if_layer_sizes_differ: Option<i32>,
+    /// Matching Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matching_tolerance: Option<f64>,
+    /// Matching Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matching_softness: Option<f64>,
+    /// Blur Before Difference [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_before_difference: Option<f64>,
+}
+
+impl CreateDifferenceMatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Directional Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDirectionalBlurOptions {
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Blur Length [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+}
+
+impl CreateDirectionalBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Directional Smear` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDirectionalSmearOptions {
+    /// From.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<models::Vector2>,
+    /// To.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<models::Vector2>,
+    /// Reach [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reach: Option<f64>,
+    /// Radius [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Tip Type (0: Rounded, 1: Flat).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tip_type: Option<i32>,
+}
+
+impl CreateDirectionalSmearOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Displacement Map` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDisplacementMapOptions {
+    /// Displacement Map Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displacement_map_layer: Option<i32>,
+    /// Use For Horizontal Displacement (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_for_horizontal: Option<i32>,
+    /// Max Horizontal Displacement [range -32000..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_horizontal: Option<f64>,
+    /// Use For Vertical Displacement (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_for_vertical: Option<i32>,
+    /// Max Vertical Displacement [range -32000..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_vertical: Option<f64>,
+    /// Displacement Map Behavior (0: Center Map, 1: Stretch Map to Fit, 2: Tile Map).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displacement_map_behavior: Option<i32>,
+    /// Wrap Pixels Around.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wrap_pixels_around: Option<bool>,
+    /// Expand Output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_output: Option<bool>,
+}
+
+impl CreateDisplacementMapOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Distortion` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDistortionOptions {
+    /// Type (0: Soft Clip, 1: Hard Clip, 2: Saturation 1, 3: Saturation 2, 4: Tube, 5: Fuzz).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distortion_type: Option<i32>,
+    /// Drive [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub drive: Option<f64>,
+    /// Gain [range 0..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gain: Option<f64>,
+    /// Mix [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mix: Option<f64>,
+    /// Volume [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub volume: Option<f64>,
+    /// Resolution (bit) [range 1..24].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bit_depth: Option<f64>,
+    /// Downsample (x) [range 1..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub downsample: Option<f64>,
+}
+
+impl CreateDistortionOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Dropdown Menu Control` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDropdownMenuControlOptions {
+    /// Menu (0: Item 1, 1: Item 2, 2: Item 3).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub menu: Option<i32>,
+}
+
+impl CreateDropdownMenuControlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Drop Shadow` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDropShadowOptions {
+    /// Shadow Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Distance [range 0..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distance: Option<f64>,
+    /// Softness [range 0..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Shadow Only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadow_only: Option<bool>,
+}
+
+impl CreateDropShadowOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Dual Lens Warp` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDualLensWarpOptions {
+    /// Finer Controls.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub finer_controls: Option<bool>,
+    /// Knot 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub knot1: Option<models::Vector2>,
+    /// Amount 1 [range -400..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount1: Option<f64>,
+    /// Knot 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub knot2: Option<models::Vector2>,
+    /// Amount 2 [range -400..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount2: Option<f64>,
+    /// Tile Edges.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tile_edges: Option<bool>,
+    /// Antialiasing (0: Low, 1: Medium, 2: High).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub antialiasing: Option<i32>,
+    /// Falloff [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub falloff: Option<f64>,
+}
+
+impl CreateDualLensWarpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Dual Split Warp` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDualSplitWarpOptions {
+    /// Point A.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point_a: Option<models::Vector2>,
+    /// Point B.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point_b: Option<models::Vector2>,
+    /// Split 1 [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub split1: Option<f64>,
+    /// Split 2 [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub split2: Option<f64>,
+}
+
+impl CreateDualSplitWarpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Dust & Scratches` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDustScratchesOptions {
+    /// Radius [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Operate On Alpha Channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operate_on_alpha: Option<bool>,
+}
+
+impl CreateDustScratchesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Echo` Time effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEchoOptions {
+    /// Echo Time (seconds) [range -30..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub echo_time: Option<f64>,
+    /// Number Of Echoes [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub number_of_echoes: Option<f64>,
+    /// Starting Intensity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub starting_intensity: Option<f64>,
+    /// Decay [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decay: Option<f64>,
+    /// Echo Operator (0: Add, 1: Maximum, 2: Minimum, 3: Screen, 4: Composite In Back, 5: Composite In Front, 6: Blend).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub echo_operator: Option<i32>,
+}
+
+impl CreateEchoOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Edge Tile Repeat` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEdgeTileRepeatOptions {
+    /// Expand Right [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_right: Option<f64>,
+    /// Expand Left [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_left: Option<f64>,
+    /// Expand Down [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_down: Option<f64>,
+    /// Expand Up [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_up: Option<f64>,
+    /// Tiling (0: Repeat, 1: Unfold, 2: Checker Flip H, 3: Checker Flip V, 4: Checker Flip).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tiling: Option<i32>,
+    /// Blend Borders [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_borders: Option<f64>,
+}
+
+impl CreateEdgeTileRepeatOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Ellipse` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEllipseOptions {
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Width [range 0..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Height [range 0..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Thickness [range 0..3000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Inside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_color: Option<models::Color4>,
+    /// Outside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_color: Option<models::Color4>,
+    /// Composite On Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_on_original: Option<bool>,
+}
+
+impl CreateEllipseOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Emboss` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEmbossOptions {
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Relief [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub relief: Option<f64>,
+    /// Contrast [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateEmbossOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Environment Map` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEnvironmentMapOptions {
+    /// Environment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub environment: Option<i32>,
+    /// Mapping (0: Spherical, 1: Probe, 2: Vertical Cross).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mapping: Option<i32>,
+    /// Horizontal Pan.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_pan: Option<f64>,
+    /// Filter Environment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filter_environment: Option<bool>,
+    /// Height [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+}
+
+impl CreateEnvironmentMapOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Equalize` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEqualizeOptions {
+    /// Equalize (0: RGB, 1: Brightness, 2: Photoshop Style).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub style: Option<i32>,
+    /// Amount to Equalize [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+}
+
+impl CreateEqualizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Exposure` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateExposureOptions {
+    /// Channels (0: Master, 1: Individual Channels).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channels: Option<i32>,
+    /// Exposure [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub master_exposure: Option<f64>,
+    /// Offset [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub master_offset: Option<f64>,
+    /// Gamma Correction [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub master_gamma: Option<f64>,
+    /// Exposure [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_red_exposure: Option<f64>,
+    /// Offset [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_red_offset: Option<f64>,
+    /// Gamma Correction [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_red_gamma: Option<f64>,
+    /// Exposure [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_green_exposure: Option<f64>,
+    /// Offset [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_green_offset: Option<f64>,
+    /// Gamma Correction [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_green_gamma: Option<f64>,
+    /// Exposure [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blue_exposure: Option<f64>,
+    /// Offset [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blue_offset: Option<f64>,
+    /// Gamma Correction [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blue_gamma: Option<f64>,
+    /// Bypass Linear Light Conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bypass_linear_light: Option<bool>,
+}
+
+impl CreateExposureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Extract` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateExtractOptions {
+    /// Channel (0: Luminance, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<i32>,
+    /// Black Point [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_point: Option<f64>,
+    /// White Point [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_point: Option<f64>,
+    /// Black Softness [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_softness: Option<f64>,
+    /// White Softness [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_softness: Option<f64>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+}
+
+impl CreateExtractOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `EXtractoR` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEXtractoROptions {
+    /// Red.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red: Option<String>,
+    /// Green.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green: Option<String>,
+    /// Blue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue: Option<String>,
+    /// Alpha.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha: Option<String>,
+    /// Black Point [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_point: Option<f64>,
+    /// White Point [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_point: Option<f64>,
+    /// UnMult.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub un_mult: Option<bool>,
+    /// Clip.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip: Option<bool>,
+}
+
+impl CreateEXtractoROptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Eyedropper Fill` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEyedropperFillOptions {
+    /// Sample Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_point: Option<models::Vector2>,
+    /// Sample Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_radius: Option<f64>,
+    /// Average Pixel Colors (0: Skip Empty, 1: All, 2: All Premultiplied, 3: Including Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub average_pixel_colors: Option<i32>,
+    /// Maintain Original Alpha.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub maintain_original_alpha: Option<bool>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+}
+
+impl CreateEyedropperFillOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Face Measurements` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFaceMeasurementsOptions {
+    /// Head Position X [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub head_position_x: Option<f64>,
+    /// Head Position Y [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub head_position_y: Option<f64>,
+    /// Head Scale [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub head_scale: Option<f64>,
+    /// Head Orientation X [range -180..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub head_orientation_x: Option<f64>,
+    /// Head Orientation Y [range -180..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub head_orientation_y: Option<f64>,
+    /// Head Orientation Z [range -180..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub head_orientation_z: Option<f64>,
+    /// Left Eye Openness [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eye_openness: Option<f64>,
+    /// Right Eye Openness [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eye_openness: Option<f64>,
+    /// Left Eyebrow Distance from Eye [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eyebrow_raise: Option<f64>,
+    /// Right Eyebrow Distance from Eye [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eyebrow_raise: Option<f64>,
+    /// Mouth Openness [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mouth_openness: Option<f64>,
+    /// Mouth Width [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mouth_width: Option<f64>,
+    /// Mouth Offset X [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mouth_offset_x: Option<f64>,
+    /// Mouth Offset Y [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mouth_offset_y: Option<f64>,
+}
+
+impl CreateFaceMeasurementsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Face Track Points` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFaceTrackPointsOptions {
+    /// Left Eyebrow Inner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eyebrow_inner: Option<models::Vector2>,
+    /// Left Eyebrow Middle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eyebrow_middle: Option<models::Vector2>,
+    /// Left Eyebrow Outer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eyebrow_outer: Option<models::Vector2>,
+    /// Right Eyebrow Inner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eyebrow_inner: Option<models::Vector2>,
+    /// Right Eyebrow Middle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eyebrow_middle: Option<models::Vector2>,
+    /// Right Eyebrow Outer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eyebrow_outer: Option<models::Vector2>,
+    /// Left Eye Inner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eye_inner: Option<models::Vector2>,
+    /// Left Eye Outer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eye_outer: Option<models::Vector2>,
+    /// Left Eye Top.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eye_top: Option<models::Vector2>,
+    /// Left Eye Bottom.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_eye_bottom: Option<models::Vector2>,
+    /// Left Pupil.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_pupil: Option<models::Vector2>,
+    /// Right Eye Inner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eye_inner: Option<models::Vector2>,
+    /// Right Eye Outer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eye_outer: Option<models::Vector2>,
+    /// Right Eye Top.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eye_top: Option<models::Vector2>,
+    /// Right Eye Bottom.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_eye_bottom: Option<models::Vector2>,
+    /// Right Pupil.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_pupil: Option<models::Vector2>,
+    /// Nose Tip.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub nose_tip: Option<models::Vector2>,
+    /// Left Nostril.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_nostril: Option<models::Vector2>,
+    /// Right Nostril.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_nostril: Option<models::Vector2>,
+    /// Mouth Left.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mouth_left: Option<models::Vector2>,
+    /// Mouth Right.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mouth_right: Option<models::Vector2>,
+    /// Mouth Top.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mouth_top: Option<models::Vector2>,
+    /// Mouth Bottom.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mouth_bottom: Option<models::Vector2>,
+    /// Chin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub chin: Option<models::Vector2>,
+    /// Left Jaw.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_jaw: Option<models::Vector2>,
+    /// Right Jaw.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_jaw: Option<models::Vector2>,
+}
+
+impl CreateFaceTrackPointsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Fast Box Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFastBoxBlurOptions {
+    /// Blur Radius [range 0..3000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Iterations [range 1..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub iterations: Option<f64>,
+    /// Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<i32>,
+    /// Repeat Edge Pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repeat_edge: Option<bool>,
+}
+
+impl CreateFastBoxBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Fast Radial Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFastRadialBlurOptions {
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Zoom (0: Standard, 1: Brightest, 2: Darkest).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub zoom: Option<i32>,
+}
+
+impl CreateFastRadialBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Fill` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFillOptions {
+    /// Fill Mask.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_mask: Option<f64>,
+    /// All Masks.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub all_masks: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Horizontal Feather [range 0..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_feather: Option<f64>,
+    /// Vertical Feather [range 0..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_feather: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+}
+
+impl CreateFillOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Film Burn` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFilmBurnOptions {
+    /// Burn [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub burn: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateFilmBurnOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Find Edges` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFindEdgesOptions {
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateFindEdgesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Flange & Chorus` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFlangeChorusOptions {
+    /// Voice Separation Time (ms) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub voice_separation_time: Option<f64>,
+    /// Voices [range 1..8].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub voices: Option<f64>,
+    /// Modulation Rate [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modulation_rate: Option<f64>,
+    /// Modulation Depth [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modulation_depth: Option<f64>,
+    /// Voice Phase Change.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub voice_phase_change: Option<f64>,
+    /// Invert Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_phase: Option<bool>,
+    /// Stereo Voices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stereo_voices: Option<bool>,
+    /// Dry Out [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dry_out: Option<f64>,
+    /// Wet Out [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wet_out: Option<f64>,
+}
+
+impl CreateFlangeChorusOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Flexible Bend` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFlexibleBendOptions {
+    /// Amount [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Style (0: Bend, 1: Marilyn, 2: Sharp, 3: Boxer).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub style: Option<i32>,
+    /// Adjust To Distance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub adjust_to_distance: Option<bool>,
+    /// Top.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top: Option<models::Vector2>,
+    /// Base.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub base: Option<models::Vector2>,
+}
+
+impl CreateFlexibleBendOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Foam` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFoamOptions {
+    /// View (0: Draft, 1: Draft + Flow Map, 2: Rendered).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Producer Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_producer_point: Option<models::Vector2>,
+    /// Producer X Size [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_producer_x_size: Option<f64>,
+    /// Producer Y Size [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_producer_y_size: Option<f64>,
+    /// Producer Orientation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_producer_orientation: Option<f64>,
+    /// Zoom Producer Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_zoom_producer_point: Option<bool>,
+    /// Production Rate [range 0..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_production_rate: Option<f64>,
+    /// Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bubbles_size: Option<f64>,
+    /// Size Variance [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bubbles_size_variance: Option<f64>,
+    /// Lifespan [range 1..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bubbles_lifespan: Option<f64>,
+    /// Bubble Growth Speed [range 0.0001..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bubbles_growth_speed: Option<f64>,
+    /// Strength [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bubbles_strength: Option<f64>,
+    /// Initial Speed [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_initial_speed: Option<f64>,
+    /// Initial Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_initial_direction: Option<f64>,
+    /// Wind Speed [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_wind_speed: Option<f64>,
+    /// Wind Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_wind_direction: Option<f64>,
+    /// Turbulence [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_turbulence: Option<f64>,
+    /// Wobble Amount [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_wobble_amount: Option<f64>,
+    /// Repulsion [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_repulsion: Option<f64>,
+    /// Pop Velocity [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_pop_velocity: Option<f64>,
+    /// Viscosity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_viscosity: Option<f64>,
+    /// Stickiness [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_stickiness: Option<f64>,
+    /// Zoom [range 0.01..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub zoom: Option<f64>,
+    /// Universe Size [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub universe_size: Option<f64>,
+    /// Blend Mode (0: Transparent, 1: Solid Old on Top, 2: Solid New on Top).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rendering_blend_mode: Option<i32>,
+    /// Bubble Texture (0: Default Bubble, 1: Spit, 2: Bubblegum, 3: Dishwater, 4: Milky, 5: User Defined).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rendering_bubble_texture: Option<i32>,
+    /// Bubble Texture Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rendering_bubble_texture_layer: Option<i32>,
+    /// Bubble Orientation (0: Fixed, 1: Physical Orientation, 2: Bubble Velocity).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rendering_bubble_orientation: Option<i32>,
+    /// Environment Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rendering_environment_map: Option<i32>,
+    /// Reflection Strength [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rendering_reflection_strength: Option<f64>,
+    /// Reflection Convergence [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rendering_reflection_convergence: Option<f64>,
+    /// Flow Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flow_map_flow_map: Option<i32>,
+    /// Flow Map Steepness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flow_map_flow_map_steepness: Option<f64>,
+    /// Flow Map Fits (0: Background, 1: Universe).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flow_map_flow_map_fits: Option<i32>,
+    /// Simulation Quality (0: Normal, 1: High, 2: Intense).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flow_map_simulation_quality: Option<i32>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateFoamOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Fog 3D` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFog3DOptions {
+    /// Fog Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fog_color: Option<models::Color4>,
+    /// Fog Start Depth [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fog_start_depth: Option<f64>,
+    /// Fog End Depth [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fog_end_depth: Option<f64>,
+    /// Fog Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fog_opacity: Option<f64>,
+    /// Scattering Density [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scattering_density: Option<f64>,
+    /// Foggy Background.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foggy_background: Option<bool>,
+    /// Gradient Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_layer: Option<i32>,
+    /// Layer Contribution [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_contribution: Option<f64>,
+}
+
+impl CreateFog3DOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Fractal Noise` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFractalNoiseOptions {
+    /// Fractal Type (0: Basic, 1: Turbulent Smooth, 2: Turbulent Basic, 3: Turbulent Sharp, 4: Dynamic, 5: Dynamic Twist, 6: Dynamic Progressive, 7: Max, 8: Strings).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_type: Option<i32>,
+    /// Noise Type (0: Block, 1: Linear, 2: Soft Linear, 3: Spline).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_type: Option<i32>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Contrast [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Brightness [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brightness: Option<f64>,
+    /// Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back, 3: Allow HDR Results).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overflow: Option<i32>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_rotation: Option<f64>,
+    /// Uniform Scaling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_uniform_scaling: Option<bool>,
+    /// Scale [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale: Option<f64>,
+    /// Scale Width [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale_width: Option<f64>,
+    /// Scale Height [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale_height: Option<f64>,
+    /// Offset Turbulence.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_offset: Option<models::Vector2>,
+    /// Perspective Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_perspective_offset: Option<bool>,
+    /// Complexity [range 1..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub complexity: Option<f64>,
+    /// Sub Influence (%) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_influence: Option<f64>,
+    /// Sub Scaling [range 10..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_scaling: Option<f64>,
+    /// Sub Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_rotation: Option<f64>,
+    /// Sub Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_offset: Option<models::Vector2>,
+    /// Center Subscale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_center_subscale: Option<bool>,
+    /// Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution: Option<f64>,
+    /// Cycle Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle_evolution: Option<bool>,
+    /// Cycle (in Revolutions) [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle: Option<f64>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_seed: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Stencil Luma, 20: Silhouette Alpha, 21: Silhouette Luma, 22: Alpha Add, 23: Luminescent Premul).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateFractalNoiseOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Fractal` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFractalOptions {
+    /// Set Choice (0: Mandelbrot, 1: Mandelbrot Inverse, 2: Mandelbrot Over Julia, 3: Mandelbrot Inverse Over Julia, 4: Julia, 5: Julia Inverse).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub set_choice: Option<i32>,
+    /// Equation (0: z = z^2 + c, 1: z = z^3 + c, 2: z = z^4 + c).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub equation: Option<i32>,
+    /// X (Real) [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mandelbrot_mandelbrot_x: Option<f64>,
+    /// Y (Imaginary) [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mandelbrot_mandelbrot_y: Option<f64>,
+    /// Magnification [range -5..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mandelbrot_mandelbrot_magnification: Option<f64>,
+    /// Escape Limit [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mandelbrot_mandelbrot_escape_limit: Option<f64>,
+    /// X (Real) [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub julia_julia_x: Option<f64>,
+    /// Y (Imaginary) [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub julia_julia_y: Option<f64>,
+    /// Magnification [range -5..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub julia_julia_magnification: Option<f64>,
+    /// Escape Limit [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub julia_julia_escape_limit: Option<f64>,
+    /// X Offset [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub post_inversion_offset_post_inversion_x: Option<f64>,
+    /// Y Offset [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub post_inversion_offset_post_inversion_y: Option<f64>,
+    /// Overlay.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_color_overlay: Option<bool>,
+    /// Transparency.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_color_transparency: Option<bool>,
+    /// Palette (0: Lightness Gradient, 1: Hue Wheel, 2: Black And White, 3: Solid Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_color_palette: Option<i32>,
+    /// Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_color_hue: Option<f64>,
+    /// Cycle Steps [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_color_cycle_steps: Option<f64>,
+    /// Cycle Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_color_cycle_offset: Option<f64>,
+    /// Edge Highlight.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_color_edge_highlight: Option<bool>,
+    /// Oversample Method (0: Edge Detect-Fast-May Miss Pixels, 1: Brute Force-Slow-Every Pixel).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub high_quality_settings_sampling_method: Option<i32>,
+    /// Oversample Factor [range 1..9].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub high_quality_settings_sampling_factor: Option<f64>,
+}
+
+impl CreateFractalOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Gamma/Pedestal/Gain` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGammaPedestalGainOptions {
+    /// Black Stretch [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_stretch: Option<f64>,
+    /// Red Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_gamma: Option<f64>,
+    /// Red Pedestal [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_pedestal: Option<f64>,
+    /// Red Gain [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_gain: Option<f64>,
+    /// Green Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_gamma: Option<f64>,
+    /// Green Pedestal [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_pedestal: Option<f64>,
+    /// Green Gain [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_gain: Option<f64>,
+    /// Blue Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_gamma: Option<f64>,
+    /// Blue Pedestal [range -2..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_pedestal: Option<f64>,
+    /// Blue Gain [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_gain: Option<f64>,
+}
+
+impl CreateGammaPedestalGainOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Gate` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGateOptions {
+    /// Threshold (dB) [range -60..0].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Attack (ms) [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub attack: Option<f64>,
+    /// Hold (ms) [range 0..2500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hold: Option<f64>,
+    /// Release (ms) [range 5..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub release: Option<f64>,
+}
+
+impl CreateGateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Gaussian Blur (Legacy)` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGaussianBlurLegacyOptions {
+    /// Blurriness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blurriness: Option<f64>,
+    /// Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur_dimensions: Option<i32>,
+}
+
+impl CreateGaussianBlurLegacyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Gaussian Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGaussianBlurOptions {
+    /// Blurriness [range 0..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blurriness: Option<f64>,
+    /// Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<i32>,
+    /// Repeat Edge Pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repeat_edge: Option<bool>,
+}
+
+impl CreateGaussianBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Glass Relief` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGlassReliefOptions {
+    /// Bump Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bump_map: Option<i32>,
+    /// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub property: Option<i32>,
+    /// Softness [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Height [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Displacement [range -500..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displacement: Option<f64>,
+    /// Using (0: Effect Light, 1: AE Lights).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub using: Option<i32>,
+    /// Light Intensity [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_color: Option<models::Color4>,
+    /// Light Type (0: Distant Light, 1: Point Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_type: Option<i32>,
+    /// Light Height [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_height: Option<f64>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_position: Option<models::Vector2>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_direction: Option<f64>,
+    /// Ambient [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ambient: Option<f64>,
+    /// Diffuse [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diffuse: Option<f64>,
+    /// Specular [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub specular: Option<f64>,
+    /// Roughness [range 0.001..0.5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roughness: Option<f64>,
+    /// Metal [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metal: Option<f64>,
+}
+
+impl CreateGlassReliefOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Glass Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGlassWipeOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Layer to Reveal.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_to_reveal: Option<i32>,
+    /// Gradient Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_layer: Option<i32>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Displacement Amount [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displacement_amount: Option<f64>,
+}
+
+impl CreateGlassWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Glow` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGlowOptions {
+    /// Glow Based On (0: Alpha Channel, 1: Color Channels).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub based: Option<i32>,
+    /// Glow Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Glow Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Glow Intensity [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub intensity: Option<f64>,
+    /// Composite Original (0: On Top, 1: Behind, 2: None).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operation: Option<i32>,
+    /// Glow Operation (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Color Dodge, 8: Color Burn, 9: Darken, 10: Lighten, 11: Difference, 12: Exclusion, 13: Hue, 14: Saturation, 15: Color, 16: Luminosity).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow_operation: Option<i32>,
+    /// Glow Colors (0: Original Colors, 1: A & B Colors, 2: Arbitrary Map).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colors: Option<i32>,
+    /// Color Looping (0: Sawtooth A>B, 1: Sawtooth B>A, 2: Triangle A>B>A, 3: Triangle B>A>B).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_looping: Option<i32>,
+    /// Color Loops [range 1..127].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_loops: Option<f64>,
+    /// Color Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_phase: Option<f64>,
+    /// A & B Midpoint [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ab_midpoint: Option<f64>,
+    /// Color A.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_a: Option<models::Color4>,
+    /// Color B.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_b: Option<models::Color4>,
+    /// Glow Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow_dimensions: Option<i32>,
+}
+
+impl CreateGlowOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Gradient Ramp` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGradientRampOptions {
+    /// Start of Ramp.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Vector2>,
+    /// Start Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_color: Option<models::Color4>,
+    /// End of Ramp.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Vector2>,
+    /// End Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_color: Option<models::Color4>,
+    /// Ramp Shape (0: Linear Ramp, 1: Radial Ramp).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape: Option<i32>,
+    /// Ramp Scatter [range 0..512].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scatter: Option<f64>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateGradientRampOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Gradient Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGradientWipeOptions {
+    /// Transition Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Transition Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Gradient Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_layer: Option<i32>,
+    /// Gradient Placement (0: Tile Gradient, 1: Center Gradient, 2: Stretch Gradient to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_placement: Option<i32>,
+    /// Invert Gradient.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+}
+
+impl CreateGradientWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Grid` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGridOptions {
+    /// Anchor.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// Size From (0: Corner Point, 1: Width Slider, 2: Width & Height Sliders).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size_from: Option<i32>,
+    /// Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner: Option<models::Vector2>,
+    /// Width [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Height [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Border [range 0..2000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub border: Option<f64>,
+    /// Width [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather_feather_width: Option<f64>,
+    /// Height [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather_feather_height: Option<f64>,
+    /// Invert Grid.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_grid: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl CreateGridOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Grid Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGridWipeOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Border [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub border: Option<f64>,
+    /// Tiles [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tiles: Option<f64>,
+    /// Shape (0: Doors, 1: Radial, 2: Rectangular).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape: Option<i32>,
+    /// Reverse Transition.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reverse: Option<bool>,
+}
+
+impl CreateGridWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Grow Bounds` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateGrowBoundsOptions {
+    /// Pixels [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixels: Option<f64>,
+}
+
+impl CreateGrowBoundsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `HDR Compander` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateHDRCompanderOptions {
+    /// Mode (0: Compress Range, 1: Expand Range).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mode: Option<i32>,
+    /// Gain [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gain: Option<f64>,
+    /// Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gamma: Option<f64>,
+}
+
+impl CreateHDRCompanderOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `HDR Highlight Compression` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateHDRHighlightCompressionOptions {
+    /// Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+}
+
+impl CreateHDRHighlightCompressionOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Hexagonal Tiles` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateHexagonalTilesOptions {
+    /// Render (0: Normal, 1: Mirrored, 2: Rotated).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render: Option<i32>,
+    /// Radius [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Lock Center Tile.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lock_center_tile: Option<bool>,
+    /// Rotate.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotate: Option<f64>,
+    /// Smearing [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smearing: Option<f64>,
+}
+
+impl CreateHexagonalTilesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `High-Low Pass` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateHighLowPassOptions {
+    /// Filter Options (0: High Pass, 1: Low Pass).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filter_options: Option<i32>,
+    /// Cutoff Frequency [range 20..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cutoff_frequency: Option<f64>,
+    /// Dry Out [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dry_out: Option<f64>,
+    /// Wet Out [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wet_out: Option<f64>,
+}
+
+impl CreateHighLowPassOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Hue/Saturation` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateHueSaturationOptions {
+    /// Channel Control (0: Master, 1: Reds, 2: Yellows, 3: Greens, 4: Cyans, 5: Blues, 6: Magentas).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel_control: Option<i32>,
+    /// Master Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hue: Option<f64>,
+    /// Master Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub saturation: Option<f64>,
+    /// Master Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lightness: Option<f64>,
+    /// Red Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reds_hue: Option<f64>,
+    /// Red Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reds_saturation: Option<f64>,
+    /// Red Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reds_lightness: Option<f64>,
+    /// Red Range Start [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reds_range_start: Option<f64>,
+    /// Red Range End [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reds_range_end: Option<f64>,
+    /// Red Start Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reds_start_falloff: Option<f64>,
+    /// Red End Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reds_end_falloff: Option<f64>,
+    /// Yellow Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yellows_hue: Option<f64>,
+    /// Yellow Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yellows_saturation: Option<f64>,
+    /// Yellow Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yellows_lightness: Option<f64>,
+    /// Yellow Range Start [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yellows_range_start: Option<f64>,
+    /// Yellow Range End [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yellows_range_end: Option<f64>,
+    /// Yellow Start Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yellows_start_falloff: Option<f64>,
+    /// Yellow End Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yellows_end_falloff: Option<f64>,
+    /// Green Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub greens_hue: Option<f64>,
+    /// Green Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub greens_saturation: Option<f64>,
+    /// Green Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub greens_lightness: Option<f64>,
+    /// Green Range Start [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub greens_range_start: Option<f64>,
+    /// Green Range End [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub greens_range_end: Option<f64>,
+    /// Green Start Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub greens_start_falloff: Option<f64>,
+    /// Green End Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub greens_end_falloff: Option<f64>,
+    /// Cyan Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cyans_hue: Option<f64>,
+    /// Cyan Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cyans_saturation: Option<f64>,
+    /// Cyan Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cyans_lightness: Option<f64>,
+    /// Cyan Range Start [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cyans_range_start: Option<f64>,
+    /// Cyan Range End [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cyans_range_end: Option<f64>,
+    /// Cyan Start Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cyans_start_falloff: Option<f64>,
+    /// Cyan End Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cyans_end_falloff: Option<f64>,
+    /// Blue Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blues_hue: Option<f64>,
+    /// Blue Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blues_saturation: Option<f64>,
+    /// Blue Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blues_lightness: Option<f64>,
+    /// Blue Range Start [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blues_range_start: Option<f64>,
+    /// Blue Range End [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blues_range_end: Option<f64>,
+    /// Blue Start Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blues_start_falloff: Option<f64>,
+    /// Blue End Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blues_end_falloff: Option<f64>,
+    /// Magenta Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magentas_hue: Option<f64>,
+    /// Magenta Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magentas_saturation: Option<f64>,
+    /// Magenta Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magentas_lightness: Option<f64>,
+    /// Magenta Range Start [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magentas_range_start: Option<f64>,
+    /// Magenta Range End [range -360..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magentas_range_end: Option<f64>,
+    /// Magenta Start Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magentas_start_falloff: Option<f64>,
+    /// Magenta End Falloff [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magentas_end_falloff: Option<f64>,
+    /// Colorize.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colorize: Option<bool>,
+    /// Colorize Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colorize_hue: Option<f64>,
+    /// Colorize Saturation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colorize_saturation: Option<f64>,
+    /// Colorize Lightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colorize_lightness: Option<f64>,
+}
+
+impl CreateHueSaturationOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `IDentifier` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateIDentifierOptions {
+    /// Channel Type (0: Object ID, 1: Material ID).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel_type: Option<i32>,
+    /// Display (0: Colors, 1: Luma Matte, 2: Alpha Matte, 3: Raw).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub display: Option<i32>,
+    /// ID [range 0..65535].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<f64>,
+}
+
+impl CreateIDentifierOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `ID Matte` 3D Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateIDMatteOptions {
+    /// Aux. Channel (0: Object ID, 1: Material ID).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub aux_channel: Option<i32>,
+    /// ID Selection [range 0..65535].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id_selection: Option<f64>,
+    /// Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Use Coverage.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_coverage: Option<bool>,
+}
+
+impl CreateIDMatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Inner/Outer Key` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateInnerOuterKeyOptions {
+    /// Foreground (Inside) (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground: Option<i32>,
+    /// Foreground 1 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground1: Option<i32>,
+    /// Foreground 2 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground2: Option<i32>,
+    /// Foreground 3 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground3: Option<i32>,
+    /// Foreground 4 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground4: Option<i32>,
+    /// Foreground 5 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground5: Option<i32>,
+    /// Foreground 6 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground6: Option<i32>,
+    /// Foreground 7 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground7: Option<i32>,
+    /// Foreground 8 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground8: Option<i32>,
+    /// Foreground 9 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground9: Option<i32>,
+    /// Foreground 10 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_foreground_foreground10: Option<i32>,
+    /// Background (Outside) (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background: Option<i32>,
+    /// Background 1 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background1: Option<i32>,
+    /// Background 2 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background2: Option<i32>,
+    /// Background 3 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background3: Option<i32>,
+    /// Background 4 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background4: Option<i32>,
+    /// Background 5 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background5: Option<i32>,
+    /// Background 6 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background6: Option<i32>,
+    /// Background 7 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background7: Option<i32>,
+    /// Background 8 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background8: Option<i32>,
+    /// Background 9 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background9: Option<i32>,
+    /// Background 10 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_background_background10: Option<i32>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground1_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground1_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground1_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground2_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground2_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground2_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground3_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground3_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground3_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground4_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground4_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground4_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground5_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground5_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground5_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground6_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground6_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground6_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground7_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground7_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground7_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground8_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground8_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground8_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground9_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground9_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground9_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground10_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground10_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_foreground_cleanup_foreground10_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background1_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background1_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background1_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background2_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background2_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background2_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background3_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background3_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background3_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background4_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background4_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background4_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background5_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background5_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background5_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background6_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background6_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background6_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background7_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background7_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background7_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background8_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background8_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background8_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background9_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background9_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background9_brush_pressure: Option<f64>,
+    /// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background10_path: Option<i32>,
+    /// Brush Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background10_brush_radius: Option<f64>,
+    /// Brush Pressure [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cleanup_background_cleanup_background10_brush_pressure: Option<f64>,
+    /// Single Mask Highlight Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub single_mask_highlight_radius: Option<f64>,
+    /// Edge Thin [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_thin: Option<f64>,
+    /// Edge Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_feather: Option<f64>,
+    /// Edge Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_threshold: Option<f64>,
+    /// Invert Extraction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_extraction: Option<bool>,
+    /// Blend with Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+}
+
+impl CreateInnerOuterKeyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Invert` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateInvertOptions {
+    /// Channel (0: RGB, 1: Red, 2: Green, 3: Blue, 4: HLS, 5: Hue, 6: Lightness, 7: Saturation, 8: YIQ, 9: Luminance, 10: In Phase Chrominance, 11: Quadrature Chrominance, 12: Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<i32>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateInvertOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Iris Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateIrisWipeOptions {
+    /// Iris Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Iris Points [range 6..32].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub points: Option<f64>,
+    /// Outer Radius [range 0..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outer_radius: Option<f64>,
+    /// Use Inner Radius.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_inner_radius: Option<bool>,
+    /// Inner Radius [range 0..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inner_radius: Option<f64>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+}
+
+impl CreateIrisWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Kaleidoscope` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateKaleidoscopeOptions {
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Size [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Mirroring (0: Flower, 1: Starlish, 2: Unfold, 3: Wheel, 4: Triangles).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mirroring: Option<i32>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Floating Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub floating_center: Option<bool>,
+}
+
+impl CreateKaleidoscopeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Key Cleaner` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateKeyCleanerOptions {
+    /// Additional Edge Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_edge_radius: Option<f64>,
+    /// Reduce Chatter.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reduce_chatter: Option<bool>,
+    /// Alpha Contrast [range 100..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_contrast: Option<f64>,
+    /// Strength [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub strength: Option<f64>,
+}
+
+impl CreateKeyCleanerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Layer Control` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLayerControlOptions {
+    /// Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<i32>,
+}
+
+impl CreateLayerControlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Leave Color` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLeaveColorOptions {
+    /// Amount to Decolor [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Color To Leave.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// Edge Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_softness: Option<f64>,
+    /// Match Colors (0: Using RGB, 1: Using Hue).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub match_colors: Option<i32>,
+}
+
+impl CreateLeaveColorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Lens Distortion` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLensDistortionOptions {
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Size [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Convergence [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub convergence: Option<f64>,
+}
+
+impl CreateLensDistortionOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Lens Flare` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLensFlareOptions {
+    /// Flare Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flare_center: Option<models::Vector2>,
+    /// Flare Brightness [range 0..300].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flare_brightness: Option<f64>,
+    /// Lens Type (0: 50-300mm Zoom, 1: 35mm Prime, 2: 105mm Prime).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lens_type: Option<i32>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+    /// Spike Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spike_rotation: Option<f64>,
+    /// Spike Length [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spike_length: Option<f64>,
+    /// Flare Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flare_color: Option<models::Color4>,
+    /// Spike Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spike_color: Option<models::Color4>,
+}
+
+impl CreateLensFlareOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Levels (Individual Controls)` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLevelsIndividualControlsOptions {
+    /// Input Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rgb_rgb_in_black: Option<f64>,
+    /// Input White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rgb_rgb_in_white: Option<f64>,
+    /// Gamma [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rgb_rgb_gamma: Option<f64>,
+    /// Output Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rgb_rgb_out_black: Option<f64>,
+    /// Output White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rgb_rgb_out_white: Option<f64>,
+    /// Red Input Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_red_in_black: Option<f64>,
+    /// Red Input White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_red_in_white: Option<f64>,
+    /// Red Gamma [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_red_gamma: Option<f64>,
+    /// Red Output Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_red_out_black: Option<f64>,
+    /// Red Output White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_red_out_white: Option<f64>,
+    /// Green Input Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_green_in_black: Option<f64>,
+    /// Green Input White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_green_in_white: Option<f64>,
+    /// Green Gamma [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_green_gamma: Option<f64>,
+    /// Green Output Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_green_out_black: Option<f64>,
+    /// Green Output White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_green_out_white: Option<f64>,
+    /// Blue Input Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blue_in_black: Option<f64>,
+    /// Blue Input White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blue_in_white: Option<f64>,
+    /// Blue Gamma [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blue_gamma: Option<f64>,
+    /// Blue Output Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blue_out_black: Option<f64>,
+    /// Blue Output White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_blue_out_white: Option<f64>,
+    /// Alpha Input Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_alpha_in_black: Option<f64>,
+    /// Alpha Input White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_alpha_in_white: Option<f64>,
+    /// Alpha Gamma [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_alpha_gamma: Option<f64>,
+    /// Alpha Output Black [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_alpha_out_black: Option<f64>,
+    /// Alpha Output White [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_alpha_out_white: Option<f64>,
+    /// Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_to_output_black: Option<i32>,
+    /// Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_to_output_white: Option<i32>,
+}
+
+impl CreateLevelsIndividualControlsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Levels` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLevelsOptions {
+    /// Channel (0: RGB, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<i32>,
+    /// Input Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_black: Option<f64>,
+    /// Input White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_white: Option<f64>,
+    /// Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gamma: Option<f64>,
+    /// Output Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_black: Option<f64>,
+    /// Output White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_white: Option<f64>,
+    /// Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_to_output_black: Option<i32>,
+    /// Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_to_output_white: Option<i32>,
+    /// Red Input Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_in_black: Option<f64>,
+    /// Red Input White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_in_white: Option<f64>,
+    /// Red Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_gamma: Option<f64>,
+    /// Red Output Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_out_black: Option<f64>,
+    /// Red Output White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_out_white: Option<f64>,
+    /// Red Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_clip_to_output_black: Option<i32>,
+    /// Red Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_clip_to_output_white: Option<i32>,
+    /// Green Input Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_in_black: Option<f64>,
+    /// Green Input White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_in_white: Option<f64>,
+    /// Green Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_gamma: Option<f64>,
+    /// Green Output Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_out_black: Option<f64>,
+    /// Green Output White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_out_white: Option<f64>,
+    /// Green Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_clip_to_output_black: Option<i32>,
+    /// Green Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_clip_to_output_white: Option<i32>,
+    /// Blue Input Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_in_black: Option<f64>,
+    /// Blue Input White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_in_white: Option<f64>,
+    /// Blue Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_gamma: Option<f64>,
+    /// Blue Output Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_out_black: Option<f64>,
+    /// Blue Output White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_out_white: Option<f64>,
+    /// Blue Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_clip_to_output_black: Option<i32>,
+    /// Blue Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_clip_to_output_white: Option<i32>,
+    /// Alpha Input Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_in_black: Option<f64>,
+    /// Alpha Input White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_in_white: Option<f64>,
+    /// Alpha Gamma [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_gamma: Option<f64>,
+    /// Alpha Output Black [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_out_black: Option<f64>,
+    /// Alpha Output White [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_out_white: Option<f64>,
+    /// Alpha Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_clip_to_output_black: Option<i32>,
+    /// Alpha Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_clip_to_output_white: Option<i32>,
+}
+
+impl CreateLevelsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Lightning` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLightningOptions {
+    /// Start Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_point: Option<models::Vector2>,
+    /// End Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_point: Option<models::Vector2>,
+    /// Segments [range 1..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub segments: Option<f64>,
+    /// Amplitude [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amplitude: Option<f64>,
+    /// Detail Level [range 0..6].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detail_level: Option<f64>,
+    /// Detail Amplitude [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detail_amplitude: Option<f64>,
+    /// Branching [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branching: Option<f64>,
+    /// Rebranching [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rebranching: Option<f64>,
+    /// Branch Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branch_angle: Option<f64>,
+    /// Branch Seg. Length [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branch_seg_length: Option<f64>,
+    /// Branch Segments [range 1..32].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branch_segments: Option<f64>,
+    /// Branch Width [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branch_width: Option<f64>,
+    /// Speed [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed: Option<f64>,
+    /// Stability [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stability: Option<f64>,
+    /// Fixed Endpoint.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fixed_endpoint: Option<bool>,
+    /// Width [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Width Variation [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width_variation: Option<f64>,
+    /// Core Width [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub core_width: Option<f64>,
+    /// Outside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_color: Option<models::Color4>,
+    /// Inside Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_color: Option<models::Color4>,
+    /// Pull Force [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pull_force: Option<f64>,
+    /// Pull Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pull_direction: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+    /// Blending Mode (0: Normal, 1: Add, 2: Screen).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+    /// Rerun At Each Frame.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rerun_at_each_frame: Option<bool>,
+}
+
+impl CreateLightningOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Light Rays` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLightRaysOptions {
+    /// Intensity [range 0..600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub intensity: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Radius [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Warp Softness [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub warp_softness: Option<f64>,
+    /// Shape (0: Round, 1: Square).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape: Option<i32>,
+    /// Direction (0: Away From Center, 1: Toward Center).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<i32>,
+    /// Color from Source.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_from_source: Option<bool>,
+    /// Allow Brightening.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allow_brightening: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Transfer Mode (0: Add, 1: Lighten, 2: Screen, 3: None).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transfer_mode: Option<i32>,
+}
+
+impl CreateLightRaysOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Light Sweep` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLightSweepOptions {
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Shape (0: Linear, 1: Smooth, 2: Sharp).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape: Option<i32>,
+    /// Width [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Sweep Intensity [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sweep_intensity: Option<f64>,
+    /// Edge Intensity [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_intensity: Option<f64>,
+    /// Edge Thickness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_thickness: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_color: Option<models::Color4>,
+    /// Light Reception (0: Add, 1: Composite, 2: Cutout).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_reception_mode: Option<i32>,
+}
+
+impl CreateLightSweepOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Light Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLightWipeOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Intensity [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub intensity: Option<f64>,
+    /// Shape (0: Doors, 1: Round, 2: Square).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape: Option<i32>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Color from Source.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_from_source: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Reverse Transition.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reverse: Option<bool>,
+}
+
+impl CreateLightWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Linear Color Key` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLinearColorKeyOptions {
+    /// View (0: Final Output, 1: Source Only, 2: Matte Only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Key Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key_color: Option<models::Color4>,
+    /// Match colors (0: Using RGB, 1: Using Hue, 2: Using Chroma).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub match_colors: Option<i32>,
+    /// Matching Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// Matching Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Key Operation (0: Key Colors, 1: Keep Colors).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key_operation: Option<i32>,
+}
+
+impl CreateLinearColorKeyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Linear Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLinearWipeOptions {
+    /// Transition Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Wipe Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f64>,
+    /// Feather [range 0..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+}
+
+impl CreateLinearWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Line Removal` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLineRemovalOptions {
+    /// Point A.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point_a: Option<models::Vector2>,
+    /// Point B.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point_b: Option<models::Vector2>,
+    /// Removal Style (0: Fade, 1: Frame Offset, 2: Displace, 3: Displace Horizontal).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub removal_style: Option<i32>,
+    /// Thickness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<f64>,
+    /// Slope [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slope: Option<f64>,
+    /// Mirror Blend [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mirror_blend: Option<f64>,
+    /// Frame Offset [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_offset: Option<f64>,
+}
+
+impl CreateLineRemovalOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Line Sweep` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLineSweepOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Thickness [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<f64>,
+    /// Slant [range -500..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slant: Option<f64>,
+    /// Flip Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_direction: Option<bool>,
+}
+
+impl CreateLineSweepOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Liquid Particles` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLiquidParticlesOptions {
+    /// Radius X [range 0..2000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius_x: Option<f64>,
+    /// Radius Y [range 0..2000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius_y: Option<f64>,
+    /// Producer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer: Option<models::Vector2>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Velocity [range -20..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub velocity: Option<f64>,
+    /// Birth Rate [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub birth_rate: Option<f64>,
+    /// Longevity (sec) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub longevity: Option<f64>,
+    /// Gravity [range -20..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity: Option<f64>,
+    /// Resistance [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resistance: Option<f64>,
+    /// Extra [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extra: Option<f64>,
+    /// Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation: Option<i32>,
+    /// Blob Influence [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blob_influence: Option<f64>,
+    /// Influence Map (0: Constant Blobs, 1: Blob In, 2: Blob Out, 3: Blob In & Out).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub influence_map: Option<i32>,
+    /// Blob Birth Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blob_birth_size: Option<f64>,
+    /// Blob Death Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blob_death_size: Option<f64>,
+    /// Using (0: Effect Light, 1: Comp Lights).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_using: Option<i32>,
+    /// Light Intensity [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_color: Option<models::Color4>,
+    /// Light Type (0: Distant Light, 1: Point Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_type: Option<i32>,
+    /// Light Height [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_height: Option<f64>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_position: Option<models::Vector2>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_direction: Option<f64>,
+    /// Ambient [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_ambient: Option<f64>,
+    /// Diffuse [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_diffuse: Option<f64>,
+    /// Specular [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_specular: Option<f64>,
+    /// Roughness [range 0.001..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_roughness: Option<f64>,
+    /// Metal [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_metal: Option<f64>,
+    /// Material Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_material_opacity: Option<f64>,
+}
+
+impl CreateLiquidParticlesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Liquify` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLiquifyOptions {
+    /// Tool (0: Warp, 1: Turbulence, 2: Twirl Clockwise, 3: Twirl Counterclockwise, 4: Pucker, 5: Bloat, 6: Shift Pixels, 7: Reflection, 8: Clone, 9: Reconstruction, 10: Freeze, 11: Thaw).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tool: Option<i32>,
+    /// Brush Size [range 1..600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_size: Option<f64>,
+    /// Brush Pressure [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_pressure: Option<f64>,
+    /// Freeze Area Mask.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub freeze_area_mask: Option<f64>,
+    /// Turbulent Jitter [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub turbulent_jitter: Option<f64>,
+    /// Reconstruction Mode (0: Revert, 1: Displace, 2: Amplitwist, 3: Affine).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reconstruction_mode: Option<i32>,
+    /// View Freeze Area Mask.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_freeze_area_mask: Option<bool>,
+    /// View Mesh.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_mesh: Option<bool>,
+    /// Mesh Size (0: Small, 1: Medium, 2: Large).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mesh_size: Option<i32>,
+    /// Mesh Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mesh_color: Option<models::Color4>,
+    /// Distortion Mesh Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distortion_mesh_offset: Option<models::Vector2>,
+    /// Distortion Percentage [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distortion_percentage: Option<f64>,
+    /// Distortion Display Quality (0: Draft, 1: Smooth).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distortion_display_quality: Option<i32>,
+}
+
+impl CreateLiquifyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Luma Key` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLumaKeyOptions {
+    /// Key Type (0: Key Out Brighter, 1: Key Out Darker, 2: Key Out Similar, 3: Key Out Dissimilar).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key_type: Option<i32>,
+    /// Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Tolerance [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// Edge Thin [range -5..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_thin: Option<f64>,
+    /// Edge Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_feather: Option<f64>,
+}
+
+impl CreateLumaKeyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Luminance Image Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLuminanceImageWipeOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Border Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub border_softness: Option<f64>,
+    /// Auto Softness.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub auto_softness: Option<bool>,
+    /// Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<i32>,
+    /// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness, 6: Saturation).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub property: Option<i32>,
+    /// Blur [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blur: Option<f64>,
+    /// Inverse Gradient.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inverse_gradient: Option<bool>,
+}
+
+impl CreateLuminanceImageWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Magnify` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMagnifyOptions {
+    /// Shape (0: Circle, 1: Square).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape: Option<i32>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Magnification [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub magnification: Option<f64>,
+    /// Link (0: None, 1: Size To Magnification, 2: Size & Feather To Magnification).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub link: Option<i32>,
+    /// Size [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Feather [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Scaling (0: Standard, 1: Soft, 2: Scatter).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scaling: Option<i32>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+    /// Resize Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resize_layer: Option<bool>,
+}
+
+impl CreateMagnifyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Match Grain` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMatchGrainOptions {
+    /// Viewing Mode (0: Preview, 1: Noise Samples, 2: Compensation Samples, 3: Blending Matte, 4: Final Output).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub viewing_mode: Option<i32>,
+    /// Noise Source Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_source_layer: Option<i32>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_center: Option<models::Vector2>,
+    /// Width [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_width: Option<f64>,
+    /// Height [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_height: Option<f64>,
+    /// Show Box.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_show_box: Option<bool>,
+    /// Box Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_box_color: Option<models::Color4>,
+    /// Compensate for Existing Noise [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub compensate_for_existing_noise: Option<f64>,
+    /// Intensity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_intensity: Option<f64>,
+    /// Size [range 0.05..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_size: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_softness: Option<f64>,
+    /// Aspect Ratio [range 0.05..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_aspect_ratio: Option<f64>,
+    /// Red Intensity [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_intensities_red_intensity: Option<f64>,
+    /// Green Intensity [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_intensities_green_intensity: Option<f64>,
+    /// Blue Intensity [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_intensities_blue_intensity: Option<f64>,
+    /// Red Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_size_red_size: Option<f64>,
+    /// Green Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_size_green_size: Option<f64>,
+    /// Blue Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tweaking_channel_size_blue_size: Option<f64>,
+    /// Monochromatic.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_monochromatic: Option<bool>,
+    /// Saturation [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_saturation: Option<f64>,
+    /// Tint Amount [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_tint_amount: Option<f64>,
+    /// Tint Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_tint_color: Option<models::Color4>,
+    /// Red Balance [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_red_balance: Option<f64>,
+    /// Green Balance [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_green_balance: Option<f64>,
+    /// Blue Balance [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_blue_balance: Option<f64>,
+    /// Blending Mode (0: Film, 1: Multiply, 2: Add, 3: Screen, 4: Overlay).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_blending_mode: Option<i32>,
+    /// Shadows [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_shadows: Option<f64>,
+    /// Midtones [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_midtones: Option<f64>,
+    /// Highlights [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_highlights: Option<f64>,
+    /// Midpoint [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_midpoint: Option<f64>,
+    /// Red Shadows [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_red_shadows: Option<f64>,
+    /// Red Midtones [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_red_midtones: Option<f64>,
+    /// Red Highlights [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_red_highlights: Option<f64>,
+    /// Green Shadows [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_green_shadows: Option<f64>,
+    /// Green Midtones [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_green_midtones: Option<f64>,
+    /// Green Highlights [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_green_highlights: Option<f64>,
+    /// Blue Shadows [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_blue_shadows: Option<f64>,
+    /// Blue Midtones [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_blue_midtones: Option<f64>,
+    /// Blue Highlights [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub application_channel_balance_blue_highlights: Option<f64>,
+    /// Source Frame [range -1..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_source_frame: Option<f64>,
+    /// Number of Samples [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_number_of_samples: Option<f64>,
+    /// Sample Size [range 3..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_sample_size: Option<f64>,
+    /// Sample Box Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_sample_box_color: Option<models::Color4>,
+    /// Sampling Process (0: Automatic, 1: Manual).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_sampling_process: Option<i32>,
+    /// 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point1: Option<models::Vector2>,
+    /// 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point2: Option<models::Vector2>,
+    /// 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point3: Option<models::Vector2>,
+    /// 4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point4: Option<models::Vector2>,
+    /// 5.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point5: Option<models::Vector2>,
+    /// 6.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point6: Option<models::Vector2>,
+    /// 7.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point7: Option<models::Vector2>,
+    /// 8.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point8: Option<models::Vector2>,
+    /// 9.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point9: Option<models::Vector2>,
+    /// 10.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point10: Option<models::Vector2>,
+    /// 1 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity1: Option<f64>,
+    /// 2 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity2: Option<f64>,
+    /// 3 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity3: Option<f64>,
+    /// 4 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity4: Option<f64>,
+    /// 5 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity5: Option<f64>,
+    /// 6 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity6: Option<f64>,
+    /// 7 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity7: Option<f64>,
+    /// 8 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity8: Option<f64>,
+    /// 9 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity9: Option<f64>,
+    /// 10 [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_intensity_intensity10: Option<f64>,
+    /// Animation Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation_animation_speed: Option<f64>,
+    /// Animate Smoothly.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation_animate_smoothly: Option<bool>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation_random_seed: Option<f64>,
+    /// Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_amount: Option<f64>,
+    /// Combine Match and Mask Using (0: Add, 1: Multiply).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_combine_match_and_mask_using: Option<i32>,
+    /// Blur Matte [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_blur_matte: Option<f64>,
+    /// Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_match_color_using: Option<i32>,
+    /// Matching Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_color: Option<models::Color4>,
+    /// Matching Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_tolerance: Option<f64>,
+    /// Matching Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_softness: Option<f64>,
+    /// Invert Match.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_invert_match: Option<bool>,
+    /// Mask Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_mask_layer: Option<i32>,
+    /// Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_masking_mode: Option<i32>,
+    /// If Mask Size Differs (0: Center, 1: Stretch to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_if_mask_size_differs: Option<i32>,
+}
+
+impl CreateMatchGrainOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Matte Choker` Matte effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMatteChokerOptions {
+    /// Geometric Softness 1 [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geometric_softness1: Option<f64>,
+    /// Choke 1 [range -127..127].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub choke1: Option<f64>,
+    /// Gray Level Softness 1 [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gray_level_softness1: Option<f64>,
+    /// Geometric Softness 2 [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geometric_softness2: Option<f64>,
+    /// Choke 2 [range -127..127].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub choke2: Option<f64>,
+    /// Gray Level Softness 2 [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gray_level_softness2: Option<f64>,
+    /// Iterations [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub iterations: Option<f64>,
+}
+
+impl CreateMatteChokerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Median (Legacy)` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMedianLegacyOptions {
+    /// Radius [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Operate On Alpha Channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operate_on_alpha_channel: Option<bool>,
+}
+
+impl CreateMedianLegacyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Median` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMedianOptions {
+    /// Radius [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Operate On Alpha Channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operate_on_alpha: Option<bool>,
+}
+
+impl CreateMedianOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Mesh Warp` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMeshWarpOptions {
+    /// Rows [range 1..31].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rows: Option<f64>,
+    /// Columns [range 1..31].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub columns: Option<f64>,
+    /// Quality [range 1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quality: Option<f64>,
+}
+
+impl CreateMeshWarpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Minimax` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMinimaxOptions {
+    /// Operation (0: Minimum, 1: Maximum, 2: Minimum Then Maximum, 3: Maximum Then Minimum).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operation: Option<i32>,
+    /// Radius [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Channel (0: Color, 1: Alpha, 2: Alpha and Color, 3: Red, 4: Green, 5: Blue).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<i32>,
+    /// Direction (0: Horizontal & Vertical, 1: Just Horizontal, 2: Just Vertical).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<i32>,
+    /// Don't Shrink Edges.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dont_shrink_edges: Option<bool>,
+}
+
+impl CreateMinimaxOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Mirror` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMirrorOptions {
+    /// Reflection Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Reflection Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f64>,
+}
+
+impl CreateMirrorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Modulator` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateModulatorOptions {
+    /// Modulation Type (0: Sine, 1: Triangle).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modulation_type: Option<i32>,
+    /// Modulation Rate [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modulation_rate: Option<f64>,
+    /// Modulation Depth [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modulation_depth: Option<f64>,
+    /// Amplitude Modulation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amplitude_modulation: Option<f64>,
+}
+
+impl CreateModulatorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Mosaic` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMosaicOptions {
+    /// Horizontal Blocks [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal: Option<f64>,
+    /// Vertical Blocks [range 1..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical: Option<f64>,
+    /// Sharp Colors.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sharp_colors: Option<bool>,
+}
+
+impl CreateMosaicOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Motion Tile` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMotionTileOptions {
+    /// Tile Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tile_center: Option<models::Vector2>,
+    /// Tile Width [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tile_width: Option<f64>,
+    /// Tile Height [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tile_height: Option<f64>,
+    /// Output Width [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_width: Option<f64>,
+    /// Output Height [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_height: Option<f64>,
+    /// Mirror Edges.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mirror_edges: Option<bool>,
+    /// Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phase: Option<f64>,
+    /// Horizontal Phase Shift.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_phase_shift: Option<bool>,
+}
+
+impl CreateMotionTileOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Multi-Tone Tint` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMultiToneTintOptions {
+    /// Tones (0: Duotone, 1: Tritone, 2: Pentone, 3: Solid).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tones: Option<i32>,
+    /// Highlights.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlights: Option<models::Color4>,
+    /// Brights.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brights: Option<models::Color4>,
+    /// Midtones.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub midtones: Option<models::Color4>,
+    /// Darktones.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub darktones: Option<models::Color4>,
+    /// Shadows.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadows: Option<models::Color4>,
+    /// Blend w. Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateMultiToneTintOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Noise Alpha` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateNoiseAlphaOptions {
+    /// Noise (0: Uniform Random, 1: Squared Random, 2: Uniform Animation, 3: Squared Animation).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise: Option<i32>,
+    /// Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Original Alpha (0: Add, 1: Clamp, 2: Scale, 3: Edges).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub original_alpha: Option<i32>,
+    /// Overflow (0: Clip, 1: Wrap Back, 2: Wrap).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overflow: Option<i32>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+    /// Noise Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_phase: Option<f64>,
+    /// Cycle Noise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_options_cycle_noise: Option<bool>,
+    /// Cycle [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_options_cycle: Option<f64>,
+}
+
+impl CreateNoiseAlphaOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Noise HLS Auto` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateNoiseHLSAutoOptions {
+    /// Noise (0: Uniform, 1: Squared, 2: Grain).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise: Option<i32>,
+    /// Hue [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hue: Option<f64>,
+    /// Lightness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lightness: Option<f64>,
+    /// Saturation [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub saturation: Option<f64>,
+    /// Grain Size [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grain_size: Option<f64>,
+    /// Noise Animation Speed [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_animation_speed: Option<f64>,
+}
+
+impl CreateNoiseHLSAutoOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Noise HLS` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateNoiseHLSOptions {
+    /// Noise (0: Uniform, 1: Squared, 2: Grain).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise: Option<i32>,
+    /// Hue [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hue: Option<f64>,
+    /// Lightness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lightness: Option<f64>,
+    /// Saturation [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub saturation: Option<f64>,
+    /// Grain Size [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grain_size: Option<f64>,
+    /// Noise Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_phase: Option<f64>,
+}
+
+impl CreateNoiseHLSOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Noise` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateNoiseOptions {
+    /// Amount of Noise [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Use Color Noise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<bool>,
+    /// Clip Result Values.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip: Option<bool>,
+}
+
+impl CreateNoiseOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Numbers` Text effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateNumbersOptions {
+    /// Type (0: Number, 1: Number [Leading Zeros], 2: Timecode [30], 3: Timecode [25], 4: Timecode [24], 5: Time, 6: Numerical Date, 7: Short Date, 8: Long Date, 9: Hexadecimal).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub format_type: Option<i32>,
+    /// Random Values.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub format_random_values: Option<bool>,
+    /// Value/Offset/Random Max [range -30000..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub format_value: Option<f64>,
+    /// Decimal Places [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub format_decimal_places: Option<f64>,
+    /// Current Time/Date.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub format_current_time_date: Option<bool>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_position: Option<models::Vector2>,
+    /// Display Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_display_options: Option<i32>,
+    /// Fill Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_fill_color: Option<models::Color4>,
+    /// Stroke Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_stroke_color: Option<models::Color4>,
+    /// Stroke Width [range 0..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_stroke_width: Option<f64>,
+    /// Size [range 0..512].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Tracking [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tracking: Option<f64>,
+    /// Proportional Spacing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub proportional_spacing: Option<bool>,
+    /// Composite On Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_on_original: Option<bool>,
+}
+
+impl CreateNumbersOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Object Matte` Matte effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateObjectMatteOptions {
+    /// Object Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object_point: Option<models::Vector2>,
+    /// Use Box.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_box: Option<bool>,
+    /// Box Top Left.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub box_top_left: Option<models::Vector2>,
+    /// Box Bottom Right.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub box_bottom_right: Option<models::Vector2>,
+    /// Track Object.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object_tracking_track_object: Option<bool>,
+    /// Reference Frame.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object_tracking_reference_frame: Option<f64>,
+    /// Frames Before [range 0..600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object_tracking_frames_before: Option<f64>,
+    /// Frames After [range 0..600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object_tracking_frames_after: Option<f64>,
+    /// Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object_matte_feather: Option<f64>,
+    /// Contrast [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object_matte_contrast: Option<f64>,
+    /// Shift Edge [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object_matte_shift_edge: Option<f64>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// View (0: Final Output, 1: Matte).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+}
+
+impl CreateObjectMatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `OCIO CDL Transform` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOCIOCDLTransformOptions {
+    /// File.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub file: Option<String>,
+    /// CCC ID.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ccc_id: Option<String>,
+    /// Slope Red [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slope_red: Option<f64>,
+    /// Slope Green [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slope_green: Option<f64>,
+    /// Slope Blue [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slope_blue: Option<f64>,
+    /// Offset Red [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset_red: Option<f64>,
+    /// Offset Green [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset_green: Option<f64>,
+    /// Offset Blue [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset_blue: Option<f64>,
+    /// Power Red [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub power_red: Option<f64>,
+    /// Power Green [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub power_green: Option<f64>,
+    /// Power Blue [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub power_blue: Option<f64>,
+    /// Saturation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub saturation: Option<f64>,
+    /// Style (0: ASC CDL v1.2, 1: No Clamp).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub style: Option<i32>,
+    /// Direction (0: Forward, 1: Inverse).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<i32>,
+}
+
+impl CreateOCIOCDLTransformOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `OCIO Color Space Transform` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOCIOColorSpaceTransformOptions {
+    /// Configuration (0: Built-in (EffectCraft minimal), 1: Custom (.ocio file)).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub config: Option<i32>,
+    /// Config File (.ocio).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub config_file: Option<String>,
+    /// Source (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source: Option<i32>,
+    /// Source (config name).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_name: Option<String>,
+    /// Destination (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub destination: Option<i32>,
+    /// Destination (config name).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub destination_name: Option<String>,
+    /// Direction (0: Forward, 1: Inverse).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<i32>,
+}
+
+impl CreateOCIOColorSpaceTransformOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `OCIO Display Transform` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOCIODisplayTransformOptions {
+    /// Configuration (0: Built-in (EffectCraft minimal), 1: Custom (.ocio file)).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub config: Option<i32>,
+    /// Config File (.ocio).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub config_file: Option<String>,
+    /// Input Color Space (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source: Option<i32>,
+    /// Source (config name).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_name: Option<String>,
+    /// Display Device (0: sRGB, 1: Rec.1886 Rec.709, 2: Display P3, 3: Rec.2100-PQ).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub display: Option<i32>,
+    /// Display (config name).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    /// View Transform (0: Standard, 1: Tone Mapped, 2: Raw).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// View (config name).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_name: Option<String>,
+    /// Direction (0: Forward, 1: Inverse).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<i32>,
+}
+
+impl CreateOCIODisplayTransformOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `OCIO File Transform` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOCIOFileTransformOptions {
+    /// File.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub file: Option<String>,
+    /// CCC ID.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ccc_id: Option<String>,
+    /// Interpolation (0: Nearest, 1: Linear, 2: Tetrahedral, 3: Best).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interpolation: Option<i32>,
+    /// Direction (0: Forward, 1: Inverse).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<i32>,
+}
+
+impl CreateOCIOFileTransformOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `OCIO Look Transform` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOCIOLookTransformOptions {
+    /// Configuration (0: Built-in (EffectCraft minimal)).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub config: Option<i32>,
+    /// Source (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source: Option<i32>,
+    /// Destination (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub destination: Option<i32>,
+    /// Look (0: None, 1: Warm, 2: Cool, 3: High Contrast, 4: Low Contrast, 5: Desaturated, 6: Vivid).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub look: Option<i32>,
+    /// Looks.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub looks: Option<String>,
+    /// Direction (0: Forward, 1: Inverse).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<i32>,
+}
+
+impl CreateOCIOLookTransformOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Offset` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOffsetOptions {
+    /// Shift Center To.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shift: Option<models::Vector2>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateOffsetOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Optics Compensation` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOpticsCompensationOptions {
+    /// Field Of View (FOV) [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub field_of_view: Option<f64>,
+    /// Reverse Lens Distortion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reverse_lens_distortion: Option<bool>,
+    /// FOV Orientation (0: Horizontal, 1: Vertical, 2: Diagonal).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fov_orientation: Option<i32>,
+    /// View Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_center: Option<models::Vector2>,
+    /// Optimal Pixels (Invalidates Resize).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub optimal_pixels: Option<bool>,
+    /// Resize (0: Off, 1: Max 2X, 2: Max 4X, 3: Unlimited).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resize: Option<i32>,
+}
+
+impl CreateOpticsCompensationOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Organic Displacement` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOrganicDisplacementOptions {
+    /// Blob Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blob_layer: Option<i32>,
+    /// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub property: Option<i32>,
+    /// Softness [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Cut Away [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cut_away: Option<f64>,
+    /// Using (0: Effect Light, 1: AE Lights).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub using: Option<i32>,
+    /// Light Intensity [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_color: Option<models::Color4>,
+    /// Light Type (0: Distant Light, 1: Point Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_type: Option<i32>,
+    /// Light Height [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_height: Option<f64>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_position: Option<models::Vector2>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_direction: Option<f64>,
+    /// Ambient [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ambient: Option<f64>,
+    /// Diffuse [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diffuse: Option<f64>,
+    /// Specular [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub specular: Option<f64>,
+    /// Roughness [range 0.001..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roughness: Option<f64>,
+    /// Metal [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metal: Option<f64>,
+}
+
+impl CreateOrganicDisplacementOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Out-of-Range Display` Utility effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateOutOfRangeDisplayOptions {
+    /// Channel (0: Max RGB, 1: Red, 2: Green, 3: Blue, 4: Alpha, 5: Luminance).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<i32>,
+    /// Highlight Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlight_color: Option<models::Color4>,
+}
+
+impl CreateOutOfRangeDisplayOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Page Curl` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePageCurlOptions {
+    /// Controls (0: Classic UI, 1: Top Left Corner, 2: Top Right Corner, 3: Bottom Left Corner, 4: Bottom Right Corner).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub controls: Option<i32>,
+    /// Fold Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fold_position: Option<models::Vector2>,
+    /// Fold Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fold_direction: Option<f64>,
+    /// Fold Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fold_radius: Option<f64>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_direction: Option<f64>,
+    /// Render (0: Front & Back Page, 1: Back Page, 2: Front Page).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render: Option<i32>,
+    /// Back Page.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub back_page: Option<i32>,
+    /// Back Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub back_page_opacity: Option<f64>,
+    /// Paper Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paper_color: Option<models::Color4>,
+}
+
+impl CreatePageCurlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Paint Beads` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePaintBeadsOptions {
+    /// Brush Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_position: Option<models::Vector2>,
+    /// Stroke Width [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_width: Option<f64>,
+    /// Density [range 0..32].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub density: Option<f64>,
+    /// Time Span (sec) [range 0..60].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_span: Option<f64>,
+    /// Reflection.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reflection: Option<f64>,
+    /// Strength [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub strength: Option<f64>,
+    /// Style (0: Over Layer, 1: Glue Only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub style: Option<i32>,
+    /// Wobble Width [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wobble_width: Option<f64>,
+    /// Wobble Height [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wobble_height: Option<f64>,
+    /// Wobble Speed [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wobble_speed: Option<f64>,
+    /// Using (0: Effect Light, 1: AE Lights).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_using: Option<i32>,
+    /// Light Intensity [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_color: Option<models::Color4>,
+    /// Light Type (0: Distant Light, 1: Point Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_type: Option<i32>,
+    /// Light Height [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_height: Option<f64>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_position: Option<models::Vector2>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_direction: Option<f64>,
+    /// Ambient [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_ambient: Option<f64>,
+    /// Diffuse [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_diffuse: Option<f64>,
+    /// Specular [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_specular: Option<f64>,
+    /// Roughness [range 0.001..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_roughness: Option<f64>,
+    /// Metal [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_metal: Option<f64>,
+}
+
+impl CreatePaintBeadsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Paint Bucket` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePaintBucketOptions {
+    /// Fill Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_point: Option<models::Vector2>,
+    /// Fill Selector (0: Color & Alpha, 1: Straight Color, 2: Transparency, 3: Opacity, 4: Alpha Channel).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_selector: Option<i32>,
+    /// Tolerance [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// View Threshold.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_threshold: Option<bool>,
+    /// Stroke (0: Antialias, 1: Feather, 2: Spread, 3: Choke, 4: Stroke).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke: Option<i32>,
+    /// Feather Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather_softness: Option<f64>,
+    /// Spread Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spread_radius: Option<f64>,
+    /// Stroke Width [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_width: Option<f64>,
+    /// Invert Fill.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_fill: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Hue, 5: Saturation, 6: Color, 7: Luminosity, 8: Behind, 9: Fill Only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl CreatePaintBucketOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Paint` Paint effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePaintOptions {
+    /// Paint on Transparent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub on_transparent: Option<bool>,
+}
+
+impl CreatePaintOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Palette Map` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePaletteMapOptions {
+    /// Flow Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flow_layer: Option<i32>,
+    /// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness, 6: Hue, 7: Saturation).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub property: Option<i32>,
+    /// Smoothness [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothness: Option<f64>,
+    /// Sample A.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_a: Option<models::Vector2>,
+    /// Sample B.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_b: Option<models::Vector2>,
+    /// Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phase: Option<f64>,
+    /// Color Loop (0: 1x, 1: 2x, 2: 3x, 3: 4x).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_loop: Option<i32>,
+}
+
+impl CreatePaletteMapOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Parametric EQ` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateParametricEQOptions {
+    /// Band 1 Enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band1_enable: Option<bool>,
+    /// Band 1 Frequency [range 20..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band1_frequency: Option<f64>,
+    /// Band 1 Bandwidth [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band1_bandwidth: Option<f64>,
+    /// Band 1 Boost/Cut [range -24..24].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band1_boost_cut: Option<f64>,
+    /// Band 2 Enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band2_enable: Option<bool>,
+    /// Band 2 Frequency [range 20..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band2_frequency: Option<f64>,
+    /// Band 2 Bandwidth [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band2_bandwidth: Option<f64>,
+    /// Band 2 Boost/Cut [range -24..24].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band2_boost_cut: Option<f64>,
+    /// Band 3 Enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band3_enable: Option<bool>,
+    /// Band 3 Frequency [range 20..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band3_frequency: Option<f64>,
+    /// Band 3 Bandwidth [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band3_bandwidth: Option<f64>,
+    /// Band 3 Boost/Cut [range -24..24].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub band3_boost_cut: Option<f64>,
+}
+
+impl CreateParametricEQOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Particle Emitter 2D` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateParticleEmitter2DOptions {
+    /// Birth Rate [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub birth_rate: Option<f64>,
+    /// Longevity (sec) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub longevity: Option<f64>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_position: Option<models::Vector2>,
+    /// Radius X [range 0..2000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_radius_x: Option<f64>,
+    /// Radius Y [range 0..2000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_radius_y: Option<f64>,
+    /// Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_animation: Option<i32>,
+    /// Velocity [range -20..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_velocity: Option<f64>,
+    /// Inherit Velocity % [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_inherit_velocity: Option<f64>,
+    /// Gravity [range -20..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_gravity: Option<f64>,
+    /// Resistance [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_resistance: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_direction: Option<f64>,
+    /// Extra [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_extra: Option<f64>,
+    /// Particle Type (0: Line, 1: Shaded Sphere, 2: Faded Sphere, 3: Bubble, 4: Star, 5: Motion Polygon, 6: Tri-Polygon, 7: Cube, 8: Textured Square).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_particle_type: Option<i32>,
+    /// Birth Size [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_birth_size: Option<f64>,
+    /// Death Size [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_death_size: Option<f64>,
+    /// Size Variation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_size_variation: Option<f64>,
+    /// Opacity Map (0: Fade In and Out, 1: Constant, 2: Fade In, 3: Fade Out).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_opacity_map: Option<i32>,
+    /// Max Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_max_opacity: Option<f64>,
+    /// Source Alpha Inheritance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_source_alpha_inheritance: Option<bool>,
+    /// Color Map (0: Birth to Death, 1: Origin to Death, 2: Origin Constant).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_color_map: Option<i32>,
+    /// Birth Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_birth_color: Option<models::Color4>,
+    /// Death Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_death_color: Option<models::Color4>,
+    /// Transfer Mode (0: Composite, 1: Screen, 2: Add, 3: Black Matte).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_transfer_mode: Option<i32>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateParticleEmitter2DOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Particle Emitter 3D` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateParticleEmitter3DOptions {
+    /// Birth Rate [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub birth_rate: Option<f64>,
+    /// Longevity (sec) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub longevity: Option<f64>,
+    /// Position X [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_producer_x: Option<f64>,
+    /// Position Y [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_producer_y: Option<f64>,
+    /// Position Z [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_producer_z: Option<f64>,
+    /// Radius X [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_radius_x: Option<f64>,
+    /// Radius Y [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_radius_y: Option<f64>,
+    /// Radius Z [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_radius_z: Option<f64>,
+    /// Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_animation: Option<i32>,
+    /// Velocity [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_velocity: Option<f64>,
+    /// Inherit Velocity % [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_inherit_velocity: Option<f64>,
+    /// Gravity [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_gravity: Option<f64>,
+    /// Resistance [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_resistance: Option<f64>,
+    /// Extra [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_extra: Option<f64>,
+    /// Extra Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_extra_angle: Option<f64>,
+    /// Floor Position [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_floor_floor_position: Option<f64>,
+    /// Particle Visibility (0: All, 1: Above Floor, 2: Below Floor).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_floor_particle_visibility: Option<i32>,
+    /// Render Animation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_floor_render_animation: Option<bool>,
+    /// Floor Action (0: None, 1: Bounce, 2: Stick).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_floor_floor_action: Option<i32>,
+    /// Bounciness [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_floor_bounciness: Option<f64>,
+    /// Random Bounciness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_floor_random_bounciness: Option<f64>,
+    /// Bounce Spread [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_floor_bounce_spread: Option<f64>,
+    /// Axis X [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_direction_axis_axis_x: Option<f64>,
+    /// Axis Y [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_direction_axis_axis_y: Option<f64>,
+    /// Axis Z [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_direction_axis_axis_z: Option<f64>,
+    /// Gravity X [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_gravity_vector_gravity_x: Option<f64>,
+    /// Gravity Y [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_gravity_vector_gravity_y: Option<f64>,
+    /// Gravity Z [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_gravity_vector_gravity_z: Option<f64>,
+    /// Particle Type (0: Line, 1: Shaded Sphere, 2: Faded Sphere, 3: Bubble, 4: Star, 5: Motion Polygon, 6: Tri-Polygon, 7: Cube, 8: Textured Square).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_particle_type: Option<i32>,
+    /// Texture Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_texture_texture_layer: Option<i32>,
+    /// Scatter [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_texture_scatter: Option<f64>,
+    /// Texture Time (0: Current, 1: Birth).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_texture_texture_time: Option<i32>,
+    /// Align To Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_texture_align_to_direction: Option<bool>,
+    /// Rotation Speed (°/s) [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_rotation_speed: Option<f64>,
+    /// Initial Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_rotation_initial: Option<f64>,
+    /// Random Initial Rotation [range 0..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_rotation_initial_variation: Option<f64>,
+    /// Random Rotation Speed [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_rotation_speed_variation: Option<f64>,
+    /// Rotation Axis (0: Z Axis, 1: X Axis, 2: Y Axis, 3: Random Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_rotation_axis: Option<i32>,
+    /// Birth Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_birth_size: Option<f64>,
+    /// Death Size [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_death_size: Option<f64>,
+    /// Size Variation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_size_variation: Option<f64>,
+    /// Max Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_max_opacity: Option<f64>,
+    /// Opacity Map (0: Fade In and Out, 1: Constant, 2: Fade In, 3: Fade Out).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_opacity_map: Option<i32>,
+    /// Color Map (0: Birth to Death, 1: Custom).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_color_map: Option<i32>,
+    /// Birth Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_birth_color: Option<models::Color4>,
+    /// Death Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_death_color: Option<models::Color4>,
+    /// Color At Birth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_custom_color_map_color_at_birth: Option<models::Color4>,
+    /// Color At 25%.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_custom_color_map_color_at25: Option<models::Color4>,
+    /// Color At 50%.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_custom_color_map_color_at50: Option<models::Color4>,
+    /// Color At 75%.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_custom_color_map_color_at75: Option<models::Color4>,
+    /// Color At Death.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_custom_color_map_color_at_death: Option<models::Color4>,
+    /// Volume Shade (approx.) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_volume_shade: Option<f64>,
+    /// Transfer Mode (0: Composite, 1: Screen, 2: Add, 3: Black Matte).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_transfer_mode: Option<i32>,
+    /// Distance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_effect_camera_distance: Option<f64>,
+    /// Rotation X.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_effect_camera_rotation_x: Option<f64>,
+    /// Rotation Y.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_effect_camera_rotation_y: Option<f64>,
+    /// Rotation Z.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_effect_camera_rotation_z: Option<f64>,
+    /// FOV [range 1..179].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_effect_camera_fov: Option<f64>,
+    /// Type (0: None, 1: Fade, 2: Fog).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_depth_cue_type: Option<i32>,
+    /// Distance [range 0.01..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_depth_cue_distance: Option<f64>,
+    /// Fog Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_depth_cue_fog_color: Option<models::Color4>,
+    /// Light X [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_light_direction_light_x: Option<f64>,
+    /// Light Y [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_light_direction_light_y: Option<f64>,
+    /// Light Z [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_light_direction_light_z: Option<f64>,
+    /// Hold Particle Release.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_hold_particle_release: Option<bool>,
+    /// Composite With Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_composite_with_original: Option<bool>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_random_seed: Option<f64>,
+}
+
+impl CreateParticleEmitter3DOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Particle Playground` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateParticlePlaygroundOptions {
+    /// Cannon Text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options_cannon_text: Option<String>,
+    /// Grid Text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options_grid_text: Option<String>,
+    /// Auto-Orient Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options_auto_orient_rotation: Option<bool>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_cannon_position: Option<models::Vector2>,
+    /// Barrel Radius [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_barrel_radius: Option<f64>,
+    /// Particles Per Second [range 0..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_particles_per_second: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_barrel_angle: Option<f64>,
+    /// Direction Random Spread [range 0..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_direction_random_spread: Option<f64>,
+    /// Velocity [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_velocity: Option<f64>,
+    /// Velocity Random Spread [range 0..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_velocity_random_spread: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_cannon_color: Option<models::Color4>,
+    /// Particle Radius [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cannon_cannon_particle_radius: Option<f64>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_grid_position: Option<models::Vector2>,
+    /// Width [range 0..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_grid_width: Option<f64>,
+    /// Height [range 0..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_grid_height: Option<f64>,
+    /// Particles Across [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_particles_across: Option<f64>,
+    /// Particles Down [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_particles_down: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_grid_color: Option<models::Color4>,
+    /// Particle Radius [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_grid_particle_radius: Option<f64>,
+    /// Explode Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_exploder_explode_layer: Option<i32>,
+    /// Radius of New Particles [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_exploder_radius_of_new_particles: Option<f64>,
+    /// Velocity Dispersion [range 0..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_exploder_velocity_dispersion: Option<f64>,
+    /// Radius of New Particles [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_exploder_radius_of_new_particles: Option<f64>,
+    /// Velocity Dispersion [range 0..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_exploder_velocity_dispersion: Option<f64>,
+    /// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_exploder_affects_particles_from: Option<i32>,
+    /// Selection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_exploder_affects_selection_map: Option<i32>,
+    /// Characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_exploder_affects_characters: Option<String>,
+    /// Older/Younger than [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_exploder_affects_older_younger_than: Option<f64>,
+    /// Age Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub particle_exploder_affects_age_feather: Option<f64>,
+    /// Use Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_map_layer_map_layer: Option<i32>,
+    /// Time Offset Type (0: Relative, 1: Absolute, 2: Relative Random, 3: Absolute Random).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_map_time_offset_type: Option<i32>,
+    /// Time Offset [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_map_time_offset: Option<f64>,
+    /// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_map_affects_particles_from: Option<i32>,
+    /// Selection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_map_affects_selection_map: Option<i32>,
+    /// Characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_map_affects_characters: Option<String>,
+    /// Older/Younger than [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_map_affects_older_younger_than: Option<f64>,
+    /// Age Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_map_affects_age_feather: Option<f64>,
+    /// Force [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity_gravity_force: Option<f64>,
+    /// Force Random Spread [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity_gravity_force_random_spread: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity_gravity_direction: Option<f64>,
+    /// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity_affects_particles_from: Option<i32>,
+    /// Selection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity_affects_selection_map: Option<i32>,
+    /// Characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity_affects_characters: Option<String>,
+    /// Older/Younger than [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity_affects_older_younger_than: Option<f64>,
+    /// Age Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity_affects_age_feather: Option<f64>,
+    /// Force [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_repel_force: Option<f64>,
+    /// Force Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_repel_force_radius: Option<f64>,
+    /// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_repeller_particles_from: Option<i32>,
+    /// Selection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_repeller_selection_map: Option<i32>,
+    /// Characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_repeller_characters: Option<String>,
+    /// Older/Younger than [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_repeller_older_younger_than: Option<f64>,
+    /// Age Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_repeller_age_feather: Option<f64>,
+    /// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_affects_particles_from: Option<i32>,
+    /// Selection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_affects_selection_map: Option<i32>,
+    /// Characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_affects_characters: Option<String>,
+    /// Older/Younger than [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_affects_older_younger_than: Option<f64>,
+    /// Age Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repel_affects_age_feather: Option<f64>,
+    /// Boundary.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_wall_boundary: Option<f64>,
+    /// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_affects_particles_from: Option<i32>,
+    /// Selection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_affects_selection_map: Option<i32>,
+    /// Characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_affects_characters: Option<String>,
+    /// Older/Younger than [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_affects_older_younger_than: Option<f64>,
+    /// Age Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_affects_age_feather: Option<f64>,
+    /// Use Layer As Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_use_layer_as_map: Option<i32>,
+    /// Map Red To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_map_red_to: Option<i32>,
+    /// Min [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_red_min: Option<f64>,
+    /// Max [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_red_max: Option<f64>,
+    /// Map Green To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_map_green_to: Option<i32>,
+    /// Min [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_green_min: Option<f64>,
+    /// Max [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_green_max: Option<f64>,
+    /// Map Blue To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_map_blue_to: Option<i32>,
+    /// Min [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_blue_min: Option<f64>,
+    /// Max [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_blue_max: Option<f64>,
+    /// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_affects_particles_from: Option<i32>,
+    /// Selection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_affects_selection_map: Option<i32>,
+    /// Characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_affects_characters: Option<String>,
+    /// Older/Younger than [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_affects_older_younger_than: Option<f64>,
+    /// Age Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub persistent_property_mapper_affects_age_feather: Option<f64>,
+    /// Use Layer As Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_use_layer_as_map: Option<i32>,
+    /// Map Red To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_map_red_to: Option<i32>,
+    /// Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_red_operator: Option<i32>,
+    /// Min [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_red_min: Option<f64>,
+    /// Max [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_red_max: Option<f64>,
+    /// Map Green To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_map_green_to: Option<i32>,
+    /// Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_green_operator: Option<i32>,
+    /// Min [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_green_min: Option<f64>,
+    /// Max [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_green_max: Option<f64>,
+    /// Map Blue To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_map_blue_to: Option<i32>,
+    /// Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_blue_operator: Option<i32>,
+    /// Min [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_blue_min: Option<f64>,
+    /// Max [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_blue_max: Option<f64>,
+    /// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_affects_particles_from: Option<i32>,
+    /// Selection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_affects_selection_map: Option<i32>,
+    /// Characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_affects_characters: Option<String>,
+    /// Older/Younger than [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_affects_older_younger_than: Option<f64>,
+    /// Age Feather [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeral_property_mapper_affects_age_feather: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateParticlePlaygroundOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Path Text` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePathTextOptions {
+    /// Text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    /// Shape Type (0: Bezier, 1: Circle, 2: Loop, 3: Line).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path_options_shape_type: Option<i32>,
+    /// Tangent 1/Circle Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path_options_control_points_tangent1: Option<models::Vector2>,
+    /// Vertex 1/Circle Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path_options_control_points_vertex1: Option<models::Vector2>,
+    /// Tangent 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path_options_control_points_tangent2: Option<models::Vector2>,
+    /// Vertex 2/Line Right.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path_options_control_points_vertex2: Option<models::Vector2>,
+    /// Custom Path [range 0..32].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path_options_custom_path: Option<f64>,
+    /// Reverse Path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path_options_reverse_path: Option<bool>,
+    /// Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_display_options: Option<i32>,
+    /// Fill Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_fill_color: Option<models::Color4>,
+    /// Stroke Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_stroke_color: Option<models::Color4>,
+    /// Stroke Width [range 0..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_and_stroke_stroke_width: Option<f64>,
+    /// Size [range 0..512].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub character_size: Option<f64>,
+    /// Tracking [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub character_tracking: Option<f64>,
+    /// Kerning.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub character_kerning: Option<String>,
+    /// Character Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub character_orientation_character_rotation: Option<f64>,
+    /// Character Shear [range -70..70].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub character_orientation_character_shear: Option<f64>,
+    /// Horizontal Shear [range -70..70].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub character_horizontal_shear: Option<f64>,
+    /// Horizontal Scale [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub character_horizontal_scale: Option<f64>,
+    /// Vertical Scale [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub character_vertical_scale: Option<f64>,
+    /// Alignment (0: Left, 1: Right, 2: Center, 3: Force).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paragraph_alignment: Option<i32>,
+    /// Left Margin [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paragraph_left_margin: Option<f64>,
+    /// Right Margin [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paragraph_right_margin: Option<f64>,
+    /// Line Spacing [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paragraph_line_spacing: Option<f64>,
+    /// Baseline Shift [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paragraph_baseline_shift: Option<f64>,
+    /// Visible Characters [range 0..1024].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_visible_characters: Option<f64>,
+    /// Fade Time [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_fade_time: Option<f64>,
+    /// Baseline Jitter Max [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_jitter_settings_baseline_jitter_max: Option<f64>,
+    /// Kerning Jitter Max [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_jitter_settings_kerning_jitter_max: Option<f64>,
+    /// Rotation Jitter Max [range 0..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_jitter_settings_rotation_jitter_max: Option<f64>,
+    /// Scale Jitter Max [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_jitter_settings_scale_jitter_max: Option<f64>,
+    /// Composite On Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_on_original: Option<bool>,
+}
+
+impl CreatePathTextOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Perspective Pin` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePerspectivePinOptions {
+    /// Top Left.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top_left: Option<models::Vector2>,
+    /// Top Right.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top_right: Option<models::Vector2>,
+    /// Bottom Left.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_left: Option<models::Vector2>,
+    /// Bottom Right.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bottom_right: Option<models::Vector2>,
+    /// Perspective [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub perspective: Option<f64>,
+    /// Unstretch.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unstretch: Option<bool>,
+    /// Top [range -200..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_top: Option<f64>,
+    /// Left [range -200..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_left: Option<f64>,
+    /// Right [range -200..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_right: Option<f64>,
+    /// Bottom [range -200..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expand_bottom: Option<f64>,
+}
+
+impl CreatePerspectivePinOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Photo Filter` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePhotoFilterOptions {
+    /// Filter (0: Warming Filter (85), 1: Warming Filter (LBA), 2: Warming Filter (81), 3: Cooling Filter (80), 4: Cooling Filter (LBB), 5: Cooling Filter (82), 6: Red, 7: Orange, 8: Yellow, 9: Green, 10: Cyan, 11: Blue, 12: Violet, 13: Magenta, 14: Sepia, 15: Deep Red, 16: Deep Blue, 17: Deep Emerald, 18: Deep Yellow, 19: Underwater, 20: Custom).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filter: Option<i32>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Density [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub density: Option<f64>,
+    /// Preserve Luminosity.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preserve_luminosity: Option<bool>,
+}
+
+impl CreatePhotoFilterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Pixel Motion Blur` Time effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePixelMotionBlurOptions {
+    /// Shutter Control (0: Automatic, 1: Manual).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shutter_control: Option<i32>,
+    /// Shutter Angle [range 0..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shutter_angle: Option<f64>,
+    /// Shutter Samples [range 1..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shutter_samples: Option<f64>,
+    /// Vector Detail [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vector_detail: Option<f64>,
+}
+
+impl CreatePixelMotionBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Pixel Scatter` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePixelScatterOptions {
+    /// Scatter [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scatter: Option<f64>,
+    /// Right Twist.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_twist: Option<f64>,
+    /// Left Twist.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_twist: Option<f64>,
+    /// Transfer Mode (0: Composite, 1: Add).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transfer_mode: Option<i32>,
+}
+
+impl CreatePixelScatterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Pixel Shatter` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePixelShatterOptions {
+    /// Force [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force: Option<f64>,
+    /// Gravity [range -20..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gravity: Option<f64>,
+    /// Spinning.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spinning: Option<f64>,
+    /// Force Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force_center: Option<models::Vector2>,
+    /// Direction Randomness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction_randomness: Option<f64>,
+    /// Speed Randomness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed_randomness: Option<f64>,
+    /// Grid Spacing [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_spacing: Option<f64>,
+    /// Object (0: Polygon, 1: Textured Polygon, 2: Square, 3: Textured Square).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object: Option<i32>,
+    /// Enable Depth Sort.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_depth_sort: Option<bool>,
+    /// Start Time (sec) [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl CreatePixelShatterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Plastic Shading` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePlasticShadingOptions {
+    /// Bump Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bump_layer: Option<i32>,
+    /// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub property: Option<i32>,
+    /// Softness [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Height [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Cut Min [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cut_min: Option<f64>,
+    /// Cut Max [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cut_max: Option<f64>,
+    /// Using (0: Effect Light, 1: AE Lights).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub using: Option<i32>,
+    /// Light Intensity [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_color: Option<models::Color4>,
+    /// Light Type (0: Distant Light, 1: Point Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_type: Option<i32>,
+    /// Light Height [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_height: Option<f64>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_position: Option<models::Vector2>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_direction: Option<f64>,
+    /// Ambient Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ambient_light_color: Option<models::Color4>,
+    /// Ambient [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ambient: Option<f64>,
+    /// Diffuse [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diffuse: Option<f64>,
+    /// Dust [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dust: Option<f64>,
+    /// Specular [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub specular: Option<f64>,
+    /// Roughness [range 0.001..0.5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roughness: Option<f64>,
+    /// Metal [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metal: Option<f64>,
+}
+
+impl CreatePlasticShadingOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Point Control` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePointControlOptions {
+    /// Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point: Option<models::Vector2>,
+}
+
+impl CreatePointControlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Polar Coordinates` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePolarCoordinatesOptions {
+    /// Interpolation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interpolation: Option<f64>,
+    /// Type of Conversion (0: Rect to Polar, 1: Polar to Rect).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conversion: Option<i32>,
+}
+
+impl CreatePolarCoordinatesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Posterize` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePosterizeOptions {
+    /// Level [range 2..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub level: Option<f64>,
+}
+
+impl CreatePosterizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Posterize Time` Time effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePosterizeTimeOptions {
+    /// Frame Rate [range 0.1..99].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_rate: Option<f64>,
+}
+
+impl CreatePosterizeTimeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `PS Arbitrary Map` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePSArbitraryMapOptions {
+    /// Phase [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phase: Option<f64>,
+    /// Apply Phase Map To Alpha.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub apply_phase_map_to_alpha: Option<bool>,
+}
+
+impl CreatePSArbitraryMapOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Pulsed Ripple` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePulsedRippleOptions {
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Pulse Level (animate) [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pulse_level: Option<f64>,
+    /// Time Span (sec) [range 0.01..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_span: Option<f64>,
+    /// Amplitude [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amplitude: Option<f64>,
+    /// Render Bump As Well.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render_bump: Option<bool>,
+}
+
+impl CreatePulsedRippleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Puppet` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePuppetOptions {
+    /// Mesh Rotation Refinement [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refinement: Option<f64>,
+}
+
+impl CreatePuppetOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Radial Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRadialBlurOptions {
+    /// Amount [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Type (0: Spin, 1: Zoom).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<i32>,
+    /// Antialiasing (Best Quality) (0: Low, 1: High).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub antialiasing: Option<i32>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateRadialBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Radial Light Burst` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRadialLightBurstOptions {
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Intensity [range 0..600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub intensity: Option<f64>,
+    /// Ray Length [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ray_length: Option<f64>,
+    /// Burst (0: Straight, 1: Fade, 2: Center).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub burst: Option<i32>,
+    /// Halo Alpha.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub halo_alpha: Option<bool>,
+    /// Set Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub set_color: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+}
+
+impl CreateRadialLightBurstOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Radial Scale Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRadialScaleWipeOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Reverse Transition.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reverse: Option<bool>,
+}
+
+impl CreateRadialScaleWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Radial Shadow` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRadialShadowOptions {
+    /// Shadow Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Light Source.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_source: Option<models::Vector2>,
+    /// Projection Distance [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub projection_distance: Option<f64>,
+    /// Softness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Render (0: Regular, 1: Glass Edge).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render: Option<i32>,
+    /// Color Influence [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_influence: Option<f64>,
+    /// Shadow Only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadow_only: Option<bool>,
+    /// Resize Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resize_layer: Option<bool>,
+}
+
+impl CreateRadialShadowOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Radial Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRadialWipeOptions {
+    /// Transition Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Start Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_angle: Option<f64>,
+    /// Wipe Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Wipe (0: Clockwise, 1: Counterclockwise, 2: Both).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wipe: Option<i32>,
+    /// Feather [range 0..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+}
+
+impl CreateRadialWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Radio Waves` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRadioWavesOptions {
+    /// Producer Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer_point: Option<models::Vector2>,
+    /// Parameters Are Set At (0: Birth, 1: Each Frame).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parameters_are_set_at: Option<i32>,
+    /// Render Quality [range 1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render_quality: Option<f64>,
+    /// Wave Type (0: Polygon, 1: Image Contours, 2: Mask).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_type: Option<i32>,
+    /// Sides [range 3..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub polygon_sides: Option<f64>,
+    /// Curve Size [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub polygon_curve_size: Option<f64>,
+    /// Curvyness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub polygon_curvyness: Option<f64>,
+    /// Star.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub polygon_star: Option<bool>,
+    /// Star Depth [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub polygon_star_depth: Option<f64>,
+    /// Source Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_contour_source_layer: Option<i32>,
+    /// Source Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_contour_source_center: Option<models::Vector2>,
+    /// Value Channel (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_contour_value_channel: Option<i32>,
+    /// Invert Input.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_contour_invert_input: Option<bool>,
+    /// Value Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_contour_value_threshold: Option<f64>,
+    /// Pre-Blur [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_contour_pre_blur: Option<f64>,
+    /// Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_contour_tolerance: Option<f64>,
+    /// Contour [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_contour_contour: Option<f64>,
+    /// Mask.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_mask_mask: Option<f64>,
+    /// Frequency [range 0.01..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_motion_frequency: Option<f64>,
+    /// Expansion [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_motion_expansion: Option<f64>,
+    /// Orientation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_motion_orientation: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_motion_direction: Option<f64>,
+    /// Velocity [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_motion_velocity: Option<f64>,
+    /// Spin [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_motion_spin: Option<f64>,
+    /// Lifespan (sec) [range 0.01..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_motion_lifespan: Option<f64>,
+    /// Reflection.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_motion_reflection: Option<bool>,
+    /// Profile (0: Square, 1: Taper Front, 2: Taper Back, 3: Taper Both, 4: Sine, 5: Sawtooth Out, 6: Sawtooth In).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_stroke_profile: Option<i32>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_stroke_color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_stroke_opacity: Option<f64>,
+    /// Fade-in Time [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_stroke_fade_in_time: Option<f64>,
+    /// Fade-out Time [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_stroke_fade_out_time: Option<f64>,
+    /// Start Width [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_stroke_start_width: Option<f64>,
+    /// End Width [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_stroke_end_width: Option<f64>,
+}
+
+impl CreateRadioWavesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Rainfall` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRainfallOptions {
+    /// Drops [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub drops: Option<f64>,
+    /// Size [range 0..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Scene Depth [range 0..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_depth: Option<f64>,
+    /// Speed [range 0..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed: Option<f64>,
+    /// Wind [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wind: Option<f64>,
+    /// Variation % (Wind) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wind_variation: Option<f64>,
+    /// Spread [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spread: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Influence % [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_reflection_influence: Option<f64>,
+    /// Spread Width [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_reflection_spread_width: Option<f64>,
+    /// Spread Height [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_reflection_spread_height: Option<f64>,
+    /// Transfer Mode (0: Composite, 1: Lighten).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transfer_mode: Option<i32>,
+    /// Composite With Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_with_original: Option<bool>,
+    /// Appearance (0: Refracting, 1: Soft Solid).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_appearance: Option<i32>,
+    /// Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_offset: Option<models::Vector2>,
+    /// Ground Level % [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_ground_level: Option<f64>,
+    /// Embed Depth % [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_embed_depth: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_random_seed: Option<f64>,
+}
+
+impl CreateRainfallOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Reduce Interlace Flicker` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateReduceInterlaceFlickerOptions {
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+}
+
+impl CreateReduceInterlaceFlickerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Refine Hard Matte` Matte effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRefineHardMatteOptions {
+    /// Smooth [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smooth: Option<f64>,
+    /// Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+    /// Choke [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub choke: Option<f64>,
+    /// Reduce Chatter [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reduce_chatter: Option<f64>,
+    /// Use Motion Blur.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_motion_blur: Option<bool>,
+    /// Motion Blur Samples [range 1..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_motion_blur_samples: Option<f64>,
+    /// Shutter Angle [range 0..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_shutter_angle: Option<f64>,
+    /// Higher Quality.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_higher_quality: Option<bool>,
+    /// Decontaminate Edge Colors.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decontaminate: Option<bool>,
+    /// Decontamination Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decontamination_amount: Option<f64>,
+    /// Extend Where Smoothed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extend_where_smoothed: Option<bool>,
+    /// Increase Decontamination Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub increase_decontamination_radius: Option<f64>,
+    /// View Decontamination Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_decontamination_map: Option<bool>,
+    /// Additional Edge Radius [range 1..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Alpha Contrast [range 100..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_contrast: Option<f64>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+}
+
+impl CreateRefineHardMatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Refine Soft Matte` Matte effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRefineSoftMatteOptions {
+    /// Calculate Edge Details.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub calculate_edge_details: Option<bool>,
+    /// Additional Edge Radius [range 1..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// View Edge Region.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_edge_region: Option<bool>,
+    /// Smooth [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smooth: Option<f64>,
+    /// Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+    /// Contrast [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Shift Edge [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shift_edge: Option<f64>,
+    /// Chatter Reduction [range 1..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub chatter_reduction: Option<f64>,
+    /// Reduce Chatter [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reduce_chatter: Option<f64>,
+    /// Use Motion Blur.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_motion_blur: Option<bool>,
+    /// Motion Blur Samples [range 1..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_motion_blur_samples: Option<f64>,
+    /// Shutter Angle [range 0..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_shutter_angle: Option<f64>,
+    /// Higher Quality.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_higher_quality: Option<bool>,
+    /// Decontaminate Edge Colors.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decontaminate: Option<bool>,
+    /// Decontamination Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decontamination_decontamination_amount: Option<f64>,
+    /// Extend Where Smoothed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decontamination_extend_where_smoothed: Option<bool>,
+    /// Increase Decontamination Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decontamination_increase_decontamination_radius: Option<f64>,
+    /// View Decontamination Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decontamination_view_decontamination_map: Option<bool>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+}
+
+impl CreateRefineSoftMatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Remove Color Matting` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRemoveColorMattingOptions {
+    /// Background Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_color: Option<models::Color4>,
+    /// Clip HDR Values.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_hdr: Option<bool>,
+}
+
+impl CreateRemoveColorMattingOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Remove Grain` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRemoveGrainOptions {
+    /// Viewing Mode (0: Preview, 1: Noise Samples, 2: Blending Matte, 3: Final Output).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub viewing_mode: Option<i32>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_center: Option<models::Vector2>,
+    /// Width [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_width: Option<f64>,
+    /// Height [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_height: Option<f64>,
+    /// Show Box.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_show_box: Option<bool>,
+    /// Box Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_region_box_color: Option<models::Color4>,
+    /// Noise Reduction [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_reduction_settings_noise_reduction: Option<f64>,
+    /// Passes [range 1..8].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_reduction_settings_passes: Option<f64>,
+    /// Mode (0: Multichannel, 1: Single Channel).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_reduction_settings_mode: Option<i32>,
+    /// Red Noise Reduction [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_reduction_settings_channel_noise_reduction_red_noise_reduction: Option<f64>,
+    /// Green Noise Reduction [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_reduction_settings_channel_noise_reduction_green_noise_reduction: Option<f64>,
+    /// Blue Noise Reduction [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_reduction_settings_channel_noise_reduction_blue_noise_reduction: Option<f64>,
+    /// Chroma Suppression [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fine_tuning_chroma_suppression: Option<f64>,
+    /// Texture [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fine_tuning_texture: Option<f64>,
+    /// Noise Size Bias [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fine_tuning_noise_size_bias: Option<f64>,
+    /// Clean Solid Areas [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fine_tuning_clean_solid_areas: Option<f64>,
+    /// Enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporal_filtering_enabled: Option<bool>,
+    /// Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporal_filtering_amount: Option<f64>,
+    /// Motion Sensitivity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporal_filtering_motion_sensitivity: Option<f64>,
+    /// Amount [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unsharp_mask_amount: Option<f64>,
+    /// Radius [range 0.1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unsharp_mask_radius: Option<f64>,
+    /// Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unsharp_mask_threshold: Option<f64>,
+    /// Source Frame [range -1..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_source_frame: Option<f64>,
+    /// Number of Samples [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_number_of_samples: Option<f64>,
+    /// Sample Size [range 3..256].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_sample_size: Option<f64>,
+    /// Sample Box Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_sample_box_color: Option<models::Color4>,
+    /// Sampling Process (0: Automatic, 1: Manual).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_sampling_process: Option<i32>,
+    /// 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point1: Option<models::Vector2>,
+    /// 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point2: Option<models::Vector2>,
+    /// 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point3: Option<models::Vector2>,
+    /// 4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point4: Option<models::Vector2>,
+    /// 5.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point5: Option<models::Vector2>,
+    /// 6.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point6: Option<models::Vector2>,
+    /// 7.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point7: Option<models::Vector2>,
+    /// 8.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point8: Option<models::Vector2>,
+    /// 9.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point9: Option<models::Vector2>,
+    /// 10.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling_noise_sample_points_point10: Option<models::Vector2>,
+    /// Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_amount: Option<f64>,
+    /// Combine Match and Mask Using (0: Add, 1: Multiply).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_combine_match_and_mask_using: Option<i32>,
+    /// Blur Matte [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_blur_matte: Option<f64>,
+    /// Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_match_color_using: Option<i32>,
+    /// Matching Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_color: Option<models::Color4>,
+    /// Matching Tolerance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_tolerance: Option<f64>,
+    /// Matching Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_matching_softness: Option<f64>,
+    /// Invert Match.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_color_matching_invert_match: Option<bool>,
+    /// Mask Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_mask_layer: Option<i32>,
+    /// Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_masking_mode: Option<i32>,
+    /// If Mask Size Differs (0: Center, 1: Stretch to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original_masking_layer_if_mask_size_differs: Option<i32>,
+}
+
+impl CreateRemoveGrainOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Reshape` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateReshapeOptions {
+    /// Source Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_mask: Option<i32>,
+    /// Destination Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub destination_mask: Option<i32>,
+    /// Boundary Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub boundary_mask: Option<i32>,
+    /// Percent [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub percent: Option<f64>,
+    /// Elasticity (0: Stiff, 1: Less Stiff, 2: Below Normal, 3: Absolutely Normal, 4: Above Average, 5: Loose, 6: Liquid, 7: Super Fluid).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub elasticity: Option<i32>,
+    /// Interpolation Method (0: Discrete, 1: Linear, 2: Smooth).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interpolation: Option<i32>,
+}
+
+impl CreateReshapeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Reverb` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateReverbOptions {
+    /// Reverb Time (milliseconds) [range 1..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reverb_time: Option<f64>,
+    /// Diffusion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diffusion: Option<f64>,
+    /// Decay [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decay: Option<f64>,
+    /// Brightness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brightness: Option<f64>,
+    /// Dry Out [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dry_out: Option<f64>,
+    /// Wet Out [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wet_out: Option<f64>,
+}
+
+impl CreateReverbOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `RGB Threshold` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRGBThresholdOptions {
+    /// Red Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub red_threshold: Option<f64>,
+    /// Green Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub green_threshold: Option<f64>,
+    /// Blue Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blue_threshold: Option<f64>,
+    /// Invert Red Channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_red: Option<bool>,
+    /// Invert Green Channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_green: Option<bool>,
+    /// Invert Blue Channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_blue: Option<bool>,
+    /// Blend w. Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateRGBThresholdOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Ripple` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRippleOptions {
+    /// Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Center of Ripple.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Type of Conversion (0: Asymmetric, 1: Symmetric).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conversion: Option<i32>,
+    /// Wave Speed [range -15..15].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed: Option<f64>,
+    /// Wave Width [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_width: Option<f64>,
+    /// Wave Height [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_height: Option<f64>,
+    /// Ripple Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phase: Option<f64>,
+}
+
+impl CreateRippleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Rolling Shutter Repair` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRollingShutterRepairOptions {
+    /// Rolling Shutter Rate [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rolling_shutter_rate: Option<f64>,
+    /// Scan Direction (0: Top → Bottom, 1: Bottom → Top, 2: Left → Right, 3: Right → Left).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scan_direction: Option<i32>,
+    /// Method (0: Warp, 1: Pixel Motion).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_method: Option<i32>,
+    /// Detailed Analysis.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_detailed_analysis: Option<bool>,
+    /// Pixel Motion Detail [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_pixel_motion_detail: Option<f64>,
+}
+
+impl CreateRollingShutterRepairOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Roto Brush & Refine Edge` Matte effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRotoBrushRefineEdgeOptions {
+    /// Version (0: 1.0, 1: 2.0, 2: 3.0).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub version: Option<i32>,
+    /// Quality (0: Standard, 1: Best).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quality: Option<i32>,
+    /// Search Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_propagation_search_radius: Option<f64>,
+    /// Motion Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_propagation_motion_threshold: Option<f64>,
+    /// Motion Damping [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_propagation_motion_damping: Option<f64>,
+    /// View Search Region.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_propagation_view_search_region: Option<bool>,
+    /// Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_matte_feather: Option<f64>,
+    /// Contrast [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_matte_contrast: Option<f64>,
+    /// Shift Edge [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_matte_shift_edge: Option<f64>,
+    /// Reduce Chatter [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_matte_reduce_chatter: Option<f64>,
+    /// Show Object [range 0..32].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roto_brush_matte_object: Option<f64>,
+    /// Smooth [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_smooth: Option<f64>,
+    /// Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_feather: Option<f64>,
+    /// Contrast [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_contrast: Option<f64>,
+    /// Shift Edge [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_shift_edge: Option<f64>,
+    /// Reduce Chatter [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_reduce_chatter: Option<f64>,
+    /// Use Motion Blur.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_use_motion_blur: Option<bool>,
+    /// Samples [range 1..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_motion_blur_motion_blur_samples: Option<f64>,
+    /// Shutter Angle [range 0..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_motion_blur_shutter_angle: Option<f64>,
+    /// Higher Quality.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_motion_blur_higher_quality: Option<bool>,
+    /// Decontaminate Edge Colors.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_decontaminate_edge_colors: Option<bool>,
+    /// Decontamination Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_decontamination_decontamination_amount: Option<f64>,
+    /// Extend Where Smoothed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_decontamination_extend_where_smoothed: Option<bool>,
+    /// Increase Decontamination Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_decontamination_increase_decontamination_radius: Option<f64>,
+    /// View Decontamination Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refine_edge_matte_decontamination_view_decontamination_map: Option<bool>,
+}
+
+impl CreateRotoBrushRefineEdgeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Roughen Edges` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRoughenEdgesOptions {
+    /// Edge Type (0: Roughen, 1: Roughen Color, 2: Cut, 3: Spiky, 4: Rusty, 5: Rusty Color, 6: Photocopy, 7: Photocopy Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_type: Option<i32>,
+    /// Edge Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_color: Option<models::Color4>,
+    /// Border [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub border: Option<f64>,
+    /// Edge Sharpness [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_sharpness: Option<f64>,
+    /// Fractal Influence [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_influence: Option<f64>,
+    /// Scale [range 10..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f64>,
+    /// Stretch Width or Height [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch: Option<f64>,
+    /// Offset (Turbulence).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<models::Vector2>,
+    /// Complexity [range 1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub complexity: Option<f64>,
+    /// Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution: Option<f64>,
+    /// Cycle Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle_evolution: Option<bool>,
+    /// Cycle (in Revolutions) [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_random_seed: Option<f64>,
+}
+
+impl CreateRoughenEdgesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create a sound sample on a layer.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -3791,6 +13962,1307 @@ impl From<(String, f64)> for CreateSampleOptions {
     }
 }
 
+/// Request to create the `Scaled Tiles` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateScaledTilesOptions {
+    /// Scale [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Blend w. Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+}
+
+impl CreateScaledTilesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Scale Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateScaleWipeOptions {
+    /// Stretch [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+}
+
+impl CreateScaleWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Scatter` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateScatterOptions {
+    /// Scatter Amount [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Grain (0: Both, 1: Horizontal, 2: Vertical).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grain: Option<i32>,
+    /// Scatter Randomness.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub randomize_every_frame: Option<bool>,
+}
+
+impl CreateScatterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Screen Color Key` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateScreenColorKeyOptions {
+    /// View (0: Source, 1: Source Alpha, 2: Corrected Source, 3: Colour Correction Edges, 4: Screen Matte, 5: Inside Mask, 6: Outside Mask, 7: Combined Matte, 8: Status, 9: Intermediate Result, 10: Final Result).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Unpremultiply Result.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unpremultiply_result: Option<bool>,
+    /// Screen Colour.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_colour: Option<models::Color4>,
+    /// Screen Gain [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_gain: Option<f64>,
+    /// Screen Balance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_balance: Option<f64>,
+    /// Despill Bias.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub despill_bias: Option<models::Color4>,
+    /// Alpha Bias.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_bias: Option<models::Color4>,
+    /// Lock Biases Together.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lock_biases_together: Option<bool>,
+    /// Screen Pre-blur [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_preblur: Option<f64>,
+    /// Clip Black [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_clip_black: Option<f64>,
+    /// Clip White [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_clip_white: Option<f64>,
+    /// Clip Rollback [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_clip_rollback: Option<f64>,
+    /// Screen Shrink/Grow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_screen_shrink_grow: Option<f64>,
+    /// Screen Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_screen_softness: Option<f64>,
+    /// Screen Despot Black [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_screen_despot_black: Option<f64>,
+    /// Screen Despot White [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_screen_despot_white: Option<f64>,
+    /// Replace Method (0: None, 1: Source, 2: Hard Colour, 3: Soft Colour).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_replace_method: Option<i32>,
+    /// Replace Colour.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_matte_replace_colour: Option<models::Color4>,
+    /// Inside Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_mask_inside_mask: Option<i32>,
+    /// Inside Mask Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_mask_inside_mask_softness: Option<f64>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_mask_invert_inside_mask: Option<bool>,
+    /// Replace Method (0: None, 1: Source, 2: Hard Colour, 3: Soft Colour).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_mask_inside_replace_method: Option<i32>,
+    /// Replace Colour.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_mask_inside_replace_colour: Option<models::Color4>,
+    /// Source Alpha (0: Ignore, 1: Add to Inside Mask, 2: Normal).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside_mask_source_alpha: Option<i32>,
+    /// Outside Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_mask_outside_mask: Option<i32>,
+    /// Outside Mask Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_mask_outside_mask_softness: Option<f64>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_mask_invert_outside_mask: Option<bool>,
+    /// Enable Colour Correction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_enable_colour_correction: Option<bool>,
+    /// Saturation [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_saturation: Option<f64>,
+    /// Contrast [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_contrast: Option<f64>,
+    /// Brightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_brightness: Option<f64>,
+    /// Colour Suppression (0: None, 1: Red, 2: Green, 3: Blue, 4: Cyan, 5: Magenta, 6: Yellow).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_colour_suppression: Option<i32>,
+    /// Suppression Balance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_suppression_balance: Option<f64>,
+    /// Suppression Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_suppression_amount: Option<f64>,
+    /// Colour Balance Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_colour_balance_hue: Option<f64>,
+    /// Colour Balance Saturation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foreground_colour_correction_colour_balance_saturation: Option<f64>,
+    /// Enable Edge Colour Correction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_enable_edge_colour_correction: Option<bool>,
+    /// Edge Hardness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_hardness: Option<f64>,
+    /// Edge Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_softness: Option<f64>,
+    /// Edge Grow [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_grow: Option<f64>,
+    /// Saturation [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_saturation: Option<f64>,
+    /// Contrast [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_contrast: Option<f64>,
+    /// Brightness [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_brightness: Option<f64>,
+    /// Colour Suppression (0: None, 1: Red, 2: Green, 3: Blue, 4: Cyan, 5: Magenta, 6: Yellow).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_colour_suppression: Option<i32>,
+    /// Suppression Balance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_suppression_balance: Option<f64>,
+    /// Suppression Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_suppression_amount: Option<f64>,
+    /// Colour Balance Hue.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_colour_balance_hue: Option<f64>,
+    /// Colour Balance Saturation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_colour_correction_edge_colour_balance_saturation: Option<f64>,
+    /// X Method (0: Colour, 1: Repeat, 2: Reflect, 3: Wrap).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_x_method: Option<i32>,
+    /// Y Method (0: Colour, 1: Repeat, 2: Reflect, 3: Wrap).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_y_method: Option<i32>,
+    /// Edge Colour.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_edge_colour: Option<models::Color4>,
+    /// Edge Colour Alpha [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_edge_colour_alpha: Option<f64>,
+    /// Left [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_crop_left: Option<f64>,
+    /// Right [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_crop_right: Option<f64>,
+    /// Top [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_crop_top: Option<f64>,
+    /// Bottom [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_crop_bottom: Option<f64>,
+}
+
+impl CreateScreenColorKeyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Screen Key` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateScreenKeyOptions {
+    /// View (0: Final Result, 1: Screen Matte, 2: Status, 3: Source).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Screen Colour.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_color: Option<models::Color4>,
+    /// Screen Gain [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_gain: Option<f64>,
+    /// Screen Balance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_balance: Option<f64>,
+    /// Despill [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub despill: Option<f64>,
+    /// Clip Black [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_black: Option<f64>,
+    /// Clip White [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_white: Option<f64>,
+    /// Screen Pre-blur [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_preblur: Option<f64>,
+    /// Screen Shrink/Grow [range -50..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_shrink_grow: Option<f64>,
+    /// Screen Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen_softness: Option<f64>,
+    /// Edge Colour (0: Screen Subtract, 1: Source).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_color: Option<i32>,
+}
+
+impl CreateScreenKeyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Scribble` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateScribbleOptions {
+    /// Scribble (0: Single Mask, 1: All Masks, 2: All Masks Using Modes).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scribble: Option<i32>,
+    /// Mask.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mask: Option<f64>,
+    /// Fill Type (0: Inside, 1: Centered Edge, 2: Inside Edge, 3: Outside Edge, 4: Left Edge, 5: Right Edge).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_type: Option<i32>,
+    /// Edge Width [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_options_edge_width: Option<f64>,
+    /// End Cap (0: Round, 1: Butt, 2: Projecting).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_options_end_cap: Option<i32>,
+    /// Join (0: Round, 1: Miter, 2: Bevel).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_options_join: Option<i32>,
+    /// Miter Limit [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_options_miter_limit: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f64>,
+    /// Stroke Width [range 0.1..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_width: Option<f64>,
+    /// Curviness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_options_curviness: Option<f64>,
+    /// Curviness Variation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_options_curviness_variation: Option<f64>,
+    /// Spacing [range 0.1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_options_spacing: Option<f64>,
+    /// Spacing Variation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_options_spacing_variation: Option<f64>,
+    /// Path Overlap [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_options_path_overlap: Option<f64>,
+    /// Path Overlap Variation [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_options_path_overlap_variation: Option<f64>,
+    /// Start [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// End [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// Start/End Apply To (0: All Strokes, 1: Each Stroke).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_end_apply_to: Option<i32>,
+    /// Fill Paths Sequentially.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_paths_sequentially: Option<bool>,
+    /// Wiggle Type (0: Static, 1: Jumpy, 2: Smooth).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiggle_type: Option<i32>,
+    /// Wiggles/Second [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiggles_per_second: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+    /// Composite (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite: Option<i32>,
+}
+
+impl CreateScribbleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Selective Color` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSelectiveColorOptions {
+    /// Method (0: Relative, 1: Absolute).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub method: Option<i32>,
+    /// Colors (0: Reds, 1: Yellows, 2: Greens, 3: Cyans, 4: Blues, 5: Magentas, 6: Whites, 7: Neutrals, 8: Blacks).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colors: Option<i32>,
+    /// Reds Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_reds_reds_cyan: Option<f64>,
+    /// Reds Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_reds_reds_magenta: Option<f64>,
+    /// Reds Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_reds_reds_yellow: Option<f64>,
+    /// Reds Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_reds_reds_black: Option<f64>,
+    /// Yellows Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_yellows_yellows_cyan: Option<f64>,
+    /// Yellows Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_yellows_yellows_magenta: Option<f64>,
+    /// Yellows Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_yellows_yellows_yellow: Option<f64>,
+    /// Yellows Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_yellows_yellows_black: Option<f64>,
+    /// Greens Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_greens_greens_cyan: Option<f64>,
+    /// Greens Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_greens_greens_magenta: Option<f64>,
+    /// Greens Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_greens_greens_yellow: Option<f64>,
+    /// Greens Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_greens_greens_black: Option<f64>,
+    /// Cyans Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_cyans_cyans_cyan: Option<f64>,
+    /// Cyans Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_cyans_cyans_magenta: Option<f64>,
+    /// Cyans Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_cyans_cyans_yellow: Option<f64>,
+    /// Cyans Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_cyans_cyans_black: Option<f64>,
+    /// Blues Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_blues_blues_cyan: Option<f64>,
+    /// Blues Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_blues_blues_magenta: Option<f64>,
+    /// Blues Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_blues_blues_yellow: Option<f64>,
+    /// Blues Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_blues_blues_black: Option<f64>,
+    /// Magentas Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_magentas_magentas_cyan: Option<f64>,
+    /// Magentas Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_magentas_magentas_magenta: Option<f64>,
+    /// Magentas Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_magentas_magentas_yellow: Option<f64>,
+    /// Magentas Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_magentas_magentas_black: Option<f64>,
+    /// Whites Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_whites_whites_cyan: Option<f64>,
+    /// Whites Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_whites_whites_magenta: Option<f64>,
+    /// Whites Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_whites_whites_yellow: Option<f64>,
+    /// Whites Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_whites_whites_black: Option<f64>,
+    /// Neutrals Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_neutrals_neutrals_cyan: Option<f64>,
+    /// Neutrals Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_neutrals_neutrals_magenta: Option<f64>,
+    /// Neutrals Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_neutrals_neutrals_yellow: Option<f64>,
+    /// Neutrals Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_neutrals_neutrals_black: Option<f64>,
+    /// Blacks Cyan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_blacks_blacks_cyan: Option<f64>,
+    /// Blacks Magenta [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_blacks_blacks_magenta: Option<f64>,
+    /// Blacks Yellow [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_blacks_blacks_yellow: Option<f64>,
+    /// Blacks Black [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details_blacks_blacks_black: Option<f64>,
+}
+
+impl CreateSelectiveColorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Serrated Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSerratedWipeOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Height [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Width [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Shape (0: Spikes, 1: RoboJaw, 2: Block, 3: Waves).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape: Option<i32>,
+}
+
+impl CreateSerratedWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Set Channels` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSetChannelsOptions {
+    /// Source Layer 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_layer1: Option<i32>,
+    /// Set Red To Source 1's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub set_red_to: Option<i32>,
+    /// Source Layer 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_layer2: Option<i32>,
+    /// Set Green To Source 2's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub set_green_to: Option<i32>,
+    /// Source Layer 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_layer3: Option<i32>,
+    /// Set Blue To Source 3's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub set_blue_to: Option<i32>,
+    /// Source Layer 4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_layer4: Option<i32>,
+    /// Set Alpha To Source 4's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub set_alpha_to: Option<i32>,
+    /// Stretch Layers to Fit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch_layers_to_fit: Option<bool>,
+}
+
+impl CreateSetChannelsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Set Matte` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSetMatteOptions {
+    /// Take Matte From Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub take_matte_from_layer: Option<i32>,
+    /// Use For Matte (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Off).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub take_matte_from: Option<i32>,
+    /// Invert Matte.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_matte: Option<bool>,
+    /// Stretch Matte to Fit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch_matte_to_fit: Option<bool>,
+    /// Composite Matte with Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_matte_with_original: Option<bool>,
+    /// Premultiply Matte Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub premultiply_matte_layer: Option<bool>,
+}
+
+impl CreateSetMatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Shadow/Highlight` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateShadowHighlightOptions {
+    /// Auto Amounts.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub auto_amounts: Option<bool>,
+    /// Shadow Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadow_amount: Option<f64>,
+    /// Highlight Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlight_amount: Option<f64>,
+    /// Temporal Smoothing (seconds) [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporal_smoothing: Option<f64>,
+    /// Scene Detect.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_detect: Option<bool>,
+    /// Shadow Tonal Width [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub more_options_shadow_tonal_width: Option<f64>,
+    /// Shadow Radius [range 0..2500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub more_options_shadow_radius: Option<f64>,
+    /// Highlight Tonal Width [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub more_options_highlight_tonal_width: Option<f64>,
+    /// Highlight Radius [range 0..2500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub more_options_highlight_radius: Option<f64>,
+    /// Color Correction [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub more_options_color_correction: Option<f64>,
+    /// Midtone Contrast [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub more_options_midtone_contrast: Option<f64>,
+    /// Black Clip [range 0..49].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub more_options_black_clip: Option<f64>,
+    /// White Clip [range 0..49].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub more_options_white_clip: Option<f64>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateShadowHighlightOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Sharpen` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSharpenOptions {
+    /// Sharpen Amount [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+}
+
+impl CreateSharpenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Shatter` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateShatterOptions {
+    /// View (0: Rendered, 1: Wireframe Front View, 2: Wireframe, 3: Wireframe Front View + Forces, 4: Wireframe + Forces).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Render (0: All, 1: Layer, 2: Pieces).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render: Option<i32>,
+    /// Pattern (0: Bricks, 1: Glass, 2: Hexagons, 3: Squares, 4: Triangles, 5: Custom).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape_pattern: Option<i32>,
+    /// Repetitions [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape_repetitions: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape_direction: Option<f64>,
+    /// Origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape_origin: Option<models::Vector2>,
+    /// Custom Shatter Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape_custom_shatter_map: Option<i32>,
+    /// White Tiles Fixed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape_white_tiles_fixed: Option<bool>,
+    /// Extrusion Depth [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape_extrusion_depth: Option<f64>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force1_force1_position: Option<models::Vector2>,
+    /// Depth [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force1_force1_depth: Option<f64>,
+    /// Radius [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force1_force1_radius: Option<f64>,
+    /// Strength [range -20..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force1_force1_strength: Option<f64>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force2_force2_position: Option<models::Vector2>,
+    /// Depth [range -1..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force2_force2_depth: Option<f64>,
+    /// Radius [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force2_force2_radius: Option<f64>,
+    /// Strength [range -20..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force2_force2_strength: Option<f64>,
+    /// Rotation Speed [range 0..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_rotation_speed: Option<f64>,
+    /// Tumble Axis (0: Free, 1: None, 2: X, 3: Y, 4: Z, 5: XY, 6: XZ, 7: YZ).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_tumble_axis: Option<i32>,
+    /// Randomness [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_randomness: Option<f64>,
+    /// Viscosity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_viscosity: Option<f64>,
+    /// Mass Variance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_mass_variance: Option<f64>,
+    /// Gravity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_gravity: Option<f64>,
+    /// Gravity Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_gravity_direction: Option<f64>,
+    /// Gravity Inclination [range -90..90].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physics_gravity_inclination: Option<f64>,
+    /// Shatter Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_shatter_threshold: Option<f64>,
+    /// Gradient Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_gradient_layer: Option<i32>,
+    /// Invert Gradient.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_invert_gradient: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub textures_color: Option<models::Color4>,
+    /// Opacity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub textures_opacity: Option<f64>,
+    /// Front Mode (0: Color, 1: Layer, 2: Tinted Layer).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub textures_front_mode: Option<i32>,
+    /// Side Mode (0: Color, 1: Layer, 2: Tinted Layer).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub textures_side_mode: Option<i32>,
+    /// Back Mode (0: Color, 1: Layer, 2: Tinted Layer).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub textures_back_mode: Option<i32>,
+    /// Front Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub textures_front_layer: Option<i32>,
+    /// Side Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub textures_side_layer: Option<i32>,
+    /// Back Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub textures_back_layer: Option<i32>,
+    /// Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_system: Option<i32>,
+    /// X Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_x_rotation: Option<f64>,
+    /// Y Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_y_rotation: Option<f64>,
+    /// Z Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_z_rotation: Option<f64>,
+    /// X, Y Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_xy_position: Option<models::Vector2>,
+    /// Z Position [range 0.05..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_camera_z: Option<f64>,
+    /// Focal Length [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_focal_length: Option<f64>,
+    /// Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub camera_position_transform_order: Option<i32>,
+    /// Upper Left Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_upper_left_corner: Option<models::Vector2>,
+    /// Upper Right Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_upper_right_corner: Option<models::Vector2>,
+    /// Lower Left Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_lower_left_corner: Option<models::Vector2>,
+    /// Lower Right Corner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_lower_right_corner: Option<models::Vector2>,
+    /// Auto Focal Length.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_auto_focal_length: Option<bool>,
+    /// Focal Length [range 1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corner_pins_focal_length: Option<f64>,
+    /// Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_type: Option<i32>,
+    /// Light Intensity [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_color: Option<models::Color4>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_position: Option<models::Vector2>,
+    /// Light Depth [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_light_depth: Option<f64>,
+    /// Ambient Light [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lighting_ambient_light: Option<f64>,
+    /// Diffuse Reflection [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_diffuse: Option<f64>,
+    /// Specular Reflection [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_specular: Option<f64>,
+    /// Highlight Sharpness [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub material_highlight_sharpness: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateShatterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Shift Channels` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateShiftChannelsOptions {
+    /// Take Alpha From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub take_alpha_from: Option<i32>,
+    /// Take Red From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub take_red_from: Option<i32>,
+    /// Take Green From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub take_green_from: Option<i32>,
+    /// Take Blue From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub take_blue_from: Option<i32>,
+}
+
+impl CreateShiftChannelsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Simple Choker` Matte effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSimpleChokerOptions {
+    /// View (0: Final Output, 1: Matte).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Choke Matte [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub choke_matte: Option<f64>,
+}
+
+impl CreateSimpleChokerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Slant` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSlantOptions {
+    /// Slant [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slant: Option<f64>,
+    /// Stretching.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretching: Option<bool>,
+    /// Height [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Floor.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub floor: Option<models::Vector2>,
+    /// Set Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub set_color: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+}
+
+impl CreateSlantOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Slider Control` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSliderControlOptions {
+    /// Slider [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slider: Option<f64>,
+}
+
+impl CreateSliderControlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Smart Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSmartBlurOptions {
+    /// Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Mode (0: Normal, 1: Edge Only, 2: Overlay Edge).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mode: Option<i32>,
+}
+
+impl CreateSmartBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Smear` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSmearOptions {
+    /// Source Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_mask: Option<i32>,
+    /// Boundary Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub boundary_mask: Option<i32>,
+    /// Mask Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mask_offset: Option<models::Vector2>,
+    /// Mask Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mask_rotation: Option<f64>,
+    /// Mask Scale [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mask_scale: Option<f64>,
+    /// Percent [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub percent: Option<f64>,
+    /// Elasticity (0: Stiff, 1: Less Stiff, 2: Below Normal, 3: Absolutely Normal, 4: Above Average, 5: Loose, 6: Liquid, 7: Super Fluid).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub elasticity: Option<i32>,
+    /// Interpolation Method (0: Discrete, 1: Linear, 2: Smooth).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interpolation: Option<i32>,
+}
+
+impl CreateSmearOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Snowfall` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSnowfallOptions {
+    /// Flakes [range 0..200000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flakes: Option<f64>,
+    /// Size [range 0..50].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Variation % (Size) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size_variation: Option<f64>,
+    /// Scene Depth [range 0..20000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_depth: Option<f64>,
+    /// Speed [range 0..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed: Option<f64>,
+    /// Variation % (Speed) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed_variation: Option<f64>,
+    /// Wind [range -5000..5000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wind: Option<f64>,
+    /// Variation % (Wind) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wind_variation: Option<f64>,
+    /// Spread [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spread: Option<f64>,
+    /// Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiggle_wiggle_amount: Option<f64>,
+    /// Variation % (Amount) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiggle_wiggle_amount_variation: Option<f64>,
+    /// Frequency [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiggle_wiggle_frequency: Option<f64>,
+    /// Variation % (Frequency) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiggle_wiggle_frequency_variation: Option<f64>,
+    /// Stochastic Wiggle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiggle_stochastic_wiggle: Option<bool>,
+    /// Flake Flatness % [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiggle_flake_flatness: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Influence % [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_illumination_influence: Option<f64>,
+    /// Spread Width [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_illumination_spread_width: Option<f64>,
+    /// Spread Height [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_illumination_spread_height: Option<f64>,
+    /// Transfer Mode (0: Composite, 1: Lighten).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transfer_mode: Option<i32>,
+    /// Composite With Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_with_original: Option<bool>,
+    /// Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_offset: Option<models::Vector2>,
+    /// Ground Level % [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_ground_level: Option<f64>,
+    /// Embed Depth % [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_embed_depth: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extras_random_seed: Option<f64>,
+}
+
+impl CreateSnowfallOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Solid Composite` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSolidCompositeOptions {
+    /// Source Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_opacity: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Darken, 8: Lighten, 9: Difference, 10: Color, 11: Luminosity).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl CreateSolidCompositeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Source Composite` Channel effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSourceCompositeOptions {
+    /// Top Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top_layer: Option<i32>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Composite Original (0: In Front, 1: In Back, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Darken, 9: Lighten, 10: Difference, 11: Hue, 12: Saturation, 13: Color, 14: Luminosity, 15: Stencil Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composite_original: Option<i32>,
+    /// RGB Only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rgb_only: Option<bool>,
+}
+
+impl CreateSourceCompositeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Sphere Wrap` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSphereWrapOptions {
+    /// Radius [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<models::Vector2>,
+    /// Rotation X.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// Rotation Y.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// Rotation Z.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// Rotation Order (0: X, Y, Z, 1: X, Z, Y, 2: Y, X, Z, 3: Y, Z, X, 4: Z, X, Y, 5: Z, Y, X).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_order: Option<i32>,
+    /// Render (0: Full, 1: Outside, 2: Inside).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render: Option<i32>,
+    /// Light Intensity [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_color: Option<models::Color4>,
+    /// Light Height [range -90..90].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_height: Option<f64>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_direction: Option<f64>,
+    /// Ambient [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ambient: Option<f64>,
+    /// Diffuse [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diffuse: Option<f64>,
+    /// Specular [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub specular: Option<f64>,
+    /// Roughness [range 0.001..0.5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roughness: Option<f64>,
+    /// Metal [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metal: Option<f64>,
+    /// Reflective [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reflective: Option<f64>,
+    /// Reflection Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reflection_map: Option<i32>,
+    /// Internal Shadows [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub internal_shadows: Option<f64>,
+    /// Transparency Falloff [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transparency_falloff: Option<f64>,
+}
+
+impl CreateSphereWrapOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Spherize` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSpherizeOptions {
+    /// Radius [range 0..2500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Center of Sphere.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+}
+
+impl CreateSpherizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Spill Suppressor` Obsolete effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSpillSuppressorOptions {
+    /// Color To Suppress.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_to_suppress: Option<models::Color4>,
+    /// Color Accuracy (0: Faster, 1: Better).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_accuracy: Option<i32>,
+    /// Suppression [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub suppression: Option<f64>,
+}
+
+impl CreateSpillSuppressorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Split Warp` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSplitWarpOptions {
+    /// Point A.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point_a: Option<models::Vector2>,
+    /// Point B.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point_b: Option<models::Vector2>,
+    /// Split [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub split: Option<f64>,
+}
+
+impl CreateSplitWarpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create a sprite.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -3827,6 +15299,2411 @@ impl From<(String, models::OsbOrigin)> for CreateSpriteOptions {
             origin: value1,
             ..Self::default()
         }
+    }
+}
+
+/// Request to create the `Starfield` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateStarfieldOptions {
+    /// Grid Spacing [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_spacing: Option<f64>,
+    /// Size [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Shading [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading: Option<f64>,
+    /// Scatter [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scatter: Option<f64>,
+    /// Speed [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed: Option<f64>,
+    /// Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phase: Option<f64>,
+    /// Blend w. Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+}
+
+impl CreateStarfieldOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Stereo 3D Controls` Expression Controls effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateStereo3DControlsOptions {
+    /// Configuration (0: Stereo Pair (Left & Right), 1: Center & Right, 2: Center & Left).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub configuration: Option<i32>,
+    /// Stereo Scene Depth [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene_depth: Option<f64>,
+    /// Enable Convergence.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub convergence: Option<bool>,
+    /// Convergence Of (0: Camera Point of Interest, 1: Camera Zoom Plane).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub convergence_of: Option<i32>,
+    /// Convergence Z Offset [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_offset: Option<f64>,
+}
+
+impl CreateStereo3DControlsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Stereo Mixer` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateStereoMixerOptions {
+    /// Left Level [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_level: Option<f64>,
+    /// Right Level [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_level: Option<f64>,
+    /// Left Pan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left_pan: Option<f64>,
+    /// Right Pan [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_pan: Option<f64>,
+    /// Invert Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_phase: Option<bool>,
+}
+
+impl CreateStereoMixerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Strobe Light` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateStrobeLightOptions {
+    /// Strobe Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub strobe_color: Option<models::Color4>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_with_original: Option<f64>,
+    /// Strobe Duration (secs) [range 0..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub strobe_duration: Option<f64>,
+    /// Strobe Period (secs) [range 0..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub strobe_period: Option<f64>,
+    /// Random Strobe Probability [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_strobe_probability: Option<f64>,
+    /// Strobe (0: Operates On Color Only, 1: Makes Layer Transparent).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub strobe: Option<i32>,
+    /// Strobe Operator (0: Copy, 1: Add, 2: Subtract, 3: Multiply, 4: Difference, 5: Screen, 6: Lighten, 7: Darken).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub strobe_operator: Option<i32>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateStrobeLightOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Stroke` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateStrokeOptions {
+    /// Path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<f64>,
+    /// All Masks.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub all_masks: Option<bool>,
+    /// Stroke Sequentially.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_sequentially: Option<bool>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Brush Size [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_size: Option<f64>,
+    /// Brush Hardness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_hardness: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Start [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// End [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// Spacing [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spacing: Option<f64>,
+    /// Paint Style (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paint_style: Option<i32>,
+}
+
+impl CreateStrokeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Surface Fibers` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSurfaceFibersOptions {
+    /// Length [range 0..2000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    /// Thickness [range 0.05..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<f64>,
+    /// Weight [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
+    /// Constant Mass.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub constant_mass: Option<bool>,
+    /// Density [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub density: Option<f64>,
+    /// Map Strength [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hairfall_map_map_strength: Option<f64>,
+    /// Map Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hairfall_map_map_layer: Option<i32>,
+    /// Map Property (0: Length, 1: Thickness, 2: Density).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hairfall_map_map_property: Option<i32>,
+    /// Map Softness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hairfall_map_map_softness: Option<f64>,
+    /// Add Noise [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hairfall_map_add_noise: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hair_color_hair_color: Option<models::Color4>,
+    /// Brightness [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hair_color_brightness: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hair_color_opacity: Option<f64>,
+    /// Color Inheritance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hair_color_color_inheritance: Option<f64>,
+    /// Light Intensity [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_intensity: Option<f64>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_direction: Option<f64>,
+    /// Ambient [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_ambient: Option<f64>,
+    /// Diffuse [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_diffuse: Option<f64>,
+    /// Specular [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_specular: Option<f64>,
+    /// Roughness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_roughness: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateSurfaceFibersOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Surface Spotlight` Perspective effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSurfaceSpotlightOptions {
+    /// From.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<models::Vector2>,
+    /// To.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<models::Vector2>,
+    /// Height [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Cone Angle [range 0.1..89.9].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cone_angle: Option<f64>,
+    /// Edge Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_softness: Option<f64>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Intensity [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub intensity: Option<f64>,
+    /// Render (0: Light, 1: Light Only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render: Option<i32>,
+    /// Gel Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gel_layer: Option<i32>,
+}
+
+impl CreateSurfaceSpotlightOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Temporal Blend` Time effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTemporalBlendOptions {
+    /// Forward Steps [range 0..45].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub forward_steps: Option<f64>,
+    /// Backward Steps [range 0..45].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub backward_steps: Option<f64>,
+    /// Native Motion Blur (0: Off, 1: On).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub native_motion_blur: Option<i32>,
+}
+
+impl CreateTemporalBlendOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Temporal Motion Blur` Time effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTemporalMotionBlurOptions {
+    /// Motion Blur Levels [range 2..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_levels: Option<f64>,
+    /// Override Shutter Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub override_shutter_angle: Option<bool>,
+    /// Shutter Angle [range 0..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shutter_angle: Option<f64>,
+    /// Shutter Phase [range -3600..3600].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shutter_phase: Option<f64>,
+    /// Native Motion Blur (0: Off, 1: On).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub native_motion_blur: Option<i32>,
+}
+
+impl CreateTemporalMotionBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Texturize` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTexturizeOptions {
+    /// Texture Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_layer: Option<i32>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_direction: Option<f64>,
+    /// Texture Contrast [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_contrast: Option<f64>,
+    /// Texture Placement (0: Tile Texture, 1: Center Texture, 2: Stretch Texture to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_placement: Option<i32>,
+}
+
+impl CreateTexturizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Threshold` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateThresholdOptions {
+    /// Level [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub level: Option<f64>,
+}
+
+impl CreateThresholdOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Tile Grid` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTileGridOptions {
+    /// Horizontal Scale [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_scale: Option<f64>,
+    /// Vertical Scale [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_scale: Option<f64>,
+    /// Tile Size [range 0.5..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tile_size: Option<f64>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Cut Tiles.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cut_tiles: Option<bool>,
+}
+
+impl CreateTileGridOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Timecode` Text effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTimecodeOptions {
+    /// Display Format (0: SMPTE HH:MM:SS:FF, 1: Frames, 2: Feet + Frames (35mm), 3: Feet + Frames (16mm)).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub display_format: Option<i32>,
+    /// Time Source (0: Layer Source, 1: Composition, 2: Custom).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_source: Option<i32>,
+    /// Time Units [range 1..120].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_units: Option<f64>,
+    /// Drop Frame.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub drop_frame: Option<bool>,
+    /// Starting Frame [range -1000000..1000000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub starting_frame: Option<f64>,
+    /// Text Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text_position: Option<models::Vector2>,
+    /// Text Size [range 0..512].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text_size: Option<f64>,
+    /// Text Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text_color: Option<models::Color4>,
+    /// Show Box.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub show_box: Option<bool>,
+    /// Box Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub box_color: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Composite on Original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render_on_original: Option<bool>,
+}
+
+impl CreateTimecodeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Time Difference` Time effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTimeDifferenceOptions {
+    /// Target.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_layer: Option<i32>,
+    /// Time Offset (sec) [range -30..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_offset: Option<f64>,
+    /// Contrast [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Absolute Difference.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub absolute_difference: Option<bool>,
+    /// Alpha Channel (0: Original, 1: Target, 2: Blend, 3: Max, 4: Full On, 5: Lightness Of Result, 6: Max Of Result, 7: Alpha Difference, 8: Alpha Difference Only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alpha_channel: Option<i32>,
+}
+
+impl CreateTimeDifferenceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Time Displacement` Time effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTimeDisplacementOptions {
+    /// Time Displacement Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displacement_map_layer: Option<i32>,
+    /// Max Displacement Time (sec) [range -30..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_displacement_time: Option<f64>,
+    /// Time Resolution (fps) [range 1..999].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_resolution: Option<f64>,
+    /// Stretch Map To Fit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch_map: Option<bool>,
+}
+
+impl CreateTimeDisplacementOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Timewarp` Time effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTimewarpOptions {
+    /// Method (0: Whole Frames, 1: Frame Mix, 2: Pixel Motion).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub method: Option<i32>,
+    /// Adjust Time By (0: Speed, 1: Source Frame).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub adjust_time_by: Option<i32>,
+    /// Speed [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed: Option<f64>,
+    /// Source Frame [range -100000..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_frame: Option<f64>,
+    /// Vector Detail [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_vector_detail: Option<f64>,
+    /// Global Smoothness [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_smoothing_global_smoothness: Option<f64>,
+    /// Local Smoothness [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_smoothing_local_smoothness: Option<f64>,
+    /// Smoothing Iterations [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_smoothing_smoothing_iterations: Option<f64>,
+    /// Build From One Image.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_build_from_one_image: Option<bool>,
+    /// Correct Luminance Changes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_correct_luminance_changes: Option<bool>,
+    /// Filtering (0: Normal, 1: Extreme).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_filtering: Option<i32>,
+    /// Error Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_error_threshold: Option<f64>,
+    /// Block Size [range 4..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_block_size: Option<f64>,
+    /// Red Weighting [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_weighting_red_weighting: Option<f64>,
+    /// Green Weighting [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_weighting_green_weighting: Option<f64>,
+    /// Blue Weighting [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tuning_weighting_blue_weighting: Option<f64>,
+    /// Enable Motion Blur.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_enable_motion_blur: Option<bool>,
+    /// Shutter Control (0: Automatic, 1: Manual).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_shutter_control: Option<i32>,
+    /// Shutter Angle [range 0..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_shutter_angle: Option<f64>,
+    /// Shutter Samples [range 1..64].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion_blur_shutter_samples: Option<f64>,
+    /// Matte Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matte_layer: Option<i32>,
+    /// Matte Channel (0: Alpha, 1: Inverted Alpha, 2: Luminance, 3: Inverted Luminance).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matte_channel: Option<i32>,
+    /// Warp Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub warp_layer: Option<i32>,
+    /// Show (0: Normal, 1: Foreground Only, 2: Background Only, 3: Matte).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub show: Option<i32>,
+    /// Left Crop [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_left_crop: Option<f64>,
+    /// Right Crop [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_right_crop: Option<f64>,
+    /// Bottom Crop [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_bottom_crop: Option<f64>,
+    /// Top Crop [range 0..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_crops_top_crop: Option<f64>,
+}
+
+impl CreateTimewarpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Tint` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTintOptions {
+    /// Map Black To.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black: Option<models::Color4>,
+    /// Map White To.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white: Option<models::Color4>,
+    /// Amount to Tint [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+}
+
+impl CreateTintOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Tone` Audio effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateToneOptions {
+    /// Waveform Options (0: Sine, 1: Triangle, 2: Saw, 3: Square, 4: White Noise).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub waveform_options: Option<i32>,
+    /// Frequency 1 [range 0..22000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frequency1: Option<f64>,
+    /// Frequency 2 [range 0..22000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frequency2: Option<f64>,
+    /// Frequency 3 [range 0..22000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frequency3: Option<f64>,
+    /// Frequency 4 [range 0..22000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frequency4: Option<f64>,
+    /// Frequency 5 [range 0..22000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frequency5: Option<f64>,
+    /// Level [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub level: Option<f64>,
+}
+
+impl CreateToneOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Tracked Shape Matte` Matte effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTrackedShapeMatteOptions {
+    /// Blend mode (0: Add, 1: Subtract, 2: Intersect, 3: Difference).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_mode: Option<i32>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Render edge width.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render_edge_width: Option<bool>,
+    /// Render type (0: Shape cutout, 1: Color composite, 2: Color shape cutout).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render_type: Option<i32>,
+    /// Shape colour.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shape_colour: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+}
+
+impl CreateTrackedShapeMatteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Transform` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTransformOptions {
+    /// Anchor Point.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// Uniform Scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub uniform: Option<bool>,
+    /// Scale Height [range -30000..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale_height: Option<f64>,
+    /// Scale Width [range -30000..30000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale_width: Option<f64>,
+    /// Skew [range -70..70].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skew: Option<f64>,
+    /// Skew Axis.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skew_axis: Option<f64>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Use Composition's Shutter Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_composition_shutter_angle: Option<bool>,
+    /// Shutter Angle [range 0..720].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shutter_angle: Option<f64>,
+    /// Sampling (0: Bilinear, 1: Bicubic).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<i32>,
+}
+
+impl CreateTransformOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Tritone` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTritoneOptions {
+    /// Highlights.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub highlights: Option<models::Color4>,
+    /// Midtones.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub midtones: Option<models::Color4>,
+    /// Shadows.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadows: Option<models::Color4>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateTritoneOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Turbulent Displace` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTurbulentDisplaceOptions {
+    /// Displacement (0: Turbulent, 1: Bulge, 2: Twist, 3: Turbulent Smoother, 4: Bulge Smoother, 5: Twist Smoother, 6: Vertical Displacement, 7: Horizontal Displacement, 8: Cross Displacement).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displacement: Option<i32>,
+    /// Amount [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Size [range 2..4000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Offset (Turbulence).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<models::Vector2>,
+    /// Complexity [range 1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub complexity: Option<f64>,
+    /// Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution: Option<f64>,
+    /// Cycle Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle_evolution: Option<bool>,
+    /// Cycle (in Revolutions) [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle: Option<f64>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_random_seed: Option<f64>,
+    /// Pinning (0: None, 1: Pin All, 2: Pin Horizontal, 3: Pin Vertical, 4: Pin Left, 5: Pin Top, 6: Pin Right, 7: Pin Bottom, 8: Pin All Locked, 9: Pin Horizontal Locked, 10: Pin Vertical Locked, 11: Pin Left Locked, 12: Pin Top Locked, 13: Pin Right Locked, 14: Pin Bottom Locked).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pinning: Option<i32>,
+    /// Resize Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resize_layer: Option<bool>,
+    /// Antialiasing for Best Quality (0: Low, 1: High).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub antialiasing: Option<i32>,
+}
+
+impl CreateTurbulentDisplaceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Turbulent Noise` Noise & Grain effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTurbulentNoiseOptions {
+    /// Fractal Type (0: Basic, 1: Turbulent Smooth, 2: Turbulent Basic, 3: Turbulent Sharp, 4: Dynamic, 5: Dynamic Twist, 6: Dynamic Progressive, 7: Max, 8: Strings).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_type: Option<i32>,
+    /// Noise Type (0: Block, 1: Linear, 2: Soft Linear, 3: Spline).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_type: Option<i32>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Contrast [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Brightness [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brightness: Option<f64>,
+    /// Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back, 3: Allow HDR Results).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overflow: Option<i32>,
+    /// Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_rotation: Option<f64>,
+    /// Uniform Scaling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_uniform_scaling: Option<bool>,
+    /// Scale [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale: Option<f64>,
+    /// Scale Width [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale_width: Option<f64>,
+    /// Scale Height [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale_height: Option<f64>,
+    /// Offset Turbulence.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_offset: Option<models::Vector2>,
+    /// Perspective Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_perspective_offset: Option<bool>,
+    /// Complexity [range 1..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub complexity: Option<f64>,
+    /// Sub Influence (%) [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_influence: Option<f64>,
+    /// Sub Scaling [range 10..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_scaling: Option<f64>,
+    /// Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution: Option<f64>,
+    /// Turbulence Factor [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_turbulence_factor: Option<f64>,
+    /// Random Seed [range 0..100000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_random_seed: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Stencil Luma, 20: Silhouette Alpha, 21: Silhouette Luma, 22: Alpha Add, 23: Luminescent Premul).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+    /// Blend With Original [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+}
+
+impl CreateTurbulentNoiseOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Twirl (Legacy)` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTwirlLegacyOptions {
+    /// Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f64>,
+    /// Twirl Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Twirl Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+}
+
+impl CreateTwirlLegacyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Twirl` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTwirlOptions {
+    /// Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f64>,
+    /// Twirl Radius [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Twirl Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+}
+
+impl CreateTwirlOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Twist Wipe` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTwistWipeOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Backside.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub backside: Option<i32>,
+    /// Shading.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading: Option<bool>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Axis.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub axis: Option<f64>,
+}
+
+impl CreateTwistWipeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Two-Point Bend` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTwoPointBendOptions {
+    /// Bend.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bend: Option<f64>,
+    /// Start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Vector2>,
+    /// End.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Vector2>,
+    /// Render Prestart (0: None, 1: Static).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render_prestart: Option<i32>,
+    /// Distort (0: Normal, 1: Preserve Length).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distort: Option<i32>,
+}
+
+impl CreateTwoPointBendOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Unmult` Keying effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateUnmultOptions {
+    /// Background Color (0: Black, 1: White).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_color: Option<i32>,
+    /// Black Level [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub black_level: Option<f64>,
+    /// White Level [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub white_level: Option<f64>,
+    /// Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub softness: Option<f64>,
+    /// Remove Color Matting.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub remove_color_matting: Option<bool>,
+    /// Clip HDR Results.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_hdr_results: Option<bool>,
+}
+
+impl CreateUnmultOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Unsharp Mask` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateUnsharpMaskOptions {
+    /// Amount [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Radius [range 0.1..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// Threshold [range 0..255].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl CreateUnsharpMaskOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Variable Radial Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVariableRadialBlurOptions {
+    /// Type (0: Straight Zoom, 1: Fading Zoom, 2: Centered, 3: Rotate, 4: Rotate Fading).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<i32>,
+    /// Amount [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Quality [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quality: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+}
+
+impl CreateVariableRadialBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Vector Blur` Blur & Sharpen effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVectorBlurOptions {
+    /// Type (0: Natural, 1: Constant Length, 2: Perpendicular, 3: Direction Center, 4: Direction Fading).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<i32>,
+    /// Amount [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Angle Offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle_offset: Option<f64>,
+    /// Ridge Smoothness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ridge_smoothness: Option<f64>,
+    /// Vector Map.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vector_map: Option<i32>,
+    /// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub property: Option<i32>,
+    /// Map Softness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub map_softness: Option<f64>,
+}
+
+impl CreateVectorBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Vegas` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVegasOptions {
+    /// Stroke (0: Image Contours, 1: Mask/Path).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke: Option<i32>,
+    /// Image Contours: Input Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_layer: Option<i32>,
+    /// Image Contours: Invert Input.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_input: Option<bool>,
+    /// Image Contours: If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub if_layer_sizes_differ: Option<i32>,
+    /// Image Contours: Channel (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub channel: Option<i32>,
+    /// Image Contours: Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Image Contours: Pre-Blur [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pre_blur: Option<f64>,
+    /// Image Contours: Tolerance [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// Image Contours: Render (0: All Contours, 1: Selected Contour).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub render_mode: Option<i32>,
+    /// Image Contours: Selected Contour [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub selected_contour: Option<f64>,
+    /// Image Contours: Shorter Contours Have (0: Same Number of Segments, 1: Fewer Segments).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shorter_contours_have: Option<i32>,
+    /// Mask/Path: Path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<f64>,
+    /// Segments: Segments [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub segments: Option<f64>,
+    /// Segments: Length [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    /// Segments: Segment Distribution (0: Bunched, 1: Even).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub segment_distribution: Option<i32>,
+    /// Segments: Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Segments: Random Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_phase: Option<bool>,
+    /// Segments: Random Seed [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+    /// Rendering: Blend Mode (0: Transparent, 1: Over, 2: Under, 3: Stencil).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_mode: Option<i32>,
+    /// Rendering: Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Rendering: Width [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Rendering: Hardness [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hardness: Option<f64>,
+    /// Rendering: Start Opacity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_opacity: Option<f64>,
+    /// Rendering: Mid-point Opacity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub midpoint_opacity: Option<f64>,
+    /// Rendering: Mid-point Position [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub midpoint_position: Option<f64>,
+    /// Rendering: End Opacity [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_opacity: Option<f64>,
+}
+
+impl CreateVegasOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Venetian Blinds` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVenetianBlindsOptions {
+    /// Transition Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Width [range 1..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Feather [range 0..32000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+}
+
+impl CreateVenetianBlindsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Vibrance` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVibranceOptions {
+    /// Vibrance [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vibrance: Option<f64>,
+    /// Saturation [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub saturation: Option<f64>,
+}
+
+impl CreateVibranceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Video Limiter` Color Correction effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVideoLimiterOptions {
+    /// Clip Level (0: 90%, 1: 95%, 2: 100%, 3: 105%, 4: 109%).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_level: Option<i32>,
+    /// Clip Method (0: Luma, 1: Chroma, 2: Smart Limit).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip_method: Option<i32>,
+    /// Compression before Clipping (0: None, 1: 3%, 2: 5%, 3: 10%, 4: 20%).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub compression_before_clipping: Option<i32>,
+    /// Gamut Warning.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gamut_warning: Option<bool>,
+    /// Gamut Warning Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gamut_warning_color: Option<models::Color4>,
+}
+
+impl CreateVideoLimiterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Vignette` Stylize effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVignetteOptions {
+    /// Amount [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
+    /// Angle of View [range 0..179].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle_of_view: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Pin Highlights [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pin_highlights: Option<f64>,
+}
+
+impl CreateVignetteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Blur` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRBlurOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Blurriness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blurriness: Option<f64>,
+}
+
+impl CreateVRBlurOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Chromatic Aberrations` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRChromaticAberrationsOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Center Tilt.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center_tilt: Option<f64>,
+    /// Center Pan.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center_pan: Option<f64>,
+    /// Aberration (Red) [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub aberration_red: Option<f64>,
+    /// Aberration (Green) [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub aberration_green: Option<f64>,
+    /// Aberration (Blue) [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub aberration_blue: Option<f64>,
+    /// Falloff Distance [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub falloff: Option<f64>,
+    /// Falloff Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub falloff_invert: Option<bool>,
+}
+
+impl CreateVRChromaticAberrationsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Color Gradients` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRColorGradientsOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Enable Point 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_point1: Option<bool>,
+    /// Point 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point1: Option<models::Vector2>,
+    /// Color 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color1: Option<models::Color4>,
+    /// Enable Point 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_point2: Option<bool>,
+    /// Point 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point2: Option<models::Vector2>,
+    /// Color 2.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color2: Option<models::Color4>,
+    /// Enable Point 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_point3: Option<bool>,
+    /// Point 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point3: Option<models::Vector2>,
+    /// Color 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color3: Option<models::Color4>,
+    /// Enable Point 4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_point4: Option<bool>,
+    /// Point 4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point4: Option<models::Vector2>,
+    /// Color 4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color4: Option<models::Color4>,
+    /// Enable Point 5.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_point5: Option<bool>,
+    /// Point 5.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point5: Option<models::Vector2>,
+    /// Color 5.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color5: Option<models::Color4>,
+    /// Gradient Power [range 0.1..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
+    /// Gradient Blend [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_blend: Option<f64>,
+    /// Enable Point 6.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_point6: Option<bool>,
+    /// Point 6.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point6: Option<models::Vector2>,
+    /// Color 6.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color6: Option<models::Color4>,
+    /// Enable Point 7.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_point7: Option<bool>,
+    /// Point 7.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point7: Option<models::Vector2>,
+    /// Color 7.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color7: Option<models::Color4>,
+    /// Enable Point 8.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_point8: Option<bool>,
+    /// Point 8.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub point8: Option<models::Vector2>,
+    /// Color 8.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color8: Option<models::Color4>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl CreateVRColorGradientsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Converter` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRConverterOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Source Projection (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_projection: Option<i32>,
+    /// Source Horizontal FOV [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_horizontal_fov: Option<f64>,
+    /// Target Projection (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_projection: Option<i32>,
+    /// Target Horizontal FOV [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_horizontal_fov: Option<f64>,
+    /// Output Frame Width [range 0..16384].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_frame_width: Option<f64>,
+    /// Tilt (X Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tilt: Option<f64>,
+    /// Pan (Y Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pan: Option<f64>,
+    /// Roll (Z Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roll: Option<f64>,
+    /// Invert Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_rotation: Option<bool>,
+    /// Source FullDome FOV [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_full_dome_fov: Option<f64>,
+    /// Target FullDome FOV [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_full_dome_fov: Option<f64>,
+}
+
+impl CreateVRConverterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR De-Noise` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRDeNoiseOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Noise Type (0: Random Valued, 1: Salt-and-Pepper).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_type: Option<i32>,
+    /// Noise Level [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_level: Option<f64>,
+    /// Detail [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detail: Option<f64>,
+}
+
+impl CreateVRDeNoiseOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Digital Glitch` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRDigitalGlitchOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// POI Scale [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub poi_scale: Option<f64>,
+    /// POI Aspect [range 0.01..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub poi_aspect: Option<f64>,
+    /// Master Amplitude [range 0..500].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub master_amplitude: Option<f64>,
+    /// Distortion Rate [range 0..60].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distortion_rate: Option<f64>,
+    /// Distortion Complexity [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distortion_complexity: Option<f64>,
+    /// Distortion Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distortion_evolution: Option<f64>,
+    /// Cycle Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle_evolution: Option<bool>,
+    /// Cycle (in Revolutions) [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution_options_cycle: Option<f64>,
+    /// Geometric Distortion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geometric_distortion: Option<f64>,
+    /// Geometry Distortion X [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geometry_distortion_x: Option<f64>,
+    /// Geometry Distortion Y [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geometry_distortion_y: Option<f64>,
+    /// Geometry Distortion Z [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geometry_distortion_z: Option<f64>,
+    /// Horizontal Displacement [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geometric_horizontal_displacement: Option<f64>,
+    /// Vertical Displacement [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub geometric_vertical_displacement: Option<f64>,
+    /// Color Distortion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_distortion: Option<f64>,
+    /// Color Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_evolution: Option<f64>,
+    /// Red Offset [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_red_offset: Option<f64>,
+    /// Green Offset [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_green_offset: Option<f64>,
+    /// Blue Offset [range -10..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_blue_offset: Option<f64>,
+    /// Scanlines [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scanlines: Option<f64>,
+    /// Scanline Spacing [range 2..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scanline_spacing: Option<f64>,
+    /// Target Tilt.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_tilt: Option<f64>,
+    /// Target Pan.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_pan: Option<f64>,
+    /// Target Radius [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_radius: Option<f64>,
+    /// Target Feather [range 0..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_feather: Option<f64>,
+    /// Scale X [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale_x: Option<f64>,
+    /// Scale Y [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale_y: Option<f64>,
+    /// Scale Z [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale_z: Option<f64>,
+    /// Translate X [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_translate_x: Option<f64>,
+    /// Translate Y [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_translate_y: Option<f64>,
+    /// Translate Z [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_translate_z: Option<f64>,
+    /// Sub Influence [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_influence: Option<f64>,
+    /// Sub Scaling [range 10..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_scaling: Option<f64>,
+    /// Noise Strength [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_strength: Option<f64>,
+    /// Noise Quantity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_quantity: Option<f64>,
+    /// Noise Scale [range 1..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_scale: Option<f64>,
+    /// Noise Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_evolution: Option<f64>,
+    /// Color Noise [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise_color_noise: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+}
+
+impl CreateVRDigitalGlitchOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Fractal Noise` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRFractalNoiseOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Fractal Type (0: Basic, 1: Turbulent Sharp, 2: Max, 3: Strings).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fractal_type: Option<i32>,
+    /// Contrast [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contrast: Option<f64>,
+    /// Brightness [range -10000..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brightness: Option<f64>,
+    /// Invert.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert: Option<bool>,
+    /// Complexity [range 1..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub complexity: Option<f64>,
+    /// Evolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evolution: Option<f64>,
+    /// Scale [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_scale: Option<f64>,
+    /// Tilt (X Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_tilt: Option<f64>,
+    /// Pan (Y Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_pan: Option<f64>,
+    /// Roll (Z Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transform_roll: Option<f64>,
+    /// Sub Influence [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_influence: Option<f64>,
+    /// Sub Scaling [range 10..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_scaling: Option<f64>,
+    /// Sub Tilt (X Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_tilt: Option<f64>,
+    /// Sub Pan (Y Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_pan: Option<f64>,
+    /// Sub Roll (Z Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub_settings_sub_roll: Option<f64>,
+    /// Random Seed [range 0..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<f64>,
+    /// Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blending_mode: Option<i32>,
+}
+
+impl CreateVRFractalNoiseOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Glow` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRGlowOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Luma Threshold [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub luminance_threshold: Option<f64>,
+    /// Glow Radius [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow_radius: Option<f64>,
+    /// Glow Brightness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow_brightness: Option<f64>,
+    /// Glow Saturation [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow_saturation: Option<f64>,
+    /// Use Tint Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub use_tint_color: Option<bool>,
+    /// Tint Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tint_color: Option<models::Color4>,
+}
+
+impl CreateVRGlowOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Plane to Sphere` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRPlaneToSphereOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Scale (Degrees) [range 1..179].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f64>,
+    /// Stereo Disparity (Degrees) [range -90..90].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stereo_disparity: Option<f64>,
+    /// Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feather: Option<f64>,
+    /// Tilt (X Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tilt: Option<f64>,
+    /// Pan (Y Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pan: Option<f64>,
+    /// Roll (Z Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roll: Option<f64>,
+    /// Projection Tilt (X Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotate_projection_tilt: Option<f64>,
+    /// Projection Pan (Y Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotate_projection_pan: Option<f64>,
+    /// Projection Roll (Z Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotate_projection_roll: Option<f64>,
+}
+
+impl CreateVRPlaneToSphereOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Rotate Sphere` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRRotateSphereOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Invert Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_rotation: Option<bool>,
+    /// Tilt (X Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tilt: Option<f64>,
+    /// Pan (Y Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pan: Option<f64>,
+    /// Roll (Z Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roll: Option<f64>,
+}
+
+impl CreateVRRotateSphereOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Sharpen` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRSharpenOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Horizontal Field of View [range 1..360].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_field_of_view: Option<f64>,
+    /// Vertical Field of View [range 1..180].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_field_of_view: Option<f64>,
+    /// Sharpen Amount [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sharpen_amount: Option<f64>,
+}
+
+impl CreateVRSharpenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `VR Sphere to Plane` Immersive Video effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVRSphereToPlaneOptions {
+    /// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_layout: Option<i32>,
+    /// Input Format (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input_format: Option<i32>,
+    /// Output Frame Width [range 0..16384].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_frame_width: Option<f64>,
+    /// Output Frame Ratio [range 0..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_frame_ratio: Option<f64>,
+    /// Horizontal FOV [range 1..179].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_fov: Option<f64>,
+    /// Tilt (X Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tilt: Option<f64>,
+    /// Pan (Y Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pan: Option<f64>,
+    /// Roll (Z Axis).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roll: Option<f64>,
+    /// Invert Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invert_rotation: Option<bool>,
+}
+
+impl CreateVRSphereToPlaneOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Warp Dissolve` Transition effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWarpDissolveOptions {
+    /// Completion [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completion: Option<f64>,
+    /// Layer to Reveal.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer_to_reveal: Option<i32>,
+    /// Reactor Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reactor_layer: Option<i32>,
+    /// Reactor (0: Brightness, 1: Contrast Differences, 2: Local Differences).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reactor: Option<i32>,
+    /// Smoothness [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothness: Option<f64>,
+    /// Warp Amount [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub warp_amount: Option<f64>,
+    /// Warp Direction (0: Joint, 1: Opposing, 2: Twisting).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub warp_direction: Option<i32>,
+    /// Blend Span [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend_span: Option<f64>,
+}
+
+impl CreateWarpDissolveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Warp` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWarpOptions {
+    /// Warp Style (0: Arc, 1: Arc Lower, 2: Arc Upper, 3: Arch, 4: Bulge, 5: Shell Lower, 6: Shell Upper, 7: Flag, 8: Wave, 9: Fish, 10: Rise, 11: Fisheye, 12: Inflate, 13: Squeeze, 14: Twist).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub warp_style: Option<i32>,
+    /// Warp Axis (0: Horizontal, 1: Vertical).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub warp_axis: Option<i32>,
+    /// Bend [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bend: Option<f64>,
+    /// Horizontal Distortion [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub horizontal_distortion: Option<f64>,
+    /// Vertical Distortion [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertical_distortion: Option<f64>,
+}
+
+impl CreateWarpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Warp Stabilizer` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWarpStabilizerOptions {
+    /// Result (0: Smooth Motion, 1: No Motion).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stabilization_result: Option<i32>,
+    /// Smoothness [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stabilization_smoothness: Option<f64>,
+    /// Method (0: Position, 1: Position, Scale, Rotation, 2: Perspective, 3: Subspace Warp).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stabilization_method: Option<i32>,
+    /// Preserve Scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stabilization_preserve_scale: Option<bool>,
+    /// Framing (0: Stabilize Only, 1: Stabilize, Crop, 2: Stabilize, Crop, Auto-scale, 3: Stabilize, Synthesize Edges).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub borders_framing: Option<i32>,
+    /// Maximum Scale [range 100..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub borders_auto_scale_maximum_scale: Option<f64>,
+    /// Action-safe Margin [range 0..45].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub borders_auto_scale_action_safe_margin: Option<f64>,
+    /// Additional Scale [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub borders_additional_scale: Option<f64>,
+    /// Detailed Analysis.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_detailed_analysis: Option<bool>,
+    /// Fast Analysis.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_fast_analysis: Option<bool>,
+    /// Rolling Shutter Ripple (0: Automatic Reduction, 1: Enhanced Reduction).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_rolling_shutter_ripple: Option<i32>,
+    /// Crop Less <-> Smooth More [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_crop_less_smooth_more: Option<f64>,
+    /// Synthesis Input Range (seconds) [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_synthesize_input_range: Option<f64>,
+    /// Synthesis Edge Feather [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_synthesize_edge_feather: Option<f64>,
+    /// Left [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_edge_cropping_left: Option<f64>,
+    /// Top [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_edge_cropping_top: Option<f64>,
+    /// Right [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_edge_cropping_right: Option<f64>,
+    /// Bottom [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_edge_cropping_bottom: Option<f64>,
+    /// Objective (0: Stabilize This Layer, 1: Stabilize Target Layer).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_objective: Option<i32>,
+    /// Target Layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_target_layer: Option<i32>,
+    /// Hide Warning Banner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_hide_warning_banner: Option<bool>,
+    /// Show Track Points.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_show_track_points: Option<bool>,
+    /// Track Point Size [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_track_point_size: Option<f64>,
+    /// Auto-delete Points Across Time.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advanced_auto_delete_points: Option<bool>,
+}
+
+impl CreateWarpStabilizerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Water Ripples` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWaterRipplesOptions {
+    /// Drip Rate [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub drip_rate: Option<f64>,
+    /// Longevity (sec) [range 0..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub longevity: Option<f64>,
+    /// Rippling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rippling: Option<f64>,
+    /// Displacement [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displacement: Option<f64>,
+    /// Ripple Height [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ripple_height: Option<f64>,
+    /// Spreading [range 0..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spreading: Option<f64>,
+    /// Using (0: Effect Light, 1: Comp Lights).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_using: Option<i32>,
+    /// Light Intensity [range 0..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_intensity: Option<f64>,
+    /// Light Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_color: Option<models::Color4>,
+    /// Light Type (0: Distant Light, 1: Point Light).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_type: Option<i32>,
+    /// Light Height [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_height: Option<f64>,
+    /// Light Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_position: Option<models::Vector2>,
+    /// Light Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub light_light_direction: Option<f64>,
+    /// Ambient [range -200..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_ambient: Option<f64>,
+    /// Diffuse [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_diffuse: Option<f64>,
+    /// Specular [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_specular: Option<f64>,
+    /// Roughness [range 0.001..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_roughness: Option<f64>,
+    /// Metal [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shading_metal: Option<f64>,
+}
+
+impl CreateWaterRipplesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Wave Warp` Distort effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWaveWarpOptions {
+    /// Wave Type (0: Sine, 1: Square, 2: Triangle, 3: Sawtooth, 4: Circle, 5: Semicircle, 6: Uncircle, 7: Noise, 8: Smooth Noise).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_type: Option<i32>,
+    /// Wave Height [range -1000..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Wave Width [range 1..10000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Wave Speed [range -100..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed: Option<f64>,
+    /// Pinning (0: None, 1: All Edges, 2: Center, 3: Left Edge, 4: Top Edge, 5: Right Edge, 6: Bottom Edge, 7: Horizontal Edges, 8: Vertical Edges).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pinning: Option<i32>,
+    /// Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phase: Option<f64>,
+    /// Antialiasing (Best Quality) (0: Low, 1: High).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub antialiasing: Option<i32>,
+}
+
+impl CreateWaveWarpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Wave World` Simulation effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWaveWorldOptions {
+    /// View (0: Wireframe Preview, 1: Height Map).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view: Option<i32>,
+    /// Horizontal Rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wireframe_controls_horizontal_rotation: Option<f64>,
+    /// Vertical Rotation [range 0..90].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wireframe_controls_vertical_rotation: Option<f64>,
+    /// Vertical Scale [range 0..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wireframe_controls_vertical_scale: Option<f64>,
+    /// Brightness [range -1..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height_map_controls_brightness: Option<f64>,
+    /// Contrast [range 0..4].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height_map_controls_contrast: Option<f64>,
+    /// Gamma Adjustment [range 0.01..10].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height_map_controls_gamma: Option<f64>,
+    /// Render Dry Areas As (0: Solid, 1: Transparent).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height_map_controls_render_dry_areas_as: Option<i32>,
+    /// Transparency [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height_map_controls_transparency: Option<f64>,
+    /// Grid Resolution [range 1..400].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub simulation_grid_resolution: Option<f64>,
+    /// Grid Res Downsamples.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub simulation_grid_res_downsamples: Option<bool>,
+    /// Wave Speed [range 0..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub simulation_wave_speed: Option<f64>,
+    /// Damping [range 0..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub simulation_damping: Option<f64>,
+    /// Reflect Edges (0: None, 1: Left, 2: Top, 3: Right, 4: Bottom, 5: All).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub simulation_reflect_edges: Option<i32>,
+    /// Pre-roll (seconds) [range 0..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub simulation_pre_roll: Option<f64>,
+    /// Ground.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ground_ground: Option<i32>,
+    /// Steepness [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ground_steepness: Option<f64>,
+    /// Height [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ground_height: Option<f64>,
+    /// Wave Strength [range 0..1].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ground_wave_strength: Option<f64>,
+    /// Type (0: Ring, 1: Line).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer1_producer1_type: Option<i32>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer1_producer1_position: Option<models::Vector2>,
+    /// Height/Length [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer1_producer1_length: Option<f64>,
+    /// Width [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer1_producer1_width: Option<f64>,
+    /// Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer1_producer1_angle: Option<f64>,
+    /// Amplitude [range -5..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer1_producer1_amplitude: Option<f64>,
+    /// Frequency [range 0..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer1_producer1_frequency: Option<f64>,
+    /// Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer1_producer1_phase: Option<f64>,
+    /// Type (0: Ring, 1: Line).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer2_producer2_type: Option<i32>,
+    /// Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer2_producer2_position: Option<models::Vector2>,
+    /// Height/Length [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer2_producer2_length: Option<f64>,
+    /// Width [range 0..2].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer2_producer2_width: Option<f64>,
+    /// Angle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer2_producer2_angle: Option<f64>,
+    /// Amplitude [range -5..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer2_producer2_amplitude: Option<f64>,
+    /// Frequency [range 0..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer2_producer2_frequency: Option<f64>,
+    /// Phase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer2_producer2_phase: Option<f64>,
+}
+
+impl CreateWaveWorldOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Woven Threads` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWovenThreadsOptions {
+    /// Width [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Height [range 1..1000].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// Overlaps [range 1..20].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overlaps: Option<f64>,
+    /// Direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<f64>,
+    /// Center.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub center: Option<models::Vector2>,
+    /// Coverage [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub coverage: Option<f64>,
+    /// Shadowing [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shadowing: Option<f64>,
+    /// Texture [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture: Option<f64>,
+}
+
+impl CreateWovenThreadsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Request to create the `Write-on` Generate effect.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWriteOnOptions {
+    /// Brush Position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_position: Option<models::Vector2>,
+    /// Color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// Brush Size [range 0..200].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_size: Option<f64>,
+    /// Brush Hardness [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_hardness: Option<f64>,
+    /// Brush Opacity [range 0..100].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_opacity: Option<f64>,
+    /// Stroke Length (secs) [range 0..30].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_length: Option<f64>,
+    /// Brush Spacing (secs) [range 0.001..5].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_spacing: Option<f64>,
+    /// Paint Time Properties (0: None, 1: Opacity, 2: Color).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paint_time_properties: Option<i32>,
+    /// Brush Time Properties (0: None, 1: Size, 2: Hardness, 3: Size & Hardness).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub brush_time_properties: Option<i32>,
+    /// Paint Style (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub paint_style: Option<i32>,
+}
+
+impl CreateWriteOnOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -4658,6 +18535,469 @@ impl From<(f64,)> for EasingValueOptions {
     }
 }
 
+/// Add several effects to a 2D layer (`EffectLayer2d.addEffects`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer2dAddEffectsOptions {
+    /// The effects to add.
+    pub effects: Vec<models::Effect>,
+}
+
+impl EffectLayer2dAddEffectsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(effects: Vec<models::Effect>) -> Self {
+        Self { effects }
+    }
+}
+
+impl From<Vec<models::Effect>> for EffectLayer2dAddEffectsOptions {
+    fn from(value: Vec<models::Effect>) -> Self {
+        Self { effects: value }
+    }
+}
+
+impl From<(Vec<models::Effect>,)> for EffectLayer2dAddEffectsOptions {
+    fn from(value: (Vec<models::Effect>,)) -> Self {
+        Self { effects: value.0 }
+    }
+}
+
+/// Add one effect to a 2D layer (`EffectLayer2d.addEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer2dAddOptions {
+    /// The effect to add.
+    pub effect: models::Effect,
+    /// An optional insertion index (appends when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+}
+
+impl EffectLayer2dAddOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(effect: models::Effect) -> Self {
+        Self {
+            effect,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Effect> for EffectLayer2dAddOptions {
+    fn from(value: models::Effect) -> Self {
+        Self {
+            effect: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Effect,)> for EffectLayer2dAddOptions {
+    fn from(value: (models::Effect,)) -> Self {
+        Self {
+            effect: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// Look up one effect on a 2D layer (`EffectLayer2d.getEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer2dGetOptions {
+    /// The effect index to look up.
+    pub index: i32,
+}
+
+impl EffectLayer2dGetOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for EffectLayer2dGetOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for EffectLayer2dGetOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
+    }
+}
+
+/// Remove several effects from a 2D layer (`EffectLayer2d.removeEffects`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer2dRemoveEffectsOptions {
+    /// The effect indexes to remove.
+    pub indexes: Vec<i32>,
+}
+
+impl EffectLayer2dRemoveEffectsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(indexes: Vec<i32>) -> Self {
+        Self { indexes }
+    }
+}
+
+impl From<Vec<i32>> for EffectLayer2dRemoveEffectsOptions {
+    fn from(value: Vec<i32>) -> Self {
+        Self { indexes: value }
+    }
+}
+
+impl From<(Vec<i32>,)> for EffectLayer2dRemoveEffectsOptions {
+    fn from(value: (Vec<i32>,)) -> Self {
+        Self { indexes: value.0 }
+    }
+}
+
+/// Remove one effect from a 2D layer (`EffectLayer2d.removeEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer2dRemoveOptions {
+    /// The effect index to remove.
+    pub index: i32,
+}
+
+impl EffectLayer2dRemoveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for EffectLayer2dRemoveOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for EffectLayer2dRemoveOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
+    }
+}
+
+/// Add several effects to a 3D layer (`EffectLayer3d.addEffects`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer3dAddEffectsOptions {
+    /// The effects to add.
+    pub effects: Vec<models::Effect>,
+}
+
+impl EffectLayer3dAddEffectsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(effects: Vec<models::Effect>) -> Self {
+        Self { effects }
+    }
+}
+
+impl From<Vec<models::Effect>> for EffectLayer3dAddEffectsOptions {
+    fn from(value: Vec<models::Effect>) -> Self {
+        Self { effects: value }
+    }
+}
+
+impl From<(Vec<models::Effect>,)> for EffectLayer3dAddEffectsOptions {
+    fn from(value: (Vec<models::Effect>,)) -> Self {
+        Self { effects: value.0 }
+    }
+}
+
+/// Add one effect to a 3D layer (`EffectLayer3d.addEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer3dAddOptions {
+    /// The effect to add.
+    pub effect: models::Effect,
+    /// An optional insertion index (appends when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+}
+
+impl EffectLayer3dAddOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(effect: models::Effect) -> Self {
+        Self {
+            effect,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Effect> for EffectLayer3dAddOptions {
+    fn from(value: models::Effect) -> Self {
+        Self {
+            effect: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Effect,)> for EffectLayer3dAddOptions {
+    fn from(value: (models::Effect,)) -> Self {
+        Self {
+            effect: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// Look up one effect on a 3D layer (`EffectLayer3d.getEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer3dGetOptions {
+    /// The effect index to look up.
+    pub index: i32,
+}
+
+impl EffectLayer3dGetOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for EffectLayer3dGetOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for EffectLayer3dGetOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
+    }
+}
+
+/// Remove several effects from a 3D layer (`EffectLayer3d.removeEffects`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer3dRemoveEffectsOptions {
+    /// The effect indexes to remove.
+    pub indexes: Vec<i32>,
+}
+
+impl EffectLayer3dRemoveEffectsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(indexes: Vec<i32>) -> Self {
+        Self { indexes }
+    }
+}
+
+impl From<Vec<i32>> for EffectLayer3dRemoveEffectsOptions {
+    fn from(value: Vec<i32>) -> Self {
+        Self { indexes: value }
+    }
+}
+
+impl From<(Vec<i32>,)> for EffectLayer3dRemoveEffectsOptions {
+    fn from(value: (Vec<i32>,)) -> Self {
+        Self { indexes: value.0 }
+    }
+}
+
+/// Remove one effect from a 3D layer (`EffectLayer3d.removeEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayer3dRemoveOptions {
+    /// The effect index to remove.
+    pub index: i32,
+}
+
+impl EffectLayer3dRemoveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for EffectLayer3dRemoveOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for EffectLayer3dRemoveOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
+    }
+}
+
+/// Add several effects to a layer handle (`EffectLayer.addEffects`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayerAddEffectsOptions {
+    /// The effects to add.
+    pub effects: Vec<models::Effect>,
+}
+
+impl EffectLayerAddEffectsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(effects: Vec<models::Effect>) -> Self {
+        Self { effects }
+    }
+}
+
+impl From<Vec<models::Effect>> for EffectLayerAddEffectsOptions {
+    fn from(value: Vec<models::Effect>) -> Self {
+        Self { effects: value }
+    }
+}
+
+impl From<(Vec<models::Effect>,)> for EffectLayerAddEffectsOptions {
+    fn from(value: (Vec<models::Effect>,)) -> Self {
+        Self { effects: value.0 }
+    }
+}
+
+/// Add one effect to a layer handle (`EffectLayer.addEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayerAddOptions {
+    /// The effect to add.
+    pub effect: models::Effect,
+    /// An optional insertion index (appends when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+}
+
+impl EffectLayerAddOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(effect: models::Effect) -> Self {
+        Self {
+            effect,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Effect> for EffectLayerAddOptions {
+    fn from(value: models::Effect) -> Self {
+        Self {
+            effect: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Effect,)> for EffectLayerAddOptions {
+    fn from(value: (models::Effect,)) -> Self {
+        Self {
+            effect: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayerCreateOptions {
+    /// The layer index to look up.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// The layer name. When supplied without an index, the layer is created on first use.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The standard osu! layer to assign when creating a custom layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub osb_layer: Option<models::OsbLayer>,
+}
+
+impl EffectLayerCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Look up one effect on a layer handle (`EffectLayer.getEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayerGetOptions {
+    /// The effect index to look up.
+    pub index: i32,
+}
+
+impl EffectLayerGetOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for EffectLayerGetOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for EffectLayerGetOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
+    }
+}
+
+/// Remove several effects from a layer handle (`EffectLayer.removeEffects`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayerRemoveEffectsOptions {
+    /// The effect indexes to remove.
+    pub indexes: Vec<i32>,
+}
+
+impl EffectLayerRemoveEffectsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(indexes: Vec<i32>) -> Self {
+        Self { indexes }
+    }
+}
+
+impl From<Vec<i32>> for EffectLayerRemoveEffectsOptions {
+    fn from(value: Vec<i32>) -> Self {
+        Self { indexes: value }
+    }
+}
+
+impl From<(Vec<i32>,)> for EffectLayerRemoveEffectsOptions {
+    fn from(value: (Vec<i32>,)) -> Self {
+        Self { indexes: value.0 }
+    }
+}
+
+/// Remove one effect from a layer handle (`EffectLayer.removeEffect`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EffectLayerRemoveOptions {
+    /// The effect index to remove.
+    pub index: i32,
+}
+
+impl EffectLayerRemoveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for EffectLayerRemoveOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for EffectLayerRemoveOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
+    }
+}
+
 /// An ellipse sampling request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -5203,6 +19543,9 @@ pub struct GenerateOptionsCreateOptions {
     /// Generate concurrently with multiple threads (default `true`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub multithreaded: Option<bool>,
+    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<models::OcclusionOptions>,
     /// Time offsets, from `Generator.createCommandOffset`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub offsets: Option<Vec<models::CommandOffset>>,
@@ -5346,6 +19689,9 @@ pub struct GeneratorCamera3dCreateOptions {
     /// An optional camera name for generator lookups.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<models::OcclusionOptions>,
 }
 
 impl GeneratorCamera3dCreateOptions {
@@ -8834,6 +23180,9 @@ pub struct Line2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// The line end channel.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<models::Channel2d>,
@@ -8910,6 +23259,9 @@ pub struct Line3dConfigureOptions {
     /// The optional extended-line edge sprite.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub edge_sprite: Option<String>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the extended-line end cap is enabled.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enable_end_cap: Option<bool>,
@@ -10547,6 +24899,9 @@ pub struct Mesh2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -10653,6 +25008,9 @@ pub struct Mesh3dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -10866,6 +25224,9 @@ pub struct Node2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -11278,6 +25639,9 @@ pub struct Node3dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -11729,6 +26093,9 @@ pub struct Object2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -12124,6 +26491,9 @@ pub struct Object3dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -14253,6 +28623,9 @@ pub struct Scene2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -14353,6 +28726,9 @@ pub struct Scene3dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -14420,6 +28796,9 @@ pub struct SceneCamera3dCreateOptions {
     /// An optional camera name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<models::OcclusionOptions>,
 }
 
 impl SceneCamera3dCreateOptions {
@@ -14670,6 +29049,9 @@ pub struct Sprite2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -14722,6 +29104,9 @@ pub struct Sprite3dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -15495,12 +29880,18 @@ pub struct StoryboardVideoOptions {
     /// An optional audio track to mux.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio_path: Option<String>,
+    /// Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub backend: Option<models::ProcessingBackend>,
     /// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub beatmap: Option<models::Beatmap>,
     /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub codec: Option<models::VideoCodec>,
+    /// Explicit logical CPU core indices to use.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cpu_cores: Option<Vec<i32>>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<i32>,
@@ -15528,6 +29919,15 @@ pub struct StoryboardVideoOptions {
     /// Gameplay rendering options and per-element visibility toggles.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gameplay: Option<models::GameplayOptions>,
+    /// Preferred GPU adapter name substring.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gpu_adapter: Option<String>,
+    /// Explicit GPU adapter index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gpu_index: Option<i32>,
+    /// Use GPU hardware acceleration for frame rendering when available (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hardware_acceleration: Option<bool>,
     /// Draw the beatmap's osu! hit objects (default when a beatmap is given).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hitobjects: Option<bool>,
@@ -15540,6 +29940,18 @@ pub struct StoryboardVideoOptions {
     /// The mapset folder (or `.osz` archive / `.osu` file) used to load beatmap hitsound samples and default audio/background assets.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mapset_path: Option<String>,
+    /// Maximum CPU worker threads used while rendering frames.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_cpu_cores: Option<i32>,
+    /// Maximum number of GPU frames in flight.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_gpu_frames: Option<i32>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_gpu_vram_mb: Option<i32>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_memory_mb: Option<i32>,
     /// Enabled osu!standard mods by acronym or name (for example `["HD", "HR"]`). Defaults to `["CN"]` (Cinema, which auto-plays and hides gameplay for storyboard showcases) when neither `replayPath` nor `replayMode` is given; an empty list enables NoMod (visible gameplay).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mods: Option<Vec<String>>,
@@ -16824,6 +31236,9 @@ pub struct Triangle2dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -16882,6 +31297,9 @@ pub struct Triangle3dConfigureOptions {
     /// Depth-of-field fallback textures.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -18769,6 +33187,190 @@ pub trait Camera3dOps: Node3dOps {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<f64>(value)?)
+    }
+}
+
+/// The abstract `EffectLayer2d` scene-object operations shared by its subclasses.
+pub trait EffectLayer2dOps: Layer2dOps {
+    /// Add one effect to a 2D effect layer; its effects apply recursively to the layer's sprites, groups and 2D scene nodes and their children.
+    fn add_effect(
+        &self,
+        options: impl Into<EffectLayer2dAddOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayer2dAddOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer2d.addEffect"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Add several effects to a 2D effect layer and return its effects.
+    fn add_effects(
+        &self,
+        options: impl Into<EffectLayer2dAddEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        let options: EffectLayer2dAddEffectsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer2d.addEffects"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::EffectsResult>(request)
+    }
+
+    /// Look up one effect on a 2D effect layer by index.
+    fn get_effect(
+        &self,
+        options: impl Into<EffectLayer2dGetOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayer2dGetOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer2d.getEffect"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Read the effects attached to a 2D effect layer.
+    fn get_effects(&self) -> Result<models::EffectsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer2d.getEffects"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::EffectsResult>(request)
+    }
+
+    /// Remove one effect from a 2D effect layer by index and return the removed effect.
+    fn remove_effect(
+        &self,
+        options: impl Into<EffectLayer2dRemoveOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayer2dRemoveOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer2d.removeEffect"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Remove several effects from a 2D effect layer by index and return the removed effects.
+    fn remove_effects(
+        &self,
+        options: impl Into<EffectLayer2dRemoveEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        let options: EffectLayer2dRemoveEffectsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer2d.removeEffects"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::EffectsResult>(request)
+    }
+}
+
+/// The abstract `EffectLayer3d` scene-object operations shared by its subclasses.
+pub trait EffectLayer3dOps: Layer3dOps {
+    /// Add one effect to a 3D effect layer; its effects apply recursively to the layer's objects, groups and 3D scene nodes and their children.
+    fn add_effect(
+        &self,
+        options: impl Into<EffectLayer3dAddOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayer3dAddOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer3d.addEffect"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Add several effects to a 3D effect layer and return its effects.
+    fn add_effects(
+        &self,
+        options: impl Into<EffectLayer3dAddEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        let options: EffectLayer3dAddEffectsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer3d.addEffects"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::EffectsResult>(request)
+    }
+
+    /// Look up one effect on a 3D effect layer by index.
+    fn get_effect(
+        &self,
+        options: impl Into<EffectLayer3dGetOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayer3dGetOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer3d.getEffect"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Read the effects attached to a 3D effect layer.
+    fn get_effects(&self) -> Result<models::EffectsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer3d.getEffects"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::EffectsResult>(request)
+    }
+
+    /// Remove one effect from a 3D effect layer by index and return the removed effect.
+    fn remove_effect(
+        &self,
+        options: impl Into<EffectLayer3dRemoveOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayer3dRemoveOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer3d.removeEffect"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Remove several effects from a 3D effect layer by index and return the removed effects.
+    fn remove_effects(
+        &self,
+        options: impl Into<EffectLayer3dRemoveEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        let options: EffectLayer3dRemoveEffectsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("EffectLayer3d.removeEffects"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::EffectsResult>(request)
     }
 }
 
@@ -23888,6 +38490,118 @@ pub trait Sprite3dOps: Node3dOps {
 
 /// The abstract `StoryboardObjectGenerator` scene-object operations shared by its subclasses.
 pub trait StoryboardObjectGeneratorOps: Sized + Serialize {
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    fn create_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        let options: EffectLayerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert(
+            "op".to_string(),
+            json!("StoryboardObjectGenerator.createEffectLayer"),
+        );
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::EffectLayer>(request)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    fn create_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        let options: EffectLayerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert(
+            "op".to_string(),
+            json!("StoryboardObjectGenerator.createEffectLayer2d"),
+        );
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Layer2d>(request)?;
+        Ok(EffectLayer2d::new(value))
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    fn create_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        let options: EffectLayerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert(
+            "op".to_string(),
+            json!("StoryboardObjectGenerator.createEffectLayer3d"),
+        );
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Layer3d>(request)?;
+        Ok(EffectLayer3d::new(value))
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    fn get_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        let options: EffectLayerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert(
+            "op".to_string(),
+            json!("StoryboardObjectGenerator.getEffectLayer"),
+        );
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::EffectLayer>(request)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    fn get_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        let options: EffectLayerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert(
+            "op".to_string(),
+            json!("StoryboardObjectGenerator.getEffectLayer2d"),
+        );
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Layer2d>(request)?;
+        Ok(EffectLayer2d::new(value))
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    fn get_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        let options: EffectLayerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert(
+            "op".to_string(),
+            json!("StoryboardObjectGenerator.getEffectLayer3d"),
+        );
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Layer3d>(request)?;
+        Ok(EffectLayer3d::new(value))
+    }
+
     /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
     fn get_layer2d(&self, options: impl Into<LayerHandleOptions>) -> Result<Layer2d, Error> {
         let options: LayerHandleOptions = options.into();
@@ -27171,6 +41885,388 @@ impl From<ControlPoint> for models::ControlPoint {
         value.into_value()
     }
 }
+
+/// The osb_client `EffectLayer2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct EffectLayer2d {
+    value: models::Layer2d,
+}
+
+impl EffectLayer2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Layer2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Layer2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Layer2d {
+        self.value
+    }
+
+    /// Add one effect to a 2D effect layer; its effects apply recursively to the layer's sprites, groups and 2D scene nodes and their children.
+    pub fn add_effect(
+        &self,
+        options: impl Into<EffectLayer2dAddOptions>,
+    ) -> Result<models::Effect, Error> {
+        <Self as EffectLayer2dOps>::add_effect(self, options)
+    }
+
+    /// Add several effects to a 2D effect layer and return its effects.
+    pub fn add_effects(
+        &self,
+        options: impl Into<EffectLayer2dAddEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        <Self as EffectLayer2dOps>::add_effects(self, options)
+    }
+
+    /// Look up one effect on a 2D effect layer by index.
+    pub fn get_effect(
+        &self,
+        options: impl Into<EffectLayer2dGetOptions>,
+    ) -> Result<models::Effect, Error> {
+        <Self as EffectLayer2dOps>::get_effect(self, options)
+    }
+
+    /// Read the effects attached to a 2D effect layer.
+    pub fn get_effects(&self) -> Result<models::EffectsResult, Error> {
+        <Self as EffectLayer2dOps>::get_effects(self)
+    }
+
+    /// Remove one effect from a 2D effect layer by index and return the removed effect.
+    pub fn remove_effect(
+        &self,
+        options: impl Into<EffectLayer2dRemoveOptions>,
+    ) -> Result<models::Effect, Error> {
+        <Self as EffectLayer2dOps>::remove_effect(self, options)
+    }
+
+    /// Remove several effects from a 2D effect layer by index and return the removed effects.
+    pub fn remove_effects(
+        &self,
+        options: impl Into<EffectLayer2dRemoveEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        <Self as EffectLayer2dOps>::remove_effects(self, options)
+    }
+
+    /// Create a 2D animation on the layer; the layer is assigned from this layer.
+    pub fn create_animation(
+        &self,
+        options: impl Into<Layer2dSpriteCreateOptions>,
+    ) -> Result<Animation2d, Error> {
+        <Self as Layer2dOps>::create_animation(self, options)
+    }
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_cursor2d(
+        &self,
+        options: impl Into<Layer2dAutopilotCursorCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Layer2dOps>::create_gameplay_cursor2d(self, options)
+    }
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_hitobjects2d(
+        &self,
+        options: impl Into<Layer2dHitobjectsCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Layer2dOps>::create_gameplay_hitobjects2d(self, options)
+    }
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_spinners2d(
+        &self,
+        options: impl Into<Layer2dSpinnerCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Layer2dOps>::create_gameplay_spinners2d(self, options)
+    }
+
+    /// Create a 2D line on the layer; the layer is assigned from this layer.
+    pub fn create_line(
+        &self,
+        options: impl Into<Layer2dLineCreateOptions>,
+    ) -> Result<Line2d, Error> {
+        <Self as Layer2dOps>::create_line(self, options)
+    }
+
+    /// Create a 2D mesh on the layer; the layer is assigned from this layer.
+    pub fn create_mesh(
+        &self,
+        options: impl Into<Layer2dMeshCreateOptions>,
+    ) -> Result<Mesh2d, Error> {
+        <Self as Layer2dOps>::create_mesh(self, options)
+    }
+
+    /// Create a 2D sprite on the layer; the layer is assigned from this layer.
+    pub fn create_sprite(
+        &self,
+        options: impl Into<Layer2dSpriteCreateOptions>,
+    ) -> Result<Sprite2d, Error> {
+        <Self as Layer2dOps>::create_sprite(self, options)
+    }
+
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    pub fn create_text(
+        &self,
+        options: impl Into<Layer2dTextCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Layer2dOps>::create_text(self, options)
+    }
+
+    /// Create a 2D triangle on the layer; the layer is assigned from this layer.
+    pub fn create_triangle(
+        &self,
+        options: impl Into<Layer2dTriangleCreateOptions>,
+    ) -> Result<Triangle2d, Error> {
+        <Self as Layer2dOps>::create_triangle(self, options)
+    }
+
+    /// Look up a 2D animation created on the layer by index or name.
+    pub fn get_animation(
+        &self,
+        options: impl Into<Layer2dObjectOptions>,
+    ) -> Result<Animation2d, Error> {
+        <Self as Layer2dOps>::get_animation(self, options)
+    }
+
+    /// Look up a 2D line created on the layer by index or name.
+    pub fn get_line(&self, options: impl Into<Layer2dObjectOptions>) -> Result<Line2d, Error> {
+        <Self as Layer2dOps>::get_line(self, options)
+    }
+
+    /// Look up a 2D mesh created on the layer by index or name.
+    pub fn get_mesh(&self, options: impl Into<Layer2dObjectOptions>) -> Result<Mesh2d, Error> {
+        <Self as Layer2dOps>::get_mesh(self, options)
+    }
+
+    /// Look up a 2D sprite created on the layer by index or name.
+    pub fn get_sprite(&self, options: impl Into<Layer2dObjectOptions>) -> Result<Sprite2d, Error> {
+        <Self as Layer2dOps>::get_sprite(self, options)
+    }
+
+    /// Look up a 2D triangle created on the layer by index or name.
+    pub fn get_triangle(
+        &self,
+        options: impl Into<Layer2dObjectOptions>,
+    ) -> Result<Triangle2d, Error> {
+        <Self as Layer2dOps>::get_triangle(self, options)
+    }
+}
+
+impl From<models::Layer2d> for EffectLayer2d {
+    fn from(value: models::Layer2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<EffectLayer2d> for models::Layer2d {
+    fn from(value: EffectLayer2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Layer2dOps for EffectLayer2d {}
+impl EffectLayer2dOps for EffectLayer2d {}
+
+/// The osb_client `EffectLayer3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct EffectLayer3d {
+    value: models::Layer3d,
+}
+
+impl EffectLayer3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Layer3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Layer3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Layer3d {
+        self.value
+    }
+
+    /// Add one effect to a 3D effect layer; its effects apply recursively to the layer's objects, groups and 3D scene nodes and their children.
+    pub fn add_effect(
+        &self,
+        options: impl Into<EffectLayer3dAddOptions>,
+    ) -> Result<models::Effect, Error> {
+        <Self as EffectLayer3dOps>::add_effect(self, options)
+    }
+
+    /// Add several effects to a 3D effect layer and return its effects.
+    pub fn add_effects(
+        &self,
+        options: impl Into<EffectLayer3dAddEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        <Self as EffectLayer3dOps>::add_effects(self, options)
+    }
+
+    /// Look up one effect on a 3D effect layer by index.
+    pub fn get_effect(
+        &self,
+        options: impl Into<EffectLayer3dGetOptions>,
+    ) -> Result<models::Effect, Error> {
+        <Self as EffectLayer3dOps>::get_effect(self, options)
+    }
+
+    /// Read the effects attached to a 3D effect layer.
+    pub fn get_effects(&self) -> Result<models::EffectsResult, Error> {
+        <Self as EffectLayer3dOps>::get_effects(self)
+    }
+
+    /// Remove one effect from a 3D effect layer by index and return the removed effect.
+    pub fn remove_effect(
+        &self,
+        options: impl Into<EffectLayer3dRemoveOptions>,
+    ) -> Result<models::Effect, Error> {
+        <Self as EffectLayer3dOps>::remove_effect(self, options)
+    }
+
+    /// Remove several effects from a 3D effect layer by index and return the removed effects.
+    pub fn remove_effects(
+        &self,
+        options: impl Into<EffectLayer3dRemoveEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        <Self as EffectLayer3dOps>::remove_effects(self, options)
+    }
+
+    /// Create a 3D animation on the layer; the layer is assigned from this layer.
+    pub fn create_animation(
+        &self,
+        options: impl Into<Layer3dSpriteCreateOptions>,
+    ) -> Result<Animation3d, Error> {
+        <Self as Layer3dOps>::create_animation(self, options)
+    }
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_cursor3d(
+        &self,
+        options: impl Into<Layer3dAutopilotCursorCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Layer3dOps>::create_gameplay_cursor3d(self, options)
+    }
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_hitobjects3d(
+        &self,
+        options: impl Into<Layer3dHitobjectsCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Layer3dOps>::create_gameplay_hitobjects3d(self, options)
+    }
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_spinners3d(
+        &self,
+        options: impl Into<Layer3dSpinnerCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Layer3dOps>::create_gameplay_spinners3d(self, options)
+    }
+
+    /// Create a 3D line on the layer; the layer is assigned from this layer.
+    pub fn create_line(
+        &self,
+        options: impl Into<Layer3dLineCreateOptions>,
+    ) -> Result<Line3d, Error> {
+        <Self as Layer3dOps>::create_line(self, options)
+    }
+
+    /// Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+    pub fn create_line_ex(
+        &self,
+        options: impl Into<Layer3dLineExCreateOptions>,
+    ) -> Result<Line3d, Error> {
+        <Self as Layer3dOps>::create_line_ex(self, options)
+    }
+
+    /// Create a 3D mesh on the layer; the layer is assigned from this layer.
+    pub fn create_mesh(
+        &self,
+        options: impl Into<Layer3dMeshCreateOptions>,
+    ) -> Result<Mesh3d, Error> {
+        <Self as Layer3dOps>::create_mesh(self, options)
+    }
+
+    /// Create a 3D sprite on the layer; the layer is assigned from this layer.
+    pub fn create_sprite(
+        &self,
+        options: impl Into<Layer3dSpriteCreateOptions>,
+    ) -> Result<Sprite3d, Error> {
+        <Self as Layer3dOps>::create_sprite(self, options)
+    }
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    pub fn create_text(
+        &self,
+        options: impl Into<Layer3dTextCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Layer3dOps>::create_text(self, options)
+    }
+
+    /// Create a 3D triangle on the layer; the layer is assigned from this layer.
+    pub fn create_triangle(
+        &self,
+        options: impl Into<Layer3dTriangleCreateOptions>,
+    ) -> Result<Triangle3d, Error> {
+        <Self as Layer3dOps>::create_triangle(self, options)
+    }
+
+    /// Look up a 3D animation created on the layer by index or name.
+    pub fn get_animation(
+        &self,
+        options: impl Into<Layer3dObjectOptions>,
+    ) -> Result<Animation3d, Error> {
+        <Self as Layer3dOps>::get_animation(self, options)
+    }
+
+    /// Look up a 3D line created on the layer by index or name.
+    pub fn get_line(&self, options: impl Into<Layer3dObjectOptions>) -> Result<Line3d, Error> {
+        <Self as Layer3dOps>::get_line(self, options)
+    }
+
+    /// Look up a 3D mesh created on the layer by index or name.
+    pub fn get_mesh(&self, options: impl Into<Layer3dObjectOptions>) -> Result<Mesh3d, Error> {
+        <Self as Layer3dOps>::get_mesh(self, options)
+    }
+
+    /// Look up a 3D sprite created on the layer by index or name.
+    pub fn get_sprite(&self, options: impl Into<Layer3dObjectOptions>) -> Result<Sprite3d, Error> {
+        <Self as Layer3dOps>::get_sprite(self, options)
+    }
+
+    /// Look up a 3D triangle created on the layer by index or name.
+    pub fn get_triangle(
+        &self,
+        options: impl Into<Layer3dObjectOptions>,
+    ) -> Result<Triangle3d, Error> {
+        <Self as Layer3dOps>::get_triangle(self, options)
+    }
+}
+
+impl From<models::Layer3d> for EffectLayer3d {
+    fn from(value: models::Layer3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<EffectLayer3d> for models::Layer3d {
+    fn from(value: EffectLayer3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Layer3dOps for EffectLayer3d {}
+impl EffectLayer3dOps for EffectLayer3d {}
 
 /// The osb_client `Layer2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
 #[derive(Clone, Debug, Default, Serialize)]
@@ -33995,6 +49091,54 @@ impl StoryboardObjectGenerator {
         self.value
     }
 
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    pub fn create_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    pub fn create_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer2d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    pub fn create_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer3d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    pub fn get_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    pub fn get_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer2d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    pub fn get_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer3d(self, options)
+    }
+
     /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
     pub fn get_layer2d(&self, options: impl Into<LayerHandleOptions>) -> Result<Layer2d, Error> {
         <Self as StoryboardObjectGeneratorOps>::get_layer2d(self, options)
@@ -36017,6 +51161,54 @@ impl World {
         <Self as WorldOps>::time_range(self)
     }
 
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    pub fn create_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    pub fn create_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer2d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    pub fn create_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer3d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    pub fn get_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    pub fn get_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer2d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    pub fn get_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer3d(self, options)
+    }
+
     /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
     pub fn get_layer2d(&self, options: impl Into<LayerHandleOptions>) -> Result<Layer2d, Error> {
         <Self as StoryboardObjectGeneratorOps>::get_layer2d(self, options)
@@ -36129,6 +51321,54 @@ impl World2d {
     /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
     pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
         <Self as WorldOps>::time_range(self)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    pub fn create_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    pub fn create_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer2d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    pub fn create_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer3d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    pub fn get_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    pub fn get_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer2d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    pub fn get_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer3d(self, options)
     }
 
     /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
@@ -36246,6 +51486,54 @@ impl World3d {
         <Self as WorldOps>::time_range(self)
     }
 
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+    pub fn create_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    pub fn create_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer2d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    pub fn create_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::create_effect_layer3d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+    pub fn get_effect_layer(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<models::EffectLayer, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+    pub fn get_effect_layer2d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer2d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer2d(self, options)
+    }
+
+    /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+    pub fn get_effect_layer3d(
+        &self,
+        options: impl Into<EffectLayerCreateOptions>,
+    ) -> Result<EffectLayer3d, Error> {
+        <Self as StoryboardObjectGeneratorOps>::get_effect_layer3d(self, options)
+    }
+
     /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
     pub fn get_layer2d(&self, options: impl Into<LayerHandleOptions>) -> Result<Layer2d, Error> {
         <Self as StoryboardObjectGeneratorOps>::get_layer2d(self, options)
@@ -36325,6 +51613,16 @@ impl Adapter {
 pub struct AfterEffects;
 
 impl AfterEffects {
+    /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+    pub fn build_aep(options: impl Into<AeBuildAepOptions>) -> Result<models::AeDocument, Error> {
+        let options: AeBuildAepOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.buildAep"));
+        }
+        crate::client::call::<models::AeDocument>(request)
+    }
+
     /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
     pub fn clear_cache() -> Result<(), Error> {
         let request = json!({ "op": "AfterEffects.clearCache" });
@@ -36438,6 +51736,401 @@ impl Assets {
     }
 }
 
+/// The stateless osb_client `AudioEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct AudioEffects;
+
+impl AudioEffects {
+    /// Create a configured `Backwards` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_backwards(
+        options: impl Into<CreateBackwardsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBackwardsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createBackwards"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Bass & Treble` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_bass_treble(
+        options: impl Into<CreateBassTrebleOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBassTrebleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createBassTreble"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Compressor` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_compressor(
+        options: impl Into<CreateCompressorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCompressorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createCompressor"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Delay` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_delay(options: impl Into<CreateDelayOptions>) -> Result<models::Effect, Error> {
+        let options: CreateDelayOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createDelay"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Distortion` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_distortion(
+        options: impl Into<CreateDistortionOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDistortionOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createDistortion"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Flange & Chorus` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_flange_chorus(
+        options: impl Into<CreateFlangeChorusOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFlangeChorusOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createFlangeChorus"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Gate` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_gate(options: impl Into<CreateGateOptions>) -> Result<models::Effect, Error> {
+        let options: CreateGateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createGate"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `High-Low Pass` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_high_low_pass(
+        options: impl Into<CreateHighLowPassOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateHighLowPassOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createHighLowPass"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Modulator` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_modulator(
+        options: impl Into<CreateModulatorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateModulatorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createModulator"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Parametric EQ` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_parametric_eq(
+        options: impl Into<CreateParametricEQOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateParametricEQOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createParametricEQ"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Reverb` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_reverb(options: impl Into<CreateReverbOptions>) -> Result<models::Effect, Error> {
+        let options: CreateReverbOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createReverb"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Stereo Mixer` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_stereo_mixer(
+        options: impl Into<CreateStereoMixerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateStereoMixerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createStereoMixer"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Tone` Audio effect model with EffectCraft's parameters and defaults.
+    pub fn create_tone(options: impl Into<CreateToneOptions>) -> Result<models::Effect, Error> {
+        let options: CreateToneOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AudioEffects.createTone"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
+/// The stateless osb_client `BlurSharpenEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct BlurSharpenEffects;
+
+impl BlurSharpenEffects {
+    /// Create a configured `Bilateral Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_bilateral_blur(
+        options: impl Into<CreateBilateralBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBilateralBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createBilateralBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Camera Lens Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_camera_lens_blur(
+        options: impl Into<CreateCameraLensBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCameraLensBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createCameraLensBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Camera-Shake Deblur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_camera_shake_deblur(
+        options: impl Into<CreateCameraShakeDeblurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCameraShakeDeblurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createCameraShakeDeblur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Channel Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_channel_blur(
+        options: impl Into<CreateChannelBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateChannelBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createChannelBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Compound Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_compound_blur(
+        options: impl Into<CreateCompoundBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCompoundBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createCompoundBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Cross Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_cross_blur(
+        options: impl Into<CreateCrossBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCrossBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createCrossBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Directional Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_directional_blur(
+        options: impl Into<CreateDirectionalBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDirectionalBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createDirectionalBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Fast Box Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_fast_box_blur(
+        options: impl Into<CreateFastBoxBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFastBoxBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createFastBoxBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Fast Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_fast_radial_blur(
+        options: impl Into<CreateFastRadialBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFastRadialBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createFastRadialBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Gaussian Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_gaussian_blur(
+        options: impl Into<CreateGaussianBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGaussianBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createGaussianBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_radial_blur(
+        options: impl Into<CreateRadialBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRadialBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createRadialBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Sharpen` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_sharpen(
+        options: impl Into<CreateSharpenOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSharpenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("BlurSharpenEffects.createSharpen"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Smart Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_smart_blur(
+        options: impl Into<CreateSmartBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSmartBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createSmartBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Unsharp Mask` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_unsharp_mask(
+        options: impl Into<CreateUnsharpMaskOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateUnsharpMaskOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createUnsharpMask"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Variable Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_variable_radial_blur(
+        options: impl Into<CreateVariableRadialBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVariableRadialBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createVariableRadialBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Vector Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+    pub fn create_vector_blur(
+        options: impl Into<CreateVectorBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVectorBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("BlurSharpenEffects.createVectorBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
 /// The stateless osb_client `Box2` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Box2;
 
@@ -36502,6 +52195,181 @@ impl Box2 {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+}
+
+/// The stateless osb_client `ChannelEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ChannelEffects;
+
+impl ChannelEffects {
+    /// Create a configured `Arithmetic` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_arithmetic(
+        options: impl Into<CreateArithmeticOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateArithmeticOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ChannelEffects.createArithmetic"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Blend` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_blend(options: impl Into<CreateBlendOptions>) -> Result<models::Effect, Error> {
+        let options: CreateBlendOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ChannelEffects.createBlend"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Calculations` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_calculations(
+        options: impl Into<CreateCalculationsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCalculationsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ChannelEffects.createCalculations"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Channel Combiner` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_channel_combiner(
+        options: impl Into<CreateChannelCombinerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateChannelCombinerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ChannelEffects.createChannelCombiner"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Compound Arithmetic` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_compound_arithmetic(
+        options: impl Into<CreateCompoundArithmeticOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCompoundArithmeticOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ChannelEffects.createCompoundArithmetic"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Invert` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_invert(options: impl Into<CreateInvertOptions>) -> Result<models::Effect, Error> {
+        let options: CreateInvertOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ChannelEffects.createInvert"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Minimax` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_minimax(
+        options: impl Into<CreateMinimaxOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateMinimaxOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ChannelEffects.createMinimax"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Remove Color Matting` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_remove_color_matting(
+        options: impl Into<CreateRemoveColorMattingOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRemoveColorMattingOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ChannelEffects.createRemoveColorMatting"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Set Channels` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_set_channels(
+        options: impl Into<CreateSetChannelsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSetChannelsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ChannelEffects.createSetChannels"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Set Matte` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_set_matte(
+        options: impl Into<CreateSetMatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSetMatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ChannelEffects.createSetMatte"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Shift Channels` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_shift_channels(
+        options: impl Into<CreateShiftChannelsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateShiftChannelsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ChannelEffects.createShiftChannels"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Solid Composite` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_solid_composite(
+        options: impl Into<CreateSolidCompositeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSolidCompositeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ChannelEffects.createSolidComposite"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Source Composite` Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_source_composite(
+        options: impl Into<CreateSourceCompositeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSourceCompositeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ChannelEffects.createSourceComposite"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
     }
 }
 
@@ -37108,6 +52976,595 @@ impl Color {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+}
+
+/// The stateless osb_client `ColorCorrectionEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ColorCorrectionEffects;
+
+impl ColorCorrectionEffects {
+    /// Create a configured `Auto Color` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_auto_color(
+        options: impl Into<CreateAutoColorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAutoColorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createAutoColor"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Auto Contrast` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_auto_contrast(
+        options: impl Into<CreateAutoContrastOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAutoContrastOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createAutoContrast"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Auto Levels` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_auto_levels(
+        options: impl Into<CreateAutoLevelsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAutoLevelsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createAutoLevels"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Black & White` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_black_white(
+        options: impl Into<CreateBlackWhiteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBlackWhiteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createBlackWhite"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Brightness & Contrast` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_brightness_contrast(
+        options: impl Into<CreateBrightnessContrastOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBrightnessContrastOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createBrightnessContrast"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Broadcast Colors` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_broadcast_colors(
+        options: impl Into<CreateBroadcastColorsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBroadcastColorsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createBroadcastColors"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Change Color` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_change_color(
+        options: impl Into<CreateChangeColorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateChangeColorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createChangeColor"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Change to Color` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_change_to_color(
+        options: impl Into<CreateChangeToColorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateChangeToColorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createChangeToColor"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Channel Mixer` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_channel_mixer(
+        options: impl Into<CreateChannelMixerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateChannelMixerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createChannelMixer"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Channel Offset` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_channel_offset(
+        options: impl Into<CreateChannelOffsetOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateChannelOffsetOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createChannelOffset"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Balance` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_balance(
+        options: impl Into<CreateColorBalanceOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorBalanceOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createColorBalance"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Balance (HLS)` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_balance_hls(
+        options: impl Into<CreateColorBalanceHLSOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorBalanceHLSOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createColorBalanceHLS"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Grading` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_grading(
+        options: impl Into<CreateColorGradingOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorGradingOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createColorGrading"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Link` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_link(
+        options: impl Into<CreateColorLinkOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorLinkOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createColorLink"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Neutralizer` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_neutralizer(
+        options: impl Into<CreateColorNeutralizerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorNeutralizerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createColorNeutralizer"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Stabilizer` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_stabilizer(
+        options: impl Into<CreateColorStabilizerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorStabilizerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createColorStabilizer"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Colorama` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_colorama(
+        options: impl Into<CreateColoramaOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColoramaOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createColorama"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Convolution Kernel` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_convolution_kernel(
+        options: impl Into<CreateConvolutionKernelOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateConvolutionKernelOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createConvolutionKernel"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Curves` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_curves() -> Result<models::Effect, Error> {
+        let request = json!({ "op": "ColorCorrectionEffects.createCurves" });
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Equalize` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_equalize(
+        options: impl Into<CreateEqualizeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateEqualizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createEqualize"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Exposure` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_exposure(
+        options: impl Into<CreateExposureOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateExposureOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createExposure"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Gamma/Pedestal/Gain` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_gamma_pedestal_gain(
+        options: impl Into<CreateGammaPedestalGainOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGammaPedestalGainOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createGammaPedestalGain"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Hue/Saturation` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_hue_saturation(
+        options: impl Into<CreateHueSaturationOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateHueSaturationOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createHueSaturation"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Leave Color` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_leave_color(
+        options: impl Into<CreateLeaveColorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLeaveColorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createLeaveColor"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Levels` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_levels(options: impl Into<CreateLevelsOptions>) -> Result<models::Effect, Error> {
+        let options: CreateLevelsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createLevels"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Levels (Individual Controls)` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_levels_individual_controls(
+        options: impl Into<CreateLevelsIndividualControlsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLevelsIndividualControlsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createLevelsIndividualControls"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Multi-Tone Tint` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_multi_tone_tint(
+        options: impl Into<CreateMultiToneTintOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateMultiToneTintOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createMultiToneTint"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `OCIO CDL Transform` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_ociocdl_transform(
+        options: impl Into<CreateOCIOCDLTransformOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateOCIOCDLTransformOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createOCIOCDLTransform"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `OCIO Color Space Transform` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_ocio_color_space_transform(
+        options: impl Into<CreateOCIOColorSpaceTransformOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateOCIOColorSpaceTransformOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createOCIOColorSpaceTransform"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `OCIO Display Transform` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_ocio_display_transform(
+        options: impl Into<CreateOCIODisplayTransformOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateOCIODisplayTransformOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createOCIODisplayTransform"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `OCIO File Transform` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_ocio_file_transform(
+        options: impl Into<CreateOCIOFileTransformOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateOCIOFileTransformOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createOCIOFileTransform"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `OCIO Look Transform` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_ocio_look_transform(
+        options: impl Into<CreateOCIOLookTransformOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateOCIOLookTransformOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createOCIOLookTransform"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `PS Arbitrary Map` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_ps_arbitrary_map(
+        options: impl Into<CreatePSArbitraryMapOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePSArbitraryMapOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createPSArbitraryMap"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Photo Filter` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_photo_filter(
+        options: impl Into<CreatePhotoFilterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePhotoFilterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createPhotoFilter"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Selective Color` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_selective_color(
+        options: impl Into<CreateSelectiveColorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSelectiveColorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createSelectiveColor"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Shadow/Highlight` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_shadow_highlight(
+        options: impl Into<CreateShadowHighlightOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateShadowHighlightOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createShadowHighlight"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Tint` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_tint(options: impl Into<CreateTintOptions>) -> Result<models::Effect, Error> {
+        let options: CreateTintOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ColorCorrectionEffects.createTint"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Tritone` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_tritone(
+        options: impl Into<CreateTritoneOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTritoneOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createTritone"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Vibrance` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_vibrance(
+        options: impl Into<CreateVibranceOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVibranceOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createVibrance"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Video Limiter` Color Correction effect model with EffectCraft's parameters and defaults.
+    pub fn create_video_limiter(
+        options: impl Into<CreateVideoLimiterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVideoLimiterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ColorCorrectionEffects.createVideoLimiter"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
     }
 }
 
@@ -37788,6 +54245,497 @@ impl Diagnostics {
     }
 }
 
+/// The stateless osb_client `DistortEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct DistortEffects;
+
+impl DistortEffects {
+    /// Create a configured `Bezier Warp` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_bezier_warp(
+        options: impl Into<CreateBezierWarpOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBezierWarpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createBezierWarp"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Bulge` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_bulge(options: impl Into<CreateBulgeOptions>) -> Result<models::Effect, Error> {
+        let options: CreateBulgeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createBulge"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Corner Pin` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_corner_pin(
+        options: impl Into<CreateCornerPinOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCornerPinOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createCornerPin"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Detail-preserving Upscale` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_detail_preserving_upscale(
+        options: impl Into<CreateDetailPreservingUpscaleOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDetailPreservingUpscaleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createDetailPreservingUpscale"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Directional Smear` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_directional_smear(
+        options: impl Into<CreateDirectionalSmearOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDirectionalSmearOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createDirectionalSmear"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Displacement Map` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_displacement_map(
+        options: impl Into<CreateDisplacementMapOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDisplacementMapOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createDisplacementMap"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Dual Lens Warp` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_dual_lens_warp(
+        options: impl Into<CreateDualLensWarpOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDualLensWarpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createDualLensWarp"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Dual Split Warp` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_dual_split_warp(
+        options: impl Into<CreateDualSplitWarpOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDualSplitWarpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createDualSplitWarp"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Flexible Bend` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_flexible_bend(
+        options: impl Into<CreateFlexibleBendOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFlexibleBendOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createFlexibleBend"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Lens Distortion` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_lens_distortion(
+        options: impl Into<CreateLensDistortionOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLensDistortionOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createLensDistortion"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Liquify` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_liquify(
+        options: impl Into<CreateLiquifyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLiquifyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createLiquify"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Magnify` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_magnify(
+        options: impl Into<CreateMagnifyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateMagnifyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createMagnify"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Mesh Warp` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_mesh_warp(
+        options: impl Into<CreateMeshWarpOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateMeshWarpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createMeshWarp"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Mirror` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_mirror(options: impl Into<CreateMirrorOptions>) -> Result<models::Effect, Error> {
+        let options: CreateMirrorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createMirror"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Offset` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_offset(options: impl Into<CreateOffsetOptions>) -> Result<models::Effect, Error> {
+        let options: CreateOffsetOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createOffset"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Optics Compensation` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_optics_compensation(
+        options: impl Into<CreateOpticsCompensationOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateOpticsCompensationOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createOpticsCompensation"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Organic Displacement` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_organic_displacement(
+        options: impl Into<CreateOrganicDisplacementOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateOrganicDisplacementOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createOrganicDisplacement"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Page Curl` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_page_curl(
+        options: impl Into<CreatePageCurlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePageCurlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createPageCurl"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Perspective Pin` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_perspective_pin(
+        options: impl Into<CreatePerspectivePinOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePerspectivePinOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createPerspectivePin"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Polar Coordinates` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_polar_coordinates(
+        options: impl Into<CreatePolarCoordinatesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePolarCoordinatesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createPolarCoordinates"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Pulsed Ripple` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_pulsed_ripple(
+        options: impl Into<CreatePulsedRippleOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePulsedRippleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createPulsedRipple"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Puppet` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_puppet(options: impl Into<CreatePuppetOptions>) -> Result<models::Effect, Error> {
+        let options: CreatePuppetOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createPuppet"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Reshape` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_reshape(
+        options: impl Into<CreateReshapeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateReshapeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createReshape"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Ripple` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_ripple(options: impl Into<CreateRippleOptions>) -> Result<models::Effect, Error> {
+        let options: CreateRippleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createRipple"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Rolling Shutter Repair` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_rolling_shutter_repair(
+        options: impl Into<CreateRollingShutterRepairOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRollingShutterRepairOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createRollingShutterRepair"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Scaled Tiles` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_scaled_tiles(
+        options: impl Into<CreateScaledTilesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateScaledTilesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createScaledTiles"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Slant` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_slant(options: impl Into<CreateSlantOptions>) -> Result<models::Effect, Error> {
+        let options: CreateSlantOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createSlant"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Smear` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_smear(options: impl Into<CreateSmearOptions>) -> Result<models::Effect, Error> {
+        let options: CreateSmearOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createSmear"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Spherize` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_spherize(
+        options: impl Into<CreateSpherizeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSpherizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createSpherize"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Split Warp` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_split_warp(
+        options: impl Into<CreateSplitWarpOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSplitWarpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createSplitWarp"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Tile Grid` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_tile_grid(
+        options: impl Into<CreateTileGridOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTileGridOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createTileGrid"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Transform` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_transform(
+        options: impl Into<CreateTransformOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTransformOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createTransform"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Turbulent Displace` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_turbulent_displace(
+        options: impl Into<CreateTurbulentDisplaceOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTurbulentDisplaceOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createTurbulentDisplace"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Twirl` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_twirl(options: impl Into<CreateTwirlOptions>) -> Result<models::Effect, Error> {
+        let options: CreateTwirlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createTwirl"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Twirl (Legacy)` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_twirl_legacy(
+        options: impl Into<CreateTwirlLegacyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTwirlLegacyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createTwirlLegacy"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Two-Point Bend` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_two_point_bend(
+        options: impl Into<CreateTwoPointBendOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTwoPointBendOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createTwoPointBend"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Warp` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_warp(options: impl Into<CreateWarpOptions>) -> Result<models::Effect, Error> {
+        let options: CreateWarpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createWarp"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Warp Stabilizer` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_warp_stabilizer(
+        options: impl Into<CreateWarpStabilizerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateWarpStabilizerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("DistortEffects.createWarpStabilizer"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Wave Warp` Distort effect model with EffectCraft's parameters and defaults.
+    pub fn create_wave_warp(
+        options: impl Into<CreateWaveWarpOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateWaveWarpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("DistortEffects.createWaveWarp"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
 /// The stateless osb_client `Easing` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Easing;
 
@@ -38041,6 +54989,478 @@ impl Engine {
     /// Return the native osbTK engine version string.
     pub fn version() -> Result<String, Error> {
         crate::Client::version()
+    }
+}
+
+/// The stateless osb_client `ExpressionControlsEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ExpressionControlsEffects;
+
+impl ExpressionControlsEffects {
+    /// Create a configured `3D Point Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create3_d_point_control(
+        options: impl Into<Create3DPointControlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: Create3DPointControlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.create3DPointControl"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Angle Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create_angle_control(
+        options: impl Into<CreateAngleControlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAngleControlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.createAngleControl"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Checkbox Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create_checkbox_control(
+        options: impl Into<CreateCheckboxControlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCheckboxControlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.createCheckboxControl"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_control(
+        options: impl Into<CreateColorControlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorControlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.createColorControl"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Dropdown Menu Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create_dropdown_menu_control(
+        options: impl Into<CreateDropdownMenuControlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDropdownMenuControlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.createDropdownMenuControl"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Layer Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create_layer_control(
+        options: impl Into<CreateLayerControlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLayerControlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.createLayerControl"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Point Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create_point_control(
+        options: impl Into<CreatePointControlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePointControlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.createPointControl"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Slider Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create_slider_control(
+        options: impl Into<CreateSliderControlOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSliderControlOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.createSliderControl"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Stereo 3D Controls` Expression Controls effect model with EffectCraft's parameters and defaults.
+    pub fn create_stereo3_d_controls(
+        options: impl Into<CreateStereo3DControlsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateStereo3DControlsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ExpressionControlsEffects.createStereo3DControls"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
+/// The stateless osb_client `GenerateEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct GenerateEffects;
+
+impl GenerateEffects {
+    /// Create a configured `4-Color Gradient` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create4_color_gradient(
+        options: impl Into<Create4ColorGradientOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: Create4ColorGradientOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.create4ColorGradient"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Advanced Lightning` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_advanced_lightning(
+        options: impl Into<CreateAdvancedLightningOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAdvancedLightningOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.createAdvancedLightning"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Audio Spectrum` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_audio_spectrum(
+        options: impl Into<CreateAudioSpectrumOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAudioSpectrumOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.createAudioSpectrum"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Audio Waveform` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_audio_waveform(
+        options: impl Into<CreateAudioWaveformOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAudioWaveformOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.createAudioWaveform"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Beam` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_beam(options: impl Into<CreateBeamOptions>) -> Result<models::Effect, Error> {
+        let options: CreateBeamOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createBeam"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Cell Pattern` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_cell_pattern(
+        options: impl Into<CreateCellPatternOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCellPatternOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createCellPattern"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Checkerboard` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_checkerboard(
+        options: impl Into<CreateCheckerboardOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCheckerboardOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.createCheckerboard"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Circle` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_circle(options: impl Into<CreateCircleOptions>) -> Result<models::Effect, Error> {
+        let options: CreateCircleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createCircle"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Ellipse` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_ellipse(
+        options: impl Into<CreateEllipseOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateEllipseOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createEllipse"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Eyedropper Fill` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_eyedropper_fill(
+        options: impl Into<CreateEyedropperFillOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateEyedropperFillOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.createEyedropperFill"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Fill` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_fill(options: impl Into<CreateFillOptions>) -> Result<models::Effect, Error> {
+        let options: CreateFillOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createFill"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Fractal` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_fractal(
+        options: impl Into<CreateFractalOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFractalOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createFractal"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Gradient Ramp` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_gradient_ramp(
+        options: impl Into<CreateGradientRampOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGradientRampOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.createGradientRamp"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Grid` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_grid(options: impl Into<CreateGridOptions>) -> Result<models::Effect, Error> {
+        let options: CreateGridOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createGrid"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Lens Flare` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_lens_flare(
+        options: impl Into<CreateLensFlareOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLensFlareOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createLensFlare"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Light Rays` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_light_rays(
+        options: impl Into<CreateLightRaysOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLightRaysOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createLightRays"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Light Sweep` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_light_sweep(
+        options: impl Into<CreateLightSweepOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLightSweepOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createLightSweep"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Paint Beads` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_paint_beads(
+        options: impl Into<CreatePaintBeadsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePaintBeadsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createPaintBeads"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Paint Bucket` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_paint_bucket(
+        options: impl Into<CreatePaintBucketOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePaintBucketOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createPaintBucket"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Radial Light Burst` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_radial_light_burst(
+        options: impl Into<CreateRadialLightBurstOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRadialLightBurstOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.createRadialLightBurst"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Radio Waves` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_radio_waves(
+        options: impl Into<CreateRadioWavesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRadioWavesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createRadioWaves"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Scribble` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_scribble(
+        options: impl Into<CreateScribbleOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateScribbleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createScribble"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Stroke` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_stroke(options: impl Into<CreateStrokeOptions>) -> Result<models::Effect, Error> {
+        let options: CreateStrokeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createStroke"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Vegas` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_vegas(options: impl Into<CreateVegasOptions>) -> Result<models::Effect, Error> {
+        let options: CreateVegasOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createVegas"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Woven Threads` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_woven_threads(
+        options: impl Into<CreateWovenThreadsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateWovenThreadsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("GenerateEffects.createWovenThreads"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Write-on` Generate effect model with EffectCraft's parameters and defaults.
+    pub fn create_write_on(
+        options: impl Into<CreateWriteOnOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateWriteOnOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("GenerateEffects.createWriteOn"));
+        }
+        crate::client::call::<models::Effect>(request)
     }
 }
 
@@ -39417,6 +56837,191 @@ impl ImageGen {
     }
 }
 
+/// The stateless osb_client `ImmersiveVideoEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ImmersiveVideoEffects;
+
+impl ImmersiveVideoEffects {
+    /// Create a configured `VR Blur` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_blur(
+        options: impl Into<CreateVRBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Chromatic Aberrations` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_chromatic_aberrations(
+        options: impl Into<CreateVRChromaticAberrationsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRChromaticAberrationsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRChromaticAberrations"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Color Gradients` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_color_gradients(
+        options: impl Into<CreateVRColorGradientsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRColorGradientsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRColorGradients"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Converter` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_converter(
+        options: impl Into<CreateVRConverterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRConverterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRConverter"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR De-Noise` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_de_noise(
+        options: impl Into<CreateVRDeNoiseOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRDeNoiseOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRDeNoise"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Digital Glitch` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_digital_glitch(
+        options: impl Into<CreateVRDigitalGlitchOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRDigitalGlitchOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRDigitalGlitch"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Fractal Noise` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_fractal_noise(
+        options: impl Into<CreateVRFractalNoiseOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRFractalNoiseOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRFractalNoise"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Glow` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_glow(
+        options: impl Into<CreateVRGlowOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRGlowOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRGlow"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Plane to Sphere` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_plane_to_sphere(
+        options: impl Into<CreateVRPlaneToSphereOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRPlaneToSphereOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRPlaneToSphere"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Rotate Sphere` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_rotate_sphere(
+        options: impl Into<CreateVRRotateSphereOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRRotateSphereOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRRotateSphere"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Sharpen` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_sharpen(
+        options: impl Into<CreateVRSharpenOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRSharpenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRSharpen"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `VR Sphere to Plane` Immersive Video effect model with EffectCraft's parameters and defaults.
+    pub fn create_vr_sphere_to_plane(
+        options: impl Into<CreateVRSphereToPlaneOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVRSphereToPlaneOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ImmersiveVideoEffects.createVRSphereToPlane"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
 /// The stateless osb_client `ImportPlan` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct ImportPlan;
 
@@ -39815,6 +57420,168 @@ impl Keyframe {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<f64>(value)?)
+    }
+}
+
+/// The stateless osb_client `KeyingEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct KeyingEffects;
+
+impl KeyingEffects {
+    /// Create a configured `Advanced Spill Suppressor` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_advanced_spill_suppressor(
+        options: impl Into<CreateAdvancedSpillSuppressorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAdvancedSpillSuppressorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("KeyingEffects.createAdvancedSpillSuppressor"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Difference Key` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_difference_key(
+        options: impl Into<CreateColorDifferenceKeyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorDifferenceKeyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("KeyingEffects.createColorDifferenceKey"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Range` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_range(
+        options: impl Into<CreateColorRangeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorRangeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("KeyingEffects.createColorRange"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Difference Matte` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_difference_matte(
+        options: impl Into<CreateDifferenceMatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDifferenceMatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("KeyingEffects.createDifferenceMatte"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Extract` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_extract(
+        options: impl Into<CreateExtractOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateExtractOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("KeyingEffects.createExtract"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Inner/Outer Key` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_inner_outer_key(
+        options: impl Into<CreateInnerOuterKeyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateInnerOuterKeyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("KeyingEffects.createInnerOuterKey"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Key Cleaner` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_key_cleaner(
+        options: impl Into<CreateKeyCleanerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateKeyCleanerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("KeyingEffects.createKeyCleaner"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Line Removal` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_line_removal(
+        options: impl Into<CreateLineRemovalOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLineRemovalOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("KeyingEffects.createLineRemoval"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Linear Color Key` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_linear_color_key(
+        options: impl Into<CreateLinearColorKeyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLinearColorKeyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("KeyingEffects.createLinearColorKey"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Screen Color Key` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_screen_color_key(
+        options: impl Into<CreateScreenColorKeyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateScreenColorKeyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("KeyingEffects.createScreenColorKey"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Screen Key` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_screen_key(
+        options: impl Into<CreateScreenKeyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateScreenKeyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("KeyingEffects.createScreenKey"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Unmult` Keying effect model with EffectCraft's parameters and defaults.
+    pub fn create_unmult(options: impl Into<CreateUnmultOptions>) -> Result<models::Effect, Error> {
+        let options: CreateUnmultOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("KeyingEffects.createUnmult"));
+        }
+        crate::client::call::<models::Effect>(request)
     }
 }
 
@@ -40598,6 +58365,107 @@ impl Matrix4 {
     }
 }
 
+/// The stateless osb_client `MatteEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct MatteEffects;
+
+impl MatteEffects {
+    /// Create a configured `Matte Choker` Matte effect model with EffectCraft's parameters and defaults.
+    pub fn create_matte_choker(
+        options: impl Into<CreateMatteChokerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateMatteChokerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("MatteEffects.createMatteChoker"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Object Matte` Matte effect model with EffectCraft's parameters and defaults.
+    pub fn create_object_matte(
+        options: impl Into<CreateObjectMatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateObjectMatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("MatteEffects.createObjectMatte"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Refine Hard Matte` Matte effect model with EffectCraft's parameters and defaults.
+    pub fn create_refine_hard_matte(
+        options: impl Into<CreateRefineHardMatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRefineHardMatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("MatteEffects.createRefineHardMatte"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Refine Soft Matte` Matte effect model with EffectCraft's parameters and defaults.
+    pub fn create_refine_soft_matte(
+        options: impl Into<CreateRefineSoftMatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRefineSoftMatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("MatteEffects.createRefineSoftMatte"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Roto Brush & Refine Edge` Matte effect model with EffectCraft's parameters and defaults.
+    pub fn create_roto_brush_refine_edge(
+        options: impl Into<CreateRotoBrushRefineEdgeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRotoBrushRefineEdgeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("MatteEffects.createRotoBrushRefineEdge"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Simple Choker` Matte effect model with EffectCraft's parameters and defaults.
+    pub fn create_simple_choker(
+        options: impl Into<CreateSimpleChokerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSimpleChokerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("MatteEffects.createSimpleChoker"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Tracked Shape Matte` Matte effect model with EffectCraft's parameters and defaults.
+    pub fn create_tracked_shape_matte(
+        options: impl Into<CreateTrackedShapeMatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTrackedShapeMatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("MatteEffects.createTrackedShapeMatte"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
 /// The stateless osb_client `Media` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Media;
 
@@ -40619,7 +58487,7 @@ impl Media {
         })
     }
 
-    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
     pub fn export_storyboard_frames(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::FrameResult, Error> {
@@ -40628,8 +58496,10 @@ impl Media {
             audio_bitrate: options.audio_bitrate.map(Some),
             audio_codec: options.audio_codec.map(Some),
             audio_path: options.audio_path.map(Some),
+            backend: options.backend,
             beatmap: options.beatmap.map(|value| Some(Box::new(value))),
             codec: options.codec.map(Some),
+            cpu_cores: options.cpu_cores,
             crf: options.crf.map(Some),
             embed_metadata: options.embed_metadata.map(Some),
             embed_thumbnail: options.embed_thumbnail.map(Some),
@@ -40639,11 +58509,18 @@ impl Media {
             format: options.format.map(Some),
             fps: options.fps.map(Some),
             gameplay: options.gameplay.map(|value| Some(Box::new(value))),
+            gpu_adapter: options.gpu_adapter.map(Some),
+            gpu_index: options.gpu_index.map(Some),
+            hardware_acceleration: options.hardware_acceleration,
             height: options.height,
             hitobjects: options.hitobjects.map(Some),
             hitsounds: options.hitsounds.map(Some),
             jpeg_quality: options.jpeg_quality.map(Some),
             mapset_path: options.mapset_path.map(Some),
+            max_cpu_cores: options.max_cpu_cores.map(Some),
+            max_gpu_frames: options.max_gpu_frames.map(Some),
+            max_gpu_vram_mb: options.max_gpu_vram_mb.map(Some),
+            max_memory_mb: options.max_memory_mb.map(Some),
             mods: options.mods.map(Some),
             output: options.output,
             output_dir: options.output_dir.map(Some),
@@ -40666,7 +58543,7 @@ impl Media {
         })
     }
 
-    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
     pub fn export_storyboard_gif(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::MediaInfo, Error> {
@@ -40675,8 +58552,10 @@ impl Media {
             audio_bitrate: options.audio_bitrate.map(Some),
             audio_codec: options.audio_codec.map(Some),
             audio_path: options.audio_path.map(Some),
+            backend: options.backend,
             beatmap: options.beatmap.map(|value| Some(Box::new(value))),
             codec: options.codec.map(Some),
+            cpu_cores: options.cpu_cores,
             crf: options.crf.map(Some),
             embed_metadata: options.embed_metadata.map(Some),
             embed_thumbnail: options.embed_thumbnail.map(Some),
@@ -40686,11 +58565,18 @@ impl Media {
             format: options.format.map(Some),
             fps: options.fps.map(Some),
             gameplay: options.gameplay.map(|value| Some(Box::new(value))),
+            gpu_adapter: options.gpu_adapter.map(Some),
+            gpu_index: options.gpu_index.map(Some),
+            hardware_acceleration: options.hardware_acceleration,
             height: options.height,
             hitobjects: options.hitobjects.map(Some),
             hitsounds: options.hitsounds.map(Some),
             jpeg_quality: options.jpeg_quality.map(Some),
             mapset_path: options.mapset_path.map(Some),
+            max_cpu_cores: options.max_cpu_cores.map(Some),
+            max_gpu_frames: options.max_gpu_frames.map(Some),
+            max_gpu_vram_mb: options.max_gpu_vram_mb.map(Some),
+            max_memory_mb: options.max_memory_mb.map(Some),
             mods: options.mods.map(Some),
             output: options.output,
             output_dir: options.output_dir.map(Some),
@@ -40713,7 +58599,7 @@ impl Media {
         })
     }
 
-    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
     pub fn export_storyboard_video(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::MediaInfo, Error> {
@@ -40722,8 +58608,10 @@ impl Media {
             audio_bitrate: options.audio_bitrate.map(Some),
             audio_codec: options.audio_codec.map(Some),
             audio_path: options.audio_path.map(Some),
+            backend: options.backend,
             beatmap: options.beatmap.map(|value| Some(Box::new(value))),
             codec: options.codec.map(Some),
+            cpu_cores: options.cpu_cores,
             crf: options.crf.map(Some),
             embed_metadata: options.embed_metadata.map(Some),
             embed_thumbnail: options.embed_thumbnail.map(Some),
@@ -40733,11 +58621,18 @@ impl Media {
             format: options.format.map(Some),
             fps: options.fps.map(Some),
             gameplay: options.gameplay.map(|value| Some(Box::new(value))),
+            gpu_adapter: options.gpu_adapter.map(Some),
+            gpu_index: options.gpu_index.map(Some),
+            hardware_acceleration: options.hardware_acceleration,
             height: options.height,
             hitobjects: options.hitobjects.map(Some),
             hitsounds: options.hitsounds.map(Some),
             jpeg_quality: options.jpeg_quality.map(Some),
             mapset_path: options.mapset_path.map(Some),
+            max_cpu_cores: options.max_cpu_cores.map(Some),
+            max_gpu_frames: options.max_gpu_frames.map(Some),
+            max_gpu_vram_mb: options.max_gpu_vram_mb.map(Some),
+            max_memory_mb: options.max_memory_mb.map(Some),
             mods: options.mods.map(Some),
             output: options.output,
             output_dir: options.output_dir.map(Some),
@@ -40795,7 +58690,7 @@ impl Media {
         crate::client::call::<models::ResolvedMediaTools>(request)
     }
 
-    /// Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+    /// Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
     pub fn info(options: impl Into<MediaInfoOptions>) -> Result<models::MediaInfo, Error> {
         let options: MediaInfoOptions = options.into();
         crate::Client::media_info_request(models::MediaInfoRequest {
@@ -40826,6 +58721,309 @@ impl Media {
     pub fn tools() -> Result<models::MediaTools, Error> {
         let request = json!({ "op": "Media.tools" });
         crate::client::call::<models::MediaTools>(request)
+    }
+}
+
+/// The stateless osb_client `NoiseGrainEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct NoiseGrainEffects;
+
+impl NoiseGrainEffects {
+    /// Create a configured `Add Grain` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_add_grain(
+        options: impl Into<CreateAddGrainOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateAddGrainOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("NoiseGrainEffects.createAddGrain"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Curl Noise` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_curl_noise(
+        options: impl Into<CreateCurlNoiseOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCurlNoiseOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("NoiseGrainEffects.createCurlNoise"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Dust & Scratches` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_dust_scratches(
+        options: impl Into<CreateDustScratchesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDustScratchesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("NoiseGrainEffects.createDustScratches"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Fractal Noise` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_fractal_noise(
+        options: impl Into<CreateFractalNoiseOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFractalNoiseOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("NoiseGrainEffects.createFractalNoise"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Match Grain` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_match_grain(
+        options: impl Into<CreateMatchGrainOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateMatchGrainOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("NoiseGrainEffects.createMatchGrain"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Median` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_median(options: impl Into<CreateMedianOptions>) -> Result<models::Effect, Error> {
+        let options: CreateMedianOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("NoiseGrainEffects.createMedian"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Median (Legacy)` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_median_legacy(
+        options: impl Into<CreateMedianLegacyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateMedianLegacyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("NoiseGrainEffects.createMedianLegacy"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Noise` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_noise(options: impl Into<CreateNoiseOptions>) -> Result<models::Effect, Error> {
+        let options: CreateNoiseOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("NoiseGrainEffects.createNoise"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Noise Alpha` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_noise_alpha(
+        options: impl Into<CreateNoiseAlphaOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateNoiseAlphaOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("NoiseGrainEffects.createNoiseAlpha"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Noise HLS` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_noise_hls(
+        options: impl Into<CreateNoiseHLSOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateNoiseHLSOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("NoiseGrainEffects.createNoiseHLS"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Noise HLS Auto` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_noise_hls_auto(
+        options: impl Into<CreateNoiseHLSAutoOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateNoiseHLSAutoOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("NoiseGrainEffects.createNoiseHLSAuto"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Remove Grain` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_remove_grain(
+        options: impl Into<CreateRemoveGrainOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRemoveGrainOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("NoiseGrainEffects.createRemoveGrain"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Turbulent Noise` Noise & Grain effect model with EffectCraft's parameters and defaults.
+    pub fn create_turbulent_noise(
+        options: impl Into<CreateTurbulentNoiseOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTurbulentNoiseOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("NoiseGrainEffects.createTurbulentNoise"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
+/// The stateless osb_client `ObsoleteEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ObsoleteEffects;
+
+impl ObsoleteEffects {
+    /// Create a configured `Basic 3D` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_basic3_d(
+        options: impl Into<CreateBasic3DOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBasic3DOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ObsoleteEffects.createBasic3D"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Basic Text` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_basic_text(
+        options: impl Into<CreateBasicTextOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBasicTextOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ObsoleteEffects.createBasicText"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Key` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_key(
+        options: impl Into<CreateColorKeyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorKeyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ObsoleteEffects.createColorKey"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Gaussian Blur (Legacy)` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_gaussian_blur_legacy(
+        options: impl Into<CreateGaussianBlurLegacyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGaussianBlurLegacyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ObsoleteEffects.createGaussianBlurLegacy"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Lightning` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_lightning(
+        options: impl Into<CreateLightningOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLightningOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ObsoleteEffects.createLightning"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Luma Key` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_luma_key(
+        options: impl Into<CreateLumaKeyOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLumaKeyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ObsoleteEffects.createLumaKey"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Path Text` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_path_text(
+        options: impl Into<CreatePathTextOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePathTextOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ObsoleteEffects.createPathText"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Reduce Interlace Flicker` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_reduce_interlace_flicker(
+        options: impl Into<CreateReduceInterlaceFlickerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateReduceInterlaceFlickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ObsoleteEffects.createReduceInterlaceFlicker"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Spill Suppressor` Obsolete effect model with EffectCraft's parameters and defaults.
+    pub fn create_spill_suppressor(
+        options: impl Into<CreateSpillSuppressorOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSpillSuppressorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ObsoleteEffects.createSpillSuppressor"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
     }
 }
 
@@ -41179,6 +59377,21 @@ impl OsuPlayfield {
     }
 }
 
+/// The stateless osb_client `PaintEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct PaintEffects;
+
+impl PaintEffects {
+    /// Create a configured `Paint` Paint effect model with EffectCraft's parameters and defaults.
+    pub fn create_paint(options: impl Into<CreatePaintOptions>) -> Result<models::Effect, Error> {
+        let options: CreatePaintOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("PaintEffects.createPaint"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
 /// The stateless osb_client `Parsing` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Parsing;
 
@@ -41237,6 +59450,161 @@ impl Parsing {
             map.insert("op".to_string(), json!("Parsing.parseStoryboard"));
         }
         crate::client::call::<models::Storyboard>(request)
+    }
+}
+
+/// The stateless osb_client `PerspectiveEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct PerspectiveEffects;
+
+impl PerspectiveEffects {
+    /// Create a configured `3D Camera Tracker` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create3_d_camera_tracker(
+        options: impl Into<Create3DCameraTrackerOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: Create3DCameraTrackerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.create3DCameraTracker"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `3D Glasses` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create3_d_glasses(
+        options: impl Into<Create3DGlassesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: Create3DGlassesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.create3DGlasses"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Bevel Alpha` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create_bevel_alpha(
+        options: impl Into<CreateBevelAlphaOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBevelAlphaOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.createBevelAlpha"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Bevel Edges` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create_bevel_edges(
+        options: impl Into<CreateBevelEdgesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBevelEdgesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.createBevelEdges"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Cylinder Wrap` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create_cylinder_wrap(
+        options: impl Into<CreateCylinderWrapOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCylinderWrapOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.createCylinderWrap"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Drop Shadow` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create_drop_shadow(
+        options: impl Into<CreateDropShadowOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDropShadowOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.createDropShadow"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Environment Map` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create_environment_map(
+        options: impl Into<CreateEnvironmentMapOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateEnvironmentMapOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.createEnvironmentMap"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Radial Shadow` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create_radial_shadow(
+        options: impl Into<CreateRadialShadowOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRadialShadowOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.createRadialShadow"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Sphere Wrap` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create_sphere_wrap(
+        options: impl Into<CreateSphereWrapOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSphereWrapOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.createSphereWrap"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Surface Spotlight` Perspective effect model with EffectCraft's parameters and defaults.
+    pub fn create_surface_spotlight(
+        options: impl Into<CreateSurfaceSpotlightOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSurfaceSpotlightOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("PerspectiveEffects.createSurfaceSpotlight"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
     }
 }
 
@@ -41617,6 +59985,249 @@ impl Scriptgen {
     }
 }
 
+/// The stateless osb_client `SimulationEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct SimulationEffects;
+
+impl SimulationEffects {
+    /// Create a configured `Ball Grid` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_ball_grid(
+        options: impl Into<CreateBallGridOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBallGridOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createBallGrid"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Bubbles` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_bubbles(
+        options: impl Into<CreateBubblesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBubblesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createBubbles"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Card Dance` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_card_dance(
+        options: impl Into<CreateCardDanceOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCardDanceOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createCardDance"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Caustics` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_caustics(
+        options: impl Into<CreateCausticsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCausticsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createCaustics"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Foam` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_foam(options: impl Into<CreateFoamOptions>) -> Result<models::Effect, Error> {
+        let options: CreateFoamOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createFoam"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Liquid Particles` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_liquid_particles(
+        options: impl Into<CreateLiquidParticlesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLiquidParticlesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("SimulationEffects.createLiquidParticles"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Particle Emitter 2D` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_particle_emitter2_d(
+        options: impl Into<CreateParticleEmitter2DOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateParticleEmitter2DOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("SimulationEffects.createParticleEmitter2D"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Particle Emitter 3D` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_particle_emitter3_d(
+        options: impl Into<CreateParticleEmitter3DOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateParticleEmitter3DOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("SimulationEffects.createParticleEmitter3D"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Particle Playground` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_particle_playground(
+        options: impl Into<CreateParticlePlaygroundOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateParticlePlaygroundOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("SimulationEffects.createParticlePlayground"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Pixel Scatter` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_pixel_scatter(
+        options: impl Into<CreatePixelScatterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePixelScatterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("SimulationEffects.createPixelScatter"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Pixel Shatter` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_pixel_shatter(
+        options: impl Into<CreatePixelShatterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePixelShatterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("SimulationEffects.createPixelShatter"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Rainfall` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_rainfall(
+        options: impl Into<CreateRainfallOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRainfallOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createRainfall"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Shatter` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_shatter(
+        options: impl Into<CreateShatterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateShatterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createShatter"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Snowfall` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_snowfall(
+        options: impl Into<CreateSnowfallOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSnowfallOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createSnowfall"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Starfield` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_starfield(
+        options: impl Into<CreateStarfieldOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateStarfieldOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createStarfield"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Surface Fibers` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_surface_fibers(
+        options: impl Into<CreateSurfaceFibersOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSurfaceFibersOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("SimulationEffects.createSurfaceFibers"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Water Ripples` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_water_ripples(
+        options: impl Into<CreateWaterRipplesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateWaterRipplesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("SimulationEffects.createWaterRipples"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Wave World` Simulation effect model with EffectCraft's parameters and defaults.
+    pub fn create_wave_world(
+        options: impl Into<CreateWaveWorldOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateWaveWorldOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("SimulationEffects.createWaveWorld"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
 /// The stateless osb_client `Sqlite` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Sqlite;
 
@@ -41860,6 +60471,317 @@ impl StoryboardField {
     }
 }
 
+/// The stateless osb_client `StylizeEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct StylizeEffects;
+
+impl StylizeEffects {
+    /// Create a configured `Block Reveal` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_block_reveal(
+        options: impl Into<CreateBlockRevealOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBlockRevealOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createBlockReveal"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Brush Strokes` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_brush_strokes(
+        options: impl Into<CreateBrushStrokesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBrushStrokesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createBrushStrokes"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Cartoon` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_cartoon(
+        options: impl Into<CreateCartoonOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCartoonOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createCartoon"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Channel Threshold` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_channel_threshold(
+        options: impl Into<CreateChannelThresholdOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateChannelThresholdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("StylizeEffects.createChannelThreshold"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Emboss` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_emboss(
+        options: impl Into<CreateColorEmbossOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorEmbossOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createColorEmboss"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Edge Tile Repeat` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_edge_tile_repeat(
+        options: impl Into<CreateEdgeTileRepeatOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateEdgeTileRepeatOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("StylizeEffects.createEdgeTileRepeat"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Emboss` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_emboss(options: impl Into<CreateEmbossOptions>) -> Result<models::Effect, Error> {
+        let options: CreateEmbossOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createEmboss"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Film Burn` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_film_burn(
+        options: impl Into<CreateFilmBurnOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFilmBurnOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createFilmBurn"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Find Edges` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_find_edges(
+        options: impl Into<CreateFindEdgesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFindEdgesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createFindEdges"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Glass Relief` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_glass_relief(
+        options: impl Into<CreateGlassReliefOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGlassReliefOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createGlassRelief"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Glow` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_glow(options: impl Into<CreateGlowOptions>) -> Result<models::Effect, Error> {
+        let options: CreateGlowOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createGlow"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Hexagonal Tiles` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_hexagonal_tiles(
+        options: impl Into<CreateHexagonalTilesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateHexagonalTilesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("StylizeEffects.createHexagonalTiles"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Kaleidoscope` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_kaleidoscope(
+        options: impl Into<CreateKaleidoscopeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateKaleidoscopeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createKaleidoscope"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Mosaic` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_mosaic(options: impl Into<CreateMosaicOptions>) -> Result<models::Effect, Error> {
+        let options: CreateMosaicOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createMosaic"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Motion Tile` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_motion_tile(
+        options: impl Into<CreateMotionTileOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateMotionTileOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createMotionTile"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Palette Map` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_palette_map(
+        options: impl Into<CreatePaletteMapOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePaletteMapOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createPaletteMap"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Plastic Shading` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_plastic_shading(
+        options: impl Into<CreatePlasticShadingOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePlasticShadingOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("StylizeEffects.createPlasticShading"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Posterize` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_posterize(
+        options: impl Into<CreatePosterizeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePosterizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createPosterize"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `RGB Threshold` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_rgb_threshold(
+        options: impl Into<CreateRGBThresholdOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRGBThresholdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createRGBThreshold"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Roughen Edges` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_roughen_edges(
+        options: impl Into<CreateRoughenEdgesOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRoughenEdgesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createRoughenEdges"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Scatter` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_scatter(
+        options: impl Into<CreateScatterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateScatterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createScatter"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Strobe Light` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_strobe_light(
+        options: impl Into<CreateStrobeLightOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateStrobeLightOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createStrobeLight"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Texturize` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_texturize(
+        options: impl Into<CreateTexturizeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTexturizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createTexturize"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Threshold` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_threshold(
+        options: impl Into<CreateThresholdOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateThresholdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createThreshold"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Vignette` Stylize effect model with EffectCraft's parameters and defaults.
+    pub fn create_vignette(
+        options: impl Into<CreateVignetteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVignetteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("StylizeEffects.createVignette"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
 /// The stateless osb_client `Subdivision` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Subdivision;
 
@@ -41945,6 +60867,275 @@ impl Text {
             map.insert("op".to_string(), json!("Text.renderUnits"));
         }
         crate::client::call::<models::TextUnitsResult>(request)
+    }
+}
+
+/// The stateless osb_client `TextEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct TextEffects;
+
+impl TextEffects {
+    /// Create a configured `Numbers` Text effect model with EffectCraft's parameters and defaults.
+    pub fn create_numbers(
+        options: impl Into<CreateNumbersOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateNumbersOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TextEffects.createNumbers"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Timecode` Text effect model with EffectCraft's parameters and defaults.
+    pub fn create_timecode(
+        options: impl Into<CreateTimecodeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTimecodeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TextEffects.createTimecode"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
+/// The stateless osb_client `ThreeDChannelEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ThreeDChannelEffects;
+
+impl ThreeDChannelEffects {
+    /// Create a configured `3D Channel Extract` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create3_d_channel_extract(
+        options: impl Into<Create3DChannelExtractOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: Create3DChannelExtractOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ThreeDChannelEffects.create3DChannelExtract"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `3D Layer Instance` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create3_d_layer_instance(
+        options: impl Into<Create3DLayerInstanceOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: Create3DLayerInstanceOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ThreeDChannelEffects.create3DLayerInstance"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Cryptomatte` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_cryptomatte(
+        options: impl Into<CreateCryptomatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCryptomatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ThreeDChannelEffects.createCryptomatte"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Depth Matte` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_depth_matte(
+        options: impl Into<CreateDepthMatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDepthMatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ThreeDChannelEffects.createDepthMatte"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Depth of Field` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_depth_of_field(
+        options: impl Into<CreateDepthOfFieldOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateDepthOfFieldOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ThreeDChannelEffects.createDepthOfField"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `EXtractoR` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_e_xtracto_r(
+        options: impl Into<CreateEXtractoROptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateEXtractoROptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ThreeDChannelEffects.createEXtractoR"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Fog 3D` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_fog3_d(options: impl Into<CreateFog3DOptions>) -> Result<models::Effect, Error> {
+        let options: CreateFog3DOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ThreeDChannelEffects.createFog3D"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `ID Matte` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_id_matte(
+        options: impl Into<CreateIDMatteOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateIDMatteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ThreeDChannelEffects.createIDMatte"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `IDentifier` 3D Channel effect model with EffectCraft's parameters and defaults.
+    pub fn create_i_dentifier(
+        options: impl Into<CreateIDentifierOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateIDentifierOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("ThreeDChannelEffects.createIDentifier"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
+/// The stateless osb_client `TimeEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct TimeEffects;
+
+impl TimeEffects {
+    /// Create a configured `Echo` Time effect model with EffectCraft's parameters and defaults.
+    pub fn create_echo(options: impl Into<CreateEchoOptions>) -> Result<models::Effect, Error> {
+        let options: CreateEchoOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TimeEffects.createEcho"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Pixel Motion Blur` Time effect model with EffectCraft's parameters and defaults.
+    pub fn create_pixel_motion_blur(
+        options: impl Into<CreatePixelMotionBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePixelMotionBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TimeEffects.createPixelMotionBlur"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Posterize Time` Time effect model with EffectCraft's parameters and defaults.
+    pub fn create_posterize_time(
+        options: impl Into<CreatePosterizeTimeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreatePosterizeTimeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TimeEffects.createPosterizeTime"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Temporal Blend` Time effect model with EffectCraft's parameters and defaults.
+    pub fn create_temporal_blend(
+        options: impl Into<CreateTemporalBlendOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTemporalBlendOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TimeEffects.createTemporalBlend"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Temporal Motion Blur` Time effect model with EffectCraft's parameters and defaults.
+    pub fn create_temporal_motion_blur(
+        options: impl Into<CreateTemporalMotionBlurOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTemporalMotionBlurOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TimeEffects.createTemporalMotionBlur"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Time Difference` Time effect model with EffectCraft's parameters and defaults.
+    pub fn create_time_difference(
+        options: impl Into<CreateTimeDifferenceOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTimeDifferenceOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TimeEffects.createTimeDifference"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Time Displacement` Time effect model with EffectCraft's parameters and defaults.
+    pub fn create_time_displacement(
+        options: impl Into<CreateTimeDisplacementOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTimeDisplacementOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TimeEffects.createTimeDisplacement"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Timewarp` Time effect model with EffectCraft's parameters and defaults.
+    pub fn create_timewarp(
+        options: impl Into<CreateTimewarpOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTimewarpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TimeEffects.createTimewarp"));
+        }
+        crate::client::call::<models::Effect>(request)
     }
 }
 
@@ -42317,6 +61508,376 @@ impl TimelineContext {
             map.insert("op".to_string(), json!("TimelineContext.selectMapset"));
         }
         crate::client::call::<models::TimelineContext>(request)
+    }
+}
+
+/// The stateless osb_client `TransitionEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct TransitionEffects;
+
+impl TransitionEffects {
+    /// Create a configured `Block Dissolve` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_block_dissolve(
+        options: impl Into<CreateBlockDissolveOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateBlockDissolveOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createBlockDissolve"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Card Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_card_wipe(
+        options: impl Into<CreateCardWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCardWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TransitionEffects.createCardWipe"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Glass Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_glass_wipe(
+        options: impl Into<CreateGlassWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGlassWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TransitionEffects.createGlassWipe"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Gradient Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_gradient_wipe(
+        options: impl Into<CreateGradientWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGradientWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createGradientWipe"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Grid Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_grid_wipe(
+        options: impl Into<CreateGridWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGridWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TransitionEffects.createGridWipe"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Iris Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_iris_wipe(
+        options: impl Into<CreateIrisWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateIrisWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TransitionEffects.createIrisWipe"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Light Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_light_wipe(
+        options: impl Into<CreateLightWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLightWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TransitionEffects.createLightWipe"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Line Sweep` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_line_sweep(
+        options: impl Into<CreateLineSweepOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLineSweepOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TransitionEffects.createLineSweep"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Linear Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_linear_wipe(
+        options: impl Into<CreateLinearWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLinearWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createLinearWipe"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Luminance Image Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_luminance_image_wipe(
+        options: impl Into<CreateLuminanceImageWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateLuminanceImageWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createLuminanceImageWipe"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Radial Scale Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_radial_scale_wipe(
+        options: impl Into<CreateRadialScaleWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRadialScaleWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createRadialScaleWipe"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Radial Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_radial_wipe(
+        options: impl Into<CreateRadialWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateRadialWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createRadialWipe"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Scale Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_scale_wipe(
+        options: impl Into<CreateScaleWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateScaleWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TransitionEffects.createScaleWipe"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Serrated Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_serrated_wipe(
+        options: impl Into<CreateSerratedWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateSerratedWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createSerratedWipe"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Twist Wipe` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_twist_wipe(
+        options: impl Into<CreateTwistWipeOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateTwistWipeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("TransitionEffects.createTwistWipe"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Venetian Blinds` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_venetian_blinds(
+        options: impl Into<CreateVenetianBlindsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateVenetianBlindsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createVenetianBlinds"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Warp Dissolve` Transition effect model with EffectCraft's parameters and defaults.
+    pub fn create_warp_dissolve(
+        options: impl Into<CreateWarpDissolveOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateWarpDissolveOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("TransitionEffects.createWarpDissolve"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+}
+
+/// The stateless osb_client `UtilityEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct UtilityEffects;
+
+impl UtilityEffects {
+    /// Create a configured `Apply Color LUT` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_apply_color_lut(
+        options: impl Into<CreateApplyColorLUTOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateApplyColorLUTOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("UtilityEffects.createApplyColorLUT"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Cineon Converter` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_cineon_converter(
+        options: impl Into<CreateCineonConverterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateCineonConverterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("UtilityEffects.createCineonConverter"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Color Profile Converter` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_color_profile_converter(
+        options: impl Into<CreateColorProfileConverterOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateColorProfileConverterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("UtilityEffects.createColorProfileConverter"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Face Measurements` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_face_measurements(
+        options: impl Into<CreateFaceMeasurementsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFaceMeasurementsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("UtilityEffects.createFaceMeasurements"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Face Track Points` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_face_track_points(
+        options: impl Into<CreateFaceTrackPointsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateFaceTrackPointsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("UtilityEffects.createFaceTrackPoints"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Grow Bounds` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_grow_bounds(
+        options: impl Into<CreateGrowBoundsOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateGrowBoundsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("UtilityEffects.createGrowBounds"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `HDR Compander` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_hdr_compander(
+        options: impl Into<CreateHDRCompanderOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateHDRCompanderOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("UtilityEffects.createHDRCompander"));
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `HDR Highlight Compression` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_hdr_highlight_compression(
+        options: impl Into<CreateHDRHighlightCompressionOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateHDRHighlightCompressionOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("UtilityEffects.createHDRHighlightCompression"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
+    }
+
+    /// Create a configured `Out-of-Range Display` Utility effect model with EffectCraft's parameters and defaults.
+    pub fn create_out_of_range_display(
+        options: impl Into<CreateOutOfRangeDisplayOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: CreateOutOfRangeDisplayOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert(
+                "op".to_string(),
+                json!("UtilityEffects.createOutOfRangeDisplay"),
+            );
+        }
+        crate::client::call::<models::Effect>(request)
     }
 }
 
@@ -45289,6 +64850,126 @@ impl crate::Disposable for Group<'_> {
     }
 }
 
+/// The osb_client `EffectLayer` client bound to a live runtime.
+pub struct EffectLayer<'a> {
+    layer: Layer<'a>,
+}
+
+impl<'a> EffectLayer<'a> {
+    /// The effect layer's handle.
+    pub fn handle(&self) -> models::LayerHandle {
+        self.layer.handle()
+    }
+
+    /// Add one effect to an effect layer; the layer behaves like an After Effects adjustment layer and applies its effects recursively to its sprites, groups and scene objects.
+    pub fn add_effect(
+        &mut self,
+        options: impl Into<EffectLayerAddOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayerAddOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.layer.handle.layer));
+        request.insert("op".to_string(), json!("EffectLayer.addEffect"));
+        let request = serde_json::Value::Object(request);
+        self.layer.sb.exec::<models::Effect>(request)
+    }
+
+    /// Add several effects to an effect layer and return its effects.
+    pub fn add_effects(
+        &mut self,
+        options: impl Into<EffectLayerAddEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        let options: EffectLayerAddEffectsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.layer.handle.layer));
+        request.insert("op".to_string(), json!("EffectLayer.addEffects"));
+        let request = serde_json::Value::Object(request);
+        self.layer.sb.exec::<models::EffectsResult>(request)
+    }
+
+    /// Look up one effect on an effect layer by index.
+    pub fn get_effect(
+        &mut self,
+        options: impl Into<EffectLayerGetOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayerGetOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.layer.handle.layer));
+        request.insert("op".to_string(), json!("EffectLayer.getEffect"));
+        let request = serde_json::Value::Object(request);
+        self.layer.sb.exec::<models::Effect>(request)
+    }
+
+    /// Read the effects attached to an effect layer.
+    pub fn get_effects(&mut self) -> Result<models::EffectsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("layer".to_string(), json!(self.layer.handle.layer));
+        request.insert("op".to_string(), json!("EffectLayer.getEffects"));
+        let request = serde_json::Value::Object(request);
+        self.layer.sb.exec::<models::EffectsResult>(request)
+    }
+
+    /// Remove one effect from an effect layer by index and return the removed effect.
+    pub fn remove_effect(
+        &mut self,
+        options: impl Into<EffectLayerRemoveOptions>,
+    ) -> Result<models::Effect, Error> {
+        let options: EffectLayerRemoveOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.layer.handle.layer));
+        request.insert("op".to_string(), json!("EffectLayer.removeEffect"));
+        let request = serde_json::Value::Object(request);
+        self.layer.sb.exec::<models::Effect>(request)
+    }
+
+    /// Remove several effects from an effect layer by index and return the removed effects.
+    pub fn remove_effects(
+        &mut self,
+        options: impl Into<EffectLayerRemoveEffectsOptions>,
+    ) -> Result<models::EffectsResult, Error> {
+        let options: EffectLayerRemoveEffectsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.layer.handle.layer));
+        request.insert("op".to_string(), json!("EffectLayer.removeEffects"));
+        let request = serde_json::Value::Object(request);
+        self.layer.sb.exec::<models::EffectsResult>(request)
+    }
+}
+
+impl<'a> std::ops::Deref for EffectLayer<'a> {
+    type Target = Layer<'a>;
+    fn deref(&self) -> &Self::Target {
+        &self.layer
+    }
+}
+
+impl<'a> std::ops::DerefMut for EffectLayer<'a> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.layer
+    }
+}
+
+impl crate::Disposable for EffectLayer<'_> {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Sprite` client bound to a live runtime.
 pub struct Sprite<'a> {
     sb: &'a mut crate::Runtime,
@@ -46154,40 +65835,61 @@ pub struct Client {
     pub adapter: Adapter,
     pub after_effects: AfterEffects,
     pub assets: Assets,
+    pub audio_effects: AudioEffects,
+    pub blur_sharpen_effects: BlurSharpenEffects,
     pub box2: Box2,
+    pub channel_effects: ChannelEffects,
     pub color: Color,
+    pub color_correction_effects: ColorCorrectionEffects,
     pub command: Command,
     pub curve: Curve,
     pub diagnostics: Diagnostics,
+    pub distort_effects: DistortEffects,
     pub easing: Easing,
     pub engine: Engine,
+    pub expression_controls_effects: ExpressionControlsEffects,
+    pub generate_effects: GenerateEffects,
     pub helpers: Helpers,
     pub io: IO,
     pub image: Image,
     pub image_gen: ImageGen,
+    pub immersive_video_effects: ImmersiveVideoEffects,
     pub import_plan: ImportPlan,
     pub keyframe: Keyframe,
+    pub keying_effects: KeyingEffects,
     pub r#loop: Loop,
     pub mask: Mask,
     pub math: Math,
     pub matrix4: Matrix4,
+    pub matte_effects: MatteEffects,
     pub media: Media,
+    pub noise_grain_effects: NoiseGrainEffects,
+    pub obsolete_effects: ObsoleteEffects,
     pub optimize: Optimize,
     pub orientation: Orientation,
     pub origin: Origin,
     pub osu_playfield: OsuPlayfield,
+    pub paint_effects: PaintEffects,
     pub parsing: Parsing,
+    pub perspective_effects: PerspectiveEffects,
     pub procedural: Procedural,
     pub project: Project,
     pub quaternion: Quaternion,
     pub render: Render,
     pub scriptgen: Scriptgen,
+    pub simulation_effects: SimulationEffects,
     pub sqlite: Sqlite,
     pub storyboard_field: StoryboardField,
+    pub stylize_effects: StylizeEffects,
     pub subdivision: Subdivision,
     pub text: Text,
+    pub text_effects: TextEffects,
+    pub three_d_channel_effects: ThreeDChannelEffects,
+    pub time_effects: TimeEffects,
     pub timeline: Timeline,
     pub timeline_context: TimelineContext,
+    pub transition_effects: TransitionEffects,
+    pub utility_effects: UtilityEffects,
     pub vector2: Vector2,
     pub vector3: Vector3,
     pub vector4: Vector4,
@@ -46205,40 +65907,61 @@ impl Client {
             adapter: Adapter,
             after_effects: AfterEffects,
             assets: Assets,
+            audio_effects: AudioEffects,
+            blur_sharpen_effects: BlurSharpenEffects,
             box2: Box2,
+            channel_effects: ChannelEffects,
             color: Color,
+            color_correction_effects: ColorCorrectionEffects,
             command: Command,
             curve: Curve,
             diagnostics: Diagnostics,
+            distort_effects: DistortEffects,
             easing: Easing,
             engine: Engine,
+            expression_controls_effects: ExpressionControlsEffects,
+            generate_effects: GenerateEffects,
             helpers: Helpers,
             io: IO,
             image: Image,
             image_gen: ImageGen,
+            immersive_video_effects: ImmersiveVideoEffects,
             import_plan: ImportPlan,
             keyframe: Keyframe,
+            keying_effects: KeyingEffects,
             r#loop: Loop,
             mask: Mask,
             math: Math,
             matrix4: Matrix4,
+            matte_effects: MatteEffects,
             media: Media,
+            noise_grain_effects: NoiseGrainEffects,
+            obsolete_effects: ObsoleteEffects,
             optimize: Optimize,
             orientation: Orientation,
             origin: Origin,
             osu_playfield: OsuPlayfield,
+            paint_effects: PaintEffects,
             parsing: Parsing,
+            perspective_effects: PerspectiveEffects,
             procedural: Procedural,
             project: Project,
             quaternion: Quaternion,
             render: Render,
             scriptgen: Scriptgen,
+            simulation_effects: SimulationEffects,
             sqlite: Sqlite,
             storyboard_field: StoryboardField,
+            stylize_effects: StylizeEffects,
             subdivision: Subdivision,
             text: Text,
+            text_effects: TextEffects,
+            three_d_channel_effects: ThreeDChannelEffects,
+            time_effects: TimeEffects,
             timeline: Timeline,
             timeline_context: TimelineContext,
+            transition_effects: TransitionEffects,
+            utility_effects: UtilityEffects,
             vector2: Vector2,
             vector3: Vector3,
             vector4: Vector4,

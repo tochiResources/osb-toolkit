@@ -19,12 +19,14 @@ private:
     friend class Generator;
     friend class EffectGenerator;
     friend class Layer;
+    friend class EffectLayer;
     friend class Group;
     friend class Sample;
     friend class Animation;
     friend class Sprite;
     friend class detail::GeneratorBase;
     friend class detail::LayerBase;
+    friend class detail::EffectLayerBase;
     friend class detail::GroupBase;
     friend class detail::SampleBase;
     friend class detail::SpriteBase;

@@ -10,6 +10,7 @@ import moe.tochi.osbtk.model.Animation2dConfigureRequest;
 import moe.tochi.osbtk.model.Animation2dInfo;
 import moe.tochi.osbtk.model.Animation2dState;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Object2dRequest;
@@ -146,6 +147,7 @@ public abstract class Animation2d extends Sprite2d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)

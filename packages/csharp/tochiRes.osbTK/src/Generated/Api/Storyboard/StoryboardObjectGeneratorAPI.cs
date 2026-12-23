@@ -30,6 +30,126 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>EffectLayer</returns>
+        EffectLayer CreateEffectLayer(EffectLayerCreateRequest effectLayerCreateRequest);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of EffectLayer</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>Layer2d</returns>
+        Layer2d CreateEffectLayer2d(EffectLayerCreateRequest effectLayerCreateRequest);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of Layer2d</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>Layer3d</returns>
+        Layer3d CreateEffectLayer3d(EffectLayerCreateRequest effectLayerCreateRequest);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of Layer3d</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>EffectLayer</returns>
+        EffectLayer GetEffectLayer(EffectLayerCreateRequest effectLayerCreateRequest);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of EffectLayer</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>Layer2d</returns>
+        Layer2d GetEffectLayer2d(EffectLayerCreateRequest effectLayerCreateRequest);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of Layer2d</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>Layer3d</returns>
+        Layer3d GetEffectLayer3d(EffectLayerCreateRequest effectLayerCreateRequest);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of Layer3d</returns>
+        /// <summary>
         /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
         /// </summary>
         /// <remarks>
@@ -78,6 +198,138 @@ namespace tochiRes.osbTK.Api
     public interface IStoryboardObjectGeneratorAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of EffectLayer</returns>
+        System.Threading.Tasks.Task<EffectLayer> CreateEffectLayerAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (EffectLayer)</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Layer2d</returns>
+        System.Threading.Tasks.Task<Layer2d> CreateEffectLayer2dAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Layer2d)</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Layer3d</returns>
+        System.Threading.Tasks.Task<Layer3d> CreateEffectLayer3dAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Layer3d)</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of EffectLayer</returns>
+        System.Threading.Tasks.Task<EffectLayer> GetEffectLayerAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (EffectLayer)</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Layer2d</returns>
+        System.Threading.Tasks.Task<Layer2d> GetEffectLayer2dAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Layer2d)</returns>
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Layer3d</returns>
+        System.Threading.Tasks.Task<Layer3d> GetEffectLayer3dAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <remarks>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Layer3d)</returns>
         /// <summary>
         /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
         /// </summary>
@@ -333,6 +585,708 @@ namespace tochiRes.osbTK.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects). Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>EffectLayer</returns>
+        public EffectLayer CreateEffectLayer(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<EffectLayer> localVarResponse = _CreateEffectLayerWithHttpInfo(effectLayerCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects). Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of EffectLayer</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<EffectLayer> _CreateEffectLayerWithHttpInfo(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->CreateEffectLayer");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<EffectLayer>("/runtime/StoryboardObjectGenerator.createEffectLayer", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateEffectLayer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects). Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of EffectLayer</returns>
+        public async System.Threading.Tasks.Task<EffectLayer> CreateEffectLayerAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<EffectLayer> localVarResponse = await _CreateEffectLayerWithHttpInfoAsync(effectLayerCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects). Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (EffectLayer)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<EffectLayer>> _CreateEffectLayerWithHttpInfoAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->CreateEffectLayer");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<EffectLayer>("/runtime/StoryboardObjectGenerator.createEffectLayer", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateEffectLayer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model. Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>Layer2d</returns>
+        public Layer2d CreateEffectLayer2d(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Layer2d> localVarResponse = _CreateEffectLayer2dWithHttpInfo(effectLayerCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model. Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of Layer2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Layer2d> _CreateEffectLayer2dWithHttpInfo(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->CreateEffectLayer2d");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Layer2d>("/runtime/StoryboardObjectGenerator.createEffectLayer2d", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateEffectLayer2d", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model. Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Layer2d</returns>
+        public async System.Threading.Tasks.Task<Layer2d> CreateEffectLayer2dAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Layer2d> localVarResponse = await _CreateEffectLayer2dWithHttpInfoAsync(effectLayerCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model. Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Layer2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Layer2d>> _CreateEffectLayer2dWithHttpInfoAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->CreateEffectLayer2d");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Layer2d>("/runtime/StoryboardObjectGenerator.createEffectLayer2d", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateEffectLayer2d", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model. Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>Layer3d</returns>
+        public Layer3d CreateEffectLayer3d(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Layer3d> localVarResponse = _CreateEffectLayer3dWithHttpInfo(effectLayerCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model. Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of Layer3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Layer3d> _CreateEffectLayer3dWithHttpInfo(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->CreateEffectLayer3d");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Layer3d>("/runtime/StoryboardObjectGenerator.createEffectLayer3d", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateEffectLayer3d", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model. Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Layer3d</returns>
+        public async System.Threading.Tasks.Task<Layer3d> CreateEffectLayer3dAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Layer3d> localVarResponse = await _CreateEffectLayer3dWithHttpInfoAsync(effectLayerCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model. Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Layer3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Layer3d>> _CreateEffectLayer3dWithHttpInfoAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->CreateEffectLayer3d");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Layer3d>("/runtime/StoryboardObjectGenerator.createEffectLayer3d", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateEffectLayer3d", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model. Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>EffectLayer</returns>
+        public EffectLayer GetEffectLayer(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<EffectLayer> localVarResponse = _GetEffectLayerWithHttpInfo(effectLayerCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model. Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of EffectLayer</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<EffectLayer> _GetEffectLayerWithHttpInfo(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->GetEffectLayer");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<EffectLayer>("/runtime/StoryboardObjectGenerator.getEffectLayer", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetEffectLayer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model. Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of EffectLayer</returns>
+        public async System.Threading.Tasks.Task<EffectLayer> GetEffectLayerAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<EffectLayer> localVarResponse = await _GetEffectLayerWithHttpInfoAsync(effectLayerCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the effect-layer model. Resolve or create a storyboard layer and bind it to the effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (EffectLayer)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<EffectLayer>> _GetEffectLayerWithHttpInfoAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->GetEffectLayer");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<EffectLayer>("/runtime/StoryboardObjectGenerator.getEffectLayer", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetEffectLayer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model. Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>Layer2d</returns>
+        public Layer2d GetEffectLayer2d(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Layer2d> localVarResponse = _GetEffectLayer2dWithHttpInfo(effectLayerCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model. Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of Layer2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Layer2d> _GetEffectLayer2dWithHttpInfo(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->GetEffectLayer2d");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Layer2d>("/runtime/StoryboardObjectGenerator.getEffectLayer2d", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetEffectLayer2d", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model. Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Layer2d</returns>
+        public async System.Threading.Tasks.Task<Layer2d> GetEffectLayer2dAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Layer2d> localVarResponse = await _GetEffectLayer2dWithHttpInfoAsync(effectLayerCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 2D effect-layer model. Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Layer2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Layer2d>> _GetEffectLayer2dWithHttpInfoAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->GetEffectLayer2d");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Layer2d>("/runtime/StoryboardObjectGenerator.getEffectLayer2d", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetEffectLayer2d", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model. Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>Layer3d</returns>
+        public Layer3d GetEffectLayer3d(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Layer3d> localVarResponse = _GetEffectLayer3dWithHttpInfo(effectLayerCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model. Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <returns>ApiResponse of Layer3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Layer3d> _GetEffectLayer3dWithHttpInfo(EffectLayerCreateRequest effectLayerCreateRequest)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->GetEffectLayer3d");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Layer3d>("/runtime/StoryboardObjectGenerator.getEffectLayer3d", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetEffectLayer3d", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model. Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Layer3d</returns>
+        public async System.Threading.Tasks.Task<Layer3d> GetEffectLayer3dAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Layer3d> localVarResponse = await _GetEffectLayer3dWithHttpInfoAsync(effectLayerCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve or create a storyboard layer and bind it to the 3D effect-layer model. Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="effectLayerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Layer3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Layer3d>> _GetEffectLayer3dWithHttpInfoAsync(EffectLayerCreateRequest effectLayerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'effectLayerCreateRequest' is set
+            if (effectLayerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'effectLayerCreateRequest' when calling StoryboardObjectGeneratorAPI->GetEffectLayer3d");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = effectLayerCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Layer3d>("/runtime/StoryboardObjectGenerator.getEffectLayer3d", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetEffectLayer3d", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

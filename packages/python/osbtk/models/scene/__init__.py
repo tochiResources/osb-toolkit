@@ -20,6 +20,8 @@ _EXPORTS = {
     "Camera3dKind": "camera3d_kind",
     "Camera3dState": "camera3d_state",
     "DimensionKind": "dimension_kind",
+    "OcclusionMethod": "occlusion_method",
+    "OcclusionOptions": "occlusion_options",
     "Scene": "scene",
     "Scene2d": "scene2d",
     "Scene2dInfo": "scene2d_info",

@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;
 import moe.tochi.osbtk.model.Keyframe3;
@@ -140,6 +141,11 @@ public class Node3d {
   @SerializedName(SERIALIZED_NAME_EDGE_SPRITE)
   @javax.annotation.Nullable
   private String edgeSprite;
+
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private List<Effect> effects = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_ENABLE_END_CAP = "enableEndCap";
   @SerializedName(SERIALIZED_NAME_ENABLE_END_CAP)
@@ -703,6 +709,33 @@ public class Node3d {
 
   public void setEdgeSprite(@javax.annotation.Nullable String edgeSprite) {
     this.edgeSprite = edgeSprite;
+  }
+
+
+  public Node3d effects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  public Node3d addEffectsItem(Effect effectsItem) {
+    if (this.effects == null) {
+      this.effects = new ArrayList<>();
+    }
+    this.effects.add(effectsItem);
+    return this;
+  }
+
+  /**
+   * The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public List<Effect> getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
   }
 
 
@@ -1871,6 +1904,7 @@ public class Node3d {
         Objects.equals(this.drawBelowParent, node3d.drawBelowParent) &&
         Objects.equals(this.edgeOverlap, node3d.edgeOverlap) &&
         Objects.equals(this.edgeSprite, node3d.edgeSprite) &&
+        Objects.equals(this.effects, node3d.effects) &&
         Objects.equals(this.enableEndCap, node3d.enableEndCap) &&
         Objects.equals(this.enableStartCap, node3d.enableStartCap) &&
         Objects.equals(this.end, node3d.end) &&
@@ -1930,7 +1964,7 @@ public class Node3d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeSpans, additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, dofDisabled, dofLevel, dofSprites, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, id, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, lodDisabled, lodLevel, lodSprites, materials, name, opacity, orientation, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
+    return Objects.hash(activeSpans, additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, dofDisabled, dofLevel, dofSprites, drawBelowParent, edgeOverlap, edgeSprite, effects, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, id, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, lodDisabled, lodLevel, lodSprites, materials, name, opacity, orientation, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1958,6 +1992,7 @@ public class Node3d {
     sb.append("    drawBelowParent: ").append(toIndentedString(drawBelowParent)).append("\n");
     sb.append("    edgeOverlap: ").append(toIndentedString(edgeOverlap)).append("\n");
     sb.append("    edgeSprite: ").append(toIndentedString(edgeSprite)).append("\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    enableEndCap: ").append(toIndentedString(enableEndCap)).append("\n");
     sb.append("    enableStartCap: ").append(toIndentedString(enableStartCap)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
@@ -2027,7 +2062,7 @@ public class Node3d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "dofDisabled", "dofLevel", "dofSprites", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "lodDisabled", "lodLevel", "lodSprites", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "dofDisabled", "dofLevel", "dofSprites", "drawBelowParent", "edgeOverlap", "edgeSprite", "effects", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "lodDisabled", "lodLevel", "lodSprites", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));
@@ -2126,6 +2161,20 @@ public class Node3d {
       }
       if ((jsonObj.get("edgeSprite") != null && !jsonObj.get("edgeSprite").isJsonNull()) && !jsonObj.get("edgeSprite").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `edgeSprite` to be a primitive type in the JSON string but got `%s`", jsonObj.get("edgeSprite").toString()));
+      }
+      if (jsonObj.get("effects") != null && !jsonObj.get("effects").isJsonNull()) {
+        JsonArray jsonArrayeffects = jsonObj.getAsJsonArray("effects");
+        if (jsonArrayeffects != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("effects").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effects` to be an array in the JSON string but got `%s`", jsonObj.get("effects").toString()));
+          }
+
+          // validate the optional field `effects` (array)
+          for (int i = 0; i < jsonArrayeffects.size(); i++) {
+            Effect.validateJsonElement(jsonArrayeffects.get(i));
+          };
+        }
       }
       if (jsonObj.get("end") != null && !jsonObj.get("end").isJsonNull()) {
         JsonArray jsonArrayend = jsonObj.getAsJsonArray("end");

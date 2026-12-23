@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// Layer3d : A storyboard layer bound to the 3D object model.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Layer3d {
+    /// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// The storyboard layer handle.
     #[serde(rename = "layer")]
     pub layer: i32,
@@ -29,6 +32,7 @@ impl Layer3d {
     /// A storyboard layer bound to the 3D object model.
     pub fn new(layer: i32) -> Layer3d {
         Layer3d {
+            effects: None,
             layer,
             name: None,
             osb_layer: None,

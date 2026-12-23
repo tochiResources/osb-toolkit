@@ -8,6 +8,7 @@ import moe.tochi.osbtk.api.Sprite3dAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Object3dAdditiveRequest;
@@ -160,6 +161,7 @@ public abstract class Sprite3d extends Node3d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)

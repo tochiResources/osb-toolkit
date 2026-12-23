@@ -22,6 +22,8 @@ struct Camera2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -68,6 +70,8 @@ struct Camera3dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -80,6 +84,8 @@ struct Camera3dConfigureOptions {
     std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
+    /// Occlusion culling / hidden-surface removal options.
+    std::optional<OcclusionOptions> occlusion;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
     /// The local pivot.
@@ -170,6 +176,8 @@ struct Scene2dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -208,6 +216,8 @@ struct Scene3dConfigureOptions {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this object and its descendants.
+    std::optional<std::vector<Effect>> effects;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -236,6 +246,8 @@ struct SceneCamera3dCreateOptions {
     std::optional<std::string> kind;
     /// An optional camera name.
     std::optional<std::string> name;
+    /// Occlusion culling / hidden-surface removal options.
+    std::optional<OcclusionOptions> occlusion;
 };
 
 /// A 2D scene camera factory request.

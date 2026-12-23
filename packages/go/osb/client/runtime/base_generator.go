@@ -859,6 +859,9 @@ func (c *generatorBase) CreateCamera3d(ctx context.Context, options osbClient.Ge
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
+	if options.Occlusion != nil {
+		body.SetOcclusion(*options.Occlusion)
+	}
 	value, resp, err := c.api.CreateCamera3d(ctx).GeneratorCamera3dCreateRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
@@ -1058,6 +1061,9 @@ func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbCl
 	}
 	if options.Multithreaded != nil {
 		body.SetMultithreaded(*options.Multithreaded)
+	}
+	if options.Occlusion != nil {
+		body.SetOcclusion(*options.Occlusion)
 	}
 	if options.Offsets != nil {
 		body.SetOffsets(options.Offsets)

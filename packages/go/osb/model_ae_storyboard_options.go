@@ -83,6 +83,8 @@ type AeStoryboardOptions struct {
 	MaxGpuVramMb NullableInt32 `json:"maxGpuVramMb,omitempty"`
 	// Maximum CPU memory budget in MiB.
 	MaxMemoryMb NullableInt32 `json:"maxMemoryMb,omitempty"`
+	// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+	Occlusion NullableOcclusionOptions `json:"occlusion,omitempty"`
 	// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
 	PerGlyphText *bool `json:"perGlyphText,omitempty"`
 	// How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
@@ -1402,6 +1404,49 @@ func (o *AeStoryboardOptions) UnsetMaxMemoryMb() {
 	o.MaxMemoryMb.Unset()
 }
 
+// GetOcclusion returns the Occlusion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetOcclusion() OcclusionOptions {
+	if o == nil || IsNil(o.Occlusion.Get()) {
+		var ret OcclusionOptions
+		return ret
+	}
+	return *o.Occlusion.Get()
+}
+
+// GetOcclusionOk returns a tuple with the Occlusion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetOcclusionOk() (*OcclusionOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Occlusion.Get(), o.Occlusion.IsSet()
+}
+
+// HasOcclusion returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasOcclusion() bool {
+	if o != nil && o.Occlusion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOcclusion gets a reference to the given NullableOcclusionOptions and assigns it to the Occlusion field.
+func (o *AeStoryboardOptions) SetOcclusion(v OcclusionOptions) {
+	o.Occlusion.Set(&v)
+}
+
+// SetOcclusionNil sets the value for Occlusion to be an explicit nil
+func (o *AeStoryboardOptions) SetOcclusionNil() {
+	o.Occlusion.Set(nil)
+}
+
+// UnsetOcclusion ensures that no value is present for Occlusion, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetOcclusion() {
+	o.Occlusion.Unset()
+}
+
 // GetPerGlyphText returns the PerGlyphText field value if set, zero value otherwise.
 func (o *AeStoryboardOptions) GetPerGlyphText() bool {
 	if o == nil || IsNil(o.PerGlyphText) {
@@ -1860,6 +1905,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.MaxMemoryMb.IsSet() {
 		toSerialize["maxMemoryMb"] = o.MaxMemoryMb.Get()
+	}
+	if o.Occlusion.IsSet() {
+		toSerialize["occlusion"] = o.Occlusion.Get()
 	}
 	if !IsNil(o.PerGlyphText) {
 		toSerialize["perGlyphText"] = o.PerGlyphText

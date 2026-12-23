@@ -11,6 +11,7 @@ import moe.tochi.osbtk.model.ChannelAxis;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Node3dBoundsRequest;
 import moe.tochi.osbtk.model.Node3dClearRequest;
@@ -829,6 +830,7 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)

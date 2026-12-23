@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.interop.ae_bake_filter import AeBakeFilter
 from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
 from osbtk.models.interop.ae_projection_mode import AeProjectionMode
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.interop.processing_backend import ProcessingBackend
 from typing import Optional, Set
@@ -65,6 +66,7 @@ class AeStoryboardOptions(BaseModel):
     max_gpu_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU frames allowed in flight.", alias="maxGpuFrames")
     max_gpu_vram_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU VRAM budget in MiB.", alias="maxGpuVramMb")
     max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB.", alias="maxMemoryMb")
+    occlusion: Optional[OcclusionOptions] = Field(default=None, description="Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.")
     per_glyph_text: Optional[StrictBool] = Field(default=False, description="Bake text layers as per-glyph sprites with M/S/R/F/C commands.", alias="perGlyphText")
     projection: Optional[AeProjectionMode] = Field(default=None, description="How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).")
     projection_depth_fade: Optional[StrictBool] = Field(default=True, description="Fade/clip layers near or behind the camera (default true).", alias="projectionDepthFade")
@@ -75,7 +77,7 @@ class AeStoryboardOptions(BaseModel):
     texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
     texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
     texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
-    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
+    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -119,6 +121,9 @@ class AeStoryboardOptions(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of bake_filter
         if self.bake_filter:
             _dict['bakeFilter'] = self.bake_filter.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of occlusion
+        if self.occlusion:
+            _dict['occlusion'] = self.occlusion.to_dict()
         # set to None if adobe_disk_cache_directory (nullable) is None
         # and model_fields_set contains the field
         if self.adobe_disk_cache_directory is None and "adobe_disk_cache_directory" in self.model_fields_set:
@@ -199,6 +204,11 @@ class AeStoryboardOptions(BaseModel):
         if self.max_memory_mb is None and "max_memory_mb" in self.model_fields_set:
             _dict['maxMemoryMb'] = None
 
+        # set to None if occlusion (nullable) is None
+        # and model_fields_set contains the field
+        if self.occlusion is None and "occlusion" in self.model_fields_set:
+            _dict['occlusion'] = None
+
         # set to None if sprite_scale (nullable) is None
         # and model_fields_set contains the field
         if self.sprite_scale is None and "sprite_scale" in self.model_fields_set:
@@ -258,6 +268,7 @@ class AeStoryboardOptions(BaseModel):
             "maxGpuFrames": obj.get("maxGpuFrames"),
             "maxGpuVramMb": obj.get("maxGpuVramMb"),
             "maxMemoryMb": obj.get("maxMemoryMb"),
+            "occlusion": OcclusionOptions.from_dict(obj["occlusion"]) if obj.get("occlusion") is not None else None,
             "perGlyphText": obj.get("perGlyphText") if obj.get("perGlyphText") is not None else False,
             "projection": obj.get("projection"),
             "projectionDepthFade": obj.get("projectionDepthFade") if obj.get("projectionDepthFade") is not None else True,

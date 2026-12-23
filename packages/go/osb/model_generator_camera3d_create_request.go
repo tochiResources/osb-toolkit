@@ -25,6 +25,8 @@ type GeneratorCamera3dCreateRequest struct {
 	Kind NullableCamera3dKind `json:"kind,omitempty"`
 	// An optional camera name for generator lookups.
 	Name NullableString `json:"name,omitempty"`
+	// Occlusion culling / hidden-surface removal options.
+	Occlusion NullableOcclusionOptions `json:"occlusion,omitempty"`
 }
 
 // NewGeneratorCamera3dCreateRequest instantiates a new GeneratorCamera3dCreateRequest object
@@ -173,6 +175,49 @@ func (o *GeneratorCamera3dCreateRequest) UnsetName() {
 	o.Name.Unset()
 }
 
+// GetOcclusion returns the Occlusion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GeneratorCamera3dCreateRequest) GetOcclusion() OcclusionOptions {
+	if o == nil || IsNil(o.Occlusion.Get()) {
+		var ret OcclusionOptions
+		return ret
+	}
+	return *o.Occlusion.Get()
+}
+
+// GetOcclusionOk returns a tuple with the Occlusion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GeneratorCamera3dCreateRequest) GetOcclusionOk() (*OcclusionOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Occlusion.Get(), o.Occlusion.IsSet()
+}
+
+// HasOcclusion returns a boolean if a field has been set.
+func (o *GeneratorCamera3dCreateRequest) HasOcclusion() bool {
+	if o != nil && o.Occlusion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOcclusion gets a reference to the given NullableOcclusionOptions and assigns it to the Occlusion field.
+func (o *GeneratorCamera3dCreateRequest) SetOcclusion(v OcclusionOptions) {
+	o.Occlusion.Set(&v)
+}
+
+// SetOcclusionNil sets the value for Occlusion to be an explicit nil
+func (o *GeneratorCamera3dCreateRequest) SetOcclusionNil() {
+	o.Occlusion.Set(nil)
+}
+
+// UnsetOcclusion ensures that no value is present for Occlusion, not even an explicit nil
+func (o *GeneratorCamera3dCreateRequest) UnsetOcclusion() {
+	o.Occlusion.Unset()
+}
+
 func (o GeneratorCamera3dCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -191,6 +236,9 @@ func (o GeneratorCamera3dCreateRequest) ToMap() (map[string]interface{}, error) 
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
+	}
+	if o.Occlusion.IsSet() {
+		toSerialize["occlusion"] = o.Occlusion.Get()
 	}
 	return toSerialize, nil
 }

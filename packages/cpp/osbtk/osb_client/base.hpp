@@ -11,6 +11,7 @@
 #include "base/curve.hpp"
 #include "base/diagnostics.hpp"
 #include "base/easing.hpp"
+#include "base/effects.hpp"
 #include "base/image.hpp"
 #include "base/interop.hpp"
 #include "base/io.hpp"

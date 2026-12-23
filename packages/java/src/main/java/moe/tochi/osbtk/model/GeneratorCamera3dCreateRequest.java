@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.Camera3dKind;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -67,6 +68,11 @@ public class GeneratorCamera3dCreateRequest {
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
   private String name;
+
+  public static final String SERIALIZED_NAME_OCCLUSION = "occlusion";
+  @SerializedName(SERIALIZED_NAME_OCCLUSION)
+  @javax.annotation.Nullable
+  private OcclusionOptions occlusion;
 
   public GeneratorCamera3dCreateRequest() {
   }
@@ -128,6 +134,25 @@ public class GeneratorCamera3dCreateRequest {
   }
 
 
+  public GeneratorCamera3dCreateRequest occlusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+    return this;
+  }
+
+  /**
+   * Occlusion culling / hidden-surface removal options.
+   * @return occlusion
+   */
+  @javax.annotation.Nullable
+  public OcclusionOptions getOcclusion() {
+    return occlusion;
+  }
+
+  public void setOcclusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -140,7 +165,8 @@ public class GeneratorCamera3dCreateRequest {
     GeneratorCamera3dCreateRequest generatorCamera3dCreateRequest = (GeneratorCamera3dCreateRequest) o;
     return Objects.equals(this.index, generatorCamera3dCreateRequest.index) &&
         Objects.equals(this.kind, generatorCamera3dCreateRequest.kind) &&
-        Objects.equals(this.name, generatorCamera3dCreateRequest.name);
+        Objects.equals(this.name, generatorCamera3dCreateRequest.name) &&
+        Objects.equals(this.occlusion, generatorCamera3dCreateRequest.occlusion);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -149,7 +175,7 @@ public class GeneratorCamera3dCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(index, kind, name);
+    return Objects.hash(index, kind, name, occlusion);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -166,6 +192,7 @@ public class GeneratorCamera3dCreateRequest {
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    occlusion: ").append(toIndentedString(occlusion)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -184,7 +211,7 @@ public class GeneratorCamera3dCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("index", "kind", "name"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "kind", "name", "occlusion"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -217,6 +244,10 @@ public class GeneratorCamera3dCreateRequest {
       }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      // validate the optional field `occlusion`
+      if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {
+        OcclusionOptions.validateJsonElement(jsonObj.get("occlusion"));
       }
   }
 

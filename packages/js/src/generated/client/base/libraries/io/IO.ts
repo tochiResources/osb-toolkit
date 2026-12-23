@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { IOAPI } from '../../../../api/io/IOAPI';
 import type { Beatmap } from '../../../../models/beatmap/Beatmap';
 import type { ExportOsuResult } from '../../../../models/api/io/ExportOsuResult';
@@ -1051,7 +1052,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`absolute: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).absolute(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).absolute(options))).value;
     }
 
     /**
@@ -1122,7 +1123,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`appendString: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).appendString(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).appendString(options));
     }
 
     /**
@@ -1194,7 +1195,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`copy: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).copy(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).copy(options));
     }
 
     /**
@@ -1265,7 +1266,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`createDirAll: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).createDirAll(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).createDirAll(options));
     }
 
     /**
@@ -1343,7 +1344,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`createTempDir: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).createTempDir(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).createTempDir(options))).value;
     }
 
     /**
@@ -1439,7 +1440,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`exists: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration)._exists(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration)._exists(options))).value;
     }
 
     /**
@@ -1520,7 +1521,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`exportOsb: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).exportOsb(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).exportOsb(options))).value;
     }
 
     /**
@@ -1555,7 +1556,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`exportOsu: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).exportOsu(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).exportOsu(options));
     }
 
     /**
@@ -1591,7 +1592,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`exportOsz: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).exportOsz(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).exportOsz(options));
     }
 
     /**
@@ -1637,7 +1638,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`exportStoryboard: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).exportStoryboard(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).exportStoryboard(options))).value;
     }
 
     /**
@@ -1672,7 +1673,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`fileSize: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).fileSize(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).fileSize(options))).value;
     }
 
     /**
@@ -1742,7 +1743,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`importOsb: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).importOsb(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).importOsb(options));
     }
 
     /**
@@ -1777,7 +1778,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`importOsu: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).importOsu(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).importOsu(options));
     }
 
     /**
@@ -1813,7 +1814,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`importOsz: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).importOsz(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).importOsz(options));
     }
 
     /**
@@ -1874,7 +1875,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`injectOsuEvents: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).injectOsuEvents(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).injectOsuEvents(options))).value;
     }
 
     /**
@@ -1927,7 +1928,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`isDir: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).isDir(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).isDir(options))).value;
     }
 
     /**
@@ -1997,7 +1998,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`isFile: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).isFile(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).isFile(options))).value;
     }
 
     /**
@@ -2067,7 +2068,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`list: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).list(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).list(options));
     }
 
     /**
@@ -2113,7 +2114,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`listEntries: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).listEntries(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).listEntries(options));
     }
 
     /**
@@ -2229,7 +2230,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`modifiedTime: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).modifiedTime(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).modifiedTime(options))).value;
     }
 
     /**
@@ -2299,7 +2300,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`readString: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).readString(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).readString(options))).value;
     }
 
     /**
@@ -2369,7 +2370,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`removeDir: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).removeDir(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).removeDir(options));
     }
 
     /**
@@ -2404,7 +2405,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`removeDirAll: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).removeDirAll(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).removeDirAll(options));
     }
 
     /**
@@ -2509,7 +2510,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`removeFile: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).removeFile(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).removeFile(options));
     }
 
     /**
@@ -2580,7 +2581,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`rename: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).rename(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).rename(options));
     }
 
     /**
@@ -2662,7 +2663,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`setModifiedTime: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).setModifiedTime(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).setModifiedTime(options));
     }
 
     /**
@@ -2743,7 +2744,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`stat: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).stat(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).stat(options));
     }
 
     /**
@@ -2839,7 +2840,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`tempPath: unsupported arguments`);
               })();
-        return (await new IOAPI(this.configuration).tempPath(options)).value;
+        return (await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).tempPath(options))).value;
     }
 
     /**
@@ -2917,7 +2918,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`touch: unsupported arguments`);
               })();
-        await new IOAPI(this.configuration).touch(options);
+        await withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).touch(options));
     }
 
     /**
@@ -2988,7 +2989,7 @@ export abstract class IO {
             : (() => {
                   throw new TypeError(`writeString: unsupported arguments`);
               })();
-        return new IOAPI(this.configuration).writeString(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).writeString(options));
     }
 
     /**

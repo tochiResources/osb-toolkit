@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { SubdivisionAPI } from '../../../api/subdivision/SubdivisionAPI';
 import type { ProjectionContext } from '../../../models/orientation/ProjectionContext';
 import type { SpriteProjection } from '../../../models/orientation/SpriteProjection';
@@ -56,6 +57,6 @@ export abstract class Subdivision {
             : (() => {
                   throw new TypeError(`sprite: unsupported arguments`);
               })();
-        return new SubdivisionAPI(this.configuration).sprite(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SubdivisionAPI(this.configuration).sprite(options));
     }
 }

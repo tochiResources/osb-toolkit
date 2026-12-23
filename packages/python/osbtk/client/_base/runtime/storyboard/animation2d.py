@@ -9,6 +9,7 @@ from osbtk.models.api.storyboard.animation2d_configure_request import Animation2
 from osbtk.models.storyboard.animation2d_info import Animation2dInfo
 from osbtk.models.storyboard.animation2d_state import Animation2dState
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
+from osbtk.models.effects.effect import Effect
 from osbtk.models.api.core.int_result import IntResult
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.node2d import Node2d

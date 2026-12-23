@@ -21,6 +21,8 @@ var _ MappedNullable = &Layer3d{}
 
 // Layer3d A storyboard layer bound to the 3D object model.
 type Layer3d struct {
+	// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+	Effects []Effect `json:"effects,omitempty"`
 	// The storyboard layer handle.
 	Layer int32 `json:"layer"`
 	// The layer name.
@@ -47,6 +49,38 @@ func NewLayer3d(layer int32) *Layer3d {
 func NewLayer3dWithDefaults() *Layer3d {
 	this := Layer3d{}
 	return &this
+}
+
+// GetEffects returns the Effects field value if set, zero value otherwise.
+func (o *Layer3d) GetEffects() []Effect {
+	if o == nil || IsNil(o.Effects) {
+		var ret []Effect
+		return ret
+	}
+	return o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Layer3d) GetEffectsOk() ([]Effect, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *Layer3d) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given []Effect and assigns it to the Effects field.
+func (o *Layer3d) SetEffects(v []Effect) {
+	o.Effects = v
 }
 
 // GetLayer returns the Layer field value
@@ -147,6 +181,9 @@ func (o Layer3d) MarshalJSON() ([]byte, error) {
 
 func (o Layer3d) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Effects) {
+		toSerialize["effects"] = o.Effects
+	}
 	toSerialize["layer"] = o.Layer
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name

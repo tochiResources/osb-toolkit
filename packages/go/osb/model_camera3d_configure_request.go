@@ -29,6 +29,8 @@ type Camera3dConfigureRequest struct {
 	DofLevel NullableInt32 `json:"dofLevel,omitempty"`
 	// Depth-of-field fallback textures.
 	DofSprites []DOFSpriteInfo `json:"dofSprites,omitempty"`
+	// The effects applied to this object and its descendants.
+	Effects []Effect `json:"effects,omitempty"`
 	// Whether the object is excluded from output.
 	Exclude NullableBool `json:"exclude,omitempty"`
 	// The osu! layer assignment.
@@ -53,6 +55,8 @@ type Camera3dConfigureRequest struct {
 	Sorter NullableSorterType `json:"sorter,omitempty"`
 	// The painter's-algorithm depth.
 	ZDepth NullableFloat64 `json:"zDepth,omitempty"`
+	// Occlusion culling / hidden-surface removal options.
+	Occlusion NullableOcclusionOptions `json:"occlusion,omitempty"`
 }
 
 // NewCamera3dConfigureRequest instantiates a new Camera3dConfigureRequest object
@@ -265,6 +269,39 @@ func (o *Camera3dConfigureRequest) HasDofSprites() bool {
 // SetDofSprites gets a reference to the given []DOFSpriteInfo and assigns it to the DofSprites field.
 func (o *Camera3dConfigureRequest) SetDofSprites(v []DOFSpriteInfo) {
 	o.DofSprites = v
+}
+
+// GetEffects returns the Effects field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera3dConfigureRequest) GetEffects() []Effect {
+	if o == nil {
+		var ret []Effect
+		return ret
+	}
+	return o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera3dConfigureRequest) GetEffectsOk() ([]Effect, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *Camera3dConfigureRequest) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given []Effect and assigns it to the Effects field.
+func (o *Camera3dConfigureRequest) SetEffects(v []Effect) {
+	o.Effects = v
 }
 
 // GetExclude returns the Exclude field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -773,6 +810,49 @@ func (o *Camera3dConfigureRequest) UnsetZDepth() {
 	o.ZDepth.Unset()
 }
 
+// GetOcclusion returns the Occlusion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera3dConfigureRequest) GetOcclusion() OcclusionOptions {
+	if o == nil || IsNil(o.Occlusion.Get()) {
+		var ret OcclusionOptions
+		return ret
+	}
+	return *o.Occlusion.Get()
+}
+
+// GetOcclusionOk returns a tuple with the Occlusion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera3dConfigureRequest) GetOcclusionOk() (*OcclusionOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Occlusion.Get(), o.Occlusion.IsSet()
+}
+
+// HasOcclusion returns a boolean if a field has been set.
+func (o *Camera3dConfigureRequest) HasOcclusion() bool {
+	if o != nil && o.Occlusion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOcclusion gets a reference to the given NullableOcclusionOptions and assigns it to the Occlusion field.
+func (o *Camera3dConfigureRequest) SetOcclusion(v OcclusionOptions) {
+	o.Occlusion.Set(&v)
+}
+
+// SetOcclusionNil sets the value for Occlusion to be an explicit nil
+func (o *Camera3dConfigureRequest) SetOcclusionNil() {
+	o.Occlusion.Set(nil)
+}
+
+// UnsetOcclusion ensures that no value is present for Occlusion, not even an explicit nil
+func (o *Camera3dConfigureRequest) UnsetOcclusion() {
+	o.Occlusion.Unset()
+}
+
 func (o Camera3dConfigureRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -797,6 +877,9 @@ func (o Camera3dConfigureRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.DofSprites != nil {
 		toSerialize["dofSprites"] = o.DofSprites
+	}
+	if o.Effects != nil {
+		toSerialize["effects"] = o.Effects
 	}
 	if o.Exclude.IsSet() {
 		toSerialize["exclude"] = o.Exclude.Get()
@@ -833,6 +916,9 @@ func (o Camera3dConfigureRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ZDepth.IsSet() {
 		toSerialize["zDepth"] = o.ZDepth.Get()
+	}
+	if o.Occlusion.IsSet() {
+		toSerialize["occlusion"] = o.Occlusion.Get()
 	}
 	return toSerialize, nil
 }

@@ -63,6 +63,7 @@ from osbtk.models.storyboard.move_y_sampling import MoveYSampling
 from osbtk.models.api.storyboard.node2d_create_request import Node2dCreateRequest
 from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.api.storyboard.node3d_create_request import Node3dCreateRequest
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from osbtk.models.api.scene.optional_world_result import OptionalWorldResult
 from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.core.osb_layer import OsbLayer
@@ -1541,7 +1542,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_camera3d(self, index: Optional[int], *, kind: Optional[Camera3dKind] = None, name: Optional[str] = None) -> Camera3d:
+    def create_camera3d(self, index: Optional[int], *, kind: Optional[Camera3dKind] = None, name: Optional[str] = None, occlusion: Optional[OcclusionOptions] = None) -> Camera3d:
         """Create an empty 3D camera value for use in a world.
 
         Args:
@@ -1868,7 +1869,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, adobeDiskCache: Optional[bool] = None, adobeDiskCacheDirectories: Optional[List[str]] = None, adobeDiskCacheDirectory: Optional[str] = None, animationScale: Optional[float] = None, backend: Optional[ProcessingBackend] = None, cache: Optional[bool] = None, cacheDirectories: Optional[List[str]] = None, cpuCores: Optional[List[int]] = None, diskCache: Optional[bool] = None, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, gpuAdapter: Optional[str] = None, gpuIndex: Optional[int] = None, hardwareAcceleration: Optional[bool] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, maxCpuCores: Optional[int] = None, maxGpuFrames: Optional[int] = None, maxGpuVramMb: Optional[int] = None, maxMemoryMb: Optional[int] = None, multithreaded: Optional[bool] = None, offsets: Optional[List[CommandOffset]] = None, projection: Optional[AeProjectionMode] = None, projectionDepthFade: Optional[bool] = None, projectionWarp: Optional[bool] = None, spriteScale: Optional[float] = None) -> GenerateOptions:
+    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, adobeDiskCache: Optional[bool] = None, adobeDiskCacheDirectories: Optional[List[str]] = None, adobeDiskCacheDirectory: Optional[str] = None, animationScale: Optional[float] = None, backend: Optional[ProcessingBackend] = None, cache: Optional[bool] = None, cacheDirectories: Optional[List[str]] = None, cpuCores: Optional[List[int]] = None, diskCache: Optional[bool] = None, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, gpuAdapter: Optional[str] = None, gpuIndex: Optional[int] = None, hardwareAcceleration: Optional[bool] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, maxCpuCores: Optional[int] = None, maxGpuFrames: Optional[int] = None, maxGpuVramMb: Optional[int] = None, maxMemoryMb: Optional[int] = None, multithreaded: Optional[bool] = None, occlusion: Optional[OcclusionOptions] = None, offsets: Optional[List[CommandOffset]] = None, projection: Optional[AeProjectionMode] = None, projectionDepthFade: Optional[bool] = None, projectionWarp: Optional[bool] = None, spriteScale: Optional[float] = None) -> GenerateOptions:
         """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
 
         Args:

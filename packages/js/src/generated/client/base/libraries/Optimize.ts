@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { OptimizeAPI } from '../../../api/optimize/OptimizeAPI';
 import type { ChannelKeyframe } from '../../../models/keyframe/ChannelKeyframe';
 import type { KeyframesResult } from '../../../models/api/optimize/KeyframesResult';
@@ -69,7 +70,7 @@ export abstract class Optimize {
             : (() => {
                   throw new TypeError(`optimizeOsb: unsupported arguments`);
               })();
-        return new OptimizeAPI(this.configuration).optimizeOsb(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OptimizeAPI(this.configuration).optimizeOsb(options));
     }
 
     /**
@@ -104,7 +105,7 @@ export abstract class Optimize {
             : (() => {
                   throw new TypeError(`optimizeOsu: unsupported arguments`);
               })();
-        return new OptimizeAPI(this.configuration).optimizeOsu(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OptimizeAPI(this.configuration).optimizeOsu(options));
     }
 
     /**
@@ -152,7 +153,7 @@ export abstract class Optimize {
             : (() => {
                   throw new TypeError(`optimizeStoryboard: unsupported arguments`);
               })();
-        return new OptimizeAPI(this.configuration).optimizeStoryboard(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OptimizeAPI(this.configuration).optimizeStoryboard(options));
     }
 
     /**
@@ -198,7 +199,7 @@ export abstract class Optimize {
             : (() => {
                   throw new TypeError(`reduceCommands: unsupported arguments`);
               })();
-        return new OptimizeAPI(this.configuration).reduceCommands(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OptimizeAPI(this.configuration).reduceCommands(options));
     }
 
     /**
@@ -244,7 +245,7 @@ export abstract class Optimize {
             : (() => {
                   throw new TypeError(`reduceKeyframes: unsupported arguments`);
               })();
-        return new OptimizeAPI(this.configuration).reduceKeyframes(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OptimizeAPI(this.configuration).reduceKeyframes(options));
     }
 
     /**
@@ -290,6 +291,6 @@ export abstract class Optimize {
             : (() => {
                   throw new TypeError(`smoothKeyframes: unsupported arguments`);
               })();
-        return new OptimizeAPI(this.configuration).smoothKeyframes(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new OptimizeAPI(this.configuration).smoothKeyframes(options));
     }
 }

@@ -100,6 +100,9 @@ func (c *scene2dBase) Configure(ctx context.Context, options osbClient.Scene2dCo
 	if options.DofSprites != nil {
 		body.SetDofSprites(options.DofSprites)
 	}
+	if options.Effects != nil {
+		body.SetEffects(options.Effects)
+	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
@@ -161,6 +164,9 @@ func (c *scene2dBase) CreateCamera3d(ctx context.Context, options osbClient.Scen
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
+	}
+	if options.Occlusion != nil {
+		body.SetOcclusion(*options.Occlusion)
 	}
 	value, resp, err := c.api.CreateCamera3d(ctx).SceneCamera3dCreateRequest(*body).Execute()
 	if err != nil {

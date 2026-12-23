@@ -27,6 +27,13 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from './DOFSpriteInfo';
+import type { Effect } from '../effects/Effect';
+import {
+    EffectFromJSON,
+    EffectFromJSONTyped,
+    EffectToJSON,
+    EffectToJSONTyped,
+} from '../effects/Effect';
 import type { Line2d } from './Line2d';
 import {
     Line2dFromJSON,
@@ -120,6 +127,11 @@ export interface Object2d {
      * Depth-of-field fallback textures.
      */
     dofSprites?: Array<DOFSpriteInfo>;
+    /**
+     * The effects applied to this node and its descendants (inherited from
+     * an effect layer or configured directly).
+     */
+    effects?: Array<Effect>;
     /**
      * The id a live runtime gives an object it stores (layer objects, created
      * values and their children). Operations on a value with an id update and
@@ -220,6 +232,7 @@ export function Object2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
         'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
@@ -261,6 +274,7 @@ export function Object2dToJSONTyped(value?: Object2d | null, ignoreDiscriminator
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
         'id': value['id'],
         'index': value['index'],
         'inheritsColor': value['inheritsColor'],

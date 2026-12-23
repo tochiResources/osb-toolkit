@@ -25,6 +25,7 @@ from osbtk.models.beatmap.beatmap import Beatmap
 from osbtk.models.media.frame_image_format import FrameImageFormat
 from osbtk.models.media.gameplay_options import GameplayOptions
 from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.interop.processing_backend import ProcessingBackend
 from osbtk.models.media.replay_mode import ReplayMode
 from osbtk.models.media.video_codec import VideoCodec
 from osbtk.models.media.video_preset import VideoPreset
@@ -42,8 +43,10 @@ class StoryboardVideoRequest(BaseModel):
     audio_bitrate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The audio bitrate in kbit/s (unset: the encoder's default).", alias="audioBitrate")
     audio_codec: Optional[AudioCodec] = Field(default=None, description="The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.", alias="audioCodec")
     audio_path: Optional[StrictStr] = Field(default=None, description="An optional audio track to mux.", alias="audioPath")
+    backend: Optional[ProcessingBackend] = Field(default=None, description="Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).")
     beatmap: Optional[Beatmap] = Field(default=None, description="An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.")
     codec: Optional[VideoCodec] = Field(default=None, description="The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).")
+    cpu_cores: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Explicit logical CPU core indices to use.", alias="cpuCores")
     crf: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.")
     embed_metadata: Optional[StrictBool] = Field(default=None, description="Embed the beatmap metadata as video metadata (default when a beatmap is given).", alias="embedMetadata")
     embed_thumbnail: Optional[StrictBool] = Field(default=None, description="Embed a thumbnail in the video (default when a beatmap or thumbnail is available).", alias="embedThumbnail")
@@ -53,11 +56,18 @@ class StoryboardVideoRequest(BaseModel):
     format: Optional[FrameImageFormat] = Field(default=None, description="The image format for `Media.exportStoryboardFrames` (default PNG).")
     fps: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The frame rate (default `60`).")
     gameplay: Optional[GameplayOptions] = Field(default=None, description="Gameplay rendering options and per-element visibility toggles.")
+    gpu_adapter: Optional[StrictStr] = Field(default=None, description="Preferred GPU adapter name substring.", alias="gpuAdapter")
+    gpu_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Explicit GPU adapter index.", alias="gpuIndex")
+    hardware_acceleration: Optional[StrictBool] = Field(default=True, description="Use GPU hardware acceleration for frame rendering when available (default `true`).", alias="hardwareAcceleration")
     height: Annotated[int, Field(strict=True, ge=0)] = Field(description="The output height in pixels.")
     hitobjects: Optional[StrictBool] = Field(default=None, description="Draw the beatmap's osu! hit objects (default when a beatmap is given).")
     hitsounds: Optional[StrictBool] = Field(default=None, description="Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from `mapsetPath` when given, otherwise from the skin.")
     jpeg_quality: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The JPEG quality for exported frames (`1`-`100`, default `90`).", alias="jpegQuality")
     mapset_path: Optional[StrictStr] = Field(default=None, description="The mapset folder (or `.osz` archive / `.osu` file) used to load beatmap hitsound samples and default audio/background assets.", alias="mapsetPath")
+    max_cpu_cores: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU worker threads used while rendering frames.", alias="maxCpuCores")
+    max_gpu_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum number of GPU frames in flight.", alias="maxGpuFrames")
+    max_gpu_vram_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU VRAM budget in MiB.", alias="maxGpuVramMb")
+    max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB.", alias="maxMemoryMb")
     mods: Optional[List[StrictStr]] = Field(default=None, description="Enabled osu!standard mods by acronym or name (for example `[\"HD\", \"HR\"]`). Defaults to `[\"CN\"]` (Cinema, which auto-plays and hides gameplay for storyboard showcases) when neither `replayPath` nor `replayMode` is given; an empty list enables NoMod (visible gameplay).")
     output: StrictStr = Field(description="The output path: the video/GIF file, or the output directory for exported frames.")
     output_dir: Optional[StrictStr] = Field(default=None, description="The output directory for `Media.exportStoryboardFrames` (overrides `output` when set).", alias="outputDir")
@@ -77,7 +87,7 @@ class StoryboardVideoRequest(BaseModel):
     thumbnail_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).", alias="thumbnailTime")
     video_bitrate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The video bitrate in kbit/s (unset: quality-based, from `crf`).", alias="videoBitrate")
     width: Annotated[int, Field(strict=True, ge=0)] = Field(description="The output width in pixels.")
-    __properties: ClassVar[List[str]] = ["audioBitrate", "audioCodec", "audioPath", "beatmap", "codec", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"]
+    __properties: ClassVar[List[str]] = ["audioBitrate", "audioCodec", "audioPath", "backend", "beatmap", "codec", "cpuCores", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -216,6 +226,16 @@ class StoryboardVideoRequest(BaseModel):
         if self.gameplay is None and "gameplay" in self.model_fields_set:
             _dict['gameplay'] = None
 
+        # set to None if gpu_adapter (nullable) is None
+        # and model_fields_set contains the field
+        if self.gpu_adapter is None and "gpu_adapter" in self.model_fields_set:
+            _dict['gpuAdapter'] = None
+
+        # set to None if gpu_index (nullable) is None
+        # and model_fields_set contains the field
+        if self.gpu_index is None and "gpu_index" in self.model_fields_set:
+            _dict['gpuIndex'] = None
+
         # set to None if hitobjects (nullable) is None
         # and model_fields_set contains the field
         if self.hitobjects is None and "hitobjects" in self.model_fields_set:
@@ -235,6 +255,26 @@ class StoryboardVideoRequest(BaseModel):
         # and model_fields_set contains the field
         if self.mapset_path is None and "mapset_path" in self.model_fields_set:
             _dict['mapsetPath'] = None
+
+        # set to None if max_cpu_cores (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_cpu_cores is None and "max_cpu_cores" in self.model_fields_set:
+            _dict['maxCpuCores'] = None
+
+        # set to None if max_gpu_frames (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_gpu_frames is None and "max_gpu_frames" in self.model_fields_set:
+            _dict['maxGpuFrames'] = None
+
+        # set to None if max_gpu_vram_mb (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_gpu_vram_mb is None and "max_gpu_vram_mb" in self.model_fields_set:
+            _dict['maxGpuVramMb'] = None
+
+        # set to None if max_memory_mb (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_memory_mb is None and "max_memory_mb" in self.model_fields_set:
+            _dict['maxMemoryMb'] = None
 
         # set to None if mods (nullable) is None
         # and model_fields_set contains the field
@@ -326,8 +366,10 @@ class StoryboardVideoRequest(BaseModel):
             "audioBitrate": obj.get("audioBitrate"),
             "audioCodec": obj.get("audioCodec"),
             "audioPath": obj.get("audioPath"),
+            "backend": obj.get("backend"),
             "beatmap": Beatmap.from_dict(obj["beatmap"]) if obj.get("beatmap") is not None else None,
             "codec": obj.get("codec"),
+            "cpuCores": obj.get("cpuCores"),
             "crf": obj.get("crf"),
             "embedMetadata": obj.get("embedMetadata"),
             "embedThumbnail": obj.get("embedThumbnail"),
@@ -337,11 +379,18 @@ class StoryboardVideoRequest(BaseModel):
             "format": obj.get("format"),
             "fps": obj.get("fps"),
             "gameplay": GameplayOptions.from_dict(obj["gameplay"]) if obj.get("gameplay") is not None else None,
+            "gpuAdapter": obj.get("gpuAdapter"),
+            "gpuIndex": obj.get("gpuIndex"),
+            "hardwareAcceleration": obj.get("hardwareAcceleration") if obj.get("hardwareAcceleration") is not None else True,
             "height": obj.get("height"),
             "hitobjects": obj.get("hitobjects"),
             "hitsounds": obj.get("hitsounds"),
             "jpegQuality": obj.get("jpegQuality"),
             "mapsetPath": obj.get("mapsetPath"),
+            "maxCpuCores": obj.get("maxCpuCores"),
+            "maxGpuFrames": obj.get("maxGpuFrames"),
+            "maxGpuVramMb": obj.get("maxGpuVramMb"),
+            "maxMemoryMb": obj.get("maxMemoryMb"),
             "mods": obj.get("mods"),
             "output": obj.get("output"),
             "outputDir": obj.get("outputDir"),

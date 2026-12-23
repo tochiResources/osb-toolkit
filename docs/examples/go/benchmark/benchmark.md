@@ -229,6 +229,49 @@ func optimizationProfiles(ctx context.Context, client *clientkit.Client, osbText
 	return builder.String()
 }
 
+func ioBenchmarks(ctx context.Context, client *clientkit.Client, osbText string) string {
+	nativePath := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-io-%d.osb", os.Getpid()))
+	osb.SetFilesystemContext("native")
+	nativeWrite := median(func() error {
+		_, _, err := client.IO.WriteString(ctx, options.IoWriteTextOptions{Path: nativePath, Content: osbText})
+		return err
+	})
+	nativeRead := median(func() error {
+		text, _, err := client.IO.ReadString(ctx, options.PathOptions{Path: nativePath})
+		if err != nil {
+			return err
+		}
+		if len(text) != len(osbText) {
+			return fmt.Errorf("IO read length mismatch")
+		}
+		return nil
+	})
+	os.Remove(nativePath)
+
+	memoryPath := "/osbtk-bench-io.osb"
+	osb.SetFilesystemContext("memory")
+	memoryWrite := median(func() error {
+		_, _, err := client.IO.WriteString(ctx, options.IoWriteTextOptions{Path: memoryPath, Content: osbText})
+		return err
+	})
+	memoryRead := median(func() error {
+		text, _, err := client.IO.ReadString(ctx, options.PathOptions{Path: memoryPath})
+		if err != nil {
+			return err
+		}
+		if len(text) != len(osbText) {
+			return fmt.Errorf("IO read length mismatch")
+		}
+		return nil
+	})
+	_, _ = client.IO.RemoveFile(ctx, options.PathOptions{Path: memoryPath})
+	osb.SetFilesystemContext("native")
+	return fmt.Sprintf(
+		",\"io\":{\"native\":{\"writeMs\":%.1f,\"readMs\":%.1f},\"memory\":{\"writeMs\":%.1f,\"readMs\":%.1f}}",
+		nativeWrite, nativeRead, memoryWrite, memoryRead,
+	)
+}
+
 func main() {
 	ctx := context.Background()
 	client, err := clientkit.New()
@@ -307,10 +350,11 @@ func main() {
 	if os.Getenv("OSBTK_BENCH_OPTIMIZE") == "1" {
 		optimizationJSON = ",\"optimization\":" + optimizationProfiles(ctx, client, text)
 	}
+	ioJSON := ioBenchmarks(ctx, client, text)
 
 	fmt.Printf(
-		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}\n",
-		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs, videoJSON, optimizationJSON,
+		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s%s}\n",
+		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs, videoJSON, optimizationJSON, ioJSON,
 	)
 }
 ```
@@ -507,6 +551,49 @@ func optimizationProfiles(ctx context.Context, client *clientkit.Client, osbText
 	return builder.String()
 }
 
+func ioBenchmarks(ctx context.Context, client *clientkit.Client, osbText string) string {
+	nativePath := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-io-%d.osb", os.Getpid()))
+	osb.SetFilesystemContext("native")
+	nativeWrite := median(func() error {
+		_, _, err := client.IO.WriteString(ctx, options.IoWriteTextOptions{Path: nativePath, Content: osbText})
+		return err
+	})
+	nativeRead := median(func() error {
+		text, _, err := client.IO.ReadString(ctx, options.PathOptions{Path: nativePath})
+		if err != nil {
+			return err
+		}
+		if len(text) != len(osbText) {
+			return fmt.Errorf("IO read length mismatch")
+		}
+		return nil
+	})
+	os.Remove(nativePath)
+
+	memoryPath := "/osbtk-bench-io.osb"
+	osb.SetFilesystemContext("memory")
+	memoryWrite := median(func() error {
+		_, _, err := client.IO.WriteString(ctx, options.IoWriteTextOptions{Path: memoryPath, Content: osbText})
+		return err
+	})
+	memoryRead := median(func() error {
+		text, _, err := client.IO.ReadString(ctx, options.PathOptions{Path: memoryPath})
+		if err != nil {
+			return err
+		}
+		if len(text) != len(osbText) {
+			return fmt.Errorf("IO read length mismatch")
+		}
+		return nil
+	})
+	_, _ = client.IO.RemoveFile(ctx, options.PathOptions{Path: memoryPath})
+	osb.SetFilesystemContext("native")
+	return fmt.Sprintf(
+		",\"io\":{\"native\":{\"writeMs\":%.1f,\"readMs\":%.1f},\"memory\":{\"writeMs\":%.1f,\"readMs\":%.1f}}",
+		nativeWrite, nativeRead, memoryWrite, memoryRead,
+	)
+}
+
 func main() {
 	ctx := context.Background()
 	client, err := clientkit.New()
@@ -585,9 +672,10 @@ optimizationJSON := ""
 if os.Getenv("OSBTK_BENCH_OPTIMIZE") == "1" {
 	optimizationJSON = ",\"optimization\":" + optimizationProfiles(ctx, client, text)
 }
+ioJSON := ioBenchmarks(ctx, client, text)
 
 fmt.Printf(
-	"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}\n",
-	versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs, videoJSON, optimizationJSON,
+	"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s%s}\n",
+	versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs, videoJSON, optimizationJSON, ioJSON,
 )
 ```

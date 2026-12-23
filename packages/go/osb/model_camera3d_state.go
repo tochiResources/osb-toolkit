@@ -81,6 +81,8 @@ type Camera3dState struct {
 	NearClip *float64 `json:"nearClip,omitempty"`
 	// Near fade.
 	NearFade *float64 `json:"nearFade,omitempty"`
+	// Resolved occlusion culling / hidden-surface removal options.
+	Occlusion NullableOcclusionOptions `json:"occlusion,omitempty"`
 	// Screen pixels per world unit.
 	ResolutionScale *float64 `json:"resolutionScale,omitempty"`
 	// The camera view-projection matrix.
@@ -1129,6 +1131,49 @@ func (o *Camera3dState) SetNearFade(v float64) {
 	o.NearFade = &v
 }
 
+// GetOcclusion returns the Occlusion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera3dState) GetOcclusion() OcclusionOptions {
+	if o == nil || IsNil(o.Occlusion.Get()) {
+		var ret OcclusionOptions
+		return ret
+	}
+	return *o.Occlusion.Get()
+}
+
+// GetOcclusionOk returns a tuple with the Occlusion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera3dState) GetOcclusionOk() (*OcclusionOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Occlusion.Get(), o.Occlusion.IsSet()
+}
+
+// HasOcclusion returns a boolean if a field has been set.
+func (o *Camera3dState) HasOcclusion() bool {
+	if o != nil && o.Occlusion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOcclusion gets a reference to the given NullableOcclusionOptions and assigns it to the Occlusion field.
+func (o *Camera3dState) SetOcclusion(v OcclusionOptions) {
+	o.Occlusion.Set(&v)
+}
+
+// SetOcclusionNil sets the value for Occlusion to be an explicit nil
+func (o *Camera3dState) SetOcclusionNil() {
+	o.Occlusion.Set(nil)
+}
+
+// UnsetOcclusion ensures that no value is present for Occlusion, not even an explicit nil
+func (o *Camera3dState) UnsetOcclusion() {
+	o.Occlusion.Unset()
+}
+
 // GetResolutionScale returns the ResolutionScale field value if set, zero value otherwise.
 func (o *Camera3dState) GetResolutionScale() float64 {
 	if o == nil || IsNil(o.ResolutionScale) {
@@ -1295,6 +1340,9 @@ func (o Camera3dState) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.NearFade) {
 		toSerialize["nearFade"] = o.NearFade
+	}
+	if o.Occlusion.IsSet() {
+		toSerialize["occlusion"] = o.Occlusion.Get()
 	}
 	if !IsNil(o.ResolutionScale) {
 		toSerialize["resolutionScale"] = o.ResolutionScale

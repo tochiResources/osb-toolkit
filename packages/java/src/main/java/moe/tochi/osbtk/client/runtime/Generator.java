@@ -124,6 +124,12 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
         if ("ControlPoint".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.ControlPoint.createClient(clientConfiguration, value);
         }
+        if ("EffectLayer2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.EffectLayer2d.createClient(clientConfiguration, value);
+        }
+        if ("EffectLayer3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.EffectLayer3d.createClient(clientConfiguration, value);
+        }
         if ("Layer2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Layer2d.createClient(clientConfiguration, value);
         }

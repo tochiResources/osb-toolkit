@@ -290,6 +290,9 @@ func (c *object3dBase) Configure(ctx context.Context, options osbClient.Object3d
 	if options.DofSprites != nil {
 		body.SetDofSprites(options.DofSprites)
 	}
+	if options.Effects != nil {
+		body.SetEffects(options.Effects)
+	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}

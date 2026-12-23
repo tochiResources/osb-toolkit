@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { Vector4API } from '../../../api/core/Vector4API';
 import type { Vector4 as Vector4Model } from '../../../models/core/Vector4';
 import type { Vector4AddOptions, Vector4DotOptions, Vector4LengthOptions, Vector4NormalizeOptions, Vector4ScaleOptions, Vector4SubtractOptions } from '../../options';
@@ -51,7 +52,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`add: unsupported arguments`);
               })();
-        return new Vector4API(this.configuration).add(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector4API(this.configuration).add(options)).value;
     }
 
     /**
@@ -87,7 +88,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`dot: unsupported arguments`);
               })();
-        return new Vector4API(this.configuration).dot(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector4API(this.configuration).dot(options)).value;
     }
 
     /**
@@ -122,7 +123,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return new Vector4API(this.configuration).length(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector4API(this.configuration).length(options)).value;
     }
 
     /**
@@ -157,7 +158,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`normalize: unsupported arguments`);
               })();
-        return new Vector4API(this.configuration).normalize(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector4API(this.configuration).normalize(options)).value;
     }
 
     /**
@@ -193,7 +194,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return new Vector4API(this.configuration).scale(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector4API(this.configuration).scale(options)).value;
     }
 
     /**
@@ -229,6 +230,6 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`subtract: unsupported arguments`);
               })();
-        return new Vector4API(this.configuration).subtract(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector4API(this.configuration).subtract(options)).value;
     }
 }

@@ -47,11 +47,13 @@ namespace tochiRes.osbTK.Model
         /// <param name="index">An optional camera selection index..</param>
         /// <param name="kind">The 3D projection kind (default perspective)..</param>
         /// <param name="name">An optional camera name for generator lookups..</param>
-        public GeneratorCamera3dCreateRequest(long? index = default, Camera3dKind? kind = default, string name = default)
+        /// <param name="occlusion">Occlusion culling / hidden-surface removal options..</param>
+        public GeneratorCamera3dCreateRequest(long? index = default, Camera3dKind? kind = default, string name = default, OcclusionOptions occlusion = default)
         {
             this.Index = index;
             this.Kind = kind;
             this.Name = name;
+            this.Occlusion = occlusion;
         }
 
         /// <summary>
@@ -69,6 +71,13 @@ namespace tochiRes.osbTK.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// Occlusion culling / hidden-surface removal options.
+        /// </summary>
+        /// <value>Occlusion culling / hidden-surface removal options.</value>
+        [DataMember(Name = "occlusion", EmitDefaultValue = true)]
+        public OcclusionOptions Occlusion { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -79,6 +88,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Occlusion: ").Append(Occlusion).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

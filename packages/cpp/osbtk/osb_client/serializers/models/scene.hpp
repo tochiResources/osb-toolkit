@@ -7,6 +7,34 @@
 
 namespace osbtk::osb_client {
 
+inline std::string json(const OcclusionOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.dimension_2d) add("2d", *value.dimension_2d);
+    if (value.dimension_3d) add("3d", *value.dimension_3d);
+    if (value.all_sprites) add("allSprites", (*value.all_sprites ? "true" : "false"));
+    if (value.backface_culling) add("backfaceCulling", (*value.backface_culling ? "true" : "false"));
+    if (value.enabled) add("enabled", (*value.enabled ? "true" : "false"));
+    if (value.front_face_culling) add("frontFaceCulling", (*value.front_face_culling ? "true" : "false"));
+    if (value.hidden_surface_removal) add("hiddenSurfaceRemoval", (*value.hidden_surface_removal ? "true" : "false"));
+    if (value.inverted_hull) add("invertedHull", (*value.inverted_hull ? "true" : "false"));
+    if (value.method) add("method", sdk::detail::quote(*value.method));
+    if (value.occlusion_culling) add("occlusionCulling", (*value.occlusion_culling ? "true" : "false"));
+    if (value.painter) add("painter", (*value.painter ? "true" : "false"));
+    if (value.sprite_names) add("spriteNames", json(*value.sprite_names));
+    if (value.sprites) add("sprites", json(*value.sprites));
+    if (value.visibility) add("visibility", (*value.visibility ? "true" : "false"));
+    if (value.visible_surface_determination) add("visibleSurfaceDetermination", (*value.visible_surface_determination ? "true" : "false"));
+    if (value.z_buffering) add("zBuffering", (*value.z_buffering ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const Camera3dState& value) {
     std::string body = "{";
     bool first = true;
@@ -46,6 +74,7 @@ inline std::string json(const Camera3dState& value) {
     if (value.focus_distance) add("focusDistance", sdk::detail::number(*value.focus_distance));
     if (value.near_clip) add("nearClip", sdk::detail::number(*value.near_clip));
     if (value.near_fade) add("nearFade", sdk::detail::number(*value.near_fade));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     if (value.resolution_scale) add("resolutionScale", sdk::detail::number(*value.resolution_scale));
     if (value.view_projection) add("viewProjection", json(*value.view_projection));
     body += "}";
@@ -85,6 +114,7 @@ inline std::string json(const BakeOptions& value) {
     if (value.depth_sort) add("depthSort", (*value.depth_sort ? "true" : "false"));
     if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
     if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
     if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
     if (value.tolerance1d) add("tolerance1d", sdk::detail::number(*value.tolerance1d));
@@ -167,6 +197,7 @@ inline std::string json(const Camera3dModel& value) {
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.near_clip) add("nearClip", json(*value.near_clip));
     if (value.near_fade) add("nearFade", json(*value.near_fade));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
     if (value.opacity) add("opacity", json(*value.opacity));
     if (value.position) add("position", json(*value.position));
     if (value.resolution) add("resolution", json(*value.resolution));

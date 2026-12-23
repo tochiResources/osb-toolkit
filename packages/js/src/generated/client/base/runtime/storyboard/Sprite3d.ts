@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Sprite3dAPI } from '../../../../api/storyboard/Sprite3dAPI';
 import { Node3d as Node3dBase } from './Node3d';
@@ -85,7 +86,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additive: unsupported arguments`);
               })();
-        new Sprite3dAPI(this.configuration).additive({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Sprite3dAPI['additive']>[0]), object: this.value } as Parameters<Sprite3dAPI['additive']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Sprite3dAPI(this.configuration).additive({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Sprite3dAPI['additive']>[0]), object: this.value } as Parameters<Sprite3dAPI['additive']>[0]));
     }
 
     /**
@@ -120,7 +121,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additiveAt: unsupported arguments`);
               })();
-        return new Sprite3dAPI(this.configuration).additiveAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['additiveAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Sprite3dAPI(this.configuration).additiveAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['additiveAt']>[0])).value;
     }
 
     /**
@@ -129,7 +130,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      * @returns Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Sprite3dConfigureOptions): Sprite3dInfo {
-        return new Sprite3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Sprite3dAPI['configure']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Sprite3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Sprite3dAPI['configure']>[0]));
     }
 
     /**
@@ -164,7 +165,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`dofAt: unsupported arguments`);
               })();
-        return new Sprite3dAPI(this.configuration).dofAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['dofAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Sprite3dAPI(this.configuration).dofAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['dofAt']>[0]));
     }
 
     /**
@@ -208,7 +209,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`lodAt: unsupported arguments`);
               })();
-        return new Sprite3dAPI(this.configuration).lodAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['lodAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Sprite3dAPI(this.configuration).lodAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['lodAt']>[0]));
     }
 
     /**
@@ -243,7 +244,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return new Sprite3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Sprite3dAPI['stateAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Sprite3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Sprite3dAPI['stateAt']>[0]));
     }
 
     /**
@@ -278,7 +279,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`texturePathAt: unsupported arguments`);
               })();
-        return new Sprite3dAPI(this.configuration).texturePathAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['texturePathAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Sprite3dAPI(this.configuration).texturePathAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['texturePathAt']>[0])).value;
     }
 
     /**
@@ -321,6 +322,6 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`writeOsb: unsupported arguments`);
               })();
-        return new Sprite3dAPI(this.configuration).writeOsb({ ...options, object: this.value } as Parameters<Sprite3dAPI['writeOsb']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Sprite3dAPI(this.configuration).writeOsb({ ...options, object: this.value } as Parameters<Sprite3dAPI['writeOsb']>[0])).value;
     }
 }

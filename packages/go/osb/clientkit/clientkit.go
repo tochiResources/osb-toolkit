@@ -65,8 +65,22 @@ type Client struct {
 	AfterEffects *libraries.AfterEffects
 	// Assets is the Assets OsbClient.
 	Assets *libraries.Assets
+	// AudioEffects is the AudioEffects OsbClient.
+	AudioEffects *libraries.AudioEffects
+	// BlurSharpenEffects is the BlurSharpenEffects OsbClient.
+	BlurSharpenEffects *libraries.BlurSharpenEffects
+	// ChannelEffects is the ChannelEffects OsbClient.
+	ChannelEffects *libraries.ChannelEffects
+	// ColorCorrectionEffects is the ColorCorrectionEffects OsbClient.
+	ColorCorrectionEffects *libraries.ColorCorrectionEffects
 	// Diagnostics is the Diagnostics OsbClient.
 	Diagnostics *libraries.Diagnostics
+	// DistortEffects is the DistortEffects OsbClient.
+	DistortEffects *libraries.DistortEffects
+	// ExpressionControlsEffects is the ExpressionControlsEffects OsbClient.
+	ExpressionControlsEffects *libraries.ExpressionControlsEffects
+	// GenerateEffects is the GenerateEffects OsbClient.
+	GenerateEffects *libraries.GenerateEffects
 	// Helpers is the Helpers OsbClient.
 	Helpers *libraries.Helpers
 	// IO is the IO OsbClient.
@@ -75,18 +89,32 @@ type Client struct {
 	Image *libraries.Image
 	// ImageGen is the ImageGen OsbClient.
 	ImageGen *libraries.ImageGen
+	// ImmersiveVideoEffects is the ImmersiveVideoEffects OsbClient.
+	ImmersiveVideoEffects *libraries.ImmersiveVideoEffects
 	// ImportPlan is the ImportPlan OsbClient.
 	ImportPlan *libraries.ImportPlan
+	// KeyingEffects is the KeyingEffects OsbClient.
+	KeyingEffects *libraries.KeyingEffects
 	// Loop is the Loop OsbClient.
 	Loop *libraries.Loop
 	// Mask is the Mask OsbClient.
 	Mask *libraries.Mask
+	// MatteEffects is the MatteEffects OsbClient.
+	MatteEffects *libraries.MatteEffects
 	// Media is the Media OsbClient.
 	Media *libraries.Media
+	// NoiseGrainEffects is the NoiseGrainEffects OsbClient.
+	NoiseGrainEffects *libraries.NoiseGrainEffects
+	// ObsoleteEffects is the ObsoleteEffects OsbClient.
+	ObsoleteEffects *libraries.ObsoleteEffects
 	// Optimize is the Optimize OsbClient.
 	Optimize *libraries.Optimize
 	// Orientation is the Orientation OsbClient.
 	Orientation *libraries.Orientation
+	// PaintEffects is the PaintEffects OsbClient.
+	PaintEffects *libraries.PaintEffects
+	// PerspectiveEffects is the PerspectiveEffects OsbClient.
+	PerspectiveEffects *libraries.PerspectiveEffects
 	// Procedural is the Procedural OsbClient.
 	Procedural *libraries.Procedural
 	// Project is the Project OsbClient.
@@ -95,61 +123,96 @@ type Client struct {
 	Render *libraries.Render
 	// Scriptgen is the Scriptgen OsbClient.
 	Scriptgen *libraries.Scriptgen
+	// SimulationEffects is the SimulationEffects OsbClient.
+	SimulationEffects *libraries.SimulationEffects
 	// Sqlite is the Sqlite OsbClient.
 	Sqlite *libraries.Sqlite
+	// StylizeEffects is the StylizeEffects OsbClient.
+	StylizeEffects *libraries.StylizeEffects
 	// Subdivision is the Subdivision OsbClient.
 	Subdivision *libraries.Subdivision
 	// Text is the Text OsbClient.
 	Text *libraries.Text
+	// TextEffects is the TextEffects OsbClient.
+	TextEffects *libraries.TextEffects
+	// ThreeDChannelEffects is the ThreeDChannelEffects OsbClient.
+	ThreeDChannelEffects *libraries.ThreeDChannelEffects
+	// TimeEffects is the TimeEffects OsbClient.
+	TimeEffects *libraries.TimeEffects
 	// TimelineContext is the TimelineContext OsbClient.
 	TimelineContext *libraries.TimelineContext
+	// TransitionEffects is the TransitionEffects OsbClient.
+	TransitionEffects *libraries.TransitionEffects
+	// UtilityEffects is the UtilityEffects OsbClient.
+	UtilityEffects *libraries.UtilityEffects
 }
 
 // New builds the stateless client over the native bridge.
 func New() (*Client, error) {
 	session := osb.NewStatelessSession(nil)
 	return &Client{
-		API:             session.API,
-		Engine:          new(core.Engine),
-		Box2:            new(core.Box2),
-		Color:           new(core.Color),
-		Command:         new(core.Command),
-		Curve:           new(core.Curve),
-		Easing:          new(core.Easing),
-		Keyframe:        new(core.Keyframe),
-		Math:            new(core.Math),
-		Matrix4:         new(core.Matrix4),
-		Origin:          new(core.Origin),
-		OsuPlayfield:    new(core.OsuPlayfield),
-		Parsing:         new(core.Parsing),
-		Quaternion:      new(core.Quaternion),
-		StoryboardField: new(core.StoryboardField),
-		Timeline:        new(core.Timeline),
-		Vector2:         new(core.Vector2),
-		Vector3:         new(core.Vector3),
-		Vector4:         new(core.Vector4),
-		Adapter:         new(libraries.Adapter),
-		AfterEffects:    new(libraries.AfterEffects),
-		Assets:          new(libraries.Assets),
-		Diagnostics:     new(libraries.Diagnostics),
-		Helpers:         new(libraries.Helpers),
-		IO:              new(libraries.IO),
-		Image:           new(libraries.Image),
-		ImageGen:        new(libraries.ImageGen),
-		ImportPlan:      new(libraries.ImportPlan),
-		Loop:            new(libraries.Loop),
-		Mask:            new(libraries.Mask),
-		Media:           new(libraries.Media),
-		Optimize:        new(libraries.Optimize),
-		Orientation:     new(libraries.Orientation),
-		Procedural:      new(libraries.Procedural),
-		Project:         new(libraries.Project),
-		Render:          new(libraries.Render),
-		Scriptgen:       new(libraries.Scriptgen),
-		Sqlite:          new(libraries.Sqlite),
-		Subdivision:     new(libraries.Subdivision),
-		Text:            new(libraries.Text),
-		TimelineContext: new(libraries.TimelineContext),
+		API:                       session.API,
+		Engine:                    new(core.Engine),
+		Box2:                      new(core.Box2),
+		Color:                     new(core.Color),
+		Command:                   new(core.Command),
+		Curve:                     new(core.Curve),
+		Easing:                    new(core.Easing),
+		Keyframe:                  new(core.Keyframe),
+		Math:                      new(core.Math),
+		Matrix4:                   new(core.Matrix4),
+		Origin:                    new(core.Origin),
+		OsuPlayfield:              new(core.OsuPlayfield),
+		Parsing:                   new(core.Parsing),
+		Quaternion:                new(core.Quaternion),
+		StoryboardField:           new(core.StoryboardField),
+		Timeline:                  new(core.Timeline),
+		Vector2:                   new(core.Vector2),
+		Vector3:                   new(core.Vector3),
+		Vector4:                   new(core.Vector4),
+		Adapter:                   new(libraries.Adapter),
+		AfterEffects:              new(libraries.AfterEffects),
+		Assets:                    new(libraries.Assets),
+		AudioEffects:              new(libraries.AudioEffects),
+		BlurSharpenEffects:        new(libraries.BlurSharpenEffects),
+		ChannelEffects:            new(libraries.ChannelEffects),
+		ColorCorrectionEffects:    new(libraries.ColorCorrectionEffects),
+		Diagnostics:               new(libraries.Diagnostics),
+		DistortEffects:            new(libraries.DistortEffects),
+		ExpressionControlsEffects: new(libraries.ExpressionControlsEffects),
+		GenerateEffects:           new(libraries.GenerateEffects),
+		Helpers:                   new(libraries.Helpers),
+		IO:                        new(libraries.IO),
+		Image:                     new(libraries.Image),
+		ImageGen:                  new(libraries.ImageGen),
+		ImmersiveVideoEffects:     new(libraries.ImmersiveVideoEffects),
+		ImportPlan:                new(libraries.ImportPlan),
+		KeyingEffects:             new(libraries.KeyingEffects),
+		Loop:                      new(libraries.Loop),
+		Mask:                      new(libraries.Mask),
+		MatteEffects:              new(libraries.MatteEffects),
+		Media:                     new(libraries.Media),
+		NoiseGrainEffects:         new(libraries.NoiseGrainEffects),
+		ObsoleteEffects:           new(libraries.ObsoleteEffects),
+		Optimize:                  new(libraries.Optimize),
+		Orientation:               new(libraries.Orientation),
+		PaintEffects:              new(libraries.PaintEffects),
+		PerspectiveEffects:        new(libraries.PerspectiveEffects),
+		Procedural:                new(libraries.Procedural),
+		Project:                   new(libraries.Project),
+		Render:                    new(libraries.Render),
+		Scriptgen:                 new(libraries.Scriptgen),
+		SimulationEffects:         new(libraries.SimulationEffects),
+		Sqlite:                    new(libraries.Sqlite),
+		StylizeEffects:            new(libraries.StylizeEffects),
+		Subdivision:               new(libraries.Subdivision),
+		Text:                      new(libraries.Text),
+		TextEffects:               new(libraries.TextEffects),
+		ThreeDChannelEffects:      new(libraries.ThreeDChannelEffects),
+		TimeEffects:               new(libraries.TimeEffects),
+		TimelineContext:           new(libraries.TimelineContext),
+		TransitionEffects:         new(libraries.TransitionEffects),
+		UtilityEffects:            new(libraries.UtilityEffects),
 	}, nil
 }
 

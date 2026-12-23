@@ -48,6 +48,13 @@ import {
     PixelFormatToJSON,
     PixelFormatToJSONTyped,
 } from '../../media/PixelFormat';
+import type { ProcessingBackend } from '../../interop/ProcessingBackend';
+import {
+    ProcessingBackendFromJSON,
+    ProcessingBackendFromJSONTyped,
+    ProcessingBackendToJSON,
+    ProcessingBackendToJSONTyped,
+} from '../../interop/ProcessingBackend';
 import type { ReplayMode } from '../../media/ReplayMode';
 import {
     ReplayModeFromJSON,
@@ -89,6 +96,10 @@ export interface StoryboardVideoRequest {
      */
     audioPath?: string | null;
     /**
+     * Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+     */
+    backend?: ProcessingBackend;
+    /**
      * An optional beatmap model: its audio timeline, metadata, background,
      * hit objects and replay timing are used for the export.
      */
@@ -100,6 +111,10 @@ export interface StoryboardVideoRequest {
      * HEVC, VP8, VP9, AV1 or ProRes).
      */
     codec?: VideoCodec | null;
+    /**
+     * Explicit logical CPU core indices to use.
+     */
+    cpuCores?: Array<number>;
     /**
      * The constant-rate-factor quality (`0`-`51`; lower is better). In the
      * browser it is the encoder's quantizer.
@@ -141,6 +156,18 @@ export interface StoryboardVideoRequest {
      */
     gameplay?: GameplayOptions | null;
     /**
+     * Preferred GPU adapter name substring.
+     */
+    gpuAdapter?: string | null;
+    /**
+     * Explicit GPU adapter index.
+     */
+    gpuIndex?: number | null;
+    /**
+     * Use GPU hardware acceleration for frame rendering when available (default `true`).
+     */
+    hardwareAcceleration?: boolean;
+    /**
      * The output height in pixels.
      */
     height: number;
@@ -163,6 +190,22 @@ export interface StoryboardVideoRequest {
      * beatmap hitsound samples and default audio/background assets.
      */
     mapsetPath?: string | null;
+    /**
+     * Maximum CPU worker threads used while rendering frames.
+     */
+    maxCpuCores?: number | null;
+    /**
+     * Maximum number of GPU frames in flight.
+     */
+    maxGpuFrames?: number | null;
+    /**
+     * Maximum GPU VRAM budget in MiB.
+     */
+    maxGpuVramMb?: number | null;
+    /**
+     * Maximum CPU memory budget in MiB.
+     */
+    maxMemoryMb?: number | null;
     /**
      * Enabled osu!standard mods by acronym or name (for example `["HD",
      * "HR"]`). Defaults to `["CN"]` (Cinema, which auto-plays and hides
@@ -287,8 +330,10 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
         'audioBitrate': json['audioBitrate'] === undefined ? undefined : json['audioBitrate'] === null ? null : json['audioBitrate'],
         'audioCodec': json['audioCodec'] === undefined ? undefined : json['audioCodec'] === null ? null : AudioCodecFromJSON(json['audioCodec']),
         'audioPath': json['audioPath'] === undefined ? undefined : json['audioPath'] === null ? null : json['audioPath'],
+        'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
         'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
         'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromJSON(json['codec']),
+        'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
         'crf': json['crf'] === undefined ? undefined : json['crf'] === null ? null : json['crf'],
         'embedMetadata': json['embedMetadata'] === undefined ? undefined : json['embedMetadata'] === null ? null : json['embedMetadata'],
         'embedThumbnail': json['embedThumbnail'] === undefined ? undefined : json['embedThumbnail'] === null ? null : json['embedThumbnail'],
@@ -298,11 +343,18 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
         'format': json['format'] === undefined ? undefined : json['format'] === null ? null : FrameImageFormatFromJSON(json['format']),
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
         'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
+        'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
+        'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
         'height': json['height'],
         'hitobjects': json['hitobjects'] === undefined ? undefined : json['hitobjects'] === null ? null : json['hitobjects'],
         'hitsounds': json['hitsounds'] === undefined ? undefined : json['hitsounds'] === null ? null : json['hitsounds'],
         'jpegQuality': json['jpegQuality'] === undefined ? undefined : json['jpegQuality'] === null ? null : json['jpegQuality'],
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
+        'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
+        'maxGpuFrames': json['maxGpuFrames'] === undefined ? undefined : json['maxGpuFrames'] === null ? null : json['maxGpuFrames'],
+        'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
+        'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'output': json['output'],
         'outputDir': json['outputDir'] === undefined ? undefined : json['outputDir'] === null ? null : json['outputDir'],
@@ -345,8 +397,10 @@ export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest
         'audioBitrate': value['audioBitrate'],
         'audioCodec': AudioCodecToJSON(value['audioCodec']),
         'audioPath': value['audioPath'],
+        'backend': ProcessingBackendToJSON(value['backend']),
         'beatmap': BeatmapToJSON(value['beatmap']),
         'codec': VideoCodecToJSON(value['codec']),
+        'cpuCores': value['cpuCores'],
         'crf': value['crf'],
         'embedMetadata': value['embedMetadata'],
         'embedThumbnail': value['embedThumbnail'],
@@ -356,11 +410,18 @@ export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest
         'format': FrameImageFormatToJSON(value['format']),
         'fps': value['fps'],
         'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gpuAdapter': value['gpuAdapter'],
+        'gpuIndex': value['gpuIndex'],
+        'hardwareAcceleration': value['hardwareAcceleration'],
         'height': value['height'],
         'hitobjects': value['hitobjects'],
         'hitsounds': value['hitsounds'],
         'jpegQuality': value['jpegQuality'],
         'mapsetPath': value['mapsetPath'],
+        'maxCpuCores': value['maxCpuCores'],
+        'maxGpuFrames': value['maxGpuFrames'],
+        'maxGpuVramMb': value['maxGpuVramMb'],
+        'maxMemoryMb': value['maxMemoryMb'],
         'mods': value['mods'],
         'output': value['output'],
         'outputDir': value['outputDir'],

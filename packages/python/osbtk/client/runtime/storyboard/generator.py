@@ -96,6 +96,12 @@ class Generator(GeneratorBase):
         if tag == "ControlPoint":
             from osbtk.client.runtime.beatmap.control_point import ControlPointImpl
             return ControlPointImpl(self._configuration, value)
+        if tag == "EffectLayer2d":
+            from osbtk.client.runtime.storyboard.effect_layer2d import EffectLayer2dImpl
+            return EffectLayer2dImpl(self._configuration, value)
+        if tag == "EffectLayer3d":
+            from osbtk.client.runtime.storyboard.effect_layer3d import EffectLayer3dImpl
+            return EffectLayer3dImpl(self._configuration, value)
         if tag == "Layer2d":
             from osbtk.client.runtime.storyboard.layer2d import Layer2dImpl
             return Layer2dImpl(self._configuration, value)

@@ -198,7 +198,10 @@ export function tsResultType(
   clientType: (name: string) => string = name => name,
   modelType: TsTypeMapper = identityType
 ): string {
-  const info = osbClientResultInfo(tag, op);
+  let info = osbClientResultInfo(tag, op);
+  if (tag === 'StoryboardObjectGenerator' && (op.name === 'createEffectLayer' || op.name === 'getEffectLayer')) {
+    info = { kind: 'effectLayerClient' };
+  }
   switch (info.kind) {
     case 'sprite':
       return clientType('Sprite');
@@ -244,6 +247,8 @@ export function tsResultType(
       return clientType(info.raw ?? tag);
     case 'sceneCameraClient':
       return `${clientType('Camera2d')} | ${clientType('Camera3d')}`;
+    case 'effectLayerClient':
+      return clientType('EffectLayer');
     default: {
       const mapped = info.raw ? modelType(info.raw) : info.raw;
       const raw = mapped === tag ? `${tag}Model` : mapped;

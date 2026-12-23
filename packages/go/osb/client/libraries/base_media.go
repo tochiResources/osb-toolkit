@@ -41,7 +41,7 @@ func (c mediaBase) EncodeVideo(ctx context.Context, options osbClient.EncodeVide
 	return c.api().EncodeVideo(ctx).EncodeVideoRequest(*body).Execute()
 }
 
-// ExportStoryboardFrames: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+// ExportStoryboardFrames: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -58,11 +58,17 @@ func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient
 	if options.AudioPath != nil {
 		body.SetAudioPath(*options.AudioPath)
 	}
+	if options.Backend != nil {
+		body.SetBackend(*options.Backend)
+	}
 	if options.Beatmap != nil {
 		body.SetBeatmap(*options.Beatmap)
 	}
 	if options.Codec != nil {
 		body.SetCodec(*options.Codec)
+	}
+	if options.CpuCores != nil {
+		body.SetCpuCores(options.CpuCores)
 	}
 	if options.Crf != nil {
 		body.SetCrf(*options.Crf)
@@ -91,6 +97,15 @@ func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient
 	if options.Gameplay != nil {
 		body.SetGameplay(*options.Gameplay)
 	}
+	if options.GpuAdapter != nil {
+		body.SetGpuAdapter(*options.GpuAdapter)
+	}
+	if options.GpuIndex != nil {
+		body.SetGpuIndex(*options.GpuIndex)
+	}
+	if options.HardwareAcceleration != nil {
+		body.SetHardwareAcceleration(*options.HardwareAcceleration)
+	}
 	if options.Hitobjects != nil {
 		body.SetHitobjects(*options.Hitobjects)
 	}
@@ -102,6 +117,18 @@ func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient
 	}
 	if options.MapsetPath != nil {
 		body.SetMapsetPath(*options.MapsetPath)
+	}
+	if options.MaxCpuCores != nil {
+		body.SetMaxCpuCores(*options.MaxCpuCores)
+	}
+	if options.MaxGpuFrames != nil {
+		body.SetMaxGpuFrames(*options.MaxGpuFrames)
+	}
+	if options.MaxGpuVramMb != nil {
+		body.SetMaxGpuVramMb(*options.MaxGpuVramMb)
+	}
+	if options.MaxMemoryMb != nil {
+		body.SetMaxMemoryMb(*options.MaxMemoryMb)
 	}
 	if options.Mods != nil {
 		body.SetMods(options.Mods)
@@ -151,7 +178,7 @@ func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient
 	return c.api().ExportStoryboardFrames(ctx).StoryboardVideoRequest(*body).Execute()
 }
 
-// ExportStoryboardGIF: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+// ExportStoryboardGIF: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -168,11 +195,17 @@ func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.St
 	if options.AudioPath != nil {
 		body.SetAudioPath(*options.AudioPath)
 	}
+	if options.Backend != nil {
+		body.SetBackend(*options.Backend)
+	}
 	if options.Beatmap != nil {
 		body.SetBeatmap(*options.Beatmap)
 	}
 	if options.Codec != nil {
 		body.SetCodec(*options.Codec)
+	}
+	if options.CpuCores != nil {
+		body.SetCpuCores(options.CpuCores)
 	}
 	if options.Crf != nil {
 		body.SetCrf(*options.Crf)
@@ -201,6 +234,15 @@ func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.St
 	if options.Gameplay != nil {
 		body.SetGameplay(*options.Gameplay)
 	}
+	if options.GpuAdapter != nil {
+		body.SetGpuAdapter(*options.GpuAdapter)
+	}
+	if options.GpuIndex != nil {
+		body.SetGpuIndex(*options.GpuIndex)
+	}
+	if options.HardwareAcceleration != nil {
+		body.SetHardwareAcceleration(*options.HardwareAcceleration)
+	}
 	if options.Hitobjects != nil {
 		body.SetHitobjects(*options.Hitobjects)
 	}
@@ -212,6 +254,18 @@ func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.St
 	}
 	if options.MapsetPath != nil {
 		body.SetMapsetPath(*options.MapsetPath)
+	}
+	if options.MaxCpuCores != nil {
+		body.SetMaxCpuCores(*options.MaxCpuCores)
+	}
+	if options.MaxGpuFrames != nil {
+		body.SetMaxGpuFrames(*options.MaxGpuFrames)
+	}
+	if options.MaxGpuVramMb != nil {
+		body.SetMaxGpuVramMb(*options.MaxGpuVramMb)
+	}
+	if options.MaxMemoryMb != nil {
+		body.SetMaxMemoryMb(*options.MaxMemoryMb)
 	}
 	if options.Mods != nil {
 		body.SetMods(options.Mods)
@@ -261,7 +315,7 @@ func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.St
 	return c.api().ExportStoryboardGIF(ctx).StoryboardVideoRequest(*body).Execute()
 }
 
-// ExportStoryboardVideo: Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+// ExportStoryboardVideo: Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -278,11 +332,17 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	if options.AudioPath != nil {
 		body.SetAudioPath(*options.AudioPath)
 	}
+	if options.Backend != nil {
+		body.SetBackend(*options.Backend)
+	}
 	if options.Beatmap != nil {
 		body.SetBeatmap(*options.Beatmap)
 	}
 	if options.Codec != nil {
 		body.SetCodec(*options.Codec)
+	}
+	if options.CpuCores != nil {
+		body.SetCpuCores(options.CpuCores)
 	}
 	if options.Crf != nil {
 		body.SetCrf(*options.Crf)
@@ -311,6 +371,15 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	if options.Gameplay != nil {
 		body.SetGameplay(*options.Gameplay)
 	}
+	if options.GpuAdapter != nil {
+		body.SetGpuAdapter(*options.GpuAdapter)
+	}
+	if options.GpuIndex != nil {
+		body.SetGpuIndex(*options.GpuIndex)
+	}
+	if options.HardwareAcceleration != nil {
+		body.SetHardwareAcceleration(*options.HardwareAcceleration)
+	}
 	if options.Hitobjects != nil {
 		body.SetHitobjects(*options.Hitobjects)
 	}
@@ -322,6 +391,18 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	}
 	if options.MapsetPath != nil {
 		body.SetMapsetPath(*options.MapsetPath)
+	}
+	if options.MaxCpuCores != nil {
+		body.SetMaxCpuCores(*options.MaxCpuCores)
+	}
+	if options.MaxGpuFrames != nil {
+		body.SetMaxGpuFrames(*options.MaxGpuFrames)
+	}
+	if options.MaxGpuVramMb != nil {
+		body.SetMaxGpuVramMb(*options.MaxGpuVramMb)
+	}
+	if options.MaxMemoryMb != nil {
+		body.SetMaxMemoryMb(*options.MaxMemoryMb)
 	}
 	if options.Mods != nil {
 		body.SetMods(options.Mods)
@@ -430,7 +511,7 @@ func (c mediaBase) FindTools(ctx context.Context) (*osb.ResolvedMediaTools, *htt
 	return c.api().FindTools(ctx).Execute()
 }
 
-// Info: Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+// Info: Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
 //
 // ctx: The request context.
 // options: A media probe request (`Media.info`).

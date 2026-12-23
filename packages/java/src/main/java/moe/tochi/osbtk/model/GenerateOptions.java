@@ -30,6 +30,7 @@ import moe.tochi.osbtk.model.CommandSampling;
 import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.EasingIntensity;
 import moe.tochi.osbtk.model.GenerateFilter;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.ProcessingBackend;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -171,6 +172,11 @@ public class GenerateOptions {
   @SerializedName(SERIALIZED_NAME_MULTITHREADED)
   @javax.annotation.Nullable
   private Boolean multithreaded = true;
+
+  public static final String SERIALIZED_NAME_OCCLUSION = "occlusion";
+  @SerializedName(SERIALIZED_NAME_OCCLUSION)
+  @javax.annotation.Nullable
+  private OcclusionOptions occlusion;
 
   public static final String SERIALIZED_NAME_OFFSETS = "offsets";
   @SerializedName(SERIALIZED_NAME_OFFSETS)
@@ -673,6 +679,25 @@ public class GenerateOptions {
   }
 
 
+  public GenerateOptions occlusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+    return this;
+  }
+
+  /**
+   * Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+   * @return occlusion
+   */
+  @javax.annotation.Nullable
+  public OcclusionOptions getOcclusion() {
+    return occlusion;
+  }
+
+  public void setOcclusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+  }
+
+
   public GenerateOptions offsets(@javax.annotation.Nullable List<CommandOffset> offsets) {
     this.offsets = offsets;
     return this;
@@ -846,6 +871,7 @@ public class GenerateOptions {
         Objects.equals(this.maxGpuVramMb, generateOptions.maxGpuVramMb) &&
         Objects.equals(this.maxMemoryMb, generateOptions.maxMemoryMb) &&
         Objects.equals(this.multithreaded, generateOptions.multithreaded) &&
+        Objects.equals(this.occlusion, generateOptions.occlusion) &&
         Objects.equals(this.offsets, generateOptions.offsets) &&
         Objects.equals(this.projection, generateOptions.projection) &&
         Objects.equals(this.projectionDepthFade, generateOptions.projectionDepthFade) &&
@@ -861,7 +887,7 @@ public class GenerateOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationScale, backend, cache, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, hardwareAcceleration, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, offsets, projection, projectionDepthFade, projectionWarp, sampling, spriteScale, timeStep);
+    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationScale, backend, cache, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, hardwareAcceleration, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, occlusion, offsets, projection, projectionDepthFade, projectionWarp, sampling, spriteScale, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -897,6 +923,7 @@ public class GenerateOptions {
     sb.append("    maxGpuVramMb: ").append(toIndentedString(maxGpuVramMb)).append("\n");
     sb.append("    maxMemoryMb: ").append(toIndentedString(maxMemoryMb)).append("\n");
     sb.append("    multithreaded: ").append(toIndentedString(multithreaded)).append("\n");
+    sb.append("    occlusion: ").append(toIndentedString(occlusion)).append("\n");
     sb.append("    offsets: ").append(toIndentedString(offsets)).append("\n");
     sb.append("    projection: ").append(toIndentedString(projection)).append("\n");
     sb.append("    projectionDepthFade: ").append(toIndentedString(projectionDepthFade)).append("\n");
@@ -922,7 +949,7 @@ public class GenerateOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "occlusion", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1010,6 +1037,10 @@ public class GenerateOptions {
             CommandLoop.validateJsonElement(jsonArrayloops.get(i));
           };
         }
+      }
+      // validate the optional field `occlusion`
+      if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {
+        OcclusionOptions.validateJsonElement(jsonObj.get("occlusion"));
       }
       if (jsonObj.get("offsets") != null && !jsonObj.get("offsets").isJsonNull()) {
         JsonArray jsonArrayoffsets = jsonObj.getAsJsonArray("offsets");

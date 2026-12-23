@@ -1,12 +1,14 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { AfterEffectsAPI } from '../../../../api/interop/AfterEffectsAPI';
+import type { AeBuildOptions } from '../../../../models/interop/AeBuildOptions';
 import type { AeDocument } from '../../../../models/interop/AeDocument';
 import type { AeLiveSnapshot } from '../../../../models/interop/AeLiveSnapshot';
 import type { AeParseOptions } from '../../../../models/interop/AeParseOptions';
 import type { AeProject } from '../../../../models/interop/AeProject';
 import type { AeWriteResult } from '../../../../models/api/interop/AeWriteResult';
-import type { AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions } from '../../../options';
-import { isAeDocumentParseOptions, isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions, isAeWriteDocumentOptions } from '../../../options';
+import type { AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions } from '../../../options';
+import { isAeBuildAepOptions, isAeDocumentParseOptions, isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions, isAeWriteDocumentOptions } from '../../../options';
 
 /**
  * The stateless osbClient `AfterEffects` base client.
@@ -20,6 +22,60 @@ export abstract class AfterEffects {
     /** The generated `AfterEffects` API client bound to the stateless native bridge. */
     protected static get api(): object {
         throw new Error('osbClient `AfterEffects` must be bound to a stateless native bridge.');
+    }
+
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @returns The built lossless document
+     */
+    static buildAep(): AeDocument;
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @param options Build options.
+     *
+     * @returns The built lossless document
+     */
+    static buildAep(options: AeBuildOptions | null): AeDocument;
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @param options Build options.
+     * @param moreOptions The remaining options (`plan`, `storyboard`).
+     *
+     * @returns The built lossless document
+     */
+    static buildAep(options: AeBuildOptions | null, moreOptions?: Omit<AeBuildAepOptions, 'options'>): AeDocument;
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @param options `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
+     *
+     * @returns The built lossless document
+     */
+    static buildAep(options: AeBuildAepOptions): AeDocument;
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     *
+     * @param options `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
+     *
+     * @returns The built lossless document
+     */
+    static buildAep(...args: unknown[]): AeDocument {
+        const options: AeBuildAepOptions =
+            args.length === 1 && isAeBuildAepOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as AeBuildAepOptions)
+            : args.length === 1
+            ? ({ options: args[0] } as AeBuildAepOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), options: args[0] } as AeBuildAepOptions)
+            : (() => {
+                  throw new TypeError(`buildAep: unsupported arguments`);
+              })();
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).buildAep(options));
     }
 
     /**
@@ -82,7 +138,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`parseAep: unsupported arguments`);
               })();
-        return new AfterEffectsAPI(this.configuration).parseAep(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).parseAep(options));
     }
 
     /**
@@ -136,7 +192,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`parseAepx: unsupported arguments`);
               })();
-        return new AfterEffectsAPI(this.configuration).parseAepx(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).parseAepx(options));
     }
 
     /**
@@ -190,7 +246,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`parseDocument: unsupported arguments`);
               })();
-        return new AfterEffectsAPI(this.configuration).parseDocument(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).parseDocument(options));
     }
 
     /**
@@ -236,7 +292,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`parseLive: unsupported arguments`);
               })();
-        return new AfterEffectsAPI(this.configuration).parseLive(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).parseLive(options));
     }
 
     /**
@@ -282,7 +338,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`writeAep: unsupported arguments`);
               })();
-        return new AfterEffectsAPI(this.configuration).writeAep(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).writeAep(options));
     }
 
     /**
@@ -328,6 +384,6 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`writeAepx: unsupported arguments`);
               })();
-        return new AfterEffectsAPI(this.configuration).writeAepx(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).writeAepx(options));
     }
 }

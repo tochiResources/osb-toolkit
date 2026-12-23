@@ -8,6 +8,7 @@ import moe.tochi.osbtk.api.Line2dAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Line2dConfigureRequest;
 import moe.tochi.osbtk.model.Line2dInfo;
@@ -99,6 +100,7 @@ public abstract class Line2d extends Sprite2d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .end(options.end)
             .exclude(options.exclude)
             .layer(options.layer)

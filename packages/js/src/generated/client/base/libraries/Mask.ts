@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { MaskAPI } from '../../../api/storyboard/MaskAPI';
 import type { Mask as MaskModel } from '../../../models/storyboard/Mask';
 import type { MaskLayerResult } from '../../../models/api/storyboard/MaskLayerResult';
@@ -69,7 +70,7 @@ export abstract class Mask {
             : (() => {
                   throw new TypeError(`layer: unsupported arguments`);
               })();
-        return new MaskAPI(this.configuration).layer(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MaskAPI(this.configuration).layer(options));
     }
 
     /**
@@ -117,6 +118,6 @@ export abstract class Mask {
             : (() => {
                   throw new TypeError(`sprite: unsupported arguments`);
               })();
-        return new MaskAPI(this.configuration).sprite(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MaskAPI(this.configuration).sprite(options));
     }
 }

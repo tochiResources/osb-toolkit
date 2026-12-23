@@ -27,6 +27,13 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from './DOFSpriteInfo';
+import type { Effect } from '../effects/Effect';
+import {
+    EffectFromJSON,
+    EffectFromJSONTyped,
+    EffectToJSON,
+    EffectToJSONTyped,
+} from '../effects/Effect';
 import type { Keyframe1 } from '../keyframe/Keyframe1';
 import {
     Keyframe1FromJSON,
@@ -191,6 +198,11 @@ export interface Object3d {
      * Optional Line3dEx edge sprite path.
      */
     edgeSprite?: string | null;
+    /**
+     * The effects applied to this node and its descendants (inherited from
+     * an effect layer or configured directly).
+     */
+    effects?: Array<Effect>;
     /**
      * Whether the Line3dEx end cap is enabled.
      */
@@ -440,6 +452,7 @@ export function Object3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'drawBelowParent': json['drawBelowParent'] === undefined ? undefined : json['drawBelowParent'] === null ? null : json['drawBelowParent'],
         'edgeOverlap': json['edgeOverlap'] === undefined ? undefined : json['edgeOverlap'] === null ? null : json['edgeOverlap'],
         'edgeSprite': json['edgeSprite'] === undefined ? undefined : json['edgeSprite'] === null ? null : json['edgeSprite'],
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
         'enableEndCap': json['enableEndCap'] === undefined ? undefined : json['enableEndCap'] === null ? null : json['enableEndCap'],
         'enableStartCap': json['enableStartCap'] === undefined ? undefined : json['enableStartCap'] === null ? null : json['enableStartCap'],
         'end': json['end'] == null ? undefined : ((json['end'] as Array<any>).map(Keyframe3FromJSON)),
@@ -525,6 +538,7 @@ export function Object3dToJSONTyped(value?: Object3d | null, ignoreDiscriminator
         'drawBelowParent': value['drawBelowParent'],
         'edgeOverlap': value['edgeOverlap'],
         'edgeSprite': value['edgeSprite'],
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
         'enableEndCap': value['enableEndCap'],
         'enableStartCap': value['enableStartCap'],
         'end': value['end'] == null ? undefined : ((value['end'] as Array<any>).map(Keyframe3ToJSON)),

@@ -96,6 +96,9 @@ pub struct Object3d {
         skip_serializing_if = "Option::is_none"
     )]
     pub edge_sprite: Option<Option<String>>,
+    /// The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::Effect>>,
     /// Whether the Line3dEx end cap is enabled.
     #[serde(
         rename = "enableEndCap",
@@ -389,6 +392,7 @@ impl Object3d {
             draw_below_parent: None,
             edge_overlap: None,
             edge_sprite: None,
+            effects: None,
             enable_end_cap: None,
             enable_start_cap: None,
             end: None,

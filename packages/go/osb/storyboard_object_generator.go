@@ -21,6 +21,672 @@ import (
 // StoryboardObjectGeneratorService StoryboardObjectGenerator service
 type StoryboardObjectGeneratorService service
 
+type StoryboardObjectGeneratorAPICreateEffectLayerRequest struct {
+	ctx                      context.Context
+	ApiService               *StoryboardObjectGeneratorService
+	effectLayerCreateRequest *EffectLayerCreateRequest
+}
+
+func (r StoryboardObjectGeneratorAPICreateEffectLayerRequest) EffectLayerCreateRequest(effectLayerCreateRequest EffectLayerCreateRequest) StoryboardObjectGeneratorAPICreateEffectLayerRequest {
+	r.effectLayerCreateRequest = &effectLayerCreateRequest
+	return r
+}
+
+func (r StoryboardObjectGeneratorAPICreateEffectLayerRequest) Execute() (*EffectLayer, *http.Response, error) {
+	return r.ApiService.createEffectLayerExecute(r)
+}
+
+/*
+CreateEffectLayer Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+
+Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return StoryboardObjectGeneratorAPICreateEffectLayerRequest
+*/
+func (a *StoryboardObjectGeneratorService) CreateEffectLayer(ctx context.Context) StoryboardObjectGeneratorAPICreateEffectLayerRequest {
+	return StoryboardObjectGeneratorAPICreateEffectLayerRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return EffectLayer
+func (a *StoryboardObjectGeneratorService) createEffectLayerExecute(r StoryboardObjectGeneratorAPICreateEffectLayerRequest) (*EffectLayer, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *EffectLayer
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StoryboardObjectGeneratorService.CreateEffectLayer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/StoryboardObjectGenerator.createEffectLayer"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.effectLayerCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("effectLayerCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.effectLayerCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StoryboardObjectGeneratorAPICreateEffectLayer2dRequest struct {
+	ctx                      context.Context
+	ApiService               *StoryboardObjectGeneratorService
+	effectLayerCreateRequest *EffectLayerCreateRequest
+}
+
+func (r StoryboardObjectGeneratorAPICreateEffectLayer2dRequest) EffectLayerCreateRequest(effectLayerCreateRequest EffectLayerCreateRequest) StoryboardObjectGeneratorAPICreateEffectLayer2dRequest {
+	r.effectLayerCreateRequest = &effectLayerCreateRequest
+	return r
+}
+
+func (r StoryboardObjectGeneratorAPICreateEffectLayer2dRequest) Execute() (*Layer2d, *http.Response, error) {
+	return r.ApiService.createEffectLayer2dExecute(r)
+}
+
+/*
+CreateEffectLayer2d Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return StoryboardObjectGeneratorAPICreateEffectLayer2dRequest
+*/
+func (a *StoryboardObjectGeneratorService) CreateEffectLayer2d(ctx context.Context) StoryboardObjectGeneratorAPICreateEffectLayer2dRequest {
+	return StoryboardObjectGeneratorAPICreateEffectLayer2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Layer2d
+func (a *StoryboardObjectGeneratorService) createEffectLayer2dExecute(r StoryboardObjectGeneratorAPICreateEffectLayer2dRequest) (*Layer2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Layer2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StoryboardObjectGeneratorService.CreateEffectLayer2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/StoryboardObjectGenerator.createEffectLayer2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.effectLayerCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("effectLayerCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.effectLayerCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StoryboardObjectGeneratorAPICreateEffectLayer3dRequest struct {
+	ctx                      context.Context
+	ApiService               *StoryboardObjectGeneratorService
+	effectLayerCreateRequest *EffectLayerCreateRequest
+}
+
+func (r StoryboardObjectGeneratorAPICreateEffectLayer3dRequest) EffectLayerCreateRequest(effectLayerCreateRequest EffectLayerCreateRequest) StoryboardObjectGeneratorAPICreateEffectLayer3dRequest {
+	r.effectLayerCreateRequest = &effectLayerCreateRequest
+	return r
+}
+
+func (r StoryboardObjectGeneratorAPICreateEffectLayer3dRequest) Execute() (*Layer3d, *http.Response, error) {
+	return r.ApiService.createEffectLayer3dExecute(r)
+}
+
+/*
+CreateEffectLayer3d Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return StoryboardObjectGeneratorAPICreateEffectLayer3dRequest
+*/
+func (a *StoryboardObjectGeneratorService) CreateEffectLayer3d(ctx context.Context) StoryboardObjectGeneratorAPICreateEffectLayer3dRequest {
+	return StoryboardObjectGeneratorAPICreateEffectLayer3dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Layer3d
+func (a *StoryboardObjectGeneratorService) createEffectLayer3dExecute(r StoryboardObjectGeneratorAPICreateEffectLayer3dRequest) (*Layer3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Layer3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StoryboardObjectGeneratorService.CreateEffectLayer3d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/StoryboardObjectGenerator.createEffectLayer3d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.effectLayerCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("effectLayerCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.effectLayerCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StoryboardObjectGeneratorAPIGetEffectLayerRequest struct {
+	ctx                      context.Context
+	ApiService               *StoryboardObjectGeneratorService
+	effectLayerCreateRequest *EffectLayerCreateRequest
+}
+
+func (r StoryboardObjectGeneratorAPIGetEffectLayerRequest) EffectLayerCreateRequest(effectLayerCreateRequest EffectLayerCreateRequest) StoryboardObjectGeneratorAPIGetEffectLayerRequest {
+	r.effectLayerCreateRequest = &effectLayerCreateRequest
+	return r
+}
+
+func (r StoryboardObjectGeneratorAPIGetEffectLayerRequest) Execute() (*EffectLayer, *http.Response, error) {
+	return r.ApiService.getEffectLayerExecute(r)
+}
+
+/*
+GetEffectLayer Resolve or create a storyboard layer and bind it to the effect-layer model.
+
+Resolve or create a storyboard layer and bind it to the effect-layer model.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return StoryboardObjectGeneratorAPIGetEffectLayerRequest
+*/
+func (a *StoryboardObjectGeneratorService) GetEffectLayer(ctx context.Context) StoryboardObjectGeneratorAPIGetEffectLayerRequest {
+	return StoryboardObjectGeneratorAPIGetEffectLayerRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return EffectLayer
+func (a *StoryboardObjectGeneratorService) getEffectLayerExecute(r StoryboardObjectGeneratorAPIGetEffectLayerRequest) (*EffectLayer, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *EffectLayer
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StoryboardObjectGeneratorService.GetEffectLayer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/StoryboardObjectGenerator.getEffectLayer"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.effectLayerCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("effectLayerCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.effectLayerCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StoryboardObjectGeneratorAPIGetEffectLayer2dRequest struct {
+	ctx                      context.Context
+	ApiService               *StoryboardObjectGeneratorService
+	effectLayerCreateRequest *EffectLayerCreateRequest
+}
+
+func (r StoryboardObjectGeneratorAPIGetEffectLayer2dRequest) EffectLayerCreateRequest(effectLayerCreateRequest EffectLayerCreateRequest) StoryboardObjectGeneratorAPIGetEffectLayer2dRequest {
+	r.effectLayerCreateRequest = &effectLayerCreateRequest
+	return r
+}
+
+func (r StoryboardObjectGeneratorAPIGetEffectLayer2dRequest) Execute() (*Layer2d, *http.Response, error) {
+	return r.ApiService.getEffectLayer2dExecute(r)
+}
+
+/*
+GetEffectLayer2d Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return StoryboardObjectGeneratorAPIGetEffectLayer2dRequest
+*/
+func (a *StoryboardObjectGeneratorService) GetEffectLayer2d(ctx context.Context) StoryboardObjectGeneratorAPIGetEffectLayer2dRequest {
+	return StoryboardObjectGeneratorAPIGetEffectLayer2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Layer2d
+func (a *StoryboardObjectGeneratorService) getEffectLayer2dExecute(r StoryboardObjectGeneratorAPIGetEffectLayer2dRequest) (*Layer2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Layer2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StoryboardObjectGeneratorService.GetEffectLayer2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/StoryboardObjectGenerator.getEffectLayer2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.effectLayerCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("effectLayerCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.effectLayerCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StoryboardObjectGeneratorAPIGetEffectLayer3dRequest struct {
+	ctx                      context.Context
+	ApiService               *StoryboardObjectGeneratorService
+	effectLayerCreateRequest *EffectLayerCreateRequest
+}
+
+func (r StoryboardObjectGeneratorAPIGetEffectLayer3dRequest) EffectLayerCreateRequest(effectLayerCreateRequest EffectLayerCreateRequest) StoryboardObjectGeneratorAPIGetEffectLayer3dRequest {
+	r.effectLayerCreateRequest = &effectLayerCreateRequest
+	return r
+}
+
+func (r StoryboardObjectGeneratorAPIGetEffectLayer3dRequest) Execute() (*Layer3d, *http.Response, error) {
+	return r.ApiService.getEffectLayer3dExecute(r)
+}
+
+/*
+GetEffectLayer3d Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return StoryboardObjectGeneratorAPIGetEffectLayer3dRequest
+*/
+func (a *StoryboardObjectGeneratorService) GetEffectLayer3d(ctx context.Context) StoryboardObjectGeneratorAPIGetEffectLayer3dRequest {
+	return StoryboardObjectGeneratorAPIGetEffectLayer3dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Layer3d
+func (a *StoryboardObjectGeneratorService) getEffectLayer3dExecute(r StoryboardObjectGeneratorAPIGetEffectLayer3dRequest) (*Layer3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Layer3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StoryboardObjectGeneratorService.GetEffectLayer3d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/StoryboardObjectGenerator.getEffectLayer3d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.effectLayerCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("effectLayerCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.effectLayerCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StoryboardObjectGeneratorAPIGetLayer2dRequest struct {
 	ctx                context.Context
 	ApiService         *StoryboardObjectGeneratorService

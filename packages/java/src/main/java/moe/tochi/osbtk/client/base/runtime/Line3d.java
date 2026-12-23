@@ -7,6 +7,7 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Line3dAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.LODSpriteInfo;
@@ -104,6 +105,7 @@ public abstract class Line3d extends Sprite3d implements AutoCloseable {
             .dofSprites(options.dofSprites)
             .edgeOverlap(options.edgeOverlap)
             .edgeSprite(options.edgeSprite)
+            .effects(options.effects)
             .enableEndCap(options.enableEndCap)
             .enableStartCap(options.enableStartCap)
             .end(options.end)

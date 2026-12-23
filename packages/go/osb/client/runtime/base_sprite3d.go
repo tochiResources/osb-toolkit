@@ -111,6 +111,9 @@ func (c *sprite3dBase) Configure(ctx context.Context, options osbClient.Sprite3d
 	if options.DofSprites != nil {
 		body.SetDofSprites(options.DofSprites)
 	}
+	if options.Effects != nil {
+		body.SetEffects(options.Effects)
+	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}

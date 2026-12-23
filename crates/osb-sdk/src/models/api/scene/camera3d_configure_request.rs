@@ -54,6 +54,14 @@ pub struct Camera3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub dof_sprites: Option<Option<Vec<models::DofSpriteInfo>>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(
+        rename = "effects",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effects: Option<Option<Vec<models::Effect>>>,
     /// Whether the object is excluded from output.
     #[serde(
         rename = "exclude",
@@ -150,6 +158,14 @@ pub struct Camera3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub z_depth: Option<Option<f64>>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(
+        rename = "occlusion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub occlusion: Option<Option<Box<models::OcclusionOptions>>>,
 }
 
 impl Camera3dConfigureRequest {
@@ -161,6 +177,7 @@ impl Camera3dConfigureRequest {
             dof_disabled: None,
             dof_level: None,
             dof_sprites: None,
+            effects: None,
             exclude: None,
             layer: None,
             lod_disabled: None,
@@ -173,6 +190,7 @@ impl Camera3dConfigureRequest {
             sort_index: None,
             sorter: None,
             z_depth: None,
+            occlusion: None,
         }
     }
 }

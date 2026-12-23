@@ -93,9 +93,26 @@ public class World3d extends moe.tochi.osbtk.client.base.runtime.World3d impleme
         return value;
     }
 
+    /**
+     * Creates the public effect-layer client for a layer handle.
+     *
+     * @param handle the layer handle
+     * @return the public effect-layer client
+     */
+    @Override
+    protected EffectLayer createEffectLayerClient(int handle) {
+        return EffectLayer.createClient(clientConfiguration, handle);
+    }
+
     /** Wraps a runtime value factory result as its public client. */
     @Override
     protected Object createValueClient(String tag, Object value) {
+        if ("EffectLayer2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.EffectLayer2d.createClient(clientConfiguration, value);
+        }
+        if ("EffectLayer3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.EffectLayer3d.createClient(clientConfiguration, value);
+        }
         if ("Layer2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Layer2d.createClient(clientConfiguration, value);
         }

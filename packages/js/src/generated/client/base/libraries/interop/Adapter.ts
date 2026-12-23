@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { AdapterAPI } from '../../../../api/interop/AdapterAPI';
 import type { AdapterDescriptor } from '../../../../models/interop/AdapterDescriptor';
 import type { AdapterList } from '../../../../models/interop/AdapterList';
@@ -51,7 +52,7 @@ export abstract class Adapter {
             : (() => {
                   throw new TypeError(`get: unsupported arguments`);
               })();
-        return new AdapterAPI(this.configuration).get(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AdapterAPI(this.configuration).get(options));
     }
 
     /**
@@ -95,7 +96,7 @@ export abstract class Adapter {
             : (() => {
                   throw new TypeError(`register: unsupported arguments`);
               })();
-        return new AdapterAPI(this.configuration).register(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AdapterAPI(this.configuration).register(options));
     }
 
     /**
@@ -130,6 +131,6 @@ export abstract class Adapter {
             : (() => {
                   throw new TypeError(`unregister: unsupported arguments`);
               })();
-        return new AdapterAPI(this.configuration).unregister(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AdapterAPI(this.configuration).unregister(options)).value;
     }
 }

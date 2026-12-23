@@ -97,6 +97,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="maxGpuFrames">Maximum GPU frames allowed in flight..</param>
         /// <param name="maxGpuVramMb">Maximum GPU VRAM budget in MiB..</param>
         /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB..</param>
+        /// <param name="occlusion">Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake..</param>
         /// <param name="perGlyphText">Bake text layers as per-glyph sprites with M/S/R/F/C commands. (default to false).</param>
         /// <param name="projection">How 3D layers and cameras are projected (&#x60;auto&#x60; uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise)..</param>
         /// <param name="projectionDepthFade">Fade/clip layers near or behind the camera (default true). (default to true).</param>
@@ -107,7 +108,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, OcclusionOptions occlusion = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
             this.AdobeDiskCache = adobeDiskCache;
             this.AdobeDiskCacheDirectories = adobeDiskCacheDirectories;
@@ -143,6 +144,7 @@ namespace tochiRes.osbTK.Model
             this.MaxGpuFrames = maxGpuFrames;
             this.MaxGpuVramMb = maxGpuVramMb;
             this.MaxMemoryMb = maxMemoryMb;
+            this.Occlusion = occlusion;
             this.PerGlyphText = perGlyphText;
             this.Projection = projection;
             this.ProjectionDepthFade = projectionDepthFade;
@@ -359,6 +361,13 @@ namespace tochiRes.osbTK.Model
         public int? MaxMemoryMb { get; set; }
 
         /// <summary>
+        /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+        /// </summary>
+        /// <value>Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.</value>
+        [DataMember(Name = "occlusion", EmitDefaultValue = true)]
+        public OcclusionOptions Occlusion { get; set; }
+
+        /// <summary>
         /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
         /// </summary>
         /// <value>Bake text layers as per-glyph sprites with M/S/R/F/C commands.</value>
@@ -461,6 +470,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  MaxGpuFrames: ").Append(MaxGpuFrames).Append("\n");
             sb.Append("  MaxGpuVramMb: ").Append(MaxGpuVramMb).Append("\n");
             sb.Append("  MaxMemoryMb: ").Append(MaxMemoryMb).Append("\n");
+            sb.Append("  Occlusion: ").Append(Occlusion).Append("\n");
             sb.Append("  PerGlyphText: ").Append(PerGlyphText).Append("\n");
             sb.Append("  Projection: ").Append(Projection).Append("\n");
             sb.Append("  ProjectionDepthFade: ").Append(ProjectionDepthFade).Append("\n");

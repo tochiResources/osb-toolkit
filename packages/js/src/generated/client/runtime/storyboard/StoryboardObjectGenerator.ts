@@ -5,6 +5,9 @@ import {
     type Disposable,
 } from '../../../bridge';
 import { StoryboardObjectGenerator as StoryboardObjectGeneratorBase } from '../../base/runtime/storyboard/StoryboardObjectGenerator';
+import { EffectLayer, EffectLayerImpl } from './EffectLayer';
+import { EffectLayer2dImpl } from './EffectLayer2d';
+import { EffectLayer3dImpl } from './EffectLayer3d';
 import { Layer2dImpl } from './Layer2d';
 import { Layer3dImpl } from './Layer3d';
 import type { GeneratorOptions } from '../../options';
@@ -50,6 +53,10 @@ export class StoryboardObjectGenerator extends StoryboardObjectGeneratorBase imp
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
+            case 'EffectLayer2d':
+                return new EffectLayer2dImpl(this.configuration, value as never);
+            case 'EffectLayer3d':
+                return new EffectLayer3dImpl(this.configuration, value as never);
             case 'Layer2d':
                 return new Layer2dImpl(this.configuration, value as never);
             case 'Layer3d':
@@ -59,6 +66,10 @@ export class StoryboardObjectGenerator extends StoryboardObjectGeneratorBase imp
             default:
                 throw new Error(`Unknown runtime value client: ${tag}`);
         }
+    }
+
+    protected createEffectLayerClient(handle: number): EffectLayer {
+        return new EffectLayerImpl(this.configuration, handle);
     }
 }
 

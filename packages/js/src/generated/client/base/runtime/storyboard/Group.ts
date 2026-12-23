@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { GroupAPI } from '../../../../api/storyboard/GroupAPI';
@@ -93,7 +94,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`addIndex: unsupported arguments`);
               })();
-        this.api.addIndex({ layer: this.handle, ...options });
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.addIndex({ layer: this.handle, ...options }));
     }
 
     /**
@@ -128,7 +129,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`changePosition: unsupported arguments`);
               })();
-        this.api.changePosition({ layer: this.handle, ...options });
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.changePosition({ layer: this.handle, ...options }));
     }
 
     /**
@@ -182,7 +183,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`clearAllCommands: unsupported arguments`);
               })();
-        return this.api.clearAllCommands({ layer: this.handle, ...options }).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.clearAllCommands({ layer: this.handle, ...options })).value;
     }
 
     /**
@@ -228,7 +229,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`clearCommands: unsupported arguments`);
               })();
-        return this.api.clearCommands({ layer: this.handle, ...options }).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.clearCommands({ layer: this.handle, ...options })).value;
     }
 
     /**
@@ -310,7 +311,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();
-        this.api.command(({ layer: this.handle, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<GroupAPI['command']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.command(({ layer: this.handle, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<GroupAPI['command']>[0]));
     }
 
     /**
@@ -397,14 +398,14 @@ export abstract class Group implements Disposable {
         } else {
             options = isCreateAnimationOptions(firstValue) ? firstValue : ({ path: firstValue, frames: frames as number, frameDelay: frameDelay as number, loopType: loopType as OsbLoopType, origin: origin as OsbOrigin, position: position as Vector2, layer: layer as Layer | OsbLayer | string | null } as CreateAnimationOptions);
         }
-        const handle = this.api.createAnimation((() => {
+        const handle = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createAnimation((() => {
             const layerValue = (options as CreateAnimationOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as CreateAnimationOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GroupAPI['createAnimation']>[0];
             }
             return { layerHandle: this.handle, ...options } as unknown as Parameters<GroupAPI['createAnimation']>[0];
-        })());
+        })()));
         return this.createAnimationClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
@@ -494,14 +495,14 @@ export abstract class Group implements Disposable {
         } else {
             options = isCreateSampleOptions(firstValue) ? firstValue : ({ path: firstValue, time: time as number, volume: volume as number | null, layer: layer as Layer | OsbLayer | string | null } as CreateSampleOptions);
         }
-        const handle = this.api.createSample((() => {
+        const handle = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSample((() => {
             const layerValue = (options as CreateSampleOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as CreateSampleOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GroupAPI['createSample']>[0];
             }
             return { layerHandle: this.handle, ...options } as unknown as Parameters<GroupAPI['createSample']>[0];
-        })());
+        })()));
         return this.createSampleClient(handle.layer ?? this.handle, handle.sample ?? 0);
     }
 
@@ -581,14 +582,14 @@ export abstract class Group implements Disposable {
         } else {
             options = isCreateSpriteOptions(firstValue) ? firstValue : ({ path: firstValue, origin: origin as OsbOrigin, position: position as Vector2 | null, layer: layer as Layer | OsbLayer | string | null } as CreateSpriteOptions);
         }
-        const handle = this.api.createSprite((() => {
+        const handle = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createSprite((() => {
             const layerValue = (options as CreateSpriteOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as CreateSpriteOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GroupAPI['createSprite']>[0];
             }
             return { layerHandle: this.handle, ...options } as unknown as Parameters<GroupAPI['createSprite']>[0];
-        })());
+        })()));
         return this.createSpriteClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
@@ -674,7 +675,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`createText: unsupported arguments`);
               })();
-        const handle = this.api.createText({ layer: this.handle, ...options });
+        const handle = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.createText({ layer: this.handle, ...options }));
         return this.createGroupClient(handle.layer ?? this.handle);
     }
 
@@ -739,7 +740,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`getAnimation: unsupported arguments`);
               })();
-        const handle = this.api.getAnimation({ layer: this.handle, ...options });
+        const handle = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getAnimation({ layer: this.handle, ...options }));
         return this.createAnimationClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
@@ -775,7 +776,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`getSample: unsupported arguments`);
               })();
-        const handle = this.api.getSample({ layer: this.handle, ...options });
+        const handle = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getSample({ layer: this.handle, ...options }));
         return this.createSampleClient(handle.layer ?? this.handle, handle.sample ?? 0);
     }
 
@@ -811,7 +812,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`getSprite: unsupported arguments`);
               })();
-        const handle = this.api.getSprite({ layer: this.handle, ...options });
+        const handle = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getSprite({ layer: this.handle, ...options }));
         return this.createSpriteClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
@@ -860,7 +861,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`inScreenBounds: unsupported arguments`);
               })();
-        return this.api.inScreenBounds({ layer: this.handle, ...options }).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.inScreenBounds({ layer: this.handle, ...options })).value;
     }
 
     /**
@@ -904,7 +905,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`isActive: unsupported arguments`);
               })();
-        return this.api.isActive({ layer: this.handle, ...options }).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.isActive({ layer: this.handle, ...options })).value;
     }
 
     /**
@@ -957,7 +958,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`reverseDepth: unsupported arguments`);
               })();
-        this.api.reverseDepth({ layer: this.handle, ...options });
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.reverseDepth({ layer: this.handle, ...options }));
     }
 
     /**
@@ -1020,7 +1021,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`setInitialState: unsupported arguments`);
               })();
-        return this.api.setInitialState({ layer: this.handle, ...options });
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.setInitialState({ layer: this.handle, ...options }));
     }
 
     /**
@@ -1064,7 +1065,7 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return this.api.stateAt({ layer: this.handle, ...options });
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.stateAt({ layer: this.handle, ...options }));
     }
 
     /**

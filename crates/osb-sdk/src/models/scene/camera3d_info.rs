@@ -163,6 +163,14 @@ pub struct Camera3dInfo {
     /// The near fade distance.
     #[serde(rename = "nearFade", skip_serializing_if = "Option::is_none")]
     pub near_fade: Option<f64>,
+    /// Occlusion culling / hidden-surface removal options for this camera.
+    #[serde(
+        rename = "occlusion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub occlusion: Option<Option<Box<models::OcclusionOptions>>>,
     /// The output resolution `[width, height]`.
     #[serde(
         rename = "resolution",
@@ -237,6 +245,7 @@ impl Camera3dInfo {
             kind: None,
             near_clip: None,
             near_fade: None,
+            occlusion: None,
             resolution: None,
             roll: None,
             target: None,

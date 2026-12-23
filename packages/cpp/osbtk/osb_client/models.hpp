@@ -42,6 +42,286 @@ struct AdapterDescriptor {
     std::string version = "";
 };
 
+/// Options for [`plan`].
+struct ImportPlanOptions {
+    /// The audio path (relative to the mapset), used with `includeAudio`.
+    std::optional<std::string> audio_path;
+    /// The composition (base) name; `Storyboard Import` by default.
+    std::optional<std::string> composition;
+    /// The composition height; 480 by default.
+    std::optional<double> height;
+    /// Place the mapset audio so the storyboard can be synced.
+    std::optional<bool> include_audio;
+    /// Prefix each layer name with its storyboard layer (`[Background] bg`).
+    std::optional<bool> prefix_layer;
+    /// Merge layers that share a sprite when their active intervals do not overlap.
+    std::optional<bool> reuse_sprites;
+    /// The composition width; 854 by default.
+    std::optional<double> width;
+};
+
+/// Options for `AfterEffects.buildAep`: converting a storyboard or import plan into an editable `.aep` document tree.
+struct AeBuildOptions {
+    /// Composition frame rate in frames per second (default `60`).
+    std::optional<double> fps;
+    /// Milliseconds to pull a key back before a value discontinuity at a shared command boundary so both keys survive frame snapping (default `0.5`).
+    std::optional<double> keyframe_offset_ms;
+    /// Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.
+    std::optional<std::string> mapset_path;
+    /// Cap layers per composition; overflow layers are placed in nested sub-compositions (`0`/unset = no cap).
+    std::optional<int> max_layers_per_comp;
+    /// Plan options used when `storyboard` is converted to an import plan (ignored when `plan` is given directly).
+    std::optional<ImportPlanOptions> plan_options;
+};
+
+/// The mapset audio placed in every composition.
+struct ImportAudio {
+    /// The audio path (relative to the mapset).
+    std::string path = "";
+    /// The time the audio starts at, in composition milliseconds.
+    double time = 0.0;
+    /// The volume (`0..=100`).
+    double volume = 0.0;
+};
+
+/// A sound sample on a layer.
+struct StoryboardSample {
+    /// Whether the sample is excluded from output.
+    bool exclude = false;
+    /// The sample path (relative to the mapset).
+    std::string path = "";
+    /// The sample time in milliseconds.
+    double time = 0.0;
+    /// The sample volume (`0..=100`).
+    double volume = 0.0;
+};
+
+/// A sprite's sampled state at a point in time.
+struct SpriteState {
+    /// Whether the sprite is composited additively at this time.
+    bool additive = false;
+    /// Sampled origin offset in texture pixels, added to the enum anchor. Zero when the origin is not animated.
+    sdk::Vector2 anchor = {};
+    /// Sampled color.
+    sdk::Color4 color = {};
+    /// Whether the sprite is horizontally flipped at this time.
+    bool flip_h = false;
+    /// Whether the sprite is vertically flipped at this time.
+    bool flip_v = false;
+    /// Sampled opacity in `0.0..=1.0`.
+    double opacity = 0.0;
+    /// Sampled position.
+    sdk::Vector2 position = {};
+    /// Sampled rotation in radians.
+    double rotation = 0.0;
+    /// Sampled scale (per axis).
+    sdk::Vector2 scale = {};
+};
+
+/// Frame-cycling metadata for an animation sprite.
+struct AnimationMeta {
+    /// Delay between frames, in milliseconds.
+    double frame_delay = 0.0;
+    /// Number of frames in the animation.
+    int frames = 0;
+    /// How the animation loops.
+    sdk::OsbLoopType loop_type = {};
+};
+
+/// A single time-based command on a sprite timeline.
+struct StoryboardCommand {
+    /// The easing function or custom cubic-bezier curve.
+    sdk::EasingValue easing = {};
+    /// The value at the command end time.
+    sdk::CommandValue end = {};
+    /// The end time in milliseconds.
+    double end_time = 0.0;
+    /// The command kind.
+    std::string kind = "move";
+    /// The value at the command start time.
+    sdk::CommandValue start = {};
+    /// The start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// One in/out point pair in milliseconds; `None` leaves that side open.
+struct ActiveSpan {
+    /// The in point; `None` starts at the object's first command.
+    std::optional<double> in_point;
+    /// The out point; `None` ends at the object's last command.
+    std::optional<double> out_point;
+};
+
+/// One configured effect (an effect instance with its parameters).
+struct Effect {
+    /// The time spans the effect is active in (empty means always active).
+    std::optional<std::vector<ActiveSpan>> active_spans;
+    /// The effect category (the Effects & Presets group, for example `Blur & Sharpen`, `Color Correction` or `Generate`).
+    std::optional<std::string> category;
+    /// The effect family/type slug (for example `gaussianBlur` or `fill`).
+    std::optional<std::string> effect_type;
+    /// Whether the effect is enabled.
+    std::optional<bool> enabled;
+    /// The stable effect id (`ec.<category>.<slug>` or an After Effects match name when the effect came from an After Effects project).
+    std::optional<std::string> id;
+    /// The After Effects match name (for example `ADBE Fill`), when known.
+    std::optional<std::string> match_name;
+    /// The display name (for example `Gaussian Blur` or `Fill`).
+    std::optional<std::string> name;
+    /// Configured parameters keyed by parameter id or name.
+    std::optional<std::string> params;
+};
+
+/// A loop group on a sprite.
+struct StoryboardLoop {
+    /// The commands inside the loop.
+    std::vector<StoryboardCommand> commands = {};
+    /// The number of iterations.
+    int count = 0;
+    /// The loop end time in milliseconds.
+    double end_time = 0.0;
+    /// How the loop repeats.
+    sdk::OsbLoopType loop_type = {};
+    /// The loop start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A trigger group on a sprite.
+struct StoryboardTrigger {
+    /// The commands inside the trigger.
+    std::vector<StoryboardCommand> commands = {};
+    /// The trigger end time in milliseconds.
+    double end_time = 0.0;
+    /// The trigger group index.
+    int group = 0;
+    /// The trigger name (matches a hit object).
+    std::string name = "";
+    /// The trigger start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A sprite with its full command surface.
+struct StoryboardSprite : SpriteState {
+    /// The `animation` value.
+    std::optional<AnimationMeta> animation;
+    /// The command split threshold for `.osb` export (`0` disables splitting).
+    double command_split_threshold = 0.0;
+    /// The sprite's top-level commands.
+    std::vector<StoryboardCommand> commands = {};
+    /// The effects attached to this sprite (including effects inherited from an effect layer).
+    std::optional<std::vector<Effect>> effects;
+    /// Whether the sprite is excluded from output (`DiscardSprite`).
+    bool exclude = false;
+    /// The sprite's zero-based index within its layer.
+    int index = 0;
+    /// The sprite's loop groups.
+    std::vector<StoryboardLoop> loops = {};
+    /// The sprite's name (authoring metadata; empty by default).
+    std::string name = "";
+    /// The sprite anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The sprite's texture path (relative to the mapset).
+    std::string texture_path = "";
+    /// The sprite's trigger groups.
+    std::vector<StoryboardTrigger> triggers = {};
+};
+
+/// When a layer is visible: from its first command time to its last command time (a command's end defaults to its start; loops span all their iterations). A layer with no span is never visible.
+struct VisibilityWindow {
+    /// The last command time in milliseconds.
+    double end = 0.0;
+    /// The first command time in milliseconds.
+    double start = 0.0;
+    /// Whether the span is non-empty.
+    bool visible = false;
+};
+
+/// One planned host layer.
+struct ImportPlanLayer {
+    /// What the layer is.
+    std::string kind = "sprite";
+    /// The host layer name.
+    std::string name = "";
+    /// The osu! layer it came from.
+    sdk::OsbLayer osb_layer = {};
+    /// The sample (samples).
+    std::optional<StoryboardSample> sample;
+    /// The sprite or animation with its cleaned commands (sprites and animations).
+    std::optional<StoryboardSprite> sprite;
+    /// When the layer is visible.
+    VisibilityWindow visibility = {};
+};
+
+/// One composition per non-empty osu! layer, in z-order.
+struct ImportLayerGroup {
+    /// Indices into the plan's layers, in plan order (samples excluded).
+    std::vector<int> layers = {};
+    /// The composition name, e.g. `(Background) 37292 Chata - Remind`.
+    std::string name = "";
+    /// The osu! layer.
+    sdk::OsbLayer osb_layer = {};
+};
+
+/// The composition structure of a plan.
+struct ImportStructure {
+    /// The base name.
+    std::string base = "";
+    /// One group per non-empty osu! layer, back to front.
+    std::vector<ImportLayerGroup> groups = {};
+    /// The project bin the layer compositions live in, e.g. `<base> (Layers)`.
+    std::string layers_bin = "";
+    /// The main composition name, e.g. `(Main) <base>`.
+    std::string main = "";
+    /// Indices of the sample layers.
+    std::vector<int> samples = {};
+    /// The samples composition name, e.g. `(Samples) <base>`.
+    std::string samples_name = "";
+};
+
+/// A storyboard import plan: the layers a host materializes, in draw order, with the composition structure (one composition per osu! layer).
+struct ImportPlanModel {
+    /// The mapset audio, when requested.
+    std::optional<ImportAudio> audio;
+    /// The composition (base) name.
+    std::string composition = "";
+    /// The content duration in milliseconds.
+    double duration = 0.0;
+    /// The composition height.
+    double height = 0.0;
+    /// The planned layers.
+    std::vector<ImportPlanLayer> layers = {};
+    /// The composition structure.
+    ImportStructure structure = {};
+    /// The shift (ms) applied so no command is before 0; the audio starts here.
+    double time_offset = 0.0;
+    /// The composition width.
+    double width = 0.0;
+};
+
+/// A layer or group with its sprites and samples.
+struct StoryboardLayer {
+    /// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+    std::optional<std::vector<Effect>> effects;
+    /// The layer/group identifier (`""` for an anonymous group).
+    std::string identifier = "";
+    /// The layer's zero-based index in the storyboard draw order.
+    int index = 0;
+    /// The osu! layer this layer or group belongs to.
+    sdk::OsbLayer osb_layer = {};
+    /// Whether the group's children are emitted in reverse order.
+    bool reverse_depth = false;
+    /// The layer's sound samples.
+    std::vector<StoryboardSample> samples = {};
+    /// The layer's sprites, in creation order.
+    std::vector<StoryboardSprite> sprites = {};
+};
+
+/// The whole storyboard, in draw order.
+struct Storyboard {
+    /// The layers and groups in draw order.
+    std::vector<StoryboardLayer> layers = {};
+};
+
 /// How After Effects keyframes are turned into toolkit keyframes.
 struct AeParseOptions {
     /// Whether segments keep their exact After Effects curve (`true` by default); `false` uses the named easing instead (linear when none).
@@ -690,14 +970,6 @@ struct AeDocument {
     std::optional<std::vector<int>> trailer;
 };
 
-/// One in/out point pair in milliseconds; `None` leaves that side open.
-struct ActiveSpan {
-    /// The in point; `None` starts at the object's first command.
-    std::optional<double> in_point;
-    /// The out point; `None` ends at the object's last command.
-    std::optional<double> out_point;
-};
-
 /// Depth-of-field fallback sprite metadata.
 struct DOFSpriteInfo {
     /// The minimum LOD/detail level at which the fallback applies.
@@ -901,6 +1173,42 @@ struct Box2 {
     Box2 translated(sdk::Vector2 offset) const { return Box2{min + offset, max + offset}; }
 };
 inline const Box2 Box2::Zero{sdk::Vector2::Zero, sdk::Vector2::Zero};
+
+/// Configurable occlusion culling / hidden-surface removal options. The same options can be set globally, per sprite (`sprites`/`spriteNames` or `allSprites`) and per dimension (`2d`/`3d` overrides).
+struct OcclusionOptions {
+    /// Overrides for 2D content.
+    std::optional<std::string> dimension_2d;
+    /// Overrides for 3D content.
+    std::optional<std::string> dimension_3d;
+    /// Apply to every sprite (default true when no sprite list is given).
+    std::optional<bool> all_sprites;
+    /// Cull back-facing polygons (default true).
+    std::optional<bool> backface_culling;
+    /// Enable occlusion processing (default true).
+    std::optional<bool> enabled;
+    /// Cull front-facing polygons.
+    std::optional<bool> front_face_culling;
+    /// Enable/disable hidden-surface removal.
+    std::optional<bool> hidden_surface_removal;
+    /// Use the inverted-hull technique.
+    std::optional<bool> inverted_hull;
+    /// The hidden-surface removal method (`auto` by default).
+    std::optional<std::string> method;
+    /// Enable/disable occlusion culling.
+    std::optional<bool> occlusion_culling;
+    /// Use the painter's algorithm for ordering.
+    std::optional<bool> painter;
+    /// Individual sprite names the options apply to.
+    std::optional<std::vector<std::string>> sprite_names;
+    /// Individual sprite indexes the options apply to.
+    std::optional<std::vector<int>> sprites;
+    /// Use visibility analysis.
+    std::optional<bool> visibility;
+    /// Enable/disable visible-surface determination.
+    std::optional<bool> visible_surface_determination;
+    /// Use z-buffering for hidden-surface removal.
+    std::optional<bool> z_buffering;
+};
 
 /// Forward declaration of `Quaternion` for matrix construction helpers.
 struct Quaternion;
@@ -1125,6 +1433,8 @@ struct Camera3dState : Node3dState {
     std::optional<double> near_clip;
     /// Near fade.
     std::optional<double> near_fade;
+    /// The `occlusion` value.
+    std::optional<OcclusionOptions> occlusion;
     /// Screen pixels per world unit.
     std::optional<double> resolution_scale;
     /// The camera view-projection matrix.
@@ -1153,22 +1463,6 @@ struct ColorStop {
     sdk::Color4 color = {};
     /// The stop offset in `0..=1`.
     double offset = 0.0;
-};
-
-/// A single time-based command on a sprite timeline.
-struct StoryboardCommand {
-    /// The easing function or custom cubic-bezier curve.
-    sdk::EasingValue easing = {};
-    /// The value at the command end time.
-    sdk::CommandValue end = {};
-    /// The end time in milliseconds.
-    double end_time = 0.0;
-    /// The command kind.
-    std::string kind = "move";
-    /// The value at the command start time.
-    sdk::CommandValue start = {};
-    /// The start time in milliseconds.
-    double start_time = 0.0;
 };
 
 /// A parsed beatmap: metadata, difficulty, control points and hit objects.
@@ -1256,124 +1550,6 @@ struct BeatmapModel {
             hit_objects.push_back(object);
         }
     }
-};
-
-/// A sound sample on a layer.
-struct StoryboardSample {
-    /// Whether the sample is excluded from output.
-    bool exclude = false;
-    /// The sample path (relative to the mapset).
-    std::string path = "";
-    /// The sample time in milliseconds.
-    double time = 0.0;
-    /// The sample volume (`0..=100`).
-    double volume = 0.0;
-};
-
-/// A sprite's sampled state at a point in time.
-struct SpriteState {
-    /// Whether the sprite is composited additively at this time.
-    bool additive = false;
-    /// Sampled origin offset in texture pixels, added to the enum anchor. Zero when the origin is not animated.
-    sdk::Vector2 anchor = {};
-    /// Sampled color.
-    sdk::Color4 color = {};
-    /// Whether the sprite is horizontally flipped at this time.
-    bool flip_h = false;
-    /// Whether the sprite is vertically flipped at this time.
-    bool flip_v = false;
-    /// Sampled opacity in `0.0..=1.0`.
-    double opacity = 0.0;
-    /// Sampled position.
-    sdk::Vector2 position = {};
-    /// Sampled rotation in radians.
-    double rotation = 0.0;
-    /// Sampled scale (per axis).
-    sdk::Vector2 scale = {};
-};
-
-/// Frame-cycling metadata for an animation sprite.
-struct AnimationMeta {
-    /// Delay between frames, in milliseconds.
-    double frame_delay = 0.0;
-    /// Number of frames in the animation.
-    int frames = 0;
-    /// How the animation loops.
-    sdk::OsbLoopType loop_type = {};
-};
-
-/// A loop group on a sprite.
-struct StoryboardLoop {
-    /// The commands inside the loop.
-    std::vector<StoryboardCommand> commands = {};
-    /// The number of iterations.
-    int count = 0;
-    /// The loop end time in milliseconds.
-    double end_time = 0.0;
-    /// How the loop repeats.
-    sdk::OsbLoopType loop_type = {};
-    /// The loop start time in milliseconds.
-    double start_time = 0.0;
-};
-
-/// A trigger group on a sprite.
-struct StoryboardTrigger {
-    /// The commands inside the trigger.
-    std::vector<StoryboardCommand> commands = {};
-    /// The trigger end time in milliseconds.
-    double end_time = 0.0;
-    /// The trigger group index.
-    int group = 0;
-    /// The trigger name (matches a hit object).
-    std::string name = "";
-    /// The trigger start time in milliseconds.
-    double start_time = 0.0;
-};
-
-/// A sprite with its full command surface.
-struct StoryboardSprite : SpriteState {
-    /// The `animation` value.
-    std::optional<AnimationMeta> animation;
-    /// The command split threshold for `.osb` export (`0` disables splitting).
-    double command_split_threshold = 0.0;
-    /// The sprite's top-level commands.
-    std::vector<StoryboardCommand> commands = {};
-    /// Whether the sprite is excluded from output (`DiscardSprite`).
-    bool exclude = false;
-    /// The sprite's zero-based index within its layer.
-    int index = 0;
-    /// The sprite's loop groups.
-    std::vector<StoryboardLoop> loops = {};
-    /// The sprite's name (authoring metadata; empty by default).
-    std::string name = "";
-    /// The sprite anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The sprite's texture path (relative to the mapset).
-    std::string texture_path = "";
-    /// The sprite's trigger groups.
-    std::vector<StoryboardTrigger> triggers = {};
-};
-
-/// A layer or group with its sprites and samples.
-struct StoryboardLayer {
-    /// The layer/group identifier (`""` for an anonymous group).
-    std::string identifier = "";
-    /// The layer's zero-based index in the storyboard draw order.
-    int index = 0;
-    /// The osu! layer this layer or group belongs to.
-    sdk::OsbLayer osb_layer = {};
-    /// Whether the group's children are emitted in reverse order.
-    bool reverse_depth = false;
-    /// The layer's sound samples.
-    std::vector<StoryboardSample> samples = {};
-    /// The layer's sprites, in creation order.
-    std::vector<StoryboardSprite> sprites = {};
-};
-
-/// The whole storyboard, in draw order.
-struct Storyboard {
-    /// The layers and groups in draw order.
-    std::vector<StoryboardLayer> layers = {};
 };
 
 /// A piecewise easing remap segment.
@@ -1748,6 +1924,8 @@ struct GenerateOptions {
     std::optional<int> max_memory_mb;
     /// Generate concurrently with multiple threads (default `true`).
     std::optional<bool> multithreaded;
+    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+    std::optional<OcclusionOptions> occlusion;
     /// Time offsets applied to the generated commands.
     std::optional<std::vector<CommandOffset>> offsets;
     /// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
@@ -1904,106 +2082,6 @@ struct ImageOptions {
     std::optional<double> threshold;
 };
 
-/// Options for [`plan`].
-struct ImportPlanOptions {
-    /// The audio path (relative to the mapset), used with `includeAudio`.
-    std::optional<std::string> audio_path;
-    /// The composition (base) name; `Storyboard Import` by default.
-    std::optional<std::string> composition;
-    /// The composition height; 480 by default.
-    std::optional<double> height;
-    /// Place the mapset audio so the storyboard can be synced.
-    std::optional<bool> include_audio;
-    /// Prefix each layer name with its storyboard layer (`[Background] bg`).
-    std::optional<bool> prefix_layer;
-    /// Merge layers that share a sprite when their active intervals do not overlap.
-    std::optional<bool> reuse_sprites;
-    /// The composition width; 854 by default.
-    std::optional<double> width;
-};
-
-/// The mapset audio placed in every composition.
-struct ImportAudio {
-    /// The audio path (relative to the mapset).
-    std::string path = "";
-    /// The time the audio starts at, in composition milliseconds.
-    double time = 0.0;
-    /// The volume (`0..=100`).
-    double volume = 0.0;
-};
-
-/// When a layer is visible: from its first command time to its last command time (a command's end defaults to its start; loops span all their iterations). A layer with no span is never visible.
-struct VisibilityWindow {
-    /// The last command time in milliseconds.
-    double end = 0.0;
-    /// The first command time in milliseconds.
-    double start = 0.0;
-    /// Whether the span is non-empty.
-    bool visible = false;
-};
-
-/// One planned host layer.
-struct ImportPlanLayer {
-    /// What the layer is.
-    std::string kind = "sprite";
-    /// The host layer name.
-    std::string name = "";
-    /// The osu! layer it came from.
-    sdk::OsbLayer osb_layer = {};
-    /// The sample (samples).
-    std::optional<StoryboardSample> sample;
-    /// The sprite or animation with its cleaned commands (sprites and animations).
-    std::optional<StoryboardSprite> sprite;
-    /// When the layer is visible.
-    VisibilityWindow visibility = {};
-};
-
-/// One composition per non-empty osu! layer, in z-order.
-struct ImportLayerGroup {
-    /// Indices into the plan's layers, in plan order (samples excluded).
-    std::vector<int> layers = {};
-    /// The composition name, e.g. `(Background) 37292 Chata - Remind`.
-    std::string name = "";
-    /// The osu! layer.
-    sdk::OsbLayer osb_layer = {};
-};
-
-/// The composition structure of a plan.
-struct ImportStructure {
-    /// The base name.
-    std::string base = "";
-    /// One group per non-empty osu! layer, back to front.
-    std::vector<ImportLayerGroup> groups = {};
-    /// The project bin the layer compositions live in, e.g. `<base> (Layers)`.
-    std::string layers_bin = "";
-    /// The main composition name, e.g. `(Main) <base>`.
-    std::string main = "";
-    /// Indices of the sample layers.
-    std::vector<int> samples = {};
-    /// The samples composition name, e.g. `(Samples) <base>`.
-    std::string samples_name = "";
-};
-
-/// A storyboard import plan: the layers a host materializes, in draw order, with the composition structure (one composition per osu! layer).
-struct ImportPlanModel {
-    /// The mapset audio, when requested.
-    std::optional<ImportAudio> audio;
-    /// The composition (base) name.
-    std::string composition = "";
-    /// The content duration in milliseconds.
-    double duration = 0.0;
-    /// The composition height.
-    double height = 0.0;
-    /// The planned layers.
-    std::vector<ImportPlanLayer> layers = {};
-    /// The composition structure.
-    ImportStructure structure = {};
-    /// The shift (ms) applied so no command is before 0; the audio starts here.
-    double time_offset = 0.0;
-    /// The composition width.
-    double width = 0.0;
-};
-
 /// Fine-grained import/export selection for After Effects baking.
 struct AeBakeFilter {
     /// Composition names/patterns to include (empty includes all).
@@ -2098,6 +2176,8 @@ struct AeStoryboardOptions {
     std::optional<int> max_gpu_vram_mb;
     /// Maximum CPU memory budget in MiB.
     std::optional<int> max_memory_mb;
+    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+    std::optional<OcclusionOptions> occlusion;
     /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
     std::optional<bool> per_glyph_text;
     /// How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
@@ -3586,6 +3666,8 @@ struct Node2dModel {
     std::optional<int> dof_level;
     /// Depth-of-field fallback textures.
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
+    /// The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
+    std::optional<std::vector<Effect>> effects;
     /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
     std::optional<int> id;
     /// The node's zero-based index among its parent's children (`0` for a root node).
@@ -3708,6 +3790,8 @@ struct Node3dModel {
     std::optional<double> edge_overlap;
     /// Optional Line3dEx edge sprite path.
     std::optional<std::string> edge_sprite;
+    /// The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
+    std::optional<std::vector<Effect>> effects;
     /// Whether the Line3dEx end cap is enabled.
     std::optional<bool> enable_end_cap;
     /// Whether the Line3dEx start cap is enabled.
@@ -3828,6 +3912,8 @@ struct BakeOptions {
     std::optional<double> end_time;
     /// Bake with multiple threads.
     std::optional<bool> multithreaded;
+    /// Occlusion culling / hidden-surface removal options.
+    std::optional<OcclusionOptions> occlusion;
     /// Bake start time.
     std::optional<double> start_time;
     /// Fixed time step (when adaptive sampling is off).
@@ -4256,6 +4342,8 @@ struct Camera3dModel {
     std::optional<std::vector<Keyframe1>> near_clip;
     /// Near-fade keyframes.
     std::optional<std::vector<Keyframe1>> near_fade;
+    /// Occlusion culling / hidden-surface removal options for this camera.
+    std::optional<OcclusionOptions> occlusion;
     /// Node-local opacity keyframes.
     std::optional<std::vector<Keyframe1>> opacity;
     /// Camera position keyframes.
@@ -4346,6 +4434,8 @@ struct WorldModel {
 
 /// A storyboard layer bound to the 2D object model.
 struct Layer2dModel {
+    /// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+    std::optional<std::vector<Effect>> effects;
     /// The storyboard layer handle.
     int layer = 0;
     /// The layer name.
@@ -4356,6 +4446,8 @@ struct Layer2dModel {
 
 /// A storyboard layer bound to the 3D object model.
 struct Layer3dModel {
+    /// The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).
+    std::optional<std::vector<Effect>> effects;
     /// The storyboard layer handle.
     int layer = 0;
     /// The layer name.

@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.effects.effect import Effect
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.storyboard_sample import StoryboardSample
 from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
@@ -34,13 +35,14 @@ class StoryboardLayer(BaseModel):
     """
     A layer or group with its sprites and samples.
     """ # noqa: E501
+    effects: Optional[List[Effect]] = Field(default=None, description="The effects attached to this layer (an effect layer applies them recursively to its sprites, groups and scene objects).")
     identifier: StrictStr = Field(description="The layer/group identifier (`\"\"` for an anonymous group).")
     index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The layer's zero-based index in the storyboard draw order.")
     osb_layer: OsbLayer = Field(description="The osu! layer this layer or group belongs to.", alias="osbLayer")
     reverse_depth: StrictBool = Field(description="Whether the group's children are emitted in reverse order.", alias="reverseDepth")
     samples: List[StoryboardSample] = Field(description="The layer's sound samples.")
     sprites: List[StoryboardSprite] = Field(description="The layer's sprites, in creation order.")
-    __properties: ClassVar[List[str]] = ["identifier", "index", "osbLayer", "reverseDepth", "samples", "sprites"]
+    __properties: ClassVar[List[str]] = ["effects", "identifier", "index", "osbLayer", "reverseDepth", "samples", "sprites"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -105,6 +107,12 @@ class StoryboardLayer(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
+        _items = []
+        if self.effects:
+            for _item_effects in self.effects:
+                _items.append(_item_effects.to_dict() if _item_effects is not None else None)
+            _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in samples (list)
         _items = []
         if self.samples:
@@ -129,6 +137,7 @@ class StoryboardLayer(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "effects": [Effect.from_dict(_item) for _item in obj["effects"]] if obj.get("effects") is not None else None,
             "identifier": obj.get("identifier"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "osbLayer": obj.get("osbLayer"),

@@ -421,6 +421,8 @@ function pythonResult(
       return `${info.raw}${info.nullable ? ' | None' : ''}`;
     case 'modelArray':
       return `List[${info.raw}]`;
+    case 'effectLayerClient':
+      return clientType('EffectLayer');
     case 'valueClient':
       return clientType(info.raw ?? tag);
     case 'sceneCameraClient':
@@ -454,7 +456,7 @@ function pythonRequest(tag: string, source: string, options: boolean, contract: 
   if (isValueTag(tag) && !['Layer', 'Group', 'Sprite', 'Animation', 'Sample'].includes(tag)) {
     return `${source}(${[options ? '**to_kwargs(options)' : '', bindingArg].filter(Boolean).join(', ')})`;
   }
-  if (tag === 'Layer' || tag === 'Group') {
+  if ((tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')) {
     if (source.startsWith('Create')) {
       return `${source}(layer_handle=self._handle${options ? ', **to_kwargs(options)' : ''})`;
     }
@@ -731,7 +733,7 @@ function emitPython(contract: Contract): void {
   const apiModulePath = (name: string) =>
     `osbtk.api.${tagCategory(name.endsWith('API') ? name.slice(0, -'API'.length) : name)}.${pythonApiModule(name.endsWith('API') ? name.slice(0, -'API'.length) : name)}`;
   const modelModulePath = (type: string) =>
-    `osbtk.models.${modelSegments(type).slice(1).join('.')}.${snake(type)}`;
+    `osbtk.models.${modelSegments(type).slice(1).join('.')}.${type === 'CreateVRDeNoiseRequest' ? 'create_vrde_noise_request' : snake(type)}`;
   for (const tag of allTags) {
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
@@ -753,7 +755,7 @@ function emitPython(contract: Contract): void {
       }
     }
     const apiTag = synthetic ? (parent ?? tag) : tag;
-    const isLayer = tag === 'Layer' || tag === 'Group';
+    const isLayer = (tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer');
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
@@ -790,6 +792,13 @@ function emitPython(contract: Contract): void {
       if (info.kind === 'sample') addClientRef('Sample');
       if (info.kind === 'layerObject' || info.kind === 'layerClient') addClientRef('Layer');
       if (info.kind === 'groupObject' || info.kind === 'groupClient') addClientRef('Group');
+      if (info.kind === 'effectLayerClient') addClientRef('EffectLayer');
+    }
+    if (
+      tag === 'StoryboardObjectGenerator' ||
+      ancestorsOf(tag).includes('StoryboardObjectGenerator')
+    ) {
+      addClientRef('EffectLayer');
     }
     const models = new Set<string>();
     const bindingModels = new Set<string>();
@@ -941,6 +950,8 @@ function emitPython(contract: Contract): void {
             body = `${commandPrelude}        ${apiField}.${name}(${call})\n        return self._create_audio_client()`;
           } else if (info.kind === 'spriteClient') {
             body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_sprite_client(handle.layer, handle.sprite)`;
+          } else if (info.kind === 'effectLayerClient') {
+            body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_effect_layer_client(handle.layer)`;
           } else if (info.kind === 'valueClient') {
             body = `${commandPrelude}        return self._create_value_client("${info.raw}", ${apiField}.${name}(${call}))`;
           } else if (info.kind === 'sceneCameraClient') {
@@ -1070,6 +1081,11 @@ function emitPython(contract: Contract): void {
         '    @abstractmethod\n    def _create_sample_client(self, layer: int, sample: int) -> SampleRuntime:\n        """Creates the public sample client for a layer/sample handle pair."""'
       );
     } else if (valueTag) {
+      if (tag === 'StoryboardObjectGenerator') {
+        baseHooks.push(
+          '    @abstractmethod\n    def _create_effect_layer_client(self, handle: int) -> EffectLayer:\n        """Creates the public effect-layer client for a layer handle."""'
+        );
+      }
       baseHooks.push(
         '    def _create_value_client(self, tag: str, value: Any) -> Any:\n        """Wraps an operation result as its public runtime value client."""\n        raise RuntimeError(f"Unsupported runtime value client: {tag}")'
       );
@@ -1271,6 +1287,14 @@ function emitPython(contract: Contract): void {
         publicHooks.push(
           `    def _create_value_client(self, tag: str, value: Any) -> Any:\n        """Wraps an operation result as its public runtime value client."""\n${valueCases}\n        raise RuntimeError(f"Unknown runtime value client: {tag}")`
         );
+        if (
+          tag === 'StoryboardObjectGenerator' ||
+          ancestorsOf(tag).includes('StoryboardObjectGenerator')
+        ) {
+          publicHooks.push(
+            '    def _create_effect_layer_client(self, handle: int) -> EffectLayer:\n        """Creates the public effect-layer client for a layer handle."""\n        return EffectLayerImpl(self._configuration, handle)'
+          );
+        }
       }
       const publicInheritance = isAnimation ? '(Sprite, AnimationBase)' : `(${className}Base)`;
       const valueAccessor = valueTag

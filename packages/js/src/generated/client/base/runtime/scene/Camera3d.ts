@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Camera3dAPI } from '../../../../api/scene/Camera3dAPI';
 import { Node3d as Node3dBase } from '../storyboard/Node3d';
@@ -78,7 +79,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`linearizeZ: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).linearizeZ(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).linearizeZ(options)).value;
     }
 
     /**
@@ -113,7 +114,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).stateAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['stateAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).stateAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['stateAt']>[0]));
     }
 
     /**
@@ -150,7 +151,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`toScreenSpace: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).toScreenSpace(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).toScreenSpace(options));
     }
 
     /**
@@ -185,7 +186,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).anchorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['anchorAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).anchorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['anchorAt']>[0])).value;
     }
 
     /**
@@ -220,7 +221,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`colorAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).colorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['colorAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).colorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['colorAt']>[0])).value;
     }
 
     /**
@@ -229,7 +230,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      * @returns Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Camera3dConfigureOptions): Camera3dInfo {
-        return new Camera3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Camera3dAPI['configure']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Camera3dAPI['configure']>[0]));
     }
 
     /**
@@ -264,7 +265,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`dofAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).dofAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['dofAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).dofAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['dofAt']>[0]));
     }
 
     /**
@@ -308,7 +309,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`lodAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).lodAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['lodAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).lodAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['lodAt']>[0]));
     }
 
     /**
@@ -343,7 +344,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).opacityAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['opacityAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).opacityAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['opacityAt']>[0])).value;
     }
 
     /**
@@ -378,7 +379,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`positionAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).positionAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['positionAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).positionAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['positionAt']>[0])).value;
     }
 
     /**
@@ -413,7 +414,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).rotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['rotationAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).rotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['rotationAt']>[0])).value;
     }
 
     /**
@@ -448,7 +449,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldPositionAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).worldPositionAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldPositionAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).worldPositionAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldPositionAt']>[0])).value;
     }
 
     /**
@@ -483,7 +484,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldRotationAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).worldRotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldRotationAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).worldRotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldRotationAt']>[0])).value;
     }
 
     /**
@@ -518,6 +519,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`zDepthAt: unsupported arguments`);
               })();
-        return new Camera3dAPI(this.configuration).zDepthAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['zDepthAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera3dAPI(this.configuration).zDepthAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['zDepthAt']>[0])).value;
     }
 }

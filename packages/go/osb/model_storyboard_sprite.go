@@ -45,6 +45,8 @@ type StoryboardSprite struct {
 	CommandSplitThreshold float64 `json:"commandSplitThreshold"`
 	// The sprite's top-level commands.
 	Commands []StoryboardCommand `json:"commands"`
+	// The effects attached to this sprite (including effects inherited from an effect layer).
+	Effects []Effect `json:"effects,omitempty"`
 	// Whether the sprite is excluded from output (`DiscardSprite`).
 	Exclude bool `json:"exclude"`
 	// The sprite's zero-based index within its layer.
@@ -404,6 +406,38 @@ func (o *StoryboardSprite) SetCommands(v []StoryboardCommand) {
 	o.Commands = v
 }
 
+// GetEffects returns the Effects field value if set, zero value otherwise.
+func (o *StoryboardSprite) GetEffects() []Effect {
+	if o == nil || IsNil(o.Effects) {
+		var ret []Effect
+		return ret
+	}
+	return o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StoryboardSprite) GetEffectsOk() ([]Effect, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *StoryboardSprite) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given []Effect and assigns it to the Effects field.
+func (o *StoryboardSprite) SetEffects(v []Effect) {
+	o.Effects = v
+}
+
 // GetExclude returns the Exclude field value
 func (o *StoryboardSprite) GetExclude() bool {
 	if o == nil {
@@ -591,6 +625,9 @@ func (o StoryboardSprite) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["commandSplitThreshold"] = o.CommandSplitThreshold
 	toSerialize["commands"] = o.Commands
+	if !IsNil(o.Effects) {
+		toSerialize["effects"] = o.Effects
+	}
 	toSerialize["exclude"] = o.Exclude
 	toSerialize["loops"] = o.Loops
 	toSerialize["name"] = o.Name

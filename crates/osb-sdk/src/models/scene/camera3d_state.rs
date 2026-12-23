@@ -122,6 +122,14 @@ pub struct Camera3dState {
     /// Near fade.
     #[serde(rename = "nearFade", skip_serializing_if = "Option::is_none")]
     pub near_fade: Option<f64>,
+    /// Resolved occlusion culling / hidden-surface removal options.
+    #[serde(
+        rename = "occlusion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub occlusion: Option<Option<Box<models::OcclusionOptions>>>,
     /// Screen pixels per world unit.
     #[serde(rename = "resolutionScale", skip_serializing_if = "Option::is_none")]
     pub resolution_scale: Option<f64>,
@@ -165,6 +173,7 @@ impl Camera3dState {
             focus_distance: None,
             near_clip: None,
             near_fade: None,
+            occlusion: None,
             resolution_scale: None,
             view_projection: None,
         }

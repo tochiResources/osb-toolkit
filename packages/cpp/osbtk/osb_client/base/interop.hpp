@@ -20,6 +20,15 @@ class AfterEffectsBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~AfterEffectsBase() = 0;
+    /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+    static Json build_aep(const AeBuildAepOptions& options);
+
+    /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<AeBuildOptions>, T>, int> = 0> static Json build_aep(T&& value);
+
+    /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+    static Json build_aep(std::optional<AeBuildOptions> options, AeBuildAepOptions positional_options);
+
     /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
     static void clear_cache();
 

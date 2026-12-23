@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.LODSpriteInfo;
@@ -87,6 +88,11 @@ public class Line3dConfigureRequest {
   @SerializedName(SERIALIZED_NAME_DOF_SPRITES)
   @javax.annotation.Nullable
   private List<DOFSpriteInfo> dofSprites;
+
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private List<Effect> effects;
 
   public static final String SERIALIZED_NAME_EXCLUDE = "exclude";
   @SerializedName(SERIALIZED_NAME_EXCLUDE)
@@ -330,6 +336,33 @@ public class Line3dConfigureRequest {
 
   public void setDofSprites(@javax.annotation.Nullable List<DOFSpriteInfo> dofSprites) {
     this.dofSprites = dofSprites;
+  }
+
+
+  public Line3dConfigureRequest effects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  public Line3dConfigureRequest addEffectsItem(Effect effectsItem) {
+    if (this.effects == null) {
+      this.effects = new ArrayList<>();
+    }
+    this.effects.add(effectsItem);
+    return this;
+  }
+
+  /**
+   * The effects applied to this object and its descendants.
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public List<Effect> getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
   }
 
 
@@ -900,6 +933,7 @@ public class Line3dConfigureRequest {
         Objects.equals(this.dofDisabled, line3dConfigureRequest.dofDisabled) &&
         Objects.equals(this.dofLevel, line3dConfigureRequest.dofLevel) &&
         Objects.equals(this.dofSprites, line3dConfigureRequest.dofSprites) &&
+        Objects.equals(this.effects, line3dConfigureRequest.effects) &&
         Objects.equals(this.exclude, line3dConfigureRequest.exclude) &&
         Objects.equals(this.layer, line3dConfigureRequest.layer) &&
         Objects.equals(this.lodDisabled, line3dConfigureRequest.lodDisabled) &&
@@ -934,7 +968,7 @@ public class Line3dConfigureRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeSpans, commandSplitThreshold, dofDisabled, dofLevel, dofSprites, exclude, layer, lodDisabled, lodLevel, lodSprites, name, _object, origin, pivot, sortIndex, sorter, zDepth, texturePath, bitmapSize, capOverlap, capSprite, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, orientedCaps, start, startThickness, thickness);
+    return Objects.hash(activeSpans, commandSplitThreshold, dofDisabled, dofLevel, dofSprites, effects, exclude, layer, lodDisabled, lodLevel, lodSprites, name, _object, origin, pivot, sortIndex, sorter, zDepth, texturePath, bitmapSize, capOverlap, capSprite, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, orientedCaps, start, startThickness, thickness);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -953,6 +987,7 @@ public class Line3dConfigureRequest {
     sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
     sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
     sb.append("    dofSprites: ").append(toIndentedString(dofSprites)).append("\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
@@ -997,7 +1032,7 @@ public class Line3dConfigureRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "dofSprites", "exclude", "layer", "lodDisabled", "lodLevel", "lodSprites", "name", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "texturePath", "bitmapSize", "capOverlap", "capSprite", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "orientedCaps", "start", "startThickness", "thickness"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "dofSprites", "effects", "exclude", "layer", "lodDisabled", "lodLevel", "lodSprites", "name", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "texturePath", "bitmapSize", "capOverlap", "capSprite", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "orientedCaps", "start", "startThickness", "thickness"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1049,6 +1084,20 @@ public class Line3dConfigureRequest {
           // validate the optional field `dofSprites` (array)
           for (int i = 0; i < jsonArraydofSprites.size(); i++) {
             DOFSpriteInfo.validateJsonElement(jsonArraydofSprites.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("effects") != null && !jsonObj.get("effects").isJsonNull()) {
+        JsonArray jsonArrayeffects = jsonObj.getAsJsonArray("effects");
+        if (jsonArrayeffects != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("effects").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effects` to be an array in the JSON string but got `%s`", jsonObj.get("effects").toString()));
+          }
+
+          // validate the optional field `effects` (array)
+          for (int i = 0; i < jsonArrayeffects.size(); i++) {
+            Effect.validateJsonElement(jsonArrayeffects.get(i));
           };
         }
       }

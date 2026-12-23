@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Mesh2dAPI } from '../../../../api/storyboard/Mesh2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
@@ -48,7 +49,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      * @returns Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Mesh2dConfigureOptions): Mesh2dInfo {
-        return new Mesh2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Mesh2dAPI['configure']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Mesh2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Mesh2dAPI['configure']>[0]));
     }
 
     /**
@@ -83,7 +84,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`facesAt: unsupported arguments`);
               })();
-        return new Mesh2dAPI(this.configuration).facesAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['facesAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Mesh2dAPI(this.configuration).facesAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['facesAt']>[0]));
     }
 
     /**
@@ -127,7 +128,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`materialsAt: unsupported arguments`);
               })();
-        return new Mesh2dAPI(this.configuration).materialsAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['materialsAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Mesh2dAPI(this.configuration).materialsAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['materialsAt']>[0]));
     }
 
     /**
@@ -162,7 +163,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`pointsAt: unsupported arguments`);
               })();
-        return new Mesh2dAPI(this.configuration).pointsAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['pointsAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Mesh2dAPI(this.configuration).pointsAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['pointsAt']>[0]));
     }
 
     /**
@@ -208,7 +209,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotationFlip: unsupported arguments`);
               })();
-        return new Mesh2dAPI(this.configuration).rotationFlip(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Mesh2dAPI(this.configuration).rotationFlip(options));
     }
 
     /**
@@ -243,7 +244,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return new Mesh2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Mesh2dAPI['stateAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Mesh2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Mesh2dAPI['stateAt']>[0]));
     }
 
     /**
@@ -278,6 +279,6 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`verticesAt: unsupported arguments`);
               })();
-        return new Mesh2dAPI(this.configuration).verticesAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['verticesAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Mesh2dAPI(this.configuration).verticesAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['verticesAt']>[0]));
     }
 }

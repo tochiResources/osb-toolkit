@@ -15,6 +15,7 @@ import moe.tochi.osbtk.model.Camera2dStateRequest;
 import moe.tochi.osbtk.model.Camera2dTimeRequest;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.LodSampleResult;
 import moe.tochi.osbtk.model.OsbLayer;
@@ -174,6 +175,7 @@ public abstract class Camera2d extends Node2d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)

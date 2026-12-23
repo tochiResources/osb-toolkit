@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
+from osbtk.models.effects.effect import Effect
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe2 import Keyframe2
 from osbtk.models.keyframe.keyframe3 import Keyframe3
@@ -58,6 +59,7 @@ class Object3d(BaseModel):
     draw_below_parent: Optional[StrictBool] = Field(default=None, description="Whether this object draws below its parent sprite.", alias="drawBelowParent")
     edge_overlap: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Minimum visible edge height for Line3dEx.", alias="edgeOverlap")
     edge_sprite: Optional[StrictStr] = Field(default=None, description="Optional Line3dEx edge sprite path.", alias="edgeSprite")
+    effects: Optional[List[Effect]] = Field(default=None, description="The effects applied to this node and its descendants (inherited from an effect layer or configured directly).")
     enable_end_cap: Optional[StrictBool] = Field(default=None, description="Whether the Line3dEx end cap is enabled.", alias="enableEndCap")
     enable_start_cap: Optional[StrictBool] = Field(default=None, description="Whether the Line3dEx start cap is enabled.", alias="enableStartCap")
     end: Optional[List[Keyframe3]] = Field(default=None, description="The line end point.")
@@ -109,7 +111,7 @@ class Object3d(BaseModel):
     was3d: Optional[StrictBool] = Field(default=None, description="Whether this node was authored as 3D (used by sorter strategies).")
     within_composition: Optional[StrictBool] = Field(default=None, description="Whether this object belongs to a composition group.", alias="withinComposition")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Painter's-algorithm depth keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["activeSpans", "additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "dofDisabled", "dofLevel", "dofSprites", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "lodDisabled", "lodLevel", "lodSprites", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "dofDisabled", "dofLevel", "dofSprites", "drawBelowParent", "edgeOverlap", "edgeSprite", "effects", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "lodDisabled", "lodLevel", "lodSprites", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -178,6 +180,12 @@ class Object3d(BaseModel):
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
+        _items = []
+        if self.effects:
+            for _item_effects in self.effects:
+                _items.append(_item_effects.to_dict() if _item_effects is not None else None)
+            _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in end (list)
         _items = []
         if self.end:
@@ -498,6 +506,7 @@ class Object3d(BaseModel):
             "drawBelowParent": obj.get("drawBelowParent"),
             "edgeOverlap": obj.get("edgeOverlap"),
             "edgeSprite": obj.get("edgeSprite"),
+            "effects": [Effect.from_dict(_item) for _item in obj["effects"]] if obj.get("effects") is not None else None,
             "enableEndCap": obj.get("enableEndCap"),
             "enableStartCap": obj.get("enableStartCap"),
             "end": [Keyframe3.from_dict(_item) for _item in obj["end"]] if obj.get("end") is not None else None,

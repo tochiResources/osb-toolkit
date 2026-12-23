@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Node3dAPI } from '../../../../api/storyboard/Node3dAPI';
 import { Object3d as Object3dBase } from './Object3d';
@@ -90,7 +91,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additive: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node3dAPI['additive']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node3dAPI['additive']>[0]));
     }
 
     /**
@@ -125,7 +126,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additiveEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).additiveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['additiveEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).additiveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['additiveEasingAt']>[0])).value;
     }
 
     /**
@@ -188,7 +189,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchor: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchor']>[0]), object: this.value } as Parameters<Node3dAPI['anchor']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchor']>[0]), object: this.value } as Parameters<Node3dAPI['anchor']>[0]));
     }
 
     /**
@@ -223,7 +224,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).anchorEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).anchorEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorEasingAt']>[0])).value;
     }
 
     /**
@@ -286,7 +287,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorX: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorX']>[0]), object: this.value } as Parameters<Node3dAPI['anchorX']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorX']>[0]), object: this.value } as Parameters<Node3dAPI['anchorX']>[0]));
     }
 
     /**
@@ -321,7 +322,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorXEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).anchorXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorXEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).anchorXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorXEasingAt']>[0])).value;
     }
 
     /**
@@ -384,7 +385,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorY: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorY']>[0]), object: this.value } as Parameters<Node3dAPI['anchorY']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorY']>[0]), object: this.value } as Parameters<Node3dAPI['anchorY']>[0]));
     }
 
     /**
@@ -419,7 +420,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorYEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).anchorYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorYEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).anchorYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorYEasingAt']>[0])).value;
     }
 
     /**
@@ -482,7 +483,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorZ: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).anchorZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorZ']>[0]), object: this.value } as Parameters<Node3dAPI['anchorZ']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).anchorZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorZ']>[0]), object: this.value } as Parameters<Node3dAPI['anchorZ']>[0]));
     }
 
     /**
@@ -517,7 +518,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorZEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).anchorZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorZEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).anchorZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorZEasingAt']>[0])).value;
     }
 
     /**
@@ -571,7 +572,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`clearAllCommands: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).clearAllCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearAllCommands']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).clearAllCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearAllCommands']>[0])).value;
     }
 
     /**
@@ -625,7 +626,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`clearCommands: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).clearCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearCommands']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).clearCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearCommands']>[0])).value;
     }
 
     /**
@@ -707,7 +708,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['command']>[0]), object: this.value } as Parameters<Node3dAPI['command']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['command']>[0]), object: this.value } as Parameters<Node3dAPI['command']>[0]));
     }
 
     /**
@@ -734,7 +735,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      * @returns Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Node3dConfigureOptions): Node3dInfo {
-        return new Node3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Node3dAPI['configure']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Node3dAPI['configure']>[0]));
     }
 
     /**
@@ -769,7 +770,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`dimensionsAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).dimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['dimensionsAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).dimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['dimensionsAt']>[0])).value;
     }
 
     /**
@@ -824,7 +825,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipH: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node3dAPI['flipH']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node3dAPI['flipH']>[0]));
     }
 
     /**
@@ -859,7 +860,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipHEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).flipHEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipHEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).flipHEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipHEasingAt']>[0])).value;
     }
 
     /**
@@ -905,7 +906,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipV: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node3dAPI['flipV']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node3dAPI['flipV']>[0]));
     }
 
     /**
@@ -940,7 +941,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipVEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).flipVEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipVEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).flipVEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipVEasingAt']>[0])).value;
     }
 
     /**
@@ -988,7 +989,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`inScreenBounds: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).inScreenBounds({ ...options, object: this.value } as Parameters<Node3dAPI['inScreenBounds']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).inScreenBounds({ ...options, object: this.value } as Parameters<Node3dAPI['inScreenBounds']>[0])).value;
     }
 
     /**
@@ -1060,7 +1061,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`move: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['move']>[0]), object: this.value } as Parameters<Node3dAPI['move']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['move']>[0]), object: this.value } as Parameters<Node3dAPI['move']>[0]));
     }
 
     /**
@@ -1095,7 +1096,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).moveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).moveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveEasingAt']>[0])).value;
     }
 
     /**
@@ -1158,7 +1159,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveX: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveX']>[0]), object: this.value } as Parameters<Node3dAPI['moveX']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveX']>[0]), object: this.value } as Parameters<Node3dAPI['moveX']>[0]));
     }
 
     /**
@@ -1193,7 +1194,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveXEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).moveXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveXEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).moveXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveXEasingAt']>[0])).value;
     }
 
     /**
@@ -1256,7 +1257,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveY: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveY']>[0]), object: this.value } as Parameters<Node3dAPI['moveY']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveY']>[0]), object: this.value } as Parameters<Node3dAPI['moveY']>[0]));
     }
 
     /**
@@ -1291,7 +1292,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveYEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).moveYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveYEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).moveYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveYEasingAt']>[0])).value;
     }
 
     /**
@@ -1354,7 +1355,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveZ: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).moveZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveZ']>[0]), object: this.value } as Parameters<Node3dAPI['moveZ']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).moveZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveZ']>[0]), object: this.value } as Parameters<Node3dAPI['moveZ']>[0]));
     }
 
     /**
@@ -1389,7 +1390,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveZEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).moveZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveZEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).moveZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveZEasingAt']>[0])).value;
     }
 
     /**
@@ -1467,7 +1468,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientation: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['orientation']>[0]), object: this.value } as Parameters<Node3dAPI['orientation']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['orientation']>[0]), object: this.value } as Parameters<Node3dAPI['orientation']>[0]));
     }
 
     /**
@@ -1502,7 +1503,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientationAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationAt']>[0])).value;
     }
 
     /**
@@ -1537,7 +1538,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientationEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).orientationEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).orientationEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationEasingAt']>[0])).value;
     }
 
     /**
@@ -1598,7 +1599,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`parameter: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['parameter']>[0]), object: this.value } as Parameters<Node3dAPI['parameter']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['parameter']>[0]), object: this.value } as Parameters<Node3dAPI['parameter']>[0]));
     }
 
     /**
@@ -1633,7 +1634,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`parameterEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).parameterEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['parameterEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).parameterEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['parameterEasingAt']>[0])).value;
     }
 
     /**
@@ -1696,7 +1697,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotate: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotate']>[0]), object: this.value } as Parameters<Node3dAPI['rotate']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotate']>[0]), object: this.value } as Parameters<Node3dAPI['rotate']>[0]));
     }
 
     /**
@@ -1731,7 +1732,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).rotateEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).rotateEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateEasingAt']>[0])).value;
     }
 
     /**
@@ -1794,7 +1795,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateX: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateX']>[0]), object: this.value } as Parameters<Node3dAPI['rotateX']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateX']>[0]), object: this.value } as Parameters<Node3dAPI['rotateX']>[0]));
     }
 
     /**
@@ -1829,7 +1830,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateXEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).rotateXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateXEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).rotateXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateXEasingAt']>[0])).value;
     }
 
     /**
@@ -1892,7 +1893,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateY: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateY']>[0]), object: this.value } as Parameters<Node3dAPI['rotateY']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateY']>[0]), object: this.value } as Parameters<Node3dAPI['rotateY']>[0]));
     }
 
     /**
@@ -1927,7 +1928,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateYEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).rotateYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateYEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).rotateYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateYEasingAt']>[0])).value;
     }
 
     /**
@@ -1990,7 +1991,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateZ: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).rotateZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateZ']>[0]), object: this.value } as Parameters<Node3dAPI['rotateZ']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).rotateZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateZ']>[0]), object: this.value } as Parameters<Node3dAPI['rotateZ']>[0]));
     }
 
     /**
@@ -2025,7 +2026,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateZEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).rotateZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateZEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).rotateZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateZEasingAt']>[0])).value;
     }
 
     /**
@@ -2088,7 +2089,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scale']>[0]), object: this.value } as Parameters<Node3dAPI['scale']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scale']>[0]), object: this.value } as Parameters<Node3dAPI['scale']>[0]));
     }
 
     /**
@@ -2123,7 +2124,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).scaleEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleEasingAt']>[0])).value;
     }
 
     /**
@@ -2186,7 +2187,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleVec: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node3dAPI['scaleVec']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node3dAPI['scaleVec']>[0]));
     }
 
     /**
@@ -2221,7 +2222,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleVecEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).scaleVecEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleVecEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleVecEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleVecEasingAt']>[0])).value;
     }
 
     /**
@@ -2284,7 +2285,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleX: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleX']>[0]), object: this.value } as Parameters<Node3dAPI['scaleX']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleX']>[0]), object: this.value } as Parameters<Node3dAPI['scaleX']>[0]));
     }
 
     /**
@@ -2319,7 +2320,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleXEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).scaleXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleXEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleXEasingAt']>[0])).value;
     }
 
     /**
@@ -2382,7 +2383,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleY: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleY']>[0]), object: this.value } as Parameters<Node3dAPI['scaleY']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleY']>[0]), object: this.value } as Parameters<Node3dAPI['scaleY']>[0]));
     }
 
     /**
@@ -2417,7 +2418,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleYEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).scaleYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleYEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleYEasingAt']>[0])).value;
     }
 
     /**
@@ -2480,7 +2481,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleZ: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).scaleZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleZ']>[0]), object: this.value } as Parameters<Node3dAPI['scaleZ']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleZ']>[0]), object: this.value } as Parameters<Node3dAPI['scaleZ']>[0]));
     }
 
     /**
@@ -2515,7 +2516,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleZEasingAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).scaleZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleZEasingAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).scaleZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleZEasingAt']>[0])).value;
     }
 
     /**
@@ -2558,7 +2559,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`setName: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).setName({ ...options, object: this.value } as Parameters<Node3dAPI['setName']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).setName({ ...options, object: this.value } as Parameters<Node3dAPI['setName']>[0]));
     }
 
     /**
@@ -2612,7 +2613,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startLoopGroup: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).startLoopGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startLoopGroup']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).startLoopGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startLoopGroup']>[0]));
     }
 
     /**
@@ -2666,7 +2667,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startTriggerGroup: unsupported arguments`);
               })();
-        new Node3dAPI(this.configuration).startTriggerGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startTriggerGroup']>[0]);
+        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).startTriggerGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startTriggerGroup']>[0]));
     }
 
     /**
@@ -2701,7 +2702,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Node3dAPI['stateAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Node3dAPI['stateAt']>[0]));
     }
 
     /**
@@ -2736,7 +2737,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldDimensionsAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).worldDimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldDimensionsAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).worldDimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldDimensionsAt']>[0])).value;
     }
 
     /**
@@ -2771,7 +2772,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldZDepthAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).worldZDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldZDepthAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).worldZDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldZDepthAt']>[0])).value;
     }
 
     /**
@@ -2806,6 +2807,6 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`zDepthAt: unsupported arguments`);
               })();
-        return new Node3dAPI(this.configuration).zDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['zDepthAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node3dAPI(this.configuration).zDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['zDepthAt']>[0])).value;
     }
 }

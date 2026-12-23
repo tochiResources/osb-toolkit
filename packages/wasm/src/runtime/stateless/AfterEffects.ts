@@ -8,6 +8,13 @@ import { invoke } from '../wasm.js';
  */
 export class AfterEffects {
   /**
+   * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+   */
+  static buildAep(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'AfterEffects.buildAep' });
+  }
+
+  /**
    * Clear the shared memory and disk cache used by After Effects baking and generator caching.
    */
   static clearCache(request: StatelessRequest = {}): Json {

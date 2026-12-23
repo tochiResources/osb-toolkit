@@ -1,5 +1,12 @@
 import { relativeSpecifier } from '../../layout';
-import { jsdoc, operationSummary, optionFor, runtimeValueTags, valueModelName } from '../shared';
+import {
+  ancestorsOf,
+  jsdoc,
+  operationSummary,
+  optionFor,
+  runtimeValueTags,
+  valueModelName,
+} from '../shared';
 import type { Contract, Operation } from '../shared';
 import { tsDoc, usesFileHost } from './common';
 
@@ -223,7 +230,12 @@ ${valueCases}
         super(resolved.configuration, value);
         registerClientLifecycle(this, resolved.dispose);
     }`;
-    const valueHook = `\n\n    protected createValueClient(tag: string, value: unknown): unknown {\n        switch (tag) {\n${valueCases}\n            default:\n                throw new Error(\`Unknown runtime value client: \${tag}\`);\n        }\n    }`;
+    const effectLayerHook =
+      tag === 'StoryboardObjectGenerator' ||
+      ancestorsOf(tag).includes('StoryboardObjectGenerator')
+        ? `\n\n    protected createEffectLayerClient(handle: number): EffectLayer {\n        return new EffectLayerImpl(this.configuration, handle);\n    }`
+        : '';
+    const valueHook = `\n\n    protected createValueClient(tag: string, value: unknown): unknown {\n        switch (tag) {\n${valueCases}\n            default:\n                throw new Error(\`Unknown runtime value client: \${tag}\`);\n        }\n    }${effectLayerHook}`;
     publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export class ${className} extends ${className}Base implements Disposable {\n${publicConstructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${className}Base;\n    }\n\n    static [Symbol.hasInstance](value: unknown): boolean {\n        return value instanceof ${className}Base;\n    }${valueHook}\n}\n\n/** Internal concrete \`${className}\` implementation returned by the runtime value factories. */\nexport class ${className}Impl extends ${className} {\n    /** Creates the concrete \`${className}\` implementation sharing the parent runtime configuration. */\n    constructor(configuration: Configuration, value: ${valueModelAliasPublic}) {\n        super(value, configuration);\n    }\n}\n`;
   } else {
     const classDoc = jsdoc(

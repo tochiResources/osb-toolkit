@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Object3dInfo;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.TransformTimeline3d;
@@ -110,6 +111,11 @@ public class Camera3dInfo extends Node3dInfo {
   @SerializedName(SERIALIZED_NAME_NEAR_FADE)
   @javax.annotation.Nullable
   private Double nearFade;
+
+  public static final String SERIALIZED_NAME_OCCLUSION = "occlusion";
+  @SerializedName(SERIALIZED_NAME_OCCLUSION)
+  @javax.annotation.Nullable
+  private OcclusionOptions occlusion;
 
   public static final String SERIALIZED_NAME_RESOLUTION = "resolution";
   @SerializedName(SERIALIZED_NAME_RESOLUTION)
@@ -366,6 +372,25 @@ public class Camera3dInfo extends Node3dInfo {
   }
 
 
+  public Camera3dInfo occlusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+    return this;
+  }
+
+  /**
+   * Occlusion culling / hidden-surface removal options for this camera.
+   * @return occlusion
+   */
+  @javax.annotation.Nullable
+  public OcclusionOptions getOcclusion() {
+    return occlusion;
+  }
+
+  public void setOcclusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+  }
+
+
   public Camera3dInfo resolution(@javax.annotation.Nullable List<Double> resolution) {
     this.resolution = resolution;
     return this;
@@ -554,6 +579,7 @@ public class Camera3dInfo extends Node3dInfo {
         Objects.equals(this.kind, camera3dInfo.kind) &&
         Objects.equals(this.nearClip, camera3dInfo.nearClip) &&
         Objects.equals(this.nearFade, camera3dInfo.nearFade) &&
+        Objects.equals(this.occlusion, camera3dInfo.occlusion) &&
         Objects.equals(this.resolution, camera3dInfo.resolution) &&
         Objects.equals(this.roll, camera3dInfo.roll) &&
         Objects.equals(this.target, camera3dInfo.target) &&
@@ -569,7 +595,7 @@ public class Camera3dInfo extends Node3dInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(super.getChildren(), super.getCommandSplitThreshold(), super.getDofDisabled(), super.getExclude(), super.getIndex(), super.getLayer(), super.getLodDisabled(), super.getName(), super.getDimensions(), super.getEndTime(), super.getLoopCount(), super.getOpacity(), super.getOrientation(), super.getOrigin(), super.getPivot(), super.getPosition(), super.getRotation(), super.getRotationX(), super.getRotationY(), super.getRotationZ(), super.getScale(), super.getSortIndex(), super.getSorter(), super.getStartTime(), super.getTexturePath(), super.getTriggerCount(), super.getzDepth(), cameraIndex, dofFocus, dofMaxBlur, dofRange, farClip, farFade, horizontalFov, kind, nearClip, nearFade, resolution, roll, target, timeline, up, verticalFov, viewHeight);
+    return Objects.hash(super.getChildren(), super.getCommandSplitThreshold(), super.getDofDisabled(), super.getExclude(), super.getIndex(), super.getLayer(), super.getLodDisabled(), super.getName(), super.getDimensions(), super.getEndTime(), super.getLoopCount(), super.getOpacity(), super.getOrientation(), super.getOrigin(), super.getPivot(), super.getPosition(), super.getRotation(), super.getRotationX(), super.getRotationY(), super.getRotationZ(), super.getScale(), super.getSortIndex(), super.getSorter(), super.getStartTime(), super.getTexturePath(), super.getTriggerCount(), super.getzDepth(), cameraIndex, dofFocus, dofMaxBlur, dofRange, farClip, farFade, horizontalFov, kind, nearClip, nearFade, occlusion, resolution, roll, target, timeline, up, verticalFov, viewHeight);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -620,6 +646,7 @@ public class Camera3dInfo extends Node3dInfo {
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    nearClip: ").append(toIndentedString(nearClip)).append("\n");
     sb.append("    nearFade: ").append(toIndentedString(nearFade)).append("\n");
+    sb.append("    occlusion: ").append(toIndentedString(occlusion)).append("\n");
     sb.append("    resolution: ").append(toIndentedString(resolution)).append("\n");
     sb.append("    roll: ").append(toIndentedString(roll)).append("\n");
     sb.append("    target: ").append(toIndentedString(target)).append("\n");
@@ -645,7 +672,7 @@ public class Camera3dInfo extends Node3dInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "commandSplitThreshold", "dofDisabled", "exclude", "index", "layer", "lodDisabled", "name", "dimensions", "endTime", "loopCount", "opacity", "orientation", "origin", "pivot", "position", "rotation", "rotationX", "rotationY", "rotationZ", "scale", "sortIndex", "sorter", "startTime", "texturePath", "triggerCount", "zDepth", "cameraIndex", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "kind", "nearClip", "nearFade", "resolution", "roll", "target", "timeline", "up", "verticalFov", "viewHeight"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "commandSplitThreshold", "dofDisabled", "exclude", "index", "layer", "lodDisabled", "name", "dimensions", "endTime", "loopCount", "opacity", "orientation", "origin", "pivot", "position", "rotation", "rotationX", "rotationY", "rotationZ", "scale", "sortIndex", "sorter", "startTime", "texturePath", "triggerCount", "zDepth", "cameraIndex", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "kind", "nearClip", "nearFade", "occlusion", "resolution", "roll", "target", "timeline", "up", "verticalFov", "viewHeight"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));
@@ -734,6 +761,10 @@ public class Camera3dInfo extends Node3dInfo {
       // validate the optional field `kind`
       if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
         Camera3dKind.validateJsonElement(jsonObj.get("kind"));
+      }
+      // validate the optional field `occlusion`
+      if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {
+        OcclusionOptions.validateJsonElement(jsonObj.get("occlusion"));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("resolution") != null && !jsonObj.get("resolution").isJsonNull() && !jsonObj.get("resolution").isJsonArray()) {

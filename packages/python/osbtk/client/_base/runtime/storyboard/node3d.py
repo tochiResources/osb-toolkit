@@ -10,6 +10,7 @@ from osbtk.models.keyframe.channel_axis import ChannelAxis
 from osbtk.models.command.command_value import CommandValue
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.easing.easing_value import EasingValue
+from osbtk.models.effects.effect import Effect
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.node3d import Node3d as Node3dModel
 from osbtk.models.api.storyboard.node3d_bounds_request import Node3dBoundsRequest

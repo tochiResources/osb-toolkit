@@ -9,6 +9,7 @@
 #include "stateless/curve.hpp"
 #include "stateless/diagnostics.hpp"
 #include "stateless/easing.hpp"
+#include "stateless/effects.hpp"
 #include "stateless/image.hpp"
 #include "stateless/interop.hpp"
 #include "stateless/io.hpp"

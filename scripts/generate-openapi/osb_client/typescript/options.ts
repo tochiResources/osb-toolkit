@@ -57,12 +57,15 @@ export function emitTypeScriptOptions(dir: string, contract: Contract): void {
           return `${jsdoc(description, '    ')}    ${property.name}${optional}: ${tsPropertyTypeFor(option, property, modelType)};`;
         })
         .join('\n');
+      const progressProperty =
+        '    /** Receives progress events for long-running export/import operations. */\n    onProgress?: ProgressCallback;';
+      const allProperties = properties ? `${properties}\n${progressProperty}` : progressProperty;
       const guard =
         option.properties.length > 0
           ? `\n\n/** Type guard for {@link ${option.name}}. */\n${tsGuard(option)}`
           : '';
       const description = option.description || `Options for the ${option.name}.`;
-      return `${jsdoc(description)}export interface ${option.name} {\n${properties}\n}${guard}`;
+      return `${jsdoc(description)}export interface ${option.name} {\n${allProperties}\n}${guard}`;
     })
     .join('\n\n');
   const layerSpecifier = relativeSpecifier(
@@ -71,6 +74,7 @@ export function emitTypeScriptOptions(dir: string, contract: Contract): void {
   );
   const customImports = [
     `import type { IOContext } from '@tochii/osb-sdk-wasm/types';`,
+    `import type { ProgressCallback } from '${relativeSpecifier(['client'], ['..', 'progress'])}';`,
     `import type { Configuration } from '${relativeSpecifier(['client'], ['runtime'])}';`,
     ...(hasLayerUnion ? [`import type { Layer } from '${layerSpecifier}';`] : []),
     ...imports,

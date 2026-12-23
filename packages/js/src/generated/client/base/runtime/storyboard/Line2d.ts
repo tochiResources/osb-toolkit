@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Line2dAPI } from '../../../../api/storyboard/Line2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
@@ -45,7 +46,7 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
      * @returns Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Line2dConfigureOptions): Line2dInfo {
-        return new Line2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Line2dAPI['configure']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Line2dAPI['configure']>[0]));
     }
 
     /**
@@ -80,7 +81,7 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`endAt: unsupported arguments`);
               })();
-        return new Line2dAPI(this.configuration).endAt({ ...options, object: this.value } as Parameters<Line2dAPI['endAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line2dAPI(this.configuration).endAt({ ...options, object: this.value } as Parameters<Line2dAPI['endAt']>[0])).value;
     }
 
     /**
@@ -124,7 +125,7 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startAt: unsupported arguments`);
               })();
-        return new Line2dAPI(this.configuration).startAt({ ...options, object: this.value } as Parameters<Line2dAPI['startAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line2dAPI(this.configuration).startAt({ ...options, object: this.value } as Parameters<Line2dAPI['startAt']>[0])).value;
     }
 
     /**
@@ -159,7 +160,7 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return new Line2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Line2dAPI['stateAt']>[0]);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Line2dAPI['stateAt']>[0]));
     }
 
     /**
@@ -194,6 +195,6 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`thicknessAt: unsupported arguments`);
               })();
-        return new Line2dAPI(this.configuration).thicknessAt({ ...options, object: this.value } as Parameters<Line2dAPI['thicknessAt']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line2dAPI(this.configuration).thicknessAt({ ...options, object: this.value } as Parameters<Line2dAPI['thicknessAt']>[0])).value;
     }
 }

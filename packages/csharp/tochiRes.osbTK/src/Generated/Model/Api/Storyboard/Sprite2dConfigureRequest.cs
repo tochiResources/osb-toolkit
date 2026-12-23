@@ -56,6 +56,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="dofDisabled">Whether depth-of-field processing is disabled..</param>
         /// <param name="dofLevel">The active depth-of-field level..</param>
         /// <param name="dofSprites">Depth-of-field fallback textures..</param>
+        /// <param name="effects">The effects applied to this object and its descendants..</param>
         /// <param name="exclude">Whether the object is excluded from output..</param>
         /// <param name="layer">The osu! layer assignment..</param>
         /// <param name="lodDisabled">Whether level-of-detail processing is disabled..</param>
@@ -65,13 +66,14 @@ namespace tochiRes.osbTK.Model
         /// <param name="varObject">The 2D object to update..</param>
         /// <param name="origin">The sprite anchor origin..</param>
         /// <param name="texturePath">The sprite texture path..</param>
-        public Sprite2dConfigureRequest(List<ActiveSpan> activeSpans = default, double? commandSplitThreshold = default, bool? dofDisabled = default, int? dofLevel = default, List<DOFSpriteInfo> dofSprites = default, bool? exclude = default, OsbLayer? layer = default, bool? lodDisabled = default, int? lodLevel = default, List<LODSpriteInfo> lodSprites = default, string name = default, Object2d varObject = default, OsbOrigin? origin = default, string texturePath = default)
+        public Sprite2dConfigureRequest(List<ActiveSpan> activeSpans = default, double? commandSplitThreshold = default, bool? dofDisabled = default, int? dofLevel = default, List<DOFSpriteInfo> dofSprites = default, List<Effect> effects = default, bool? exclude = default, OsbLayer? layer = default, bool? lodDisabled = default, int? lodLevel = default, List<LODSpriteInfo> lodSprites = default, string name = default, Object2d varObject = default, OsbOrigin? origin = default, string texturePath = default)
         {
             this.ActiveSpans = activeSpans;
             this.CommandSplitThreshold = commandSplitThreshold;
             this.DofDisabled = dofDisabled;
             this.DofLevel = dofLevel;
             this.DofSprites = dofSprites;
+            this.Effects = effects;
             this.Exclude = exclude;
             this.Layer = layer;
             this.LodDisabled = lodDisabled;
@@ -117,6 +119,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Depth-of-field fallback textures.</value>
         [DataMember(Name = "dofSprites", EmitDefaultValue = true)]
         public List<DOFSpriteInfo> DofSprites { get; set; }
+
+        /// <summary>
+        /// The effects applied to this object and its descendants.
+        /// </summary>
+        /// <value>The effects applied to this object and its descendants.</value>
+        [DataMember(Name = "effects", EmitDefaultValue = true)]
+        public List<Effect> Effects { get; set; }
 
         /// <summary>
         /// Whether the object is excluded from output.
@@ -180,6 +189,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
             sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
             sb.Append("  DofSprites: ").Append(DofSprites).Append("\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");

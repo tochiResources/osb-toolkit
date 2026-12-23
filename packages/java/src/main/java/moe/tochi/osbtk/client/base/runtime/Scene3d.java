@@ -9,8 +9,10 @@ import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.RuntimeObjectLookupRequest;
 import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
@@ -158,6 +160,7 @@ public abstract class Scene3d extends StoryboardObjectScene3d implements AutoClo
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .dofSprites(options.dofSprites)
+            .effects(options.effects)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
@@ -255,7 +258,8 @@ public abstract class Scene3d extends StoryboardObjectScene3d implements AutoClo
         return (moe.tochi.osbtk.client.runtime.Camera3d) createValueClient("Camera3d", api.createCamera3d(new SceneCamera3dCreateRequest()
             .index(options.index)
             .kind(options.kind)
-            .name(options.name)));
+            .name(options.name)
+            .occlusion(options.occlusion)));
     }
 
     /**

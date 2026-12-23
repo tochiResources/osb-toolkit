@@ -57,6 +57,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="name">A label for debugging..</param>
         /// <param name="nearClip">Near-clip keyframes..</param>
         /// <param name="nearFade">Near-fade keyframes..</param>
+        /// <param name="occlusion">Occlusion culling / hidden-surface removal options for this camera..</param>
         /// <param name="opacity">Node-local opacity keyframes..</param>
         /// <param name="position">Camera position keyframes..</param>
         /// <param name="resolution">The output resolution &#x60;[width, height]&#x60;..</param>
@@ -68,7 +69,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="verticalFov">Vertical FOV keyframes (degrees)..</param>
         /// <param name="viewHeight">Orthographic view-height keyframes in world units..</param>
         /// <param name="zDepth">Node-local depth offset keyframes..</param>
-        public Camera3d(List<Node3d> children = default, List<Keyframe4> color = default, List<Keyframe1> dofFocus = default, List<Keyframe1> dofMaxBlur = default, List<Keyframe1> dofRange = default, List<Keyframe1> farClip = default, List<Keyframe1> farFade = default, List<Keyframe1> horizontalFov = default, long? index = default, Camera3dKind? kind = default, string name = default, List<Keyframe1> nearClip = default, List<Keyframe1> nearFade = default, List<Keyframe1> opacity = default, List<Keyframe3> position = default, List<double> resolution = default, List<Keyframe1> roll = default, List<Keyframe3> scale = default, List<Keyframe3> target = default, TransformTimeline3d timeline = default, List<Keyframe3> up = default, List<Keyframe1> verticalFov = default, List<Keyframe1> viewHeight = default, List<Keyframe1> zDepth = default)
+        public Camera3d(List<Node3d> children = default, List<Keyframe4> color = default, List<Keyframe1> dofFocus = default, List<Keyframe1> dofMaxBlur = default, List<Keyframe1> dofRange = default, List<Keyframe1> farClip = default, List<Keyframe1> farFade = default, List<Keyframe1> horizontalFov = default, long? index = default, Camera3dKind? kind = default, string name = default, List<Keyframe1> nearClip = default, List<Keyframe1> nearFade = default, OcclusionOptions occlusion = default, List<Keyframe1> opacity = default, List<Keyframe3> position = default, List<double> resolution = default, List<Keyframe1> roll = default, List<Keyframe3> scale = default, List<Keyframe3> target = default, TransformTimeline3d timeline = default, List<Keyframe3> up = default, List<Keyframe1> verticalFov = default, List<Keyframe1> viewHeight = default, List<Keyframe1> zDepth = default)
         {
             this.Children = children;
             this.Color = color;
@@ -83,6 +84,7 @@ namespace tochiRes.osbTK.Model
             this.Name = name;
             this.NearClip = nearClip;
             this.NearFade = nearFade;
+            this.Occlusion = occlusion;
             this.Opacity = opacity;
             this.Position = position;
             this.Resolution = resolution;
@@ -179,6 +181,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Near-fade keyframes.</value>
         [DataMember(Name = "nearFade", EmitDefaultValue = false)]
         public List<Keyframe1> NearFade { get; set; }
+
+        /// <summary>
+        /// Occlusion culling / hidden-surface removal options for this camera.
+        /// </summary>
+        /// <value>Occlusion culling / hidden-surface removal options for this camera.</value>
+        [DataMember(Name = "occlusion", EmitDefaultValue = true)]
+        public OcclusionOptions Occlusion { get; set; }
 
         /// <summary>
         /// Node-local opacity keyframes.
@@ -278,6 +287,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  NearClip: ").Append(NearClip).Append("\n");
             sb.Append("  NearFade: ").Append(NearFade).Append("\n");
+            sb.Append("  Occlusion: ").Append(Occlusion).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Resolution: ").Append(Resolution).Append("\n");

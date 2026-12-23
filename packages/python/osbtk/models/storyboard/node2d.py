@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
+from osbtk.models.effects.effect import Effect
 from osbtk.models.storyboard.line2d import Line2d
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.mesh2d import Mesh2d
@@ -43,6 +44,7 @@ class Node2d(BaseModel):
     dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field fallbacks are disabled for this node.", alias="dofDisabled")
     dof_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active depth-of-field level used to select fallbacks.", alias="dofLevel")
     dof_sprites: Optional[List[DOFSpriteInfo]] = Field(default=None, description="Depth-of-field fallback textures.", alias="dofSprites")
+    effects: Optional[List[Effect]] = Field(default=None, description="The effects applied to this node and its descendants (inherited from an effect layer or configured directly).")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.")
     index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's tint.", alias="inheritsColor")
@@ -59,7 +61,7 @@ class Node2d(BaseModel):
     timeline: Optional[TransformTimeline2d] = Field(default=None, description="The node's per-field transform timeline.")
     transform: Optional[Transform2d] = Field(default=None, description="The node's static transform channels.")
     triangle: Optional[Triangle2d] = Field(default=None, description="A triangle leaf; absent for other node kinds.")
-    __properties: ClassVar[List[str]] = ["activeSpans", "children", "dofDisabled", "dofLevel", "dofSprites", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "lodDisabled", "lodLevel", "lodSprites", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "children", "dofDisabled", "dofLevel", "dofSprites", "effects", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "lodDisabled", "lodLevel", "lodSprites", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -122,6 +124,12 @@ class Node2d(BaseModel):
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
+        _items = []
+        if self.effects:
+            for _item_effects in self.effects:
+                _items.append(_item_effects.to_dict() if _item_effects is not None else None)
+            _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of line
         if self.line:
             _dict['line'] = self.line.to_dict()
@@ -223,6 +231,7 @@ class Node2d(BaseModel):
             "dofDisabled": obj.get("dofDisabled"),
             "dofLevel": obj.get("dofLevel"),
             "dofSprites": [DOFSpriteInfo.from_dict(_item) for _item in obj["dofSprites"]] if obj.get("dofSprites") is not None else None,
+            "effects": [Effect.from_dict(_item) for _item in obj["effects"]] if obj.get("effects") is not None else None,
             "id": obj.get("id"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "inheritsColor": obj.get("inheritsColor"),

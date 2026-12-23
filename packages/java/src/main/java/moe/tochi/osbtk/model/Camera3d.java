@@ -28,6 +28,7 @@ import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Keyframe4;
 import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.TransformTimeline3d;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -124,6 +125,11 @@ public class Camera3d {
   @SerializedName(SERIALIZED_NAME_NEAR_FADE)
   @javax.annotation.Nullable
   private List<Keyframe1> nearFade = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_OCCLUSION = "occlusion";
+  @SerializedName(SERIALIZED_NAME_OCCLUSION)
+  @javax.annotation.Nullable
+  private OcclusionOptions occlusion;
 
   public static final String SERIALIZED_NAME_OPACITY = "opacity";
   @SerializedName(SERIALIZED_NAME_OPACITY)
@@ -510,6 +516,25 @@ public class Camera3d {
   }
 
 
+  public Camera3d occlusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+    return this;
+  }
+
+  /**
+   * Occlusion culling / hidden-surface removal options for this camera.
+   * @return occlusion
+   */
+  @javax.annotation.Nullable
+  public OcclusionOptions getOcclusion() {
+    return occlusion;
+  }
+
+  public void setOcclusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+  }
+
+
   public Camera3d opacity(@javax.annotation.Nullable List<Keyframe1> opacity) {
     this.opacity = opacity;
     return this;
@@ -822,6 +847,7 @@ public class Camera3d {
         Objects.equals(this.name, camera3d.name) &&
         Objects.equals(this.nearClip, camera3d.nearClip) &&
         Objects.equals(this.nearFade, camera3d.nearFade) &&
+        Objects.equals(this.occlusion, camera3d.occlusion) &&
         Objects.equals(this.opacity, camera3d.opacity) &&
         Objects.equals(this.position, camera3d.position) &&
         Objects.equals(this.resolution, camera3d.resolution) &&
@@ -841,7 +867,7 @@ public class Camera3d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(children, color, dofFocus, dofMaxBlur, dofRange, farClip, farFade, horizontalFov, index, kind, name, nearClip, nearFade, opacity, position, resolution, roll, scale, target, timeline, up, verticalFov, viewHeight, zDepth);
+    return Objects.hash(children, color, dofFocus, dofMaxBlur, dofRange, farClip, farFade, horizontalFov, index, kind, name, nearClip, nearFade, occlusion, opacity, position, resolution, roll, scale, target, timeline, up, verticalFov, viewHeight, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -868,6 +894,7 @@ public class Camera3d {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    nearClip: ").append(toIndentedString(nearClip)).append("\n");
     sb.append("    nearFade: ").append(toIndentedString(nearFade)).append("\n");
+    sb.append("    occlusion: ").append(toIndentedString(occlusion)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    resolution: ").append(toIndentedString(resolution)).append("\n");
@@ -897,7 +924,7 @@ public class Camera3d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "color", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "index", "kind", "name", "nearClip", "nearFade", "opacity", "position", "resolution", "roll", "scale", "target", "timeline", "up", "verticalFov", "viewHeight", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "color", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "index", "kind", "name", "nearClip", "nearFade", "occlusion", "opacity", "position", "resolution", "roll", "scale", "target", "timeline", "up", "verticalFov", "viewHeight", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1070,6 +1097,10 @@ public class Camera3d {
             Keyframe1.validateJsonElement(jsonArraynearFade.get(i));
           };
         }
+      }
+      // validate the optional field `occlusion`
+      if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {
+        OcclusionOptions.validateJsonElement(jsonObj.get("occlusion"));
       }
       if (jsonObj.get("opacity") != null && !jsonObj.get("opacity").isJsonNull()) {
         JsonArray jsonArrayopacity = jsonObj.getAsJsonArray("opacity");

@@ -282,11 +282,12 @@ auto result = scene2d.create_camera3d(index, options);
 
 **Parameters** (the fields of `SceneCamera3dCreateOptions`)
 
-| Name                                                                          | Type                                                           | Required | Description                         |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ----------------------------------- |
-| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                                            |          | An optional camera selection index. |
-| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)   | [Camera3dKind](/reference/sdk/models/c#Camera3dKind) \| `null` |          | The 3D projection kind.             |
-| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                                             |          | An optional camera name.            |
+| Name                                                                                  | Type                                                                   | Required | Description                                         |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | --------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)         | `integer` \| `null`                                                    |          | An optional camera selection index.                 |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)           | [Camera3dKind](/reference/sdk/models/c#Camera3dKind) \| `null`         |          | The 3D projection kind.                             |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` \| `null`                                                     |          | An optional camera name.                            |
+| `occlusion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Occlusion` (C#, Go) | [OcclusionOptions](/reference/sdk/models/o#OcclusionOptions) \| `null` |          | Occlusion culling / hidden-surface removal options. |
 
 **Returns** [Camera3d](/reference/sdk/models/c#Camera3d): Create a 3D camera value for the 2d scene.
 

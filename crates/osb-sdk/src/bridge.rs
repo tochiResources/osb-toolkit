@@ -18,6 +18,11 @@ pub fn exec(request_json: &str) -> String {
     osb_native::exec(request_json)
 }
 
+/// Runs a stateless JSON request while forwarding progress events as JSON strings.
+pub fn exec_with_progress(request_json: &str, callback: impl FnMut(&str) + 'static) -> String {
+    osb_native::exec_with_progress(request_json, callback)
+}
+
 /// Runs a byte-carrying IO request with its payload kept out of JSON.
 pub fn exec_blob(request_json: &str, input: &[u8]) -> BlobResult {
     let (meta, bytes) = osb_native::exec_blob(request_json, input);
@@ -40,5 +45,14 @@ impl Runtime {
     /// Runs a runtime JSON request against this handle.
     pub fn exec(&mut self, request_json: &str) -> String {
         osb_native::runtime_exec(&mut self.inner, request_json)
+    }
+
+    /// Runs a runtime JSON request while forwarding progress events as JSON strings.
+    pub fn exec_with_progress(
+        &mut self,
+        request_json: &str,
+        callback: impl FnMut(&str) + 'static,
+    ) -> String {
+        osb_native::runtime_exec_with_progress(&mut self.inner, request_json, callback)
     }
 }

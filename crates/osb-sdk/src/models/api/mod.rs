@@ -14,6 +14,8 @@ pub mod diagnostics;
 pub use self::diagnostics::*;
 pub mod easing;
 pub use self::easing::*;
+pub mod effects;
+pub use self::effects::*;
 pub mod image;
 pub use self::image::*;
 pub mod interop;

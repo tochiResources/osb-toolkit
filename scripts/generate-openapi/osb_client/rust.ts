@@ -7,6 +7,7 @@ import {
   clientParent,
   inheritedOperationOwner,
   isGeneratorObjectGetter,
+  isValueTag,
   osbClientResultInfo,
   optionFor,
   orderedProperties,
@@ -24,7 +25,8 @@ import {
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
 
 /** The handle-bound runtime tags; their clients borrow a `Runtime`. */
-const rustRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', 'Sample'] as const;
+const rustRuntimeTags = ['Generator', 'Layer', 'Group', 'EffectLayer', 'Sprite', 'Animation', 'Sample'] as const;
+
 
 const rustKeywords = new Set([
   'as',
@@ -137,6 +139,7 @@ function rustResultType(tag: string, op: Operation): string {
   const info = osbClientResultInfo(tag, op);
   if (info.kind === 'valueClient') return info.raw!;
   if (info.kind === 'sceneCameraClient') return 'serde_json::Value';
+  if (info.kind === 'effectLayerClient') return 'models::EffectLayer';
   switch (info.kind) {
     case 'void':
       return '()';
@@ -204,6 +207,7 @@ function rustResultBody(
     info.kind === 'raw' ||
     info.kind === 'point' ||
     info.kind === 'sceneCameraClient' ||
+    info.kind === 'effectLayerClient' ||
     info.kind === 'spriteClient' ||
     info.kind === 'layerClient' ||
     info.kind === 'groupClient' ||
@@ -314,8 +318,10 @@ function rustStoryboardVideoRequest(): string {
     '            audio_bitrate: options.audio_bitrate.map(Some),\n' +
     '            audio_codec: options.audio_codec.map(Some),\n' +
     '            audio_path: options.audio_path.map(Some),\n' +
+    '            backend: options.backend,\n' +
     '            beatmap: options.beatmap.map(|value| Some(Box::new(value))),\n' +
     '            codec: options.codec.map(Some),\n' +
+    '            cpu_cores: options.cpu_cores,\n' +
     '            crf: options.crf.map(Some),\n' +
     '            embed_metadata: options.embed_metadata.map(Some),\n' +
     '            embed_thumbnail: options.embed_thumbnail.map(Some),\n' +
@@ -325,11 +331,18 @@ function rustStoryboardVideoRequest(): string {
     '            format: options.format.map(Some),\n' +
     '            fps: options.fps.map(Some),\n' +
     '            gameplay: options.gameplay.map(|value| Some(Box::new(value))),\n' +
+    '            gpu_adapter: options.gpu_adapter.map(Some),\n' +
+    '            gpu_index: options.gpu_index.map(Some),\n' +
+    '            hardware_acceleration: options.hardware_acceleration,\n' +
     '            height: options.height,\n' +
     '            hitobjects: options.hitobjects.map(Some),\n' +
     '            hitsounds: options.hitsounds.map(Some),\n' +
     '            jpeg_quality: options.jpeg_quality.map(Some),\n' +
     '            mapset_path: options.mapset_path.map(Some),\n' +
+    '            max_cpu_cores: options.max_cpu_cores.map(Some),\n' +
+    '            max_gpu_frames: options.max_gpu_frames.map(Some),\n' +
+    '            max_gpu_vram_mb: options.max_gpu_vram_mb.map(Some),\n' +
+    '            max_memory_mb: options.max_memory_mb.map(Some),\n' +
     '            mods: options.mods.map(Some),\n' +
     '            output: options.output,\n' +
     '            output_dir: options.output_dir.map(Some),\n' +
@@ -503,15 +516,15 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
   if (tag === 'Generator' && op.name === 'getGroup') return "Group<'_>";
   if (tag === 'Generator' && op.name === 'createGroup') return "Group<'_>";
   if (tag === 'Generator' && op.name === 'createAudio') return "Audio<'_>";
-  if ((tag === 'Layer' || tag === 'Group') && osbClientResultInfo(tag, op).kind === 'sprite') {
+  if (((tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')) && osbClientResultInfo(tag, op).kind === 'sprite') {
     return "Sprite<'_>";
   }
-  if ((tag === 'Layer' || tag === 'Group') && osbClientResultInfo(tag, op).kind === 'animation') {
+  if (((tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')) && osbClientResultInfo(tag, op).kind === 'animation') {
     return "Animation<'_>";
   }
-  if ((tag === 'Layer' || tag === 'Group') && osbClientResultInfo(tag, op).kind === 'sample')
+  if (((tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')) && osbClientResultInfo(tag, op).kind === 'sample')
     return "Sample<'_>";
-  if ((tag === 'Layer' || tag === 'Group') && op.name === 'createGroup') return "Group<'_>";
+  if (((tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')) && op.name === 'createGroup') return "Group<'_>";
   return rustResultType(tag, op);
 }
 
@@ -565,7 +578,7 @@ function rustGenericRuntimeBody(
   if (tag === 'Sprite' || tag === 'Animation') {
     lines.push('request.insert("layer".to_string(), json!(self.handle.layer));');
     lines.push('request.insert("sprite".to_string(), json!(self.handle.sprite));');
-  } else if (tag === 'Layer' || tag === 'Group') {
+  } else if ((tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')) {
     const layerHandle =
       op.body === 'CreateSpriteRequest' ||
       op.body === 'CreateAnimationRequest' ||
@@ -1002,7 +1015,7 @@ function rustMethod(tag: string, op: Operation, option: OptionModel | undefined)
   )}, Error> {\n${conversion}        ${rustStatelessBody(tag, op, option)}\n    }`;
 }
 
-const rustSceneTags = new Set(Object.keys(clientParent));
+const rustSceneTags = new Set(Object.keys(clientParent).filter(tag => isValueTag(tag)));
 
 function rustSceneOperations(contract: Contract, tag: string): { op: Operation; owner: string }[] {
   const result: { op: Operation; owner: string }[] = [];
@@ -1026,7 +1039,7 @@ function rustSceneOperations(contract: Contract, tag: string): { op: Operation; 
 function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const specialLookup = tag === 'Generator' && isGeneratorObjectGetter(tag, op);
-  const specialHandle = (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest';
+  const specialHandle = ((tag === 'Layer' || tag === 'Group' || tag === 'EffectLayer')) && op.body === 'HandleRequest';
   const usesOptions = hasOptions && !specialLookup && !specialHandle;
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
   const args = specialLookup
@@ -1228,6 +1241,43 @@ ${methods}
 }
 
 impl crate::Disposable for Sample<'_> {
+    fn dispose(self) {
+        let _ = self;
+    }
+}`;
+  }
+  if (tag === 'EffectLayer') {
+    const effectMethods = methods
+      .replaceAll('self.handle', 'self.layer.handle')
+      .replaceAll('self.sb', 'self.layer.sb');
+    return `/// The osb_client \`EffectLayer\` client bound to a live runtime.
+pub struct EffectLayer<'a> {
+    layer: Layer<'a>,
+}
+
+impl<'a> EffectLayer<'a> {
+    /// The effect layer's handle.
+    pub fn handle(&self) -> models::LayerHandle {
+        self.layer.handle()
+    }
+
+${effectMethods}
+}
+
+impl<'a> std::ops::Deref for EffectLayer<'a> {
+    type Target = Layer<'a>;
+    fn deref(&self) -> &Self::Target {
+        &self.layer
+    }
+}
+
+impl<'a> std::ops::DerefMut for EffectLayer<'a> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.layer
+    }
+}
+
+impl crate::Disposable for EffectLayer<'_> {
     fn dispose(self) {
         let _ = self;
     }

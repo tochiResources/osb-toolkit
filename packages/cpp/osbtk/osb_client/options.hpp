@@ -11,6 +11,7 @@
 #include "options/curve.hpp"
 #include "options/diagnostics.hpp"
 #include "options/easing.hpp"
+#include "options/effects.hpp"
 #include "options/image.hpp"
 #include "options/interop.hpp"
 #include "options/io.hpp"

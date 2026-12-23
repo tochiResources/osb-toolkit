@@ -59,6 +59,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="kind">The projection kind..</param>
         /// <param name="nearClip">The near clip plane..</param>
         /// <param name="nearFade">The near fade distance..</param>
+        /// <param name="occlusion">Occlusion culling / hidden-surface removal options for this camera..</param>
         /// <param name="resolution">The output resolution &#x60;[width, height]&#x60;..</param>
         /// <param name="roll">The camera roll in radians..</param>
         /// <param name="target">The camera target..</param>
@@ -66,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="up">The camera up vector..</param>
         /// <param name="verticalFov">The vertical field of view in degrees..</param>
         /// <param name="viewHeight">The orthographic view height..</param>
-        public Camera3dInfo(long? cameraIndex = default, double dofFocus = default, double dofMaxBlur = default, double dofRange = default, double farClip = default, double farFade = default, double horizontalFov = default, Camera3dKind? kind = default, double nearClip = default, double nearFade = default, List<double> resolution = default, double roll = default, Vector3 target = default, TransformTimeline3d timeline = default, Vector3 up = default, double verticalFov = default, double viewHeight = default)
+        public Camera3dInfo(long? cameraIndex = default, double dofFocus = default, double dofMaxBlur = default, double dofRange = default, double farClip = default, double farFade = default, double horizontalFov = default, Camera3dKind? kind = default, double nearClip = default, double nearFade = default, OcclusionOptions occlusion = default, List<double> resolution = default, double roll = default, Vector3 target = default, TransformTimeline3d timeline = default, Vector3 up = default, double verticalFov = default, double viewHeight = default)
         {
             this.CameraIndex = cameraIndex;
             this.DofFocus = dofFocus;
@@ -78,6 +79,7 @@ namespace tochiRes.osbTK.Model
             this.Kind = kind;
             this.NearClip = nearClip;
             this.NearFade = nearFade;
+            this.Occlusion = occlusion;
             this.Resolution = resolution;
             this.Roll = roll;
             this.Target = target;
@@ -149,6 +151,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The near fade distance.</value>
         [DataMember(Name = "nearFade", EmitDefaultValue = false)]
         public double NearFade { get; set; }
+
+        /// <summary>
+        /// Occlusion culling / hidden-surface removal options for this camera.
+        /// </summary>
+        /// <value>Occlusion culling / hidden-surface removal options for this camera.</value>
+        [DataMember(Name = "occlusion", EmitDefaultValue = true)]
+        public OcclusionOptions Occlusion { get; set; }
 
         /// <summary>
         /// The output resolution &#x60;[width, height]&#x60;.
@@ -244,6 +253,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  NearClip: ").Append(NearClip).Append("\n");
             sb.Append("  NearFade: ").Append(NearFade).Append("\n");
+            sb.Append("  Occlusion: ").Append(Occlusion).Append("\n");
             sb.Append("  Resolution: ").Append(Resolution).Append("\n");
             sb.Append("  Roll: ").Append(Roll).Append("\n");
             sb.Append("  Target: ").Append(Target).Append("\n");

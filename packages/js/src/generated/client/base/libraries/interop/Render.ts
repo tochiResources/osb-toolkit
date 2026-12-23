@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { RenderAPI } from '../../../../api/interop/RenderAPI';
 import type { AeProject } from '../../../../models/interop/AeProject';
 import type { BakePlan } from '../../../../models/interop/BakePlan';
@@ -62,6 +63,6 @@ export abstract class Render {
             : (() => {
                   throw new TypeError(`planBakes: unsupported arguments`);
               })();
-        return new RenderAPI(this.configuration).planBakes(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new RenderAPI(this.configuration).planBakes(options));
     }
 }

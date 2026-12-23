@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { World2dAPI } from '../../../../api/scene/World2dAPI';
 import { World as WorldBase } from './World';
@@ -88,7 +89,7 @@ export abstract class World2d extends WorldBase implements Disposable {
             : (() => {
                   throw new TypeError(`create: unsupported arguments`);
               })();
-        const value = new World2dAPI(this.configuration).create(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new World2dAPI(this.configuration).create(options));
         return this.createValueClient('World2d', value) as World2dRuntime;
     }
 }

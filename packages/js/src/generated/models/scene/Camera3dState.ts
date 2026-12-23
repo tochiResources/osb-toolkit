@@ -35,6 +35,13 @@ import {
     Node3dStateToJSON,
     Node3dStateToJSONTyped,
 } from '../storyboard/Node3dState';
+import type { OcclusionOptions } from './OcclusionOptions';
+import {
+    OcclusionOptionsFromJSON,
+    OcclusionOptionsFromJSONTyped,
+    OcclusionOptionsToJSON,
+    OcclusionOptionsToJSONTyped,
+} from './OcclusionOptions';
 import type { SorterType } from '../storyboard/SorterType';
 import {
     SorterTypeFromJSON,
@@ -92,6 +99,10 @@ export interface Camera3dState extends ParentModel {
      * Near fade.
      */
     nearFade?: number;
+    /**
+     * Resolved occlusion culling / hidden-surface removal options.
+     */
+    occlusion?: OcclusionOptions | null;
     /**
      * Screen pixels per world unit.
      */
@@ -159,6 +170,7 @@ export function Camera3dStateFromJSONTyped(json: any, ignoreDiscriminator: boole
         'focusDistance': json['focusDistance'] == null ? undefined : json['focusDistance'],
         'nearClip': json['nearClip'] == null ? undefined : json['nearClip'],
         'nearFade': json['nearFade'] == null ? undefined : json['nearFade'],
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
         'resolutionScale': json['resolutionScale'] == null ? undefined : json['resolutionScale'],
         'viewProjection': json['viewProjection'] == null ? undefined : Matrix4FromJSON(json['viewProjection']),
     };
@@ -212,6 +224,7 @@ export function Camera3dStateToJSONTyped(value?: Camera3dState | null, ignoreDis
         'focusDistance': value['focusDistance'],
         'nearClip': value['nearClip'],
         'nearFade': value['nearFade'],
+        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
         'resolutionScale': value['resolutionScale'],
         'viewProjection': Matrix4ToJSON(value['viewProjection']),
     };

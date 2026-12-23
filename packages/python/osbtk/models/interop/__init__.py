@@ -14,6 +14,7 @@ _EXPORTS = {
     "AeBakeReport": "ae_bake_report",
     "AeBrewComposition": "ae_brew_composition",
     "AeBrewScriptOptions": "ae_brew_script_options",
+    "AeBuildOptions": "ae_build_options",
     "AeCamera": "ae_camera",
     "AeCameraRow": "ae_camera_row",
     "AeChannel": "ae_channel",

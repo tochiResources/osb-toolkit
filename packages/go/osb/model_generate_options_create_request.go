@@ -63,6 +63,8 @@ type GenerateOptionsCreateRequest struct {
 	MaxMemoryMb NullableInt32 `json:"maxMemoryMb,omitempty"`
 	// Generate concurrently with multiple threads (default `true`).
 	Multithreaded *bool `json:"multithreaded,omitempty"`
+	// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+	Occlusion NullableOcclusionOptions `json:"occlusion,omitempty"`
 	// Time offsets, from `Generator.createCommandOffset`.
 	Offsets []CommandOffset `json:"offsets,omitempty"`
 	// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
@@ -945,6 +947,49 @@ func (o *GenerateOptionsCreateRequest) SetMultithreaded(v bool) {
 	o.Multithreaded = &v
 }
 
+// GetOcclusion returns the Occlusion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetOcclusion() OcclusionOptions {
+	if o == nil || IsNil(o.Occlusion.Get()) {
+		var ret OcclusionOptions
+		return ret
+	}
+	return *o.Occlusion.Get()
+}
+
+// GetOcclusionOk returns a tuple with the Occlusion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetOcclusionOk() (*OcclusionOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Occlusion.Get(), o.Occlusion.IsSet()
+}
+
+// HasOcclusion returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasOcclusion() bool {
+	if o != nil && o.Occlusion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOcclusion gets a reference to the given NullableOcclusionOptions and assigns it to the Occlusion field.
+func (o *GenerateOptionsCreateRequest) SetOcclusion(v OcclusionOptions) {
+	o.Occlusion.Set(&v)
+}
+
+// SetOcclusionNil sets the value for Occlusion to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetOcclusionNil() {
+	o.Occlusion.Set(nil)
+}
+
+// UnsetOcclusion ensures that no value is present for Occlusion, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetOcclusion() {
+	o.Occlusion.Unset()
+}
+
 // GetOffsets returns the Offsets field value if set, zero value otherwise.
 func (o *GenerateOptionsCreateRequest) GetOffsets() []CommandOffset {
 	if o == nil || IsNil(o.Offsets) {
@@ -1277,6 +1322,9 @@ func (o GenerateOptionsCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Multithreaded) {
 		toSerialize["multithreaded"] = o.Multithreaded
+	}
+	if o.Occlusion.IsSet() {
+		toSerialize["occlusion"] = o.Occlusion.Get()
 	}
 	if !IsNil(o.Offsets) {
 		toSerialize["offsets"] = o.Offsets

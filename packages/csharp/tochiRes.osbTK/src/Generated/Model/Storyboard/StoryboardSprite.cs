@@ -61,13 +61,14 @@ namespace tochiRes.osbTK.Model
         /// <param name="animation">Animation metadata, or &#x60;null&#x60; for a plain sprite..</param>
         /// <param name="commandSplitThreshold">The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting). (required).</param>
         /// <param name="commands">The sprite&#39;s top-level commands. (required).</param>
+        /// <param name="effects">The effects attached to this sprite (including effects inherited from an effect layer)..</param>
         /// <param name="exclude">Whether the sprite is excluded from output (&#x60;DiscardSprite&#x60;). (required).</param>
         /// <param name="loops">The sprite&#39;s loop groups. (required).</param>
         /// <param name="name">The sprite&#39;s name (authoring metadata; empty by default). (required).</param>
         /// <param name="origin">The sprite anchor origin. (required).</param>
         /// <param name="texturePath">The sprite&#39;s texture path (relative to the mapset). (required).</param>
         /// <param name="triggers">The sprite&#39;s trigger groups. (required).</param>
-        public StoryboardSprite(bool additive = default, Vector2 anchor = default, Color4 color = default, bool flipH = default, bool flipV = default, double opacity = default, Vector2 position = default, double rotation = default, Vector2 scale = default, AnimationMeta animation = default, double commandSplitThreshold = default, List<StoryboardCommand> commands = default, bool exclude = default, List<StoryboardLoop> loops = default, string name = default, OsbOrigin origin = default, string texturePath = default, List<StoryboardTrigger> triggers = default)
+        public StoryboardSprite(bool additive = default, Vector2 anchor = default, Color4 color = default, bool flipH = default, bool flipV = default, double opacity = default, Vector2 position = default, double rotation = default, Vector2 scale = default, AnimationMeta animation = default, double commandSplitThreshold = default, List<StoryboardCommand> commands = default, List<Effect> effects = default, bool exclude = default, List<StoryboardLoop> loops = default, string name = default, OsbOrigin origin = default, string texturePath = default, List<StoryboardTrigger> triggers = default)
         {
             this.Additive = additive;
             // to ensure "anchor" is required (not null)
@@ -132,6 +133,7 @@ namespace tochiRes.osbTK.Model
             }
             this.Triggers = triggers;
             this.Animation = animation;
+            this.Effects = effects;
         }
 
         /// <summary>
@@ -260,6 +262,13 @@ namespace tochiRes.osbTK.Model
         public List<StoryboardCommand> Commands { get; set; }
 
         /// <summary>
+        /// The effects attached to this sprite (including effects inherited from an effect layer).
+        /// </summary>
+        /// <value>The effects attached to this sprite (including effects inherited from an effect layer).</value>
+        [DataMember(Name = "effects", EmitDefaultValue = false)]
+        public List<Effect> Effects { get; set; }
+
+        /// <summary>
         /// Whether the sprite is excluded from output (&#x60;DiscardSprite&#x60;).
         /// </summary>
         /// <value>Whether the sprite is excluded from output (&#x60;DiscardSprite&#x60;).</value>
@@ -329,6 +338,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Animation: ").Append(Animation).Append("\n");
             sb.Append("  CommandSplitThreshold: ").Append(CommandSplitThreshold).Append("\n");
             sb.Append("  Commands: ").Append(Commands).Append("\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Loops: ").Append(Loops).Append("\n");

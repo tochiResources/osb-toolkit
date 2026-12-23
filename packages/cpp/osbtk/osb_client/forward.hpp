@@ -16,6 +16,10 @@ class World;
 class Layer2d;
 /// Forward declaration of the public `Layer3d` client.
 class Layer3d;
+/// Forward declaration of the public `EffectLayer2d` client.
+class EffectLayer2d;
+/// Forward declaration of the public `EffectLayer3d` client.
+class EffectLayer3d;
 /// Forward declaration of the public `World2d` client.
 class World2d;
 /// Forward declaration of the public `World3d` client.
@@ -70,6 +74,8 @@ class Sample;
 class Group;
 /// Forward declaration of the public `Layer` client.
 class Layer;
+/// Forward declaration of the public `EffectLayer` client.
+class EffectLayer;
 /// Forward declaration of the public `Audio` client.
 class Audio;
 /// Forward declaration of the public `Generator` client.

@@ -25,8 +25,10 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Object3d;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
@@ -85,6 +87,11 @@ public class Camera3dConfigureRequest {
   @SerializedName(SERIALIZED_NAME_DOF_SPRITES)
   @javax.annotation.Nullable
   private List<DOFSpriteInfo> dofSprites;
+
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private List<Effect> effects;
 
   public static final String SERIALIZED_NAME_EXCLUDE = "exclude";
   @SerializedName(SERIALIZED_NAME_EXCLUDE)
@@ -145,6 +152,11 @@ public class Camera3dConfigureRequest {
   @SerializedName(SERIALIZED_NAME_Z_DEPTH)
   @javax.annotation.Nullable
   private Double zDepth;
+
+  public static final String SERIALIZED_NAME_OCCLUSION = "occlusion";
+  @SerializedName(SERIALIZED_NAME_OCCLUSION)
+  @javax.annotation.Nullable
+  private OcclusionOptions occlusion;
 
   public Camera3dConfigureRequest() {
   }
@@ -258,6 +270,33 @@ public class Camera3dConfigureRequest {
 
   public void setDofSprites(@javax.annotation.Nullable List<DOFSpriteInfo> dofSprites) {
     this.dofSprites = dofSprites;
+  }
+
+
+  public Camera3dConfigureRequest effects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  public Camera3dConfigureRequest addEffectsItem(Effect effectsItem) {
+    if (this.effects == null) {
+      this.effects = new ArrayList<>();
+    }
+    this.effects.add(effectsItem);
+    return this;
+  }
+
+  /**
+   * The effects applied to this object and its descendants.
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public List<Effect> getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable List<Effect> effects) {
+    this.effects = effects;
   }
 
 
@@ -499,6 +538,25 @@ public class Camera3dConfigureRequest {
   }
 
 
+  public Camera3dConfigureRequest occlusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+    return this;
+  }
+
+  /**
+   * Occlusion culling / hidden-surface removal options.
+   * @return occlusion
+   */
+  @javax.annotation.Nullable
+  public OcclusionOptions getOcclusion() {
+    return occlusion;
+  }
+
+  public void setOcclusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -514,6 +572,7 @@ public class Camera3dConfigureRequest {
         Objects.equals(this.dofDisabled, camera3dConfigureRequest.dofDisabled) &&
         Objects.equals(this.dofLevel, camera3dConfigureRequest.dofLevel) &&
         Objects.equals(this.dofSprites, camera3dConfigureRequest.dofSprites) &&
+        Objects.equals(this.effects, camera3dConfigureRequest.effects) &&
         Objects.equals(this.exclude, camera3dConfigureRequest.exclude) &&
         Objects.equals(this.layer, camera3dConfigureRequest.layer) &&
         Objects.equals(this.lodDisabled, camera3dConfigureRequest.lodDisabled) &&
@@ -525,7 +584,8 @@ public class Camera3dConfigureRequest {
         Objects.equals(this.pivot, camera3dConfigureRequest.pivot) &&
         Objects.equals(this.sortIndex, camera3dConfigureRequest.sortIndex) &&
         Objects.equals(this.sorter, camera3dConfigureRequest.sorter) &&
-        Objects.equals(this.zDepth, camera3dConfigureRequest.zDepth);
+        Objects.equals(this.zDepth, camera3dConfigureRequest.zDepth) &&
+        Objects.equals(this.occlusion, camera3dConfigureRequest.occlusion);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -534,7 +594,7 @@ public class Camera3dConfigureRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeSpans, commandSplitThreshold, dofDisabled, dofLevel, dofSprites, exclude, layer, lodDisabled, lodLevel, lodSprites, name, _object, origin, pivot, sortIndex, sorter, zDepth);
+    return Objects.hash(activeSpans, commandSplitThreshold, dofDisabled, dofLevel, dofSprites, effects, exclude, layer, lodDisabled, lodLevel, lodSprites, name, _object, origin, pivot, sortIndex, sorter, zDepth, occlusion);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -553,6 +613,7 @@ public class Camera3dConfigureRequest {
     sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
     sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
     sb.append("    dofSprites: ").append(toIndentedString(dofSprites)).append("\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
@@ -565,6 +626,7 @@ public class Camera3dConfigureRequest {
     sb.append("    sortIndex: ").append(toIndentedString(sortIndex)).append("\n");
     sb.append("    sorter: ").append(toIndentedString(sorter)).append("\n");
     sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
+    sb.append("    occlusion: ").append(toIndentedString(occlusion)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -583,7 +645,7 @@ public class Camera3dConfigureRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "dofSprites", "exclude", "layer", "lodDisabled", "lodLevel", "lodSprites", "name", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "dofSprites", "effects", "exclude", "layer", "lodDisabled", "lodLevel", "lodSprites", "name", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "occlusion"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -638,6 +700,20 @@ public class Camera3dConfigureRequest {
           };
         }
       }
+      if (jsonObj.get("effects") != null && !jsonObj.get("effects").isJsonNull()) {
+        JsonArray jsonArrayeffects = jsonObj.getAsJsonArray("effects");
+        if (jsonArrayeffects != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("effects").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effects` to be an array in the JSON string but got `%s`", jsonObj.get("effects").toString()));
+          }
+
+          // validate the optional field `effects` (array)
+          for (int i = 0; i < jsonArrayeffects.size(); i++) {
+            Effect.validateJsonElement(jsonArrayeffects.get(i));
+          };
+        }
+      }
       // validate the optional field `layer`
       if (jsonObj.get("layer") != null && !jsonObj.get("layer").isJsonNull()) {
         OsbLayer.validateJsonElement(jsonObj.get("layer"));
@@ -670,6 +746,10 @@ public class Camera3dConfigureRequest {
       // validate the optional field `sorter`
       if (jsonObj.get("sorter") != null && !jsonObj.get("sorter").isJsonNull()) {
         SorterType.validateJsonElement(jsonObj.get("sorter"));
+      }
+      // validate the optional field `occlusion`
+      if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {
+        OcclusionOptions.validateJsonElement(jsonObj.get("occlusion"));
       }
   }
 

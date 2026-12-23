@@ -68,6 +68,14 @@ pub struct Camera3d {
     /// Near-fade keyframes.
     #[serde(rename = "nearFade", skip_serializing_if = "Option::is_none")]
     pub near_fade: Option<Vec<models::Keyframe1>>,
+    /// Occlusion culling / hidden-surface removal options for this camera.
+    #[serde(
+        rename = "occlusion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub occlusion: Option<Option<Box<models::OcclusionOptions>>>,
     /// Node-local opacity keyframes.
     #[serde(rename = "opacity", skip_serializing_if = "Option::is_none")]
     pub opacity: Option<Vec<models::Keyframe1>>,
@@ -130,6 +138,7 @@ impl Camera3d {
             name: None,
             near_clip: None,
             near_fade: None,
+            occlusion: None,
             opacity: None,
             position: None,
             resolution: None,

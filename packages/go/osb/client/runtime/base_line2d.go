@@ -72,6 +72,9 @@ func (c *line2dBase) Configure(ctx context.Context, options osbClient.Line2dConf
 	if options.DofSprites != nil {
 		body.SetDofSprites(options.DofSprites)
 	}
+	if options.Effects != nil {
+		body.SetEffects(options.Effects)
+	}
 	if options.End != nil {
 		body.SetEnd(*options.End)
 	}

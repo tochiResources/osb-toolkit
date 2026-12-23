@@ -81,6 +81,10 @@ public class Generator : GeneratorBase, IDisposable
                 return global::tochiRes.osbTK.Client.Runtime.Camera3d.CreateClient(ClientConfiguration, value);
             case "ControlPoint":
                 return global::tochiRes.osbTK.Client.Runtime.ControlPoint.CreateClient(ClientConfiguration, value);
+            case "EffectLayer2d":
+                return global::tochiRes.osbTK.Client.Runtime.EffectLayer2d.CreateClient(ClientConfiguration, value);
+            case "EffectLayer3d":
+                return global::tochiRes.osbTK.Client.Runtime.EffectLayer3d.CreateClient(ClientConfiguration, value);
             case "Layer2d":
                 return global::tochiRes.osbTK.Client.Runtime.Layer2d.CreateClient(ClientConfiguration, value);
             case "Layer3d":

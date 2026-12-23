@@ -138,6 +138,9 @@ func (c *camera3dBase) Configure(ctx context.Context, options osbClient.Camera3d
 	if options.DofSprites != nil {
 		body.SetDofSprites(options.DofSprites)
 	}
+	if options.Effects != nil {
+		body.SetEffects(options.Effects)
+	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
@@ -158,6 +161,9 @@ func (c *camera3dBase) Configure(ctx context.Context, options osbClient.Camera3d
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
+	}
+	if options.Occlusion != nil {
+		body.SetOcclusion(*options.Occlusion)
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)

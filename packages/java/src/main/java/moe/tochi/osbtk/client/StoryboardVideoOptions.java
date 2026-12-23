@@ -5,6 +5,7 @@ import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.FrameImageFormat;
 import moe.tochi.osbtk.model.GameplayOptions;
 import moe.tochi.osbtk.model.PixelFormat;
+import moe.tochi.osbtk.model.ProcessingBackend;
 import moe.tochi.osbtk.model.ReplayMode;
 import moe.tochi.osbtk.model.VideoCodec;
 import moe.tochi.osbtk.model.VideoPreset;
@@ -28,6 +29,10 @@ public final class StoryboardVideoOptions {
      */
     public final String audioPath;
     /**
+     * Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+     */
+    public final ProcessingBackend backend;
+    /**
      * An optional beatmap model: its audio timeline, metadata, background,
      * hit objects and replay timing are used for the export.
      */
@@ -39,6 +44,10 @@ public final class StoryboardVideoOptions {
      * HEVC, VP8, VP9, AV1 or ProRes).
      */
     public final VideoCodec codec;
+    /**
+     * Explicit logical CPU core indices to use.
+     */
+    public final List<Integer> cpuCores;
     /**
      * The constant-rate-factor quality (`0`-`51`; lower is better). In the
      * browser it is the encoder's quantizer.
@@ -80,6 +89,18 @@ public final class StoryboardVideoOptions {
      */
     public final GameplayOptions gameplay;
     /**
+     * Preferred GPU adapter name substring.
+     */
+    public final String gpuAdapter;
+    /**
+     * Explicit GPU adapter index.
+     */
+    public final Integer gpuIndex;
+    /**
+     * Use GPU hardware acceleration for frame rendering when available (default `true`).
+     */
+    public final Boolean hardwareAcceleration;
+    /**
      * The output height in pixels.
      */
     public final Integer height;
@@ -102,6 +123,22 @@ public final class StoryboardVideoOptions {
      * beatmap hitsound samples and default audio/background assets.
      */
     public final String mapsetPath;
+    /**
+     * Maximum CPU worker threads used while rendering frames.
+     */
+    public final Integer maxCpuCores;
+    /**
+     * Maximum number of GPU frames in flight.
+     */
+    public final Integer maxGpuFrames;
+    /**
+     * Maximum GPU VRAM budget in MiB.
+     */
+    public final Integer maxGpuVramMb;
+    /**
+     * Maximum CPU memory budget in MiB.
+     */
+    public final Integer maxMemoryMb;
     /**
      * Enabled osu!standard mods by acronym or name (for example `["HD",
      * "HR"]`). Defaults to `["CN"]` (Cinema, which auto-plays and hides
@@ -195,8 +232,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = builder.audioBitrate;
         this.audioCodec = builder.audioCodec;
         this.audioPath = builder.audioPath;
+        this.backend = builder.backend;
         this.beatmap = builder.beatmap;
         this.codec = builder.codec;
+        this.cpuCores = builder.cpuCores;
         this.crf = builder.crf;
         this.embedMetadata = builder.embedMetadata;
         this.embedThumbnail = builder.embedThumbnail;
@@ -206,11 +245,18 @@ public final class StoryboardVideoOptions {
         this.format = builder.format;
         this.fps = builder.fps;
         this.gameplay = builder.gameplay;
+        this.gpuAdapter = builder.gpuAdapter;
+        this.gpuIndex = builder.gpuIndex;
+        this.hardwareAcceleration = builder.hardwareAcceleration;
         this.height = builder.height;
         this.hitobjects = builder.hitobjects;
         this.hitsounds = builder.hitsounds;
         this.jpegQuality = builder.jpegQuality;
         this.mapsetPath = builder.mapsetPath;
+        this.maxCpuCores = builder.maxCpuCores;
+        this.maxGpuFrames = builder.maxGpuFrames;
+        this.maxGpuVramMb = builder.maxGpuVramMb;
+        this.maxMemoryMb = builder.maxMemoryMb;
         this.mods = builder.mods;
         this.output = builder.output;
         this.outputDir = builder.outputDir;
@@ -244,8 +290,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = null;
         this.audioCodec = null;
         this.audioPath = null;
+        this.backend = null;
         this.beatmap = null;
         this.codec = null;
+        this.cpuCores = null;
         this.crf = null;
         this.embedMetadata = null;
         this.embedThumbnail = null;
@@ -255,11 +303,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -293,8 +348,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = null;
         this.audioPath = null;
+        this.backend = null;
         this.beatmap = null;
         this.codec = null;
+        this.cpuCores = null;
         this.crf = null;
         this.embedMetadata = null;
         this.embedThumbnail = null;
@@ -304,11 +361,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -342,8 +406,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = null;
+        this.backend = null;
         this.beatmap = null;
         this.codec = null;
+        this.cpuCores = null;
         this.crf = null;
         this.embedMetadata = null;
         this.embedThumbnail = null;
@@ -353,11 +419,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -391,8 +464,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = null;
         this.beatmap = null;
         this.codec = null;
+        this.cpuCores = null;
         this.crf = null;
         this.embedMetadata = null;
         this.embedThumbnail = null;
@@ -402,11 +477,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -431,7 +513,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -440,8 +522,68 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = null;
+        this.codec = null;
+        this.cpuCores = null;
+        this.crf = null;
+        this.embedMetadata = null;
+        this.embedThumbnail = null;
+        this.end = null;
+        this.ffmpegPath = null;
+        this.ffprobePath = null;
+        this.format = null;
+        this.fps = null;
+        this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
+        this.height = height;
+        this.hitobjects = null;
+        this.hitsounds = null;
+        this.jpegQuality = null;
+        this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = null;
+        this.cpuCores = null;
         this.crf = null;
         this.embedMetadata = null;
         this.embedThumbnail = null;
@@ -451,11 +593,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -480,7 +629,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -489,8 +638,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = null;
         this.crf = null;
         this.embedMetadata = null;
         this.embedThumbnail = null;
@@ -500,11 +651,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -529,7 +687,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -538,8 +696,68 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = null;
+        this.embedMetadata = null;
+        this.embedThumbnail = null;
+        this.end = null;
+        this.ffmpegPath = null;
+        this.ffprobePath = null;
+        this.format = null;
+        this.fps = null;
+        this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
+        this.height = height;
+        this.hitobjects = null;
+        this.hitsounds = null;
+        this.jpegQuality = null;
+        this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = null;
         this.embedThumbnail = null;
@@ -549,11 +767,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -578,7 +803,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -587,8 +812,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = null;
@@ -598,11 +825,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -627,7 +861,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -636,8 +870,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -647,11 +883,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -676,7 +919,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -685,8 +928,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -696,11 +941,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -725,7 +977,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -734,8 +986,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -745,11 +999,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -774,7 +1035,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -783,8 +1044,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -794,11 +1057,18 @@ public final class StoryboardVideoOptions {
         this.format = null;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -823,7 +1093,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -832,8 +1102,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -843,11 +1115,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = null;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -872,7 +1151,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -881,8 +1160,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -892,11 +1173,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -921,7 +1209,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -930,8 +1218,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -941,11 +1231,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
         this.height = height;
         this.hitobjects = null;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -970,7 +1267,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -979,8 +1276,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -990,11 +1289,192 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
+        this.height = height;
+        this.hitobjects = null;
+        this.hitsounds = null;
+        this.jpegQuality = null;
+        this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = null;
+        this.height = height;
+        this.hitobjects = null;
+        this.hitsounds = null;
+        this.jpegQuality = null;
+        this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.height = height;
+        this.hitobjects = null;
+        this.hitsounds = null;
+        this.jpegQuality = null;
+        this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = null;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -1019,7 +1499,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1028,8 +1508,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1039,11 +1521,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = null;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -1068,7 +1557,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1077,8 +1566,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1088,11 +1579,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -1117,7 +1615,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1126,8 +1624,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1137,11 +1637,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
         this.mods = null;
         this.output = output;
         this.outputDir = null;
@@ -1166,7 +1673,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1175,8 +1682,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1186,11 +1695,250 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.height = height;
+        this.hitobjects = hitobjects;
+        this.hitsounds = hitsounds;
+        this.jpegQuality = jpegQuality;
+        this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.height = height;
+        this.hitobjects = hitobjects;
+        this.hitsounds = hitsounds;
+        this.jpegQuality = jpegQuality;
+        this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = null;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.height = height;
+        this.hitobjects = hitobjects;
+        this.hitsounds = hitsounds;
+        this.jpegQuality = jpegQuality;
+        this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
+        this.mods = null;
+        this.output = output;
+        this.outputDir = null;
+        this.pixelFormat = null;
+        this.preset = null;
+        this.replayMode = null;
+        this.replayPath = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.height = height;
+        this.hitobjects = hitobjects;
+        this.hitsounds = hitsounds;
+        this.jpegQuality = jpegQuality;
+        this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = null;
@@ -1215,7 +1963,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1224,8 +1972,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1235,11 +1985,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1264,7 +2021,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1273,8 +2030,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1284,11 +2043,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1313,7 +2079,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1322,8 +2088,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1333,11 +2101,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1362,7 +2137,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1371,8 +2146,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1382,11 +2159,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1411,7 +2195,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1420,8 +2204,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1431,11 +2217,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1460,7 +2253,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1469,8 +2262,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1480,11 +2275,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1509,7 +2311,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1518,8 +2320,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1529,11 +2333,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1558,7 +2369,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1567,8 +2378,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1578,11 +2391,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1607,7 +2427,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1616,8 +2436,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1627,11 +2449,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1656,7 +2485,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1665,8 +2494,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1676,11 +2507,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1705,7 +2543,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1714,8 +2552,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1725,11 +2565,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1754,7 +2601,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, String thumbnailPath) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, String thumbnailPath) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1763,8 +2610,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1774,11 +2623,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1803,7 +2659,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, String thumbnailPath, Double thumbnailTime) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, String thumbnailPath, Double thumbnailTime) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1812,8 +2668,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1823,11 +2681,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1852,7 +2717,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, Beatmap beatmap, VideoCodec codec, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, String thumbnailPath, Double thumbnailTime, Integer videoBitrate) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, String thumbnailPath, Double thumbnailTime, Integer videoBitrate) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -1861,8 +2726,10 @@ public final class StoryboardVideoOptions {
         this.audioBitrate = audioBitrate;
         this.audioCodec = audioCodec;
         this.audioPath = audioPath;
+        this.backend = backend;
         this.beatmap = beatmap;
         this.codec = codec;
+        this.cpuCores = cpuCores;
         this.crf = crf;
         this.embedMetadata = embedMetadata;
         this.embedThumbnail = embedThumbnail;
@@ -1872,11 +2739,18 @@ public final class StoryboardVideoOptions {
         this.format = format;
         this.fps = fps;
         this.gameplay = gameplay;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
         this.height = height;
         this.hitobjects = hitobjects;
         this.hitsounds = hitsounds;
         this.jpegQuality = jpegQuality;
         this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
         this.mods = mods;
         this.output = output;
         this.outputDir = outputDir;
@@ -1914,8 +2788,10 @@ public final class StoryboardVideoOptions {
         private Integer audioBitrate;
         private AudioCodec audioCodec;
         private String audioPath;
+        private ProcessingBackend backend;
         private Beatmap beatmap;
         private VideoCodec codec;
+        private List<Integer> cpuCores;
         private Integer crf;
         private Boolean embedMetadata;
         private Boolean embedThumbnail;
@@ -1925,11 +2801,18 @@ public final class StoryboardVideoOptions {
         private FrameImageFormat format;
         private Double fps;
         private GameplayOptions gameplay;
+        private String gpuAdapter;
+        private Integer gpuIndex;
+        private Boolean hardwareAcceleration;
         private Integer height;
         private Boolean hitobjects;
         private Boolean hitsounds;
         private Integer jpegQuality;
         private String mapsetPath;
+        private Integer maxCpuCores;
+        private Integer maxGpuFrames;
+        private Integer maxGpuVramMb;
+        private Integer maxMemoryMb;
         private List<String> mods;
         private String output;
         private String outputDir;
@@ -1975,6 +2858,14 @@ public final class StoryboardVideoOptions {
         }
 
         /**
+         * Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+         */
+        public Builder backend(ProcessingBackend value) {
+            this.backend = value;
+            return this;
+        }
+
+        /**
          * An optional beatmap model: its audio timeline, metadata, background,
          * hit objects and replay timing are used for the export.
          */
@@ -1991,6 +2882,14 @@ public final class StoryboardVideoOptions {
          */
         public Builder codec(VideoCodec value) {
             this.codec = value;
+            return this;
+        }
+
+        /**
+         * Explicit logical CPU core indices to use.
+         */
+        public Builder cpuCores(List<Integer> value) {
+            this.cpuCores = value;
             return this;
         }
 
@@ -2071,6 +2970,30 @@ public final class StoryboardVideoOptions {
         }
 
         /**
+         * Preferred GPU adapter name substring.
+         */
+        public Builder gpuAdapter(String value) {
+            this.gpuAdapter = value;
+            return this;
+        }
+
+        /**
+         * Explicit GPU adapter index.
+         */
+        public Builder gpuIndex(Integer value) {
+            this.gpuIndex = value;
+            return this;
+        }
+
+        /**
+         * Use GPU hardware acceleration for frame rendering when available (default `true`).
+         */
+        public Builder hardwareAcceleration(Boolean value) {
+            this.hardwareAcceleration = value;
+            return this;
+        }
+
+        /**
          * The output height in pixels.
          */
         public Builder height(Integer value) {
@@ -2110,6 +3033,38 @@ public final class StoryboardVideoOptions {
          */
         public Builder mapsetPath(String value) {
             this.mapsetPath = value;
+            return this;
+        }
+
+        /**
+         * Maximum CPU worker threads used while rendering frames.
+         */
+        public Builder maxCpuCores(Integer value) {
+            this.maxCpuCores = value;
+            return this;
+        }
+
+        /**
+         * Maximum number of GPU frames in flight.
+         */
+        public Builder maxGpuFrames(Integer value) {
+            this.maxGpuFrames = value;
+            return this;
+        }
+
+        /**
+         * Maximum GPU VRAM budget in MiB.
+         */
+        public Builder maxGpuVramMb(Integer value) {
+            this.maxGpuVramMb = value;
+            return this;
+        }
+
+        /**
+         * Maximum CPU memory budget in MiB.
+         */
+        public Builder maxMemoryMb(Integer value) {
+            this.maxMemoryMb = value;
             return this;
         }
 

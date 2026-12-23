@@ -3,6 +3,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.interop.after_effects_api import AfterEffectsAPI
+from osbtk.models.api.interop.ae_build_aep_request import AeBuildAepRequest
+from osbtk.models.interop.ae_build_options import AeBuildOptions
 from osbtk.models.interop.ae_document import AeDocument
 from osbtk.models.interop.ae_document_format import AeDocumentFormat
 from osbtk.models.api.interop.ae_document_parse_request import AeDocumentParseRequest
@@ -15,7 +17,9 @@ from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
 from osbtk.models.api.interop.ae_write_document_request import AeWriteDocumentRequest
 from osbtk.models.api.interop.ae_write_result import AeWriteResult
-from osbtk.client.options import AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions, to_kwargs
+from osbtk.models.interop.import_plan import ImportPlan
+from osbtk.models.storyboard.storyboard import Storyboard
+from osbtk.client.options import AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -33,6 +37,65 @@ class AfterEffects(ABC):
     def _api(cls) -> AfterEffectsAPI:
         """Returns the generated `AfterEffects` API bound to the stateless native bridge."""
         return AfterEffectsAPI(cls._configuration())
+
+    @overload
+    @classmethod
+    def build_aep(cls) -> AeDocument:
+        """Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+
+        Returns:
+            The built lossless document
+        """
+        ...
+
+    @overload
+    @classmethod
+    def build_aep(cls, options: Optional[AeBuildOptions]) -> AeDocument:
+        """Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+
+        Args:
+            options: Build options.
+
+        Returns:
+            The built lossless document
+        """
+        ...
+
+    @overload
+    @classmethod
+    def build_aep(cls, options: Optional[AeBuildOptions], *, plan: Optional[ImportPlan] = None, storyboard: Optional[Storyboard] = None) -> AeDocument:
+        """Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+
+        Args:
+            options: Build options.
+
+        Returns:
+            The built lossless document
+        """
+        ...
+
+    @overload
+    @classmethod
+    def build_aep(cls, options: AeBuildAepOptions) -> AeDocument:
+        """Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+
+        Args:
+            options: `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
+
+        Returns:
+            The built lossless document
+        """
+        ...
+
+    @classmethod
+    def build_aep(cls, *args: object, **kwargs: object) -> AeDocument:
+        """Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+
+        Returns:
+            The built lossless document
+        """
+        options = args[0] if args and isinstance(args[0], AeBuildAepOptions) else AeBuildAepOptions(*args, **kwargs)
+        return AfterEffectsAPI(cls._configuration()).build_aep(AeBuildAepRequest(**to_kwargs(options)))
 
     @classmethod
     def clear_cache(cls) -> None:

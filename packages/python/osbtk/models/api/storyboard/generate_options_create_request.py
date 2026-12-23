@@ -27,6 +27,7 @@ from osbtk.models.storyboard.command_sampling import CommandSampling
 from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.easing_intensity import EasingIntensity
 from osbtk.models.storyboard.generate_filter import GenerateFilter
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from osbtk.models.interop.processing_backend import ProcessingBackend
 from typing import Optional, Set
 from typing_extensions import Self
@@ -58,6 +59,7 @@ class GenerateOptionsCreateRequest(BaseModel):
     max_gpu_vram_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU VRAM budget in MiB.", alias="maxGpuVramMb")
     max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB.", alias="maxMemoryMb")
     multithreaded: Optional[StrictBool] = Field(default=True, description="Generate concurrently with multiple threads (default `true`).")
+    occlusion: Optional[OcclusionOptions] = Field(default=None, description="Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.")
     offsets: Optional[List[CommandOffset]] = Field(default=None, description="Time offsets, from `Generator.createCommandOffset`.")
     projection: Optional[AeProjectionMode] = Field(default=None, description="How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).")
     projection_depth_fade: Optional[StrictBool] = Field(default=True, description="Fade/clip layers near or behind the camera (default true).", alias="projectionDepthFade")
@@ -65,7 +67,7 @@ class GenerateOptionsCreateRequest(BaseModel):
     sampling: Optional[CommandSampling] = Field(default=None, description="The command sampling, from `Generator.createSampling`.")
     sprite_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for generated sprites.", alias="spriteScale")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds for baked objects.", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"]
+    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "occlusion", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -127,6 +129,9 @@ class GenerateOptionsCreateRequest(BaseModel):
             for _item_loops in self.loops:
                 _items.append(_item_loops.to_dict() if _item_loops is not None else None)
             _dict['loops'] = _items
+        # override the default output from pydantic by calling `to_dict()` of occlusion
+        if self.occlusion:
+            _dict['occlusion'] = self.occlusion.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in offsets (list)
         _items = []
         if self.offsets:
@@ -191,6 +196,11 @@ class GenerateOptionsCreateRequest(BaseModel):
         if self.max_memory_mb is None and "max_memory_mb" in self.model_fields_set:
             _dict['maxMemoryMb'] = None
 
+        # set to None if occlusion (nullable) is None
+        # and model_fields_set contains the field
+        if self.occlusion is None and "occlusion" in self.model_fields_set:
+            _dict['occlusion'] = None
+
         # set to None if sampling (nullable) is None
         # and model_fields_set contains the field
         if self.sampling is None and "sampling" in self.model_fields_set:
@@ -240,6 +250,7 @@ class GenerateOptionsCreateRequest(BaseModel):
             "maxGpuVramMb": obj.get("maxGpuVramMb"),
             "maxMemoryMb": obj.get("maxMemoryMb"),
             "multithreaded": obj.get("multithreaded") if obj.get("multithreaded") is not None else True,
+            "occlusion": OcclusionOptions.from_dict(obj["occlusion"]) if obj.get("occlusion") is not None else None,
             "offsets": [CommandOffset.from_dict(_item) for _item in obj["offsets"]] if obj.get("offsets") is not None else None,
             "projection": obj.get("projection"),
             "projectionDepthFade": obj.get("projectionDepthFade") if obj.get("projectionDepthFade") is not None else True,

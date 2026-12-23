@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { EasingAPI } from '../../../api/easing/EasingAPI';
 import type { EasingSegment } from '../../../models/easing/EasingSegment';
 import type { OsbEasing } from '../../../models/easing/OsbEasing';
@@ -72,7 +73,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`amplifyBezier: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).amplifyBezier(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).amplifyBezier(options)).value;
     }
 
     /**
@@ -109,7 +110,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`amplifyEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).amplifyEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).amplifyEasing(options)).value;
     }
 
     /**
@@ -145,7 +146,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`applyEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).applyEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).applyEasing(options)).value;
     }
 
     /**
@@ -184,7 +185,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`bezierValue: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).bezierValue(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).bezierValue(options)).value;
     }
 
     /**
@@ -234,7 +235,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`blendEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).blendEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).blendEasing(options)).value;
     }
 
     /**
@@ -280,7 +281,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).call(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -317,7 +318,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`composeEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).composeEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).composeEasing(options)).value;
     }
 
     /**
@@ -363,7 +364,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`easingValue: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).easingValue(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<EasingAPI['easingValue']>[0]).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).easingValue(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<EasingAPI['easingValue']>[0])).value;
     }
 
     /**
@@ -399,7 +400,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`mirrorEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).mirrorEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).mirrorEasing(options)).value;
     }
 
     /**
@@ -435,7 +436,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`pingPongEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).pingPongEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).pingPongEasing(options)).value;
     }
 
     /**
@@ -471,7 +472,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`remapEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).remapEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).remapEasing(options)).value;
     }
 
     /**
@@ -519,7 +520,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`repeatEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).repeatEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).repeatEasing(options)).value;
     }
 
     /**
@@ -555,7 +556,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`reverseEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).reverseEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).reverseEasing(options)).value;
     }
 
     /**
@@ -607,7 +608,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`sampleBezier: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).sampleBezier(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).sampleBezier(options)).value;
     }
 
     /**
@@ -653,7 +654,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`sampleEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).sampleEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).sampleEasing(options)).value;
     }
 
     /**
@@ -689,7 +690,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`staggerEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).staggerEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).staggerEasing(options)).value;
     }
 
     /**
@@ -727,6 +728,6 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`stretchEasing: unsupported arguments`);
               })();
-        return new EasingAPI(this.configuration).stretchEasing(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EasingAPI(this.configuration).stretchEasing(options)).value;
     }
 }

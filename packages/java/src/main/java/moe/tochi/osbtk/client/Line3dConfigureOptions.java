@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.LODSpriteInfo;
@@ -58,6 +59,10 @@ public final class Line3dConfigureOptions {
      * The optional extended-line edge sprite.
      */
     public final String edgeSprite;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    public final List<Effect> effects;
     /**
      * Whether the extended-line end cap is enabled.
      */
@@ -150,6 +155,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = builder.dofSprites;
         this.edgeOverlap = builder.edgeOverlap;
         this.edgeSprite = builder.edgeSprite;
+        this.effects = builder.effects;
         this.enableEndCap = builder.enableEndCap;
         this.enableStartCap = builder.enableStartCap;
         this.end = builder.end;
@@ -186,6 +192,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = null;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -222,6 +229,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = null;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -258,6 +266,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = null;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -294,6 +303,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = null;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -330,6 +340,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = null;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -366,6 +377,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = null;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -402,6 +414,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = null;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -438,6 +451,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = null;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -474,6 +488,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = null;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -510,6 +525,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = null;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -546,6 +562,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = null;
         this.enableEndCap = null;
         this.enableStartCap = null;
         this.end = null;
@@ -571,7 +588,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -582,6 +599,44 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
+        this.enableEndCap = null;
+        this.enableStartCap = null;
+        this.end = null;
+        this.endThickness = null;
+        this.exclude = null;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.name = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.pivot = null;
+        this.sorter = null;
+        this.sortIndex = null;
+        this.start = null;
+        this.startThickness = null;
+        this.texturePath = null;
+        this.thickness = null;
+        this.zDepth = null;
+    }
+
+    /**
+     * Creates options for `Line3dConfigureOptions` with positional values.
+     */
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap) {
+        this.activeSpans = activeSpans;
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = null;
         this.end = null;
@@ -607,7 +662,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -618,6 +673,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = null;
@@ -643,7 +699,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -654,6 +710,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -679,7 +736,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -690,6 +747,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -715,7 +773,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -726,6 +784,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -751,7 +810,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -762,6 +821,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -787,7 +847,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -798,6 +858,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -823,7 +884,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -834,6 +895,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -859,7 +921,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -870,6 +932,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -895,7 +958,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -906,6 +969,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -931,7 +995,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -942,6 +1006,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -967,7 +1032,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -978,6 +1043,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1003,7 +1069,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -1014,6 +1080,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1039,7 +1106,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -1050,6 +1117,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1075,7 +1143,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -1086,6 +1154,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1111,7 +1180,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -1122,6 +1191,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1147,7 +1217,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -1158,6 +1228,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1183,7 +1254,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -1194,6 +1265,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1219,7 +1291,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -1230,6 +1302,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1255,7 +1328,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness, Double zDepth) {
+    public Line3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double edgeOverlap, String edgeSprite, List<Effect> effects, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness, Double zDepth) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
@@ -1266,6 +1339,7 @@ public final class Line3dConfigureOptions {
         this.dofSprites = dofSprites;
         this.edgeOverlap = edgeOverlap;
         this.edgeSprite = edgeSprite;
+        this.effects = effects;
         this.enableEndCap = enableEndCap;
         this.enableStartCap = enableStartCap;
         this.end = end;
@@ -1311,6 +1385,7 @@ public final class Line3dConfigureOptions {
         private List<DOFSpriteInfo> dofSprites;
         private Double edgeOverlap;
         private String edgeSprite;
+        private List<Effect> effects;
         private Boolean enableEndCap;
         private Boolean enableStartCap;
         private List<Keyframe3> end;
@@ -1412,6 +1487,14 @@ public final class Line3dConfigureOptions {
          */
         public Builder edgeSprite(String value) {
             this.edgeSprite = value;
+            return this;
+        }
+
+        /**
+         * The effects applied to this object and its descendants.
+         */
+        public Builder effects(List<Effect> value) {
+            this.effects = value;
             return this;
         }
 

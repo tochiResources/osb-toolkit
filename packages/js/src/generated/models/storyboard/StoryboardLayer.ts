@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { Effect } from '../effects/Effect';
+import {
+    EffectFromJSON,
+    EffectFromJSONTyped,
+    EffectToJSON,
+    EffectToJSONTyped,
+} from '../effects/Effect';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -41,6 +48,11 @@ import {
  * @interface StoryboardLayer
  */
 export interface StoryboardLayer {
+    /**
+     * The effects attached to this layer (an effect layer applies them
+     * recursively to its sprites, groups and scene objects).
+     */
+    effects?: Array<Effect>;
     /**
      * The layer/group identifier (`""` for an anonymous group).
      */
@@ -99,6 +111,7 @@ export function StoryboardLayerFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
         'identifier': json['identifier'],
         'index': json['index'],
         'osbLayer': OsbLayerFromJSON(json['osbLayer']),
@@ -125,6 +138,7 @@ export function StoryboardLayerToJSONTyped(value?: StoryboardLayer | null, ignor
 
     return {
         
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
         'identifier': value['identifier'],
         'index': value['index'],
         'osbLayer': OsbLayerToJSON(value['osbLayer']),

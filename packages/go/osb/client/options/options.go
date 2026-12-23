@@ -26,6 +26,17 @@ func NewAdapterRegisterOptions(adapter osb.AdapterDescriptor) AdapterRegisterOpt
 	return AdapterRegisterOptions{Adapter: adapter}
 }
 
+// `AfterEffects.buildAep`: build an executable `.aep` document from a
+// storyboard or an import plan.
+type AeBuildAepOptions struct {
+	// Build options.
+	Options *osb.AeBuildOptions
+	// An already planned import (alternative to `storyboard`).
+	Plan *osb.ImportPlan
+	// The storyboard model to plan and convert (alternative to `plan`).
+	Storyboard *osb.Storyboard
+}
+
 // `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
 type AeDocumentParseOptions struct {
 	// The file bytes.
@@ -102,6 +113,8 @@ type Animation2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -135,6 +148,8 @@ type Animation3dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -423,6 +438,8 @@ type Camera2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -487,6 +504,8 @@ type Camera3dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -499,6 +518,8 @@ type Camera3dConfigureOptions struct {
 	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
+	// Occlusion culling / hidden-surface removal options.
+	Occlusion *osb.OcclusionOptions
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
 	// The local pivot.
@@ -1606,6 +1627,296 @@ type ControlPointCreateOptions struct {
 	Volume *float64
 }
 
+// Request to create the `3D Camera Tracker` Perspective effect.
+type Create3DCameraTrackerOptions struct {
+	// Auto-delete Points Across Time.
+	AdvancedAutoDeletePoints *bool
+	// Detailed Analysis.
+	AdvancedDetailedAnalysis *bool
+	// Hide Warning Banner.
+	AdvancedHideWarningBanner *bool
+	// Solve Lens Distortion.
+	AdvancedLensDistortion *bool
+	// Solve Method (0: Auto Detect, 1: Typical, 2: Mostly Flat Scene, 3: Tripod Pan).
+	AdvancedSolveMethod *int64
+	// Undistort Footage.
+	AdvancedUndistort *bool
+	// Horizontal Angle of View [range 1..170].
+	HorizontalAngleOfView *float64
+	// Render Track Points.
+	RenderTrackPoints *bool
+	// Shot Type (0: Fixed Angle of View, 1: Variable Zoom, 2: Specify Angle of View).
+	ShotType *int64
+	// Show Track Points (0: 2D Source, 1: 3D Solved).
+	ShowTrackPoints *int64
+	// Target Size [range 1..1000].
+	TargetSize *float64
+	// Track Point Size [range 0..1000].
+	TrackPointSize *float64
+}
+
+// Request to create the `3D Channel Extract` 3D Channel effect.
+type Create3DChannelExtractOptions struct {
+	// Anti-alias.
+	Antialias *bool
+	// Black Point [range -1000000..1000000].
+	BlackPoint *float64
+	// 3D Channel (0: Z-Depth, 1: Object ID, 2: Texture UV, 3: Surface Normals, 4: Coverage, 5: Background RGB, 6: Unclamped RGB, 7: Material ID).
+	Channel *int64
+	// Clamp Output.
+	ClampOutput *bool
+	// Invert Depth Map.
+	InvertDepthMap *bool
+	// White Point [range -1000000..1000000].
+	WhitePoint *float64
+}
+
+// Request to create the `3D Glasses` Perspective effect.
+type Create3DGlassesOptions struct {
+	// Balance [range 0..20].
+	Balance *float64
+	// Swap Left-Right.
+	LeftRightSwap *bool
+	// Left View.
+	LeftView *int32
+	// Right View.
+	RightView *int32
+	// Scene Convergence [range -1000..1000].
+	SceneConvergence *float64
+	// Units (0: Pixels, 1: % of Source).
+	Units *int64
+	// Vertical Alignment [range -1000..1000].
+	VerticalAlignment *float64
+	// 3D View (0: Stereo Pair (Side by Side), 1: Over Under, 2: Interlace Upper L Lower R, 3: Red Green LR, 4: Red Blue LR, 5: Balanced Colored Red Blue, 6: Balanced Red Green LR, 7: Balanced Red Blue LR, 8: Difference).
+	View3d *int64
+}
+
+// Request to create the `3D Layer Instance` 3D Channel effect.
+type Create3DLayerInstanceOptions struct {
+	// Layer.
+	Layer *int32
+}
+
+// Request to create the `3D Point Control` Expression Controls effect.
+type Create3DPointControlOptions struct {
+	// 3D Point.
+	Point *osb.Vector3
+}
+
+// Request to create the `4-Color Gradient` Generate effect.
+type Create4ColorGradientOptions struct {
+	// Blend [range 1..10000].
+	Blend *float64
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity).
+	BlendingMode *int64
+	// Jitter [range 0..500].
+	Jitter *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Color 1.
+	PositionsColorsColor1 *osb.Color4
+	// Color 2.
+	PositionsColorsColor2 *osb.Color4
+	// Color 3.
+	PositionsColorsColor3 *osb.Color4
+	// Color 4.
+	PositionsColorsColor4 *osb.Color4
+	// Point 1.
+	PositionsColorsPoint1 *osb.Vector2
+	// Point 2.
+	PositionsColorsPoint2 *osb.Vector2
+	// Point 3.
+	PositionsColorsPoint3 *osb.Vector2
+	// Point 4.
+	PositionsColorsPoint4 *osb.Vector2
+}
+
+// Request to create the `Add Grain` Noise & Grain effect.
+type CreateAddGrainOptions struct {
+	// Animate Smoothly.
+	AnimationAnimateSmoothly *bool
+	// Animation Speed [range 0..100].
+	AnimationAnimationSpeed *float64
+	// Random Seed [range 0..100000].
+	AnimationRandomSeed *float64
+	// Blending Mode (0: Film, 1: Multiply, 2: Add, 3: Screen, 4: Overlay).
+	ApplicationBlendingMode *int64
+	// Blue Highlights [range 0..10].
+	ApplicationChannelBalanceBlueHighlights *float64
+	// Blue Midtones [range 0..10].
+	ApplicationChannelBalanceBlueMidtones *float64
+	// Blue Shadows [range 0..10].
+	ApplicationChannelBalanceBlueShadows *float64
+	// Green Highlights [range 0..10].
+	ApplicationChannelBalanceGreenHighlights *float64
+	// Green Midtones [range 0..10].
+	ApplicationChannelBalanceGreenMidtones *float64
+	// Green Shadows [range 0..10].
+	ApplicationChannelBalanceGreenShadows *float64
+	// Red Highlights [range 0..10].
+	ApplicationChannelBalanceRedHighlights *float64
+	// Red Midtones [range 0..10].
+	ApplicationChannelBalanceRedMidtones *float64
+	// Red Shadows [range 0..10].
+	ApplicationChannelBalanceRedShadows *float64
+	// Highlights [range 0..10].
+	ApplicationHighlights *float64
+	// Midpoint [range 0..1].
+	ApplicationMidpoint *float64
+	// Midtones [range 0..10].
+	ApplicationMidtones *float64
+	// Shadows [range 0..10].
+	ApplicationShadows *float64
+	// Amount [range 0..100].
+	BlendWithOriginalAmount *float64
+	// Blur Matte [range 0..1000].
+	BlendWithOriginalBlurMatte *float64
+	// Invert Match.
+	BlendWithOriginalColorMatchingInvertMatch *bool
+	// Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+	BlendWithOriginalColorMatchingMatchColorUsing *int64
+	// Matching Color.
+	BlendWithOriginalColorMatchingMatchingColor *osb.Color4
+	// Matching Softness [range 0..100].
+	BlendWithOriginalColorMatchingMatchingSoftness *float64
+	// Matching Tolerance [range 0..100].
+	BlendWithOriginalColorMatchingMatchingTolerance *float64
+	// Combine Match and Mask Using (0: Add, 1: Multiply).
+	BlendWithOriginalCombineMatchAndMaskUsing *int64
+	// If Mask Size Differs (0: Center, 1: Stretch to Fit).
+	BlendWithOriginalMaskingLayerIfMaskSizeDiffers *int64
+	// Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+	BlendWithOriginalMaskingLayerMaskingMode *int64
+	// Mask Layer.
+	BlendWithOriginalMaskingLayerMaskLayer *int32
+	// Blue Balance [range 0..10].
+	ColorBlueBalance *float64
+	// Green Balance [range 0..10].
+	ColorGreenBalance *float64
+	// Monochromatic.
+	ColorMonochromatic *bool
+	// Red Balance [range 0..10].
+	ColorRedBalance *float64
+	// Saturation [range 0..10].
+	ColorSaturation *float64
+	// Tint Amount [range 0..1].
+	ColorTintAmount *float64
+	// Tint Color.
+	ColorTintColor *osb.Color4
+	// Preset (0: None, 1: Fine 35mm, 2: Coarse 16mm, 3: Vintage 8mm, 4: Video Noise, 5: Monochrome High Speed).
+	Preset *int64
+	// Box Color.
+	PreviewRegionBoxColor *osb.Color4
+	// Center.
+	PreviewRegionCenter *osb.Vector2
+	// Height [range 1..10000].
+	PreviewRegionHeight *float64
+	// Show Box.
+	PreviewRegionShowBox *bool
+	// Width [range 1..10000].
+	PreviewRegionWidth *float64
+	// Aspect Ratio [range 0.05..20].
+	TweakingAspectRatio *float64
+	// Blue Intensity [range 0..10].
+	TweakingChannelIntensitiesBlueIntensity *float64
+	// Green Intensity [range 0..10].
+	TweakingChannelIntensitiesGreenIntensity *float64
+	// Red Intensity [range 0..10].
+	TweakingChannelIntensitiesRedIntensity *float64
+	// Blue Size [range 0..10].
+	TweakingChannelSizeBlueSize *float64
+	// Green Size [range 0..10].
+	TweakingChannelSizeGreenSize *float64
+	// Red Size [range 0..10].
+	TweakingChannelSizeRedSize *float64
+	// Intensity [range 0..100].
+	TweakingIntensity *float64
+	// Size [range 0.05..100].
+	TweakingSize *float64
+	// Softness [range 0..100].
+	TweakingSoftness *float64
+	// Viewing Mode (0: Preview, 1: Blending Matte, 2: Final Output).
+	ViewingMode *int64
+}
+
+// Request to create the `Advanced Lightning` Generate effect.
+type CreateAdvancedLightningOptions struct {
+	// Alpha Obstacle [range -10..10].
+	AlphaObstacle *float64
+	// Composite On Original.
+	CompositeOnOriginal *bool
+	// Conductivity State [range 0..100000].
+	ConductivityState *float64
+	// Core Color.
+	CoreSettingsCoreColor *osb.Color4
+	// Core Opacity [range 0..100].
+	CoreSettingsCoreOpacity *float64
+	// Core Radius [range 0..100].
+	CoreSettingsCoreRadius *float64
+	// Decay [range 0..1].
+	Decay *float64
+	// Decay Main Core.
+	DecayMainCore *bool
+	// Direction.
+	Direction *osb.Vector2
+	// Complexity [range 1..12].
+	ExpertSettingsComplexity *float64
+	// Core Drain [range 0..100].
+	ExpertSettingsCoreDrain *float64
+	// Fork Strength [range 0..100].
+	ExpertSettingsForkStrength *float64
+	// Fork Variation [range 0..100].
+	ExpertSettingsForkVariation *float64
+	// Fractal Type (0: Linear, 1: Semi-Linear, 2: Spline).
+	ExpertSettingsFractalType *int64
+	// Main Core Collision Only.
+	ExpertSettingsMainCoreCollisionOnly *bool
+	// Min Fork Distance [range 0..1000].
+	ExpertSettingsMinForkDistance *float64
+	// Termination Threshold [range 0..100].
+	ExpertSettingsTerminationThreshold *float64
+	// Forking [range 0..100].
+	Forking *float64
+	// Glow Color.
+	GlowSettingsGlowColor *osb.Color4
+	// Glow Opacity [range 0..100].
+	GlowSettingsGlowOpacity *float64
+	// Glow Radius [range 0..1000].
+	GlowSettingsGlowRadius *float64
+	// Lightning Type (0: Direction, 1: Strike, 2: Breaking, 3: Bouncy, 4: Omni, 5: Anywhere, 6: Vertical, 7: Two-Way Strike).
+	LightningType *int64
+	// Origin.
+	Origin *osb.Vector2
+	// Turbulence [range 0..10].
+	Turbulence *float64
+}
+
+// Request to create the `Advanced Spill Suppressor` Keying effect.
+type CreateAdvancedSpillSuppressorOptions struct {
+	// Method (0: Standard, 1: Ultra).
+	Method *int64
+	// Suppression [range 0..200].
+	Suppression *float64
+	// Desaturate [range 0..100].
+	UltraSettingsDesaturate *float64
+	// Key Color.
+	UltraSettingsKeyColor *osb.Color4
+	// Luma Correction [range 0..100].
+	UltraSettingsLumaCorrection *float64
+	// Spill Color Correction [range 0..100].
+	UltraSettingsSpillColorCorrection *float64
+	// Spill Range [range 0..100].
+	UltraSettingsSpillRange *float64
+	// Tolerance [range 0..100].
+	UltraSettingsTolerance *float64
+}
+
+// Request to create the `Angle Control` Expression Controls effect.
+type CreateAngleControlOptions struct {
+	// Angle.
+	Angle *float64
+}
+
 // Create an animation sprite.
 type CreateAnimationOptions struct {
 	// Delay between frames, in milliseconds.
@@ -1629,6 +1940,5422 @@ func NewCreateAnimationOptions(path string, frames int32, frameDelay float64, lo
 	return CreateAnimationOptions{Path: path, Frames: frames, FrameDelay: frameDelay, LoopType: loopType, Origin: origin, Position: position}
 }
 
+// Request to create the `Apply Color LUT` Utility effect.
+type CreateApplyColorLUTOptions struct {
+	// LUT.
+	Lut *string
+}
+
+// Request to create the `Arithmetic` Channel effect.
+type CreateArithmeticOptions struct {
+	// Blue Value [range 0..255].
+	BlueValue *float64
+	// Clip Result Values.
+	Clip *bool
+	// Green Value [range 0..255].
+	GreenValue *float64
+	// Operator (0: And, 1: Or, 2: Xor, 3: Add, 4: Subtract, 5: Difference, 6: Min, 7: Max, 8: Block Above, 9: Block Below, 10: Slice, 11: Multiply, 12: Screen).
+	Operator *int64
+	// Red Value [range 0..255].
+	RedValue *float64
+}
+
+// Request to create the `Audio Spectrum` Generate effect.
+type CreateAudioSpectrumOptions struct {
+	// Audio Duration (milliseconds) [range 1..30000].
+	AudioDuration *float64
+	// Audio Layer.
+	AudioLayer *int32
+	// Audio Offset (milliseconds) [range -30000..30000].
+	AudioOffset *float64
+	// Blend Overlapping Colors.
+	BlendOverlappingColors *bool
+	// Color Symmetry.
+	ColorSymmetry *bool
+	// Composite On Original.
+	CompositeOnOriginal *bool
+	// Display Options (0: Digital, 1: Analog lines, 2: Analog dots).
+	DisplayOptions *int64
+	// Duration Averaging.
+	DurationAveraging *bool
+	// Dynamic Hue Phase.
+	DynamicHuePhase *bool
+	// End Frequency [range 1..20000].
+	EndFrequency *float64
+	// End Point.
+	EndPoint *osb.Vector2
+	// Frequency bands [range 1..4096].
+	FrequencyBands *float64
+	// Hue Interpolation.
+	HueInterpolation *float64
+	// Inside Color.
+	InsideColor *osb.Color4
+	// Maximum Height [range 0..10000].
+	MaximumHeight *float64
+	// Outside Color.
+	OutsideColor *osb.Color4
+	// Path.
+	Path *float64
+	// Side Options (0: Side A, 1: Side B, 2: Side A & B).
+	SideOptions *int64
+	// Softness [range 0..100].
+	Softness *float64
+	// Start Frequency [range 1..20000].
+	StartFrequency *float64
+	// Start Point.
+	StartPoint *osb.Vector2
+	// Thickness [range 0..1000].
+	Thickness *float64
+	// Use Polar Path.
+	UsePolarPath *bool
+}
+
+// Request to create the `Audio Waveform` Generate effect.
+type CreateAudioWaveformOptions struct {
+	// Audio Duration (milliseconds) [range 1..30000].
+	AudioDuration *float64
+	// Audio Layer.
+	AudioLayer *int32
+	// Audio Offset (milliseconds) [range -30000..30000].
+	AudioOffset *float64
+	// Composite On Original.
+	CompositeOnOriginal *bool
+	// Displayed Samples [range 2..4096].
+	DisplayedSamples *float64
+	// Display Options (0: Digital, 1: Analog lines, 2: Analog dots).
+	DisplayOptions *int64
+	// End Point.
+	EndPoint *osb.Vector2
+	// Inside Color.
+	InsideColor *osb.Color4
+	// Maximum Height [range 0..10000].
+	MaximumHeight *float64
+	// Outside Color.
+	OutsideColor *osb.Color4
+	// Path.
+	Path *float64
+	// Random Seed (Analog) [range 1..10000].
+	RandomSeed *float64
+	// Softness [range 0..100].
+	Softness *float64
+	// Start Point.
+	StartPoint *osb.Vector2
+	// Thickness [range 0..1000].
+	Thickness *float64
+	// Use Polar Path.
+	UsePolarPath *bool
+	// Waveform Options (0: Mono, 1: Left, 2: Right).
+	WaveformOptions *int64
+}
+
+// Request to create the `Auto Color` Color Correction effect.
+type CreateAutoColorOptions struct {
+	// Black Clip [range 0..49].
+	BlackClip *float64
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Scene Detect.
+	SceneDetect *bool
+	// Snap Neutral Midtones.
+	SnapNeutralMidtones *bool
+	// Temporal Smoothing (seconds) [range 0..4].
+	TemporalSmoothing *float64
+	// White Clip [range 0..49].
+	WhiteClip *float64
+}
+
+// Request to create the `Auto Contrast` Color Correction effect.
+type CreateAutoContrastOptions struct {
+	// Black Clip [range 0..49].
+	BlackClip *float64
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Scene Detect.
+	SceneDetect *bool
+	// Temporal Smoothing (seconds) [range 0..4].
+	TemporalSmoothing *float64
+	// White Clip [range 0..49].
+	WhiteClip *float64
+}
+
+// Request to create the `Auto Levels` Color Correction effect.
+type CreateAutoLevelsOptions struct {
+	// Black Clip [range 0..49].
+	BlackClip *float64
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Scene Detect.
+	SceneDetect *bool
+	// Temporal Smoothing (seconds) [range 0..4].
+	TemporalSmoothing *float64
+	// White Clip [range 0..49].
+	WhiteClip *float64
+}
+
+// Request to create the `Backwards` Audio effect.
+type CreateBackwardsOptions struct {
+	// Swap Channels.
+	SwapChannels *bool
+}
+
+// Request to create the `Ball Grid` Simulation effect.
+type CreateBallGridOptions struct {
+	// Ball Size [range 0..400].
+	BallSize *float64
+	// Coloring (0: Crisp, 1: Medium, 2: Smooth).
+	Coloring *int64
+	// Displace [range -1000..1000].
+	Displace *float64
+	// Displace Property (0: Red, 1: Green, 2: Blue, 3: Brightness, 4: Saturation, 5: RGB, 6: Radius, 7: Diamond, 8: Spherize).
+	DisplaceProperty *int64
+	// Grid Spacing [range 1..200].
+	GridSpacing *float64
+	// Rotation.
+	Rotation *float64
+	// Rotation Axis (0: X Axis, 1: Y Axis, 2: Z Axis, 3: XY Axis, 4: XZ Axis, 5: YZ Axis, 6: XYZ Axis).
+	RotationAxis *int64
+	// Scatter [range 0..2000].
+	Scatter *float64
+	// Scatter Motion.
+	ScatterMotion *float64
+	// Shading [range -100..100].
+	Shading *float64
+	// Twist Angle.
+	TwistAngle *float64
+	// Twist Property (0: X Axis, 1: Y Axis, 2: Radius, 3: Brightness).
+	TwistProperty *int64
+}
+
+// Request to create the `Basic 3D` Obsolete effect.
+type CreateBasic3DOptions struct {
+	// Distance to Image [range -1000..30000].
+	DistanceToImage *float64
+	// Draw Preview Wireframe.
+	PreviewDrawPreviewWireframe *bool
+	// Specular Highlight.
+	SpecularHighlight *bool
+	// Swivel.
+	Swivel *float64
+	// Tilt.
+	Tilt *float64
+}
+
+// Request to create the `Basic Text` Obsolete effect.
+type CreateBasicTextOptions struct {
+	// Alignment (0: Left, 1: Center, 2: Right).
+	Alignment *int64
+	// Composite On Original.
+	CompositeOnOriginal *bool
+	// Display Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+	FillAndStrokeDisplayOptions *int64
+	// Fill Color.
+	FillAndStrokeFillColor *osb.Color4
+	// Stroke Color.
+	FillAndStrokeStrokeColor *osb.Color4
+	// Stroke Width [range 0..50].
+	FillAndStrokeStrokeWidth *float64
+	// Line Spacing [range 0..1000].
+	LineSpacing *float64
+	// Position.
+	Position *osb.Vector2
+	// Size [range 0..512].
+	Size *float64
+	// Text.
+	Text *string
+	// Tracking [range -100..100].
+	Tracking *float64
+}
+
+// Request to create the `Bass & Treble` Audio effect.
+type CreateBassTrebleOptions struct {
+	// Bass [range -100..100].
+	Bass *float64
+	// Treble [range -100..100].
+	Treble *float64
+}
+
+// Request to create the `Beam` Generate effect.
+type CreateBeamOptions struct {
+	// Composite On Original.
+	CompositeOnOriginal *bool
+	// Ending Point.
+	EndPoint *osb.Vector2
+	// Ending Thickness [range 0..4000].
+	EndThickness *float64
+	// Inside Color.
+	InsideColor *osb.Color4
+	// Length [range 0..100].
+	Length *float64
+	// Outside Color.
+	OutsideColor *osb.Color4
+	// 3D Perspective.
+	Perspective3d *bool
+	// Softness [range 0..100].
+	Softness *float64
+	// Starting Point.
+	StartPoint *osb.Vector2
+	// Starting Thickness [range 0..4000].
+	StartThickness *float64
+	// Time [range 0..100].
+	Time *float64
+}
+
+// Request to create the `Bevel Alpha` Perspective effect.
+type CreateBevelAlphaOptions struct {
+	// Edge Thickness [range 0..200].
+	EdgeThickness *float64
+	// Light Angle.
+	LightAngle *float64
+	// Light Color.
+	LightColor *osb.Color4
+	// Light Intensity [range 0..1].
+	LightIntensity *float64
+}
+
+// Request to create the `Bevel Edges` Perspective effect.
+type CreateBevelEdgesOptions struct {
+	// Edge Thickness [range 0..0.5].
+	EdgeThickness *float64
+	// Light Angle.
+	LightAngle *float64
+	// Light Color.
+	LightColor *osb.Color4
+	// Light Intensity [range 0..1].
+	LightIntensity *float64
+}
+
+// Request to create the `Bezier Warp` Distort effect.
+type CreateBezierWarpOptions struct {
+	// Bottom Left Tangent.
+	BottomLeftTangent *osb.Vector2
+	// Bottom Right Tangent.
+	BottomRightTangent *osb.Vector2
+	// Bottom Right Vertex.
+	BottomRightVertex *osb.Vector2
+	// Left Bottom Tangent.
+	LeftBottomTangent *osb.Vector2
+	// Left Bottom Vertex.
+	LeftBottomVertex *osb.Vector2
+	// Left Top Tangent.
+	LeftTopTangent *osb.Vector2
+	// Quality [range 1..10].
+	Quality *float64
+	// Right Bottom Tangent.
+	RightBottomTangent *osb.Vector2
+	// Right Top Tangent.
+	RightTopTangent *osb.Vector2
+	// Right Top Vertex.
+	RightTopVertex *osb.Vector2
+	// Top Left Tangent.
+	TopLeftTangent *osb.Vector2
+	// Top Left Vertex.
+	TopLeftVertex *osb.Vector2
+	// Top Right Tangent.
+	TopRightTangent *osb.Vector2
+}
+
+// Request to create the `Bilateral Blur` Blur & Sharpen effect.
+type CreateBilateralBlurOptions struct {
+	// Colorize.
+	Colorize *bool
+	// Radius [range 0..200].
+	Radius *float64
+	// Threshold [range 0..100].
+	Threshold *float64
+}
+
+// Request to create the `Black & White` Color Correction effect.
+type CreateBlackWhiteOptions struct {
+	// Blues [range -200..300].
+	Blues *float64
+	// Cyans [range -200..300].
+	Cyans *float64
+	// Greens [range -200..300].
+	Greens *float64
+	// Magentas [range -200..300].
+	Magentas *float64
+	// Reds [range -200..300].
+	Reds *float64
+	// Tint.
+	Tint *bool
+	// Tint Color.
+	TintColor *osb.Color4
+	// Yellows [range -200..300].
+	Yellows *float64
+}
+
+// Request to create the `Blend` Channel effect.
+type CreateBlendOptions struct {
+	// Blend With Layer.
+	BlendWithLayer *int32
+	// Blend With Original [range 0..100].
+	BlendWithOriginal *float64
+	// If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+	IfLayerSizesDiffer *int64
+	// Mode (0: Crossfade, 1: Color Only, 2: Tint Only, 3: Darken Only, 4: Lighten Only).
+	Mode *int64
+}
+
+// Request to create the `Block Dissolve` Transition effect.
+type CreateBlockDissolveOptions struct {
+	// Block Height [range 1..4000].
+	BlockHeight *float64
+	// Block Width [range 1..4000].
+	BlockWidth *float64
+	// Transition Completion [range 0..100].
+	Completion *float64
+	// Feather [range 0..400].
+	Feather *float64
+	// Soft Edges (Best Quality).
+	SoftEdges *bool
+}
+
+// Request to create the `Block Reveal` Stylize effect.
+type CreateBlockRevealOptions struct {
+	// Bilinear.
+	Bilinear *bool
+	// Completion [range 0..100].
+	Completion *float64
+	// Scanlines.
+	Scanlines *bool
+	// Scans [range 1..32].
+	Scans *float64
+	// Smoothing.
+	Smoothing *bool
+	// Start Cleared.
+	StartCleared *bool
+}
+
+// Request to create the `Brightness & Contrast` Color Correction effect.
+type CreateBrightnessContrastOptions struct {
+	// Brightness [range -150..150].
+	Brightness *float64
+	// Contrast [range -100..100].
+	Contrast *float64
+	// Use Legacy.
+	UseLegacy *bool
+}
+
+// Request to create the `Broadcast Colors` Color Correction effect.
+type CreateBroadcastColorsOptions struct {
+	// How To Make Color Safe (0: Reduce Luminance, 1: Reduce Saturation, 2: Key Out Unsafe, 3: Key Out Safe).
+	HowToMakeSafe *int64
+	// Broadcast Locale (0: NTSC, 1: PAL).
+	Locale *int64
+	// Maximum Signal Amplitude (IRE) [range 90..120].
+	MaxSignal *float64
+}
+
+// Request to create the `Brush Strokes` Stylize effect.
+type CreateBrushStrokesOptions struct {
+	// Blend With Original [range 0..100].
+	BlendWithOriginal *float64
+	// Brush Size [range 0..5].
+	BrushSize *float64
+	// Paint Surface (0: Paint On Original Image, 1: Paint On Transparent, 2: Paint On White, 3: Paint On Black).
+	PaintSurface *int64
+	// Stroke Angle.
+	StrokeAngle *float64
+	// Stroke Density [range 0..2].
+	StrokeDensity *float64
+	// Stroke Length [range 0..40].
+	StrokeLength *float64
+	// Stroke Randomness [range 0..2].
+	StrokeRandomness *float64
+}
+
+// Request to create the `Bubbles` Simulation effect.
+type CreateBubblesOptions struct {
+	// Bubble Amount [range 0..10000].
+	BubbleAmount *float64
+	// Bubble Size [range 0..20].
+	BubbleSize *float64
+	// Bubble Speed [range -10..10].
+	BubbleSpeed *float64
+	// Reflection Type (0: Liquid, 1: Metal).
+	ReflectionType *int64
+	// Shading Type (0: None, 1: Lighten, 2: Darken, 3: Fade Inwards, 4: Fade Outwards).
+	ShadingType *int64
+	// Wobble Amplitude [range 0..500].
+	WobbleAmplitude *float64
+	// Wobble Frequency [range 0..50].
+	WobbleFrequency *float64
+}
+
+// Request to create the `Bulge` Distort effect.
+type CreateBulgeOptions struct {
+	// Antialiasing (Best Qual Only) (0: Low, 1: High).
+	Antialiasing *int64
+	// Bulge Center.
+	Center *osb.Vector2
+	// Bulge Height [range -4..4].
+	Height *float64
+	// Horizontal Radius [range 0..4000].
+	Hradius *float64
+	// Pin All Edges.
+	PinAllEdges *bool
+	// Taper Radius [range 0..100].
+	TaperRadius *float64
+	// Vertical Radius [range 0..4000].
+	Vradius *float64
+}
+
+// Request to create the `Calculations` Channel effect.
+type CreateCalculationsOptions struct {
+	// Blending Mode (0: Normal, 1: Darken, 2: Multiply, 3: Color Burn, 4: Linear Burn, 5: Add, 6: Lighten, 7: Screen, 8: Color Dodge, 9: Linear Dodge, 10: Overlay, 11: Soft Light, 12: Hard Light, 13: Linear Light, 14: Vivid Light, 15: Pin Light, 16: Hard Mix, 17: Difference, 18: Exclusion, 19: Hue, 20: Saturation, 21: Luminosity).
+	BlendingMode *int64
+	// Input Channel (0: RGBA, 1: Gray, 2: Red, 3: Green, 4: Blue, 5: Alpha).
+	InputChannel *int64
+	// Invert Input.
+	InvertInput *bool
+	// Invert Second Layer.
+	InvertSecondLayer *bool
+	// Preserve Transparency.
+	PreserveTransparency *bool
+	// Second Layer.
+	SecondLayer *int32
+	// Second Layer Channel (0: RGBA, 1: Gray, 2: Red, 3: Green, 4: Blue, 5: Alpha).
+	SecondLayerChannel *int64
+	// Second Layer Opacity [range 0..100].
+	SecondLayerOpacity *float64
+	// Stretch Second Layer to Fit.
+	StretchSecondLayerToFit *bool
+}
+
+// Request to create the `Camera Lens Blur` Blur & Sharpen effect.
+type CreateCameraLensBlurOptions struct {
+	// Blur Focal Distance [range 0..255].
+	BlurMapBlurFocalDistance *float64
+	// Layer.
+	BlurMapBlurMapLayer *int32
+	// Channel (0: Luminance, 1: Alpha, 2: Color).
+	BlurMapChannel *int64
+	// Invert Blur Map.
+	BlurMapInvertBlurMap *bool
+	// Placement (0: Center, 1: Stretch).
+	BlurMapPlacement *int64
+	// Blur Radius [range 0..500].
+	BlurRadius *float64
+	// Saturation [range 0..100].
+	HighlightHighlightSaturation *float64
+	// Gain [range 0..100].
+	HighlightSpecularBrightness *float64
+	// Threshold [range 0..255].
+	HighlightSpecularThreshold *float64
+	// Diffraction Fringe [range 0..500].
+	IrisPropertiesDiffractionFringe *float64
+	// Aspect Ratio [range 0.01..100].
+	IrisPropertiesIrisAspectRatio *float64
+	// Rotation.
+	IrisPropertiesIrisRotation *float64
+	// Roundness [range 0..100].
+	IrisPropertiesIrisRoundness *float64
+	// Shape (0: Triangle, 1: Square, 2: Pentagon, 3: Hexagon, 4: Heptagon, 5: Octagon, 6: Nonagon, 7: Decagon, 8: Circle).
+	IrisPropertiesIrisShape *int64
+	// Repeat Edge Pixels.
+	RepeatEdge *bool
+	// Use Linear Working Space.
+	UseLinear *bool
+}
+
+// Request to create the `Camera-Shake Deblur` Blur & Sharpen effect.
+type CreateCameraShakeDeblurOptions struct {
+	// Blur Duration [range 1..10].
+	BlurDuration *float64
+	// Deblur Method (0: High Quality (slower), 1: Standard).
+	DeblurMethod *int64
+	// Patch Size [range 8..256].
+	PatchSize *float64
+	// Search Range [range 0..64].
+	SearchRange *float64
+	// Shake Sensitivity [range 0..100].
+	ShakeSensitivity *float64
+	// Show Blurry Frames.
+	ShowBlurryFrames *bool
+	// Strength [range 100..200].
+	Strength *float64
+	// Threshold [range 0..500].
+	Threshold *float64
+}
+
+// Request to create the `Card Dance` Simulation effect.
+type CreateCardDanceOptions struct {
+	// Back Layer.
+	BackLayer *int32
+	// Z Position [range 0.05..10].
+	CameraPositionCameraZ *float64
+	// Focal Length [range 1..500].
+	CameraPositionFocalLength *float64
+	// Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+	CameraPositionTransformOrder *int64
+	// X Rotation.
+	CameraPositionXRotation *float64
+	// X, Y Position.
+	CameraPositionXyPosition *osb.Vector2
+	// Y Rotation.
+	CameraPositionYRotation *float64
+	// Z Rotation.
+	CameraPositionZRotation *float64
+	// Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+	CameraSystem *int64
+	// Columns [range 1..1000].
+	Columns *float64
+	// Auto Focal Length.
+	CornerPinsAutoFocalLength *bool
+	// Focal Length [range 1..500].
+	CornerPinsFocalLength *float64
+	// Lower Left Corner.
+	CornerPinsLowerLeftCorner *osb.Vector2
+	// Lower Right Corner.
+	CornerPinsLowerRightCorner *osb.Vector2
+	// Upper Left Corner.
+	CornerPinsUpperLeftCorner *osb.Vector2
+	// Upper Right Corner.
+	CornerPinsUpperRightCorner *osb.Vector2
+	// Gradient Layer 1.
+	GradientLayer1 *int32
+	// Gradient Layer 2.
+	GradientLayer2 *int32
+	// Ambient Light [range 0..2].
+	LightingAmbientLight *float64
+	// Light Color.
+	LightingLightColor *osb.Color4
+	// Light Depth [range -10..10].
+	LightingLightDepth *float64
+	// Light Intensity [range 0..4].
+	LightingLightIntensity *float64
+	// Light Position.
+	LightingLightPosition *osb.Vector2
+	// Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+	LightingLightType *int64
+	// Diffuse Reflection [range 0..2].
+	MaterialDiffuse *float64
+	// Highlight Sharpness [range 1..100].
+	MaterialHighlightSharpness *float64
+	// Specular Reflection [range 0..2].
+	MaterialSpecular *float64
+	// Rotation Order (0: XYZ, 1: XZY, 2: YXZ, 3: YZX, 4: ZXY, 5: ZYX).
+	RotationOrder *int64
+	// Rows [range 1..1000].
+	Rows *float64
+	// Rows & Columns (0: Independent, 1: Columns Follows Rows).
+	RowsColumns *int64
+	// Transformation Order (0: Scale, Rotate, Position, 1: Scale, Position, Rotate, 2: Rotate, Position, Scale, 3: Rotate, Scale, Position, 4: Position, Scale, Rotate, 5: Position, Rotate, Scale).
+	TransformationOrder *int64
+	// Multiplier [range -100..100].
+	XPositionXPosMultiplier *float64
+	// Offset [range -100..100].
+	XPositionXPosOffset *float64
+	// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+	XPositionXPosSource *int64
+	// Multiplier [range -3600..3600].
+	XRotationXRotMultiplier *float64
+	// Offset [range -3600..3600].
+	XRotationXRotOffset *float64
+	// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+	XRotationXRotSource *int64
+	// Multiplier [range -100..100].
+	XScaleXScaleMultiplier *float64
+	// Offset [range -100..100].
+	XScaleXScaleOffset *float64
+	// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+	XScaleXScaleSource *int64
+	// Multiplier [range -100..100].
+	YPositionYPosMultiplier *float64
+	// Offset [range -100..100].
+	YPositionYPosOffset *float64
+	// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+	YPositionYPosSource *int64
+	// Multiplier [range -3600..3600].
+	YRotationYRotMultiplier *float64
+	// Offset [range -3600..3600].
+	YRotationYRotOffset *float64
+	// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+	YRotationYRotSource *int64
+	// Multiplier [range -100..100].
+	YScaleYScaleMultiplier *float64
+	// Offset [range -100..100].
+	YScaleYScaleOffset *float64
+	// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+	YScaleYScaleSource *int64
+	// Multiplier [range -100..100].
+	ZPositionZPosMultiplier *float64
+	// Offset [range -100..100].
+	ZPositionZPosOffset *float64
+	// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+	ZPositionZPosSource *int64
+	// Multiplier [range -3600..3600].
+	ZRotationZRotMultiplier *float64
+	// Offset [range -3600..3600].
+	ZRotationZRotOffset *float64
+	// Source (0: None, 1: Intensity 1, 2: Red 1, 3: Green 1, 4: Blue 1, 5: Alpha 1, 6: Intensity 2, 7: Red 2, 8: Green 2, 9: Blue 2, 10: Alpha 2).
+	ZRotationZRotSource *int64
+}
+
+// Request to create the `Card Wipe` Transition effect.
+type CreateCardWipeOptions struct {
+	// Back Layer.
+	BackLayer *int32
+	// Z Position [range 0.05..10].
+	CameraPositionCameraZ *float64
+	// Focal Length [range 1..500].
+	CameraPositionFocalLength *float64
+	// Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+	CameraPositionTransformOrder *int64
+	// X Rotation.
+	CameraPositionXRotation *float64
+	// X, Y Position.
+	CameraPositionXyPosition *osb.Vector2
+	// Y Rotation.
+	CameraPositionYRotation *float64
+	// Z Rotation.
+	CameraPositionZRotation *float64
+	// Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+	CameraSystem *int64
+	// Card Scale [range 0.01..10].
+	CardScale *float64
+	// Columns [range 1..1000].
+	Columns *float64
+	// Transition Completion [range 0..100].
+	Completion *float64
+	// Auto Focal Length.
+	CornerPinsAutoFocalLength *bool
+	// Focal Length [range 1..500].
+	CornerPinsFocalLength *float64
+	// Lower Left Corner.
+	CornerPinsLowerLeftCorner *osb.Vector2
+	// Lower Right Corner.
+	CornerPinsLowerRightCorner *osb.Vector2
+	// Upper Left Corner.
+	CornerPinsUpperLeftCorner *osb.Vector2
+	// Upper Right Corner.
+	CornerPinsUpperRightCorner *osb.Vector2
+	// Flip Axis (0: X, 1: Y, 2: Random).
+	FlipAxis *int64
+	// Flip Direction (0: Positive, 1: Negative, 2: Random).
+	FlipDirection *int64
+	// Flip Order (0: Left to Right, 1: Right to Left, 2: Top to Bottom, 3: Bottom to Top, 4: Top Left to Bottom Right, 5: Top Right to Bottom Left, 6: Bottom Left to Top Right, 7: Bottom Right to Top Left, 8: Gradient).
+	FlipOrder *int64
+	// Gradient Layer.
+	GradientLayer *int32
+	// Ambient Light [range 0..2].
+	LightingAmbientLight *float64
+	// Light Color.
+	LightingLightColor *osb.Color4
+	// Light Depth [range -10..10].
+	LightingLightDepth *float64
+	// Light Intensity [range 0..4].
+	LightingLightIntensity *float64
+	// Light Position.
+	LightingLightPosition *osb.Vector2
+	// Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+	LightingLightType *int64
+	// Diffuse Reflection [range 0..2].
+	MaterialDiffuse *float64
+	// Highlight Sharpness [range 1..100].
+	MaterialHighlightSharpness *float64
+	// Specular Reflection [range 0..2].
+	MaterialSpecular *float64
+	// Jitter Speed [range 0..100].
+	PositionJitterJitterSpeed *float64
+	// X Jitter Amount [range 0..100].
+	PositionJitterXJitterAmount *float64
+	// Y Jitter Amount [range 0..100].
+	PositionJitterYJitterAmount *float64
+	// Y Jitter Speed [range 0..100].
+	PositionJitterYJitterSpeed *float64
+	// Z Jitter Amount [range 0..100].
+	PositionJitterZJitterAmount *float64
+	// Z Jitter Speed [range 0..100].
+	PositionJitterZJitterSpeed *float64
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Rot Jitter Speed [range 0..100].
+	RotationJitterRotJitterSpeed *float64
+	// X Rot Jitter Amount [range 0..360].
+	RotationJitterXRotJitterAmount *float64
+	// Y Rot Jitter Amount [range 0..360].
+	RotationJitterYRotJitterAmount *float64
+	// Y Rot Jitter Speed [range 0..100].
+	RotationJitterYRotJitterSpeed *float64
+	// Z Rot Jitter Amount [range 0..360].
+	RotationJitterZRotJitterAmount *float64
+	// Z Rot Jitter Speed [range 0..100].
+	RotationJitterZRotJitterSpeed *float64
+	// Rows [range 1..1000].
+	Rows *float64
+	// Rows & Columns (0: Independent, 1: Columns Follows Rows).
+	RowsAndColumns *int64
+	// Timing Randomness [range 0..1].
+	TimingRandomness *float64
+	// Transition Width [range 1..100].
+	TransitionWidth *float64
+}
+
+// Request to create the `Cartoon` Stylize effect.
+type CreateCartoonOptions struct {
+	// Edge Black Level [range 0..100].
+	AdvancedEdgeBlackLevel *float64
+	// Edge Contrast [range 0..1].
+	AdvancedEdgeContrast *float64
+	// Edge Enhancement [range -100..100].
+	AdvancedEdgeEnhancement *float64
+	// Detail Radius [range 0..50].
+	DetailRadius *float64
+	// Detail Threshold [range 0..100].
+	DetailThreshold *float64
+	// Opacity [range 0..100].
+	EdgeEdgeOpacity *float64
+	// Softness [range 0..100].
+	EdgeEdgeSoftness *float64
+	// Threshold [range 0..5].
+	EdgeEdgeThreshold *float64
+	// Width [range 0..10].
+	EdgeEdgeWidth *float64
+	// Shading Smoothness [range 0..100].
+	FillShadingSmoothness *float64
+	// Shading Steps [range 1..64].
+	FillShadingSteps *float64
+	// Render (0: Fill, 1: Edges, 2: Fill & Edges).
+	Render *int64
+}
+
+// Request to create the `Caustics` Simulation effect.
+type CreateCausticsOptions struct {
+	// Blur [range 0..100].
+	BottomBlur *float64
+	// Bottom.
+	BottomBottom *int32
+	// If Layer Size Differs (0: Center, 1: Stretch to Fit).
+	BottomBottomSizeDiffers *int64
+	// Repeat Mode (0: Once, 1: Tiled, 2: Reflected).
+	BottomRepeatMode *int64
+	// Scaling [range 0.01..10].
+	BottomScaling *float64
+	// Ambient Light [range 0..2].
+	LightingAmbientLight *float64
+	// Light Color.
+	LightingLightColor *osb.Color4
+	// Light Height [range 0..10].
+	LightingLightHeight *float64
+	// Light Intensity [range 0..4].
+	LightingLightIntensity *float64
+	// Light Position.
+	LightingLightPosition *osb.Vector2
+	// Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+	LightingLightType *int64
+	// Diffuse Reflection [range 0..2].
+	MaterialDiffuse *float64
+	// Highlight Sharpness [range 1..100].
+	MaterialHighlightSharpness *float64
+	// Specular Reflection [range 0..2].
+	MaterialSpecular *float64
+	// Convergence [range 0..1].
+	SkyConvergence *float64
+	// Intensity [range 0..1].
+	SkyIntensity *float64
+	// Repeat Mode (0: Once, 1: Tiled, 2: Reflected).
+	SkyRepeatMode *int64
+	// Scaling [range 0.01..10].
+	SkyScaling *float64
+	// Sky.
+	SkySky *int32
+	// If Layer Size Differs (0: Center, 1: Stretch to Fit).
+	SkySkySizeDiffers *int64
+	// Caustics Strength [range 0..1].
+	WaterCausticsStrength *float64
+	// Refractive Index [range 1..3].
+	WaterRefractiveIndex *float64
+	// Smoothing [range 0..100].
+	WaterSmoothing *float64
+	// Surface Color.
+	WaterSurfaceColor *osb.Color4
+	// Surface Opacity [range 0..1].
+	WaterSurfaceOpacity *float64
+	// Water Depth [range 0..1].
+	WaterWaterDepth *float64
+	// Water Surface.
+	WaterWaterSurface *int32
+	// Wave Height [range -1..1].
+	WaterWaveHeight *float64
+}
+
+// Request to create the `Cell Pattern` Generate effect.
+type CreateCellPatternOptions struct {
+	// Cell Pattern (0: Bubbles, 1: Crystals, 2: Plates, 3: Static Plates, 4: Crystallize, 5: Pillow, 6: Crystals HQ, 7: Plates HQ, 8: Static Plates HQ, 9: Crystallize HQ, 10: Mixed Crystals HQ, 11: Tubular).
+	CellPattern *int64
+	// Contrast [range 0..10000].
+	Contrast *float64
+	// Disperse [range 0..1.5].
+	Disperse *float64
+	// Evolution.
+	Evolution *float64
+	// Cycle (in Revolutions) [range 1..1000].
+	EvolutionOptionsCycle *float64
+	// Cycle Evolution.
+	EvolutionOptionsCycleEvolution *bool
+	// Random Seed [range 0..100000].
+	EvolutionOptionsRandomSeed *float64
+	// Invert.
+	Invert *bool
+	// Offset.
+	Offset *osb.Vector2
+	// Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back).
+	Overflow *int64
+	// Size [range 2..4000].
+	Size *float64
+	// Cells Horizontal [range 1..1000].
+	TilingOptionsCellsHorizontal *float64
+	// Cells Vertical [range 1..1000].
+	TilingOptionsCellsVertical *float64
+	// Enable Tiling.
+	TilingOptionsEnableTiling *bool
+}
+
+// Request to create the `Change Color` Color Correction effect.
+type CreateChangeColorOptions struct {
+	// Color To Change.
+	ColorToChange *osb.Color4
+	// Hue Transform [range -1800..1800].
+	HueTransform *float64
+	// Invert Color Correction Mask.
+	InvertColorCorrectionMask *bool
+	// Lightness Transform [range -100..100].
+	LightnessTransform *float64
+	// Match Colors (0: Using RGB, 1: Using Hue, 2: Using Chroma).
+	MatchColors *int64
+	// Matching Softness [range 0..100].
+	MatchingSoftness *float64
+	// Matching Tolerance [range 0..100].
+	MatchingTolerance *float64
+	// Saturation Transform [range -100..100].
+	SaturationTransform *float64
+	// View (0: Corrected Layer, 1: Color Correction Mask).
+	View *int64
+}
+
+// Request to create the `Change to Color` Color Correction effect.
+type CreateChangeToColorOptions struct {
+	// Change (0: Hue, 1: Hue & Lightness, 2: Hue & Saturation, 3: Hue, Lightness & Saturation).
+	Change *int64
+	// Change By (0: Setting To Color, 1: Transforming To Color).
+	ChangeBy *int64
+	// From.
+	From *osb.Color4
+	// Softness [range 0..100].
+	Softness *float64
+	// To.
+	To *osb.Color4
+	// Hue [range 0..100].
+	ToleranceGroupHue *float64
+	// Lightness [range 0..100].
+	ToleranceGroupLightness *float64
+	// Saturation [range 0..100].
+	ToleranceGroupSaturation *float64
+	// View Correction Matte.
+	ViewCorrectionMatte *bool
+}
+
+// Request to create the `Channel Blur` Blur & Sharpen effect.
+type CreateChannelBlurOptions struct {
+	// Alpha Blurriness [range 0..3000].
+	AlphaBlurriness *float64
+	// Blue Blurriness [range 0..3000].
+	BlueBlurriness *float64
+	// Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+	Dimensions *int64
+	// Green Blurriness [range 0..3000].
+	GreenBlurriness *float64
+	// Red Blurriness [range 0..3000].
+	RedBlurriness *float64
+	// Repeat Edge Pixels.
+	RepeatEdge *bool
+}
+
+// Request to create the `Channel Combiner` Channel effect.
+type CreateChannelCombinerOptions struct {
+	// From (0: RGB to HLS, 1: HLS to RGB, 2: RGB to YUV, 3: YUV to RGB, 4: Red, 5: Green, 6: Blue, 7: Alpha, 8: Lightness, 9: Hue, 10: Saturation, 11: Luminance, 12: Max RGB, 13: Min RGB).
+	From *int64
+	// Invert.
+	Invert *bool
+	// Solid Alpha.
+	SolidAlpha *bool
+	// Source Layer.
+	SourceLayer *int32
+	// To (0: Red Only, 1: Green Only, 2: Blue Only, 3: Alpha Only, 4: Lightness Only, 5: Hue Only, 6: Saturation Only, 7: Grayscale, 8: Saturation Multiplied).
+	To *int64
+	// Use 2nd Layer.
+	UseSecondLayer *bool
+}
+
+// Request to create the `Channel Mixer` Color Correction effect.
+type CreateChannelMixerOptions struct {
+	// Blue-Blue [range -200..200].
+	Bb *float64
+	// Blue-Const [range -200..200].
+	Bc *float64
+	// Blue-Green [range -200..200].
+	Bg *float64
+	// Blue-Red [range -200..200].
+	Br *float64
+	// Green-Blue [range -200..200].
+	Gb *float64
+	// Green-Const [range -200..200].
+	Gc *float64
+	// Green-Green [range -200..200].
+	Gg *float64
+	// Green-Red [range -200..200].
+	Gr *float64
+	// Monochrome.
+	Monochrome *bool
+	// Red-Blue [range -200..200].
+	Rb *float64
+	// Red-Const [range -200..200].
+	Rc *float64
+	// Red-Green [range -200..200].
+	Rg *float64
+	// Red-Red [range -200..200].
+	Rr *float64
+}
+
+// Request to create the `Channel Offset` Color Correction effect.
+type CreateChannelOffsetOptions struct {
+	// Blue Phase.
+	BluePhase *float64
+	// Green Phase.
+	GreenPhase *float64
+	// Overflow (0: Wrap, 1: Solarize, 2: Polarize).
+	Overflow *int64
+	// Red Phase.
+	RedPhase *float64
+}
+
+// Request to create the `Channel Threshold` Stylize effect.
+type CreateChannelThresholdOptions struct {
+	// Blend w. Original [range 0..100].
+	Blend *float64
+	// Channel (0: Luminance, 1: RGB, 2: Saturation, 3: Alpha).
+	Channel *int64
+	// Invert.
+	Invert *bool
+	// Threshold [range 0..255].
+	Threshold *float64
+}
+
+// Request to create the `Checkbox Control` Expression Controls effect.
+type CreateCheckboxControlOptions struct {
+	// Checkbox.
+	Checkbox *bool
+}
+
+// Request to create the `Checkerboard` Generate effect.
+type CreateCheckerboardOptions struct {
+	// Anchor.
+	Anchor *osb.Vector2
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+	BlendingMode *int64
+	// Color.
+	Color *osb.Color4
+	// Corner.
+	Corner *osb.Vector2
+	// Height [range 0..1000].
+	FeatherFeatherHeight *float64
+	// Width [range 0..1000].
+	FeatherFeatherWidth *float64
+	// Height [range 1..4000].
+	Height *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Size From (0: Corner Point, 1: Width Slider, 2: Width & Height Sliders).
+	SizeFrom *int64
+	// Width [range 1..4000].
+	Width *float64
+}
+
+// Request to create the `Cineon Converter` Utility effect.
+type CreateCineonConverterOptions struct {
+	// Conversion Type (0: Linear to Log, 1: Log to Linear, 2: Log to Log).
+	ConversionType *int64
+	// Gamma [range 0.05..5].
+	Gamma *float64
+	// Highlight Rolloff [range 0..100].
+	HighlightRolloff *float64
+	// Internal Black Point [range -1..2].
+	InternalBlackPoint *float64
+	// Internal White Point [range -1..2].
+	InternalWhitePoint *float64
+	// 10 Bit Black Point [range 0..1023].
+	TenBitBlackPoint *float64
+	// 10 Bit White Point [range 0..1023].
+	TenBitWhitePoint *float64
+}
+
+// Request to create the `Circle` Generate effect.
+type CreateCircleOptions struct {
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+	BlendingMode *int64
+	// Center.
+	Center *osb.Vector2
+	// Color.
+	Color *osb.Color4
+	// Edge (0: None, 1: Edge Radius, 2: Thickness, 3: Thickness * Radius, 4: Thickness & Feather * Radius).
+	Edge *int64
+	// Edge Radius [range 0..4000].
+	EdgeRadius *float64
+	// Feather Outer Edge [range 0..1000].
+	FeatherFeather *float64
+	// Feather Inner Edge [range 0..1000].
+	FeatherFeatherInner *float64
+	// Invert Circle.
+	Invert *bool
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Radius [range 0..4000].
+	Radius *float64
+	// Thickness [range 0..4000].
+	Thickness *float64
+}
+
+// Request to create the `Color Balance (HLS)` Color Correction effect.
+type CreateColorBalanceHLSOptions struct {
+	// Hue.
+	Hue *float64
+	// Lightness [range -100..100].
+	Lightness *float64
+	// Saturation [range -100..100].
+	Saturation *float64
+}
+
+// Request to create the `Color Balance` Color Correction effect.
+type CreateColorBalanceOptions struct {
+	// Highlight Blue Balance [range -100..100].
+	HiBlue *float64
+	// Highlight Green Balance [range -100..100].
+	HiGreen *float64
+	// Highlight Red Balance [range -100..100].
+	HiRed *float64
+	// Midtone Blue Balance [range -100..100].
+	MidBlue *float64
+	// Midtone Green Balance [range -100..100].
+	MidGreen *float64
+	// Midtone Red Balance [range -100..100].
+	MidRed *float64
+	// Preserve Luminosity.
+	PreserveLuminosity *bool
+	// Shadow Blue Balance [range -100..100].
+	ShadowBlue *float64
+	// Shadow Green Balance [range -100..100].
+	ShadowGreen *float64
+	// Shadow Red Balance [range -100..100].
+	ShadowRed *float64
+}
+
+// Request to create the `Color Control` Expression Controls effect.
+type CreateColorControlOptions struct {
+	// Color.
+	Color *osb.Color4
+}
+
+// Request to create the `Color Difference Key` Keying effect.
+type CreateColorDifferenceKeyOptions struct {
+	// Matte In Black [range 0..255].
+	BlackLevel *float64
+	// Color Matching Accuracy (0: Faster, 1: More Accurate).
+	ColorMatchingAccuracy *int64
+	// Matte Gamma [range 0.01..10].
+	Gamma *float64
+	// Key Color.
+	KeyColor *osb.Color4
+	// Partial A Gamma [range 0.01..10].
+	PartialAGamma *float64
+	// Partial A In Black [range 0..255].
+	PartialAInBlack *float64
+	// Partial A In White [range 0..255].
+	PartialAInWhite *float64
+	// Partial A Out Black [range 0..255].
+	PartialAOutBlack *float64
+	// Partial A Out White [range 0..255].
+	PartialAOutWhite *float64
+	// Partial B Gamma [range 0.01..10].
+	PartialBGamma *float64
+	// Partial B In Black [range 0..255].
+	PartialBInBlack *float64
+	// Partial B In White [range 0..255].
+	PartialBInWhite *float64
+	// Partial B Out Black [range 0..255].
+	PartialBOutBlack *float64
+	// Partial B Out White [range 0..255].
+	PartialBOutWhite *float64
+	// View (0: Source, 1: Uncorrected Matte Partial A, 2: Corrected Matte Partial A, 3: Uncorrected Matte Partial B, 4: Corrected Matte Partial B, 5: Uncorrected Matte, 6: Corrected Matte, 7: Final Output, 8: [A, B, Matte] Corrected, Final).
+	View *int64
+	// Matte In White [range 0..255].
+	WhiteLevel *float64
+}
+
+// Request to create the `Color Emboss` Stylize effect.
+type CreateColorEmbossOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Contrast [range 0..500].
+	Contrast *float64
+	// Direction.
+	Direction *float64
+	// Relief [range 0..10].
+	Relief *float64
+}
+
+// Request to create the `Color Grading` Color Correction effect.
+type CreateColorGradingOptions struct {
+	// Input LUT (0: None, 1: Custom).
+	BasicCorrectionInputLut *int64
+	// Input LUT File.
+	BasicCorrectionInputLutFile *string
+	// Saturation [range 0..300].
+	BasicCorrectionSaturation *float64
+	// Blacks [range -150..150].
+	BasicCorrectionToneBlacks *float64
+	// Contrast [range -150..150].
+	BasicCorrectionToneContrast *float64
+	// Exposure [range -7..7].
+	BasicCorrectionToneExposure *float64
+	// HDR Specular [range -150..150].
+	BasicCorrectionToneHdrSpecular *float64
+	// HDR White [range 100..10000].
+	BasicCorrectionToneHdrWhite *float64
+	// Highlights [range -150..150].
+	BasicCorrectionToneHighlights *float64
+	// Shadows [range -150..150].
+	BasicCorrectionToneShadows *float64
+	// Whites [range -150..150].
+	BasicCorrectionToneWhites *float64
+	// Temperature [range -300..300].
+	BasicCorrectionWhiteBalanceTemperature *float64
+	// Tint [range -300..300].
+	BasicCorrectionWhiteBalanceTint *float64
+	// Highlights.
+	ColorWheelsHighlightsWheel *osb.Color4
+	// Midtones.
+	ColorWheelsMidtonesWheel *osb.Color4
+	// Shadows.
+	ColorWheelsShadowsWheel *osb.Color4
+	// Saturation [range 0..300].
+	CreativeAdjustmentsCreativeSaturation *float64
+	// Faded Film [range 0..150].
+	CreativeAdjustmentsFadedFilm *float64
+	// Highlight Tint.
+	CreativeAdjustmentsHighlightTint *osb.Color4
+	// Shadow Tint.
+	CreativeAdjustmentsShadowTint *osb.Color4
+	// Sharpen [range -100..100].
+	CreativeAdjustmentsSharpen *float64
+	// Tint Balance [range -150..150].
+	CreativeAdjustmentsTintBalance *float64
+	// Vibrance [range -100..100].
+	CreativeAdjustmentsVibrance *float64
+	// Look (0: None, 1: Custom, 2: EC Warm Film, 3: EC Cool Night, 4: EC Bleach Bypass, 5: EC Teal & Orange, 6: EC Faded Matte, 7: EC Monochrome).
+	CreativeLook *int64
+	// Look File.
+	CreativeLookFile *string
+	// Intensity [range 0..200].
+	CreativeLookIntensity *float64
+	// Blue Curve Highlights [range -100..100].
+	CurvesCurveBlueHighlights *float64
+	// Blue Curve Midtones [range -100..100].
+	CurvesCurveBlueMidtones *float64
+	// Blue Curve Shadows [range -100..100].
+	CurvesCurveBlueShadows *float64
+	// Green Curve Highlights [range -100..100].
+	CurvesCurveGreenHighlights *float64
+	// Green Curve Midtones [range -100..100].
+	CurvesCurveGreenMidtones *float64
+	// Green Curve Shadows [range -100..100].
+	CurvesCurveGreenShadows *float64
+	// RGB Curve Highlights [range -100..100].
+	CurvesCurveMasterHighlights *float64
+	// RGB Curve Midtones [range -100..100].
+	CurvesCurveMasterMidtones *float64
+	// RGB Curve Shadows [range -100..100].
+	CurvesCurveMasterShadows *float64
+	// Red Curve Highlights [range -100..100].
+	CurvesCurveRedHighlights *float64
+	// Red Curve Midtones [range -100..100].
+	CurvesCurveRedMidtones *float64
+	// Red Curve Shadows [range -100..100].
+	CurvesCurveRedShadows *float64
+	// High Dynamic Range.
+	HighDynamicRange *bool
+	// Contrast [range -150..150].
+	HslSecondaryCorrectionContrast *float64
+	// Correction.
+	HslSecondaryCorrectionCorrectionWheel *osb.Color4
+	// Saturation [range 0..300].
+	HslSecondaryCorrectionSaturation *float64
+	// Sharpen [range -100..100].
+	HslSecondaryCorrectionSharpen *float64
+	// Temperature [range -300..300].
+	HslSecondaryCorrectionTemperature *float64
+	// Tint [range -300..300].
+	HslSecondaryCorrectionTint *float64
+	// Hue Center.
+	HslSecondaryKeyHueCenter *float64
+	// H.
+	HslSecondaryKeyHueEnabled *bool
+	// Hue Range [range 0..180].
+	HslSecondaryKeyHueRange *float64
+	// Hue Softness [range 0..180].
+	HslSecondaryKeyHueSoftness *float64
+	// Invert Mask.
+	HslSecondaryKeyInvertMask *bool
+	// L.
+	HslSecondaryKeyLightnessEnabled *bool
+	// Lightness High [range 0..100].
+	HslSecondaryKeyLightnessHigh *float64
+	// Lightness Low [range 0..100].
+	HslSecondaryKeyLightnessLow *float64
+	// Lightness Softness [range 0..100].
+	HslSecondaryKeyLightnessSoftness *float64
+	// Mask Style (0: Color/Gray, 1: Color/Black, 2: White/Black).
+	HslSecondaryKeyMaskStyle *int64
+	// S.
+	HslSecondaryKeySaturationEnabled *bool
+	// Saturation High [range 0..100].
+	HslSecondaryKeySaturationHigh *float64
+	// Saturation Low [range 0..100].
+	HslSecondaryKeySaturationLow *float64
+	// Saturation Softness [range 0..100].
+	HslSecondaryKeySaturationSoftness *float64
+	// Show Mask.
+	HslSecondaryKeyShowMask *bool
+	// Blur [range 0..1000].
+	HslSecondaryRefineBlur *float64
+	// Denoise [range 0..100].
+	HslSecondaryRefineDenoise *float64
+	// Amount [range -5..5].
+	VignetteVignetteAmount *float64
+	// Feather [range 0..100].
+	VignetteVignetteFeather *float64
+	// Midpoint [range 0..100].
+	VignetteVignetteMidpoint *float64
+	// Roundness [range -100..100].
+	VignetteVignetteRoundness *float64
+}
+
+// Request to create the `Color Key` Obsolete effect.
+type CreateColorKeyOptions struct {
+	// Color Tolerance [range 0..255].
+	ColorTolerance *float64
+	// Edge Feather [range 0..100].
+	EdgeFeather *float64
+	// Edge Thin [range -5..5].
+	EdgeThin *float64
+	// Key Color.
+	KeyColor *osb.Color4
+}
+
+// Request to create the `Color Link` Color Correction effect.
+type CreateColorLinkOptions struct {
+	// Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Darken, 8: Lighten, 9: Difference, 10: Hue, 11: Color, 12: Luminosity).
+	BlendingMode *int64
+	// Clip [range 0..100].
+	Clip *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Sample (0: Average, 1: Median, 2: Brightest, 3: Darkest, 4: Max RGB, 5: Min RGB, 6: Average Alpha, 7: Median Alpha, 8: Max Alpha, 9: Min Alpha).
+	SampleSource *int64
+	// Source Layer.
+	SourceLayer *int32
+	// Stencil Original Alpha.
+	StencilOriginalAlpha *bool
+}
+
+// Request to create the `Color Neutralizer` Color Correction effect.
+type CreateColorNeutralizerOptions struct {
+	// Blend w. Original [range 0..100].
+	BlendWOriginal *float64
+	// Brights [range -100..100].
+	Brights *float64
+	// Contrast [range -100..100].
+	Contrast *float64
+	// Darks [range -100..100].
+	Darks *float64
+	// Highlights Balance.
+	HighlightsBalance *osb.Color4
+	// Highlights Unbalance.
+	HighlightsUnbalance *osb.Color4
+	// Midtones Balance.
+	MidtonesBalance *osb.Color4
+	// Midtones Unbalance.
+	MidtonesUnbalance *osb.Color4
+	// Pinning [range 0..100].
+	Pinning *float64
+	// Shadows Balance.
+	ShadowsBalance *osb.Color4
+	// Shadows Unbalance.
+	ShadowsUnbalance *osb.Color4
+	// View (0: Final Output, 1: Correction).
+	View *int64
+}
+
+// Request to create the `Color Profile Converter` Utility effect.
+type CreateColorProfileConverterOptions struct {
+	// Input Profile (0: Project Working Space, 1: sRGB IEC61966-2.1, 2: HDTV (Rec. 709), 3: Rec. 2020, 4: Display P3, 5: ACEScg, 6: ACES2065-1).
+	InputProfile *int64
+	// Intent (0: Perceptual, 1: Relative Colorimetric, 2: Saturation, 3: Absolute Colorimetric).
+	Intent *int64
+	// Linearize Input Profile.
+	LinearizeInputProfile *bool
+	// Linearize Output Profile.
+	LinearizeOutputProfile *bool
+	// Output Profile (0: Project Working Space, 1: sRGB IEC61966-2.1, 2: HDTV (Rec. 709), 3: Rec. 2020, 4: Display P3, 5: ACEScg, 6: ACES2065-1).
+	OutputProfile *int64
+	// Scene-ref. Profile Compensation (0: On, 1: Off, 2: Use Project Setting).
+	SceneRefCompensation *int64
+	// Use Black Point Compensation.
+	UseBlackPointCompensation *bool
+}
+
+// Request to create the `Color Range` Keying effect.
+type CreateColorRangeOptions struct {
+	// Color Space (0: Lab, 1: YUV, 2: RGB).
+	ColorSpace *int64
+	// Fuzziness [range 0..255].
+	Fuzziness *float64
+	// Max (a, U, G) [range 0..255].
+	MaxA *float64
+	// Max (b, V, B) [range 0..255].
+	MaxB *float64
+	// Max (L, Y, R) [range 0..255].
+	MaxL *float64
+	// Min (a, U, G) [range 0..255].
+	MinA *float64
+	// Min (b, V, B) [range 0..255].
+	MinB *float64
+	// Min (L, Y, R) [range 0..255].
+	MinL *float64
+}
+
+// Request to create the `Color Stabilizer` Color Correction effect.
+type CreateColorStabilizerOptions struct {
+	// Black Point.
+	BlackPoint *osb.Vector2
+	// Mid Point.
+	MidPoint *osb.Vector2
+	// Reference Frame (s) [range -100000..100000].
+	ReferenceFrame *float64
+	// Sample Size [range 1..100].
+	SampleSize *float64
+	// Stabilize (0: Brightness, 1: Levels, 2: Curves).
+	Stabilize *int64
+	// White Point.
+	WhitePoint *osb.Vector2
+}
+
+// Request to create the `Colorama` Color Correction effect.
+type CreateColoramaOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Add Mode (0: Wrap, 1: Clamp, 2: Average, 3: Screen).
+	InputPhaseAddMode *int64
+	// Add Phase.
+	InputPhaseAddPhase *int32
+	// Add Phase From (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Alpha, 9: Zero).
+	InputPhaseAddPhaseFrom *int64
+	// Get Phase From (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Alpha, 9: Zero).
+	InputPhaseMode *int64
+	// Phase Shift.
+	InputPhasePhaseShift *float64
+	// Composite Over Layer.
+	MaskingCompositeOverLayer *bool
+	// Masking Mode (0: Off, 1: Luminance, 2: Inverted Luminance, 3: Alpha, 4: Inverted Alpha).
+	MaskingMaskingMode *int64
+	// Mask Layer.
+	MaskingMaskLayer *int32
+	// Change Empty Pixels.
+	ModifyChangeEmptyPixels *bool
+	// Modify (0: All, 1: Red, 2: Green, 3: Blue, 4: Hue, 5: Lightness, 6: Saturation, 7: Value, 8: Red & Green, 9: Green & Blue, 10: Blue & Red, 11: None).
+	ModifyModify *int64
+	// Modify Alpha.
+	ModifyModifyAlpha *bool
+	// Cycle Repetitions [range 0..100].
+	OutputCycleCycles *float64
+	// Interpolate Palette.
+	OutputCycleInterpolatePalette *bool
+	// Output Cycle.
+	OutputCyclePalette *string
+	// Use Preset Palette (0: Hue Cycle, 1: Ramp Grayscale, 2: Fire, 3: Ice, 4: Ramp Red, 5: Ramp Green, 6: Ramp Blue, 7: Pastel Cycle, 8: Custom).
+	OutputCycleUsePresetPalette *int64
+	// Matching Color.
+	PixelSelectionMatchingColor *osb.Color4
+	// Matching Mode (0: Off, 1: RGB, 2: Hue, 3: Chroma).
+	PixelSelectionMatchingMode *int64
+	// Matching Softness [range 0..100].
+	PixelSelectionMatchingSoftness *float64
+	// Matching Tolerance [range 0..100].
+	PixelSelectionMatchingTolerance *float64
+}
+
+// Request to create the `Compound Arithmetic` Channel effect.
+type CreateCompoundArithmeticOptions struct {
+	// Blend With Original [range 0..100].
+	BlendWithOriginal *float64
+	// Operate On Channels (0: RGB, 1: ARGB, 2: Alpha).
+	OperateOnChannels *int64
+	// Operator (0: Copy, 1: Add, 2: Subtract, 3: Multiply, 4: Difference, 5: And, 6: Or, 7: Xor, 8: Lighten, 9: Darken, 10: Minimum, 11: Maximum, 12: Screen, 13: Overlay, 14: Hard Light).
+	Operator *int64
+	// Overflow Behavior (0: Clip, 1: Wrap, 2: Scale).
+	OverflowBehavior *int64
+	// Second Source Layer.
+	SecondSource *int32
+	// Stretch Second Source to Fit.
+	StretchSecondSourceToFit *bool
+}
+
+// Request to create the `Compound Blur` Blur & Sharpen effect.
+type CreateCompoundBlurOptions struct {
+	// Blur Layer.
+	BlurLayer *int32
+	// Invert Blur.
+	InvertBlur *bool
+	// Maximum Blur [range 0..1000].
+	MaximumBlur *float64
+	// Stretch Map to Fit.
+	StretchMapToFit *bool
+}
+
+// Request to create the `Compressor` Audio effect.
+type CreateCompressorOptions struct {
+	// Attack (ms) [range 0..400].
+	Attack *float64
+	// Auto Release.
+	AutoRelease *bool
+	// Knee (dB) [range 0..30].
+	Knee *float64
+	// Makeup Gain (dB) [range -30..30].
+	MakeupGain *float64
+	// Output Limit (dB) [range -30..0].
+	OutputLimit *float64
+	// Ratio (x:1) [range 0.4..30].
+	Ratio *float64
+	// Release (ms) [range 1..4000].
+	Release *float64
+	// Threshold (dB) [range -60..0].
+	Threshold *float64
+}
+
+// Request to create the `Convolution Kernel` Color Correction effect.
+type CreateConvolutionKernelOptions struct {
+	// Absolute Value.
+	Absolute *bool
+	// Blend w. Original [range 0..100].
+	BlendWithOriginal *float64
+	// Top Left [range -100..100].
+	K1 *float64
+	// Top [range -100..100].
+	K2 *float64
+	// Top Right [range -100..100].
+	K3 *float64
+	// Left [range -100..100].
+	K4 *float64
+	// Center [range -100..100].
+	K5 *float64
+	// Right [range -100..100].
+	K6 *float64
+	// Bottom Left [range -100..100].
+	K7 *float64
+	// Bottom [range -100..100].
+	K8 *float64
+	// Bottom Right [range -100..100].
+	K9 *float64
+	// Offset [range -1..1].
+	Offset *float64
+	// Scale [range -100..100].
+	Scale *float64
+}
+
+// Request to create the `Corner Pin` Distort effect.
+type CreateCornerPinOptions struct {
+	// Lower Left.
+	Ll *osb.Vector2
+	// Lower Right.
+	Lr *osb.Vector2
+	// Upper Left.
+	Ul *osb.Vector2
+	// Upper Right.
+	Ur *osb.Vector2
+}
+
+// Request to create the `Cross Blur` Blur & Sharpen effect.
+type CreateCrossBlurOptions struct {
+	// Radius X [range 0..500].
+	RadiusX *float64
+	// Radius Y [range 0..500].
+	RadiusY *float64
+	// Repeat Edge Pixels.
+	RepeatEdge *bool
+	// Transfer Mode (0: Blend, 1: Add, 2: Screen, 3: Lighten).
+	TransferMode *int64
+}
+
+// Request to create the `Cryptomatte` 3D Channel effect.
+type CreateCryptomatteOptions struct {
+	// Display (0: Colors, 1: Matte, 2: Preview).
+	Display *int64
+	// Layer (0: CryptoObject, 1: CryptoMaterial, 2: CryptoAsset).
+	Layer *int64
+	// Layer Name.
+	LayerName *string
+	// Matte Only.
+	MatteOnly *bool
+	// Selection.
+	Selection *string
+}
+
+// Request to create the `Curl Noise` Noise & Grain effect.
+type CreateCurlNoiseOptions struct {
+	// Complexity [range 1..20].
+	Complexity *float64
+	// Displacement Amount [range -1000..1000].
+	DisplacementAmount *float64
+	// Edge Behavior (0: Clamp, 1: Wrap).
+	EdgeBehavior *int64
+	// Evolution.
+	Evolution *float64
+	// Offset Turbulence.
+	Offset *osb.Vector2
+	// Random Seed [range 0..100000].
+	RandomSeed *float64
+	// Rotation.
+	Rotation *float64
+	// Scale [range 1..10000].
+	Scale *float64
+	// Flow Steps [range 1..16].
+	Steps *float64
+	// View (0: Final Output, 1: Flow Field).
+	View *int64
+}
+
+// Request to create the `Cylinder Wrap` Perspective effect.
+type CreateCylinderWrapOptions struct {
+	// Ambient [range 0..200].
+	Ambient *float64
+	// Diffuse [range 0..200].
+	Diffuse *float64
+	// Light Color.
+	LightColor *osb.Color4
+	// Light Direction.
+	LightDirection *float64
+	// Light Height [range -90..90].
+	LightHeight *float64
+	// Light Intensity [range 0..400].
+	LightIntensity *float64
+	// Metal [range 0..100].
+	Metal *float64
+	// Position.
+	Position *osb.Vector2
+	// Position Z [range -10000..10000].
+	PositionZ *float64
+	// Radius [range 0..30000].
+	Radius *float64
+	// Render (0: Full, 1: Outside, 2: Inside).
+	Render *int64
+	// Rotation.
+	Rotation *float64
+	// Rotation Order (0: X, Y, Z, 1: X, Z, Y, 2: Y, X, Z, 3: Y, Z, X, 4: Z, X, Y, 5: Z, Y, X).
+	RotationOrder *int64
+	// Rotation X.
+	RotationX *float64
+	// Rotation Y.
+	RotationY *float64
+	// Rotation Z.
+	RotationZ *float64
+	// Roughness [range 0.001..0.5].
+	Roughness *float64
+	// Specular [range 0..200].
+	Specular *float64
+}
+
+// Request to create the `Delay` Audio effect.
+type CreateDelayOptions struct {
+	// Delay Amount [range 0..100].
+	DelayAmount *float64
+	// Delay Time (milliseconds) [range 1..10000].
+	DelayTime *float64
+	// Dry Out [range 0..100].
+	DryOut *float64
+	// Feedback [range 0..100].
+	Feedback *float64
+	// Wet Out [range 0..100].
+	WetOut *float64
+}
+
+// Request to create the `Depth Matte` 3D Channel effect.
+type CreateDepthMatteOptions struct {
+	// Depth [range -1000000..1000000].
+	Depth *float64
+	// Feather [range 0..1000000].
+	Feather *float64
+	// Invert.
+	Invert *bool
+}
+
+// Request to create the `Depth of Field` 3D Channel effect.
+type CreateDepthOfFieldOptions struct {
+	// Focal Bias [range 0..100].
+	FocalBias *float64
+	// Focal Plane [range -1000000..1000000].
+	FocalPlane *float64
+	// Focal Plane Thickness [range 0..1000000].
+	FocalPlaneThickness *float64
+	// Maximum Radius [range 0..500].
+	MaximumRadius *float64
+}
+
+// Request to create the `Detail-preserving Upscale` Distort effect.
+type CreateDetailPreservingUpscaleOptions struct {
+	// Alpha (0: Bilinear, 1: Bicubic).
+	Alpha *int64
+	// Detail [range 0..100].
+	Detail *float64
+	// Reduce Noise [range 0..100].
+	ReduceNoise *float64
+	// Scale [range 100..1000].
+	Scale *float64
+}
+
+// Request to create the `Difference Matte` Keying effect.
+type CreateDifferenceMatteOptions struct {
+	// Blur Before Difference [range 0..1000].
+	BlurBeforeDifference *float64
+	// Difference Layer.
+	DifferenceLayer *int32
+	// If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+	IfLayerSizesDiffer *int64
+	// Matching Softness [range 0..100].
+	MatchingSoftness *float64
+	// Matching Tolerance [range 0..100].
+	MatchingTolerance *float64
+	// View (0: Final Output, 1: Source Only, 2: Matte Only).
+	View *int64
+}
+
+// Request to create the `Directional Blur` Blur & Sharpen effect.
+type CreateDirectionalBlurOptions struct {
+	// Direction.
+	Direction *float64
+	// Blur Length [range 0..1000].
+	Length *float64
+}
+
+// Request to create the `Directional Smear` Distort effect.
+type CreateDirectionalSmearOptions struct {
+	// From.
+	From *osb.Vector2
+	// Radius [range 0..4000].
+	Radius *float64
+	// Reach [range -100..100].
+	Reach *float64
+	// Tip Type (0: Rounded, 1: Flat).
+	TipType *int64
+	// To.
+	To *osb.Vector2
+}
+
+// Request to create the `Displacement Map` Distort effect.
+type CreateDisplacementMapOptions struct {
+	// Displacement Map Behavior (0: Center Map, 1: Stretch Map to Fit, 2: Tile Map).
+	DisplacementMapBehavior *int64
+	// Displacement Map Layer.
+	DisplacementMapLayer *int32
+	// Expand Output.
+	ExpandOutput *bool
+	// Max Horizontal Displacement [range -32000..32000].
+	MaxHorizontal *float64
+	// Max Vertical Displacement [range -32000..32000].
+	MaxVertical *float64
+	// Use For Horizontal Displacement (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+	UseForHorizontal *int64
+	// Use For Vertical Displacement (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+	UseForVertical *int64
+	// Wrap Pixels Around.
+	WrapPixelsAround *bool
+}
+
+// Request to create the `Distortion` Audio effect.
+type CreateDistortionOptions struct {
+	// Resolution (bit) [range 1..24].
+	BitDepth *float64
+	// Type (0: Soft Clip, 1: Hard Clip, 2: Saturation 1, 3: Saturation 2, 4: Tube, 5: Fuzz).
+	DistortionType *int64
+	// Downsample (x) [range 1..64].
+	Downsample *float64
+	// Drive [range 0..100].
+	Drive *float64
+	// Gain [range 0..300].
+	Gain *float64
+	// Mix [range 0..100].
+	Mix *float64
+	// Volume [range 0..100].
+	Volume *float64
+}
+
+// Request to create the `Drop Shadow` Perspective effect.
+type CreateDropShadowOptions struct {
+	// Shadow Color.
+	Color *osb.Color4
+	// Direction.
+	Direction *float64
+	// Distance [range 0..32000].
+	Distance *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Shadow Only.
+	ShadowOnly *bool
+	// Softness [range 0..30000].
+	Softness *float64
+}
+
+// Request to create the `Dropdown Menu Control` Expression Controls effect.
+type CreateDropdownMenuControlOptions struct {
+	// Menu (0: Item 1, 1: Item 2, 2: Item 3).
+	Menu *int64
+}
+
+// Request to create the `Dual Lens Warp` Distort effect.
+type CreateDualLensWarpOptions struct {
+	// Amount 1 [range -400..100].
+	Amount1 *float64
+	// Amount 2 [range -400..100].
+	Amount2 *float64
+	// Antialiasing (0: Low, 1: Medium, 2: High).
+	Antialiasing *int64
+	// Falloff [range 0.01..10].
+	Falloff *float64
+	// Finer Controls.
+	FinerControls *bool
+	// Knot 1.
+	Knot1 *osb.Vector2
+	// Knot 2.
+	Knot2 *osb.Vector2
+	// Tile Edges.
+	TileEdges *bool
+}
+
+// Request to create the `Dual Split Warp` Distort effect.
+type CreateDualSplitWarpOptions struct {
+	// Point A.
+	PointA *osb.Vector2
+	// Point B.
+	PointB *osb.Vector2
+	// Split 1 [range 0..1000].
+	Split1 *float64
+	// Split 2 [range 0..1000].
+	Split2 *float64
+}
+
+// Request to create the `Dust & Scratches` Noise & Grain effect.
+type CreateDustScratchesOptions struct {
+	// Operate On Alpha Channel.
+	OperateOnAlpha *bool
+	// Radius [range 0..255].
+	Radius *float64
+	// Threshold [range 0..255].
+	Threshold *float64
+}
+
+// Request to create the `EXtractoR` 3D Channel effect.
+type CreateEXtractoROptions struct {
+	// Alpha.
+	Alpha *string
+	// Black Point [range -1000000..1000000].
+	BlackPoint *float64
+	// Blue.
+	Blue *string
+	// Clip.
+	Clip *bool
+	// Green.
+	Green *string
+	// Red.
+	Red *string
+	// UnMult.
+	UnMult *bool
+	// White Point [range -1000000..1000000].
+	WhitePoint *float64
+}
+
+// Request to create the `Echo` Time effect.
+type CreateEchoOptions struct {
+	// Decay [range 0..1].
+	Decay *float64
+	// Echo Operator (0: Add, 1: Maximum, 2: Minimum, 3: Screen, 4: Composite In Back, 5: Composite In Front, 6: Blend).
+	EchoOperator *int64
+	// Echo Time (seconds) [range -30..30].
+	EchoTime *float64
+	// Number Of Echoes [range 0..255].
+	NumberOfEchoes *float64
+	// Starting Intensity [range 0..1].
+	StartingIntensity *float64
+}
+
+// Request to create the `Edge Tile Repeat` Stylize effect.
+type CreateEdgeTileRepeatOptions struct {
+	// Blend Borders [range 0..100].
+	BlendBorders *float64
+	// Expand Down [range 0..4000].
+	ExpandDown *float64
+	// Expand Left [range 0..4000].
+	ExpandLeft *float64
+	// Expand Right [range 0..4000].
+	ExpandRight *float64
+	// Expand Up [range 0..4000].
+	ExpandUp *float64
+	// Tiling (0: Repeat, 1: Unfold, 2: Checker Flip H, 3: Checker Flip V, 4: Checker Flip).
+	Tiling *int64
+}
+
+// Request to create the `Ellipse` Generate effect.
+type CreateEllipseOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Composite On Original.
+	CompositeOnOriginal *bool
+	// Height [range 0..30000].
+	Height *float64
+	// Inside Color.
+	InsideColor *osb.Color4
+	// Outside Color.
+	OutsideColor *osb.Color4
+	// Softness [range 0..100].
+	Softness *float64
+	// Thickness [range 0..3000].
+	Thickness *float64
+	// Width [range 0..30000].
+	Width *float64
+}
+
+// Request to create the `Emboss` Stylize effect.
+type CreateEmbossOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Contrast [range 0..500].
+	Contrast *float64
+	// Direction.
+	Direction *float64
+	// Relief [range 0..10].
+	Relief *float64
+}
+
+// Request to create the `Environment Map` Perspective effect.
+type CreateEnvironmentMapOptions struct {
+	// Environment.
+	Environment *int32
+	// Filter Environment.
+	FilterEnvironment *bool
+	// Height [range 0..100].
+	Height *float64
+	// Horizontal Pan.
+	HorizontalPan *float64
+	// Mapping (0: Spherical, 1: Probe, 2: Vertical Cross).
+	Mapping *int64
+}
+
+// Request to create the `Equalize` Color Correction effect.
+type CreateEqualizeOptions struct {
+	// Amount to Equalize [range 0..100].
+	Amount *float64
+	// Equalize (0: RGB, 1: Brightness, 2: Photoshop Style).
+	Style *int64
+}
+
+// Request to create the `Exposure` Color Correction effect.
+type CreateExposureOptions struct {
+	// Exposure [range -100..100].
+	BlueBlueExposure *float64
+	// Gamma Correction [range 0.1..10].
+	BlueBlueGamma *float64
+	// Offset [range -2..2].
+	BlueBlueOffset *float64
+	// Bypass Linear Light Conversion.
+	BypassLinearLight *bool
+	// Channels (0: Master, 1: Individual Channels).
+	Channels *int64
+	// Exposure [range -100..100].
+	GreenGreenExposure *float64
+	// Gamma Correction [range 0.1..10].
+	GreenGreenGamma *float64
+	// Offset [range -2..2].
+	GreenGreenOffset *float64
+	// Exposure [range -100..100].
+	MasterExposure *float64
+	// Gamma Correction [range 0.1..10].
+	MasterGamma *float64
+	// Offset [range -2..2].
+	MasterOffset *float64
+	// Exposure [range -100..100].
+	RedRedExposure *float64
+	// Gamma Correction [range 0.1..10].
+	RedRedGamma *float64
+	// Offset [range -2..2].
+	RedRedOffset *float64
+}
+
+// Request to create the `Extract` Keying effect.
+type CreateExtractOptions struct {
+	// Black Point [range 0..255].
+	BlackPoint *float64
+	// Black Softness [range 0..255].
+	BlackSoftness *float64
+	// Channel (0: Luminance, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+	Channel *int64
+	// Invert.
+	Invert *bool
+	// White Point [range 0..255].
+	WhitePoint *float64
+	// White Softness [range 0..255].
+	WhiteSoftness *float64
+}
+
+// Request to create the `Eyedropper Fill` Generate effect.
+type CreateEyedropperFillOptions struct {
+	// Average Pixel Colors (0: Skip Empty, 1: All, 2: All Premultiplied, 3: Including Alpha).
+	AveragePixelColors *int64
+	// Blend With Original [range 0..100].
+	BlendWithOriginal *float64
+	// Maintain Original Alpha.
+	MaintainOriginalAlpha *bool
+	// Sample Point.
+	SamplePoint *osb.Vector2
+	// Sample Radius [range 0..1000].
+	SampleRadius *float64
+}
+
+// Request to create the `Face Measurements` Utility effect.
+type CreateFaceMeasurementsOptions struct {
+	// Head Orientation X [range -180..180].
+	HeadOrientationX *float64
+	// Head Orientation Y [range -180..180].
+	HeadOrientationY *float64
+	// Head Orientation Z [range -180..180].
+	HeadOrientationZ *float64
+	// Head Position X [range -100000..100000].
+	HeadPositionX *float64
+	// Head Position Y [range -100000..100000].
+	HeadPositionY *float64
+	// Head Scale [range -100000..100000].
+	HeadScale *float64
+	// Left Eyebrow Distance from Eye [range -100000..100000].
+	LeftEyebrowRaise *float64
+	// Left Eye Openness [range -100000..100000].
+	LeftEyeOpenness *float64
+	// Mouth Offset X [range -100000..100000].
+	MouthOffsetX *float64
+	// Mouth Offset Y [range -100000..100000].
+	MouthOffsetY *float64
+	// Mouth Openness [range -100000..100000].
+	MouthOpenness *float64
+	// Mouth Width [range -100000..100000].
+	MouthWidth *float64
+	// Right Eyebrow Distance from Eye [range -100000..100000].
+	RightEyebrowRaise *float64
+	// Right Eye Openness [range -100000..100000].
+	RightEyeOpenness *float64
+}
+
+// Request to create the `Face Track Points` Utility effect.
+type CreateFaceTrackPointsOptions struct {
+	// Chin.
+	Chin *osb.Vector2
+	// Left Eye Bottom.
+	LeftEyeBottom *osb.Vector2
+	// Left Eyebrow Inner.
+	LeftEyebrowInner *osb.Vector2
+	// Left Eyebrow Middle.
+	LeftEyebrowMiddle *osb.Vector2
+	// Left Eyebrow Outer.
+	LeftEyebrowOuter *osb.Vector2
+	// Left Eye Inner.
+	LeftEyeInner *osb.Vector2
+	// Left Eye Outer.
+	LeftEyeOuter *osb.Vector2
+	// Left Eye Top.
+	LeftEyeTop *osb.Vector2
+	// Left Jaw.
+	LeftJaw *osb.Vector2
+	// Left Nostril.
+	LeftNostril *osb.Vector2
+	// Left Pupil.
+	LeftPupil *osb.Vector2
+	// Mouth Bottom.
+	MouthBottom *osb.Vector2
+	// Mouth Left.
+	MouthLeft *osb.Vector2
+	// Mouth Right.
+	MouthRight *osb.Vector2
+	// Mouth Top.
+	MouthTop *osb.Vector2
+	// Nose Tip.
+	NoseTip *osb.Vector2
+	// Right Eye Bottom.
+	RightEyeBottom *osb.Vector2
+	// Right Eyebrow Inner.
+	RightEyebrowInner *osb.Vector2
+	// Right Eyebrow Middle.
+	RightEyebrowMiddle *osb.Vector2
+	// Right Eyebrow Outer.
+	RightEyebrowOuter *osb.Vector2
+	// Right Eye Inner.
+	RightEyeInner *osb.Vector2
+	// Right Eye Outer.
+	RightEyeOuter *osb.Vector2
+	// Right Eye Top.
+	RightEyeTop *osb.Vector2
+	// Right Jaw.
+	RightJaw *osb.Vector2
+	// Right Nostril.
+	RightNostril *osb.Vector2
+	// Right Pupil.
+	RightPupil *osb.Vector2
+}
+
+// Request to create the `Fast Box Blur` Blur & Sharpen effect.
+type CreateFastBoxBlurOptions struct {
+	// Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+	Dimensions *int64
+	// Iterations [range 1..50].
+	Iterations *float64
+	// Blur Radius [range 0..3000].
+	Radius *float64
+	// Repeat Edge Pixels.
+	RepeatEdge *bool
+}
+
+// Request to create the `Fast Radial Blur` Blur & Sharpen effect.
+type CreateFastRadialBlurOptions struct {
+	// Amount [range 0..100].
+	Amount *float64
+	// Center.
+	Center *osb.Vector2
+	// Zoom (0: Standard, 1: Brightest, 2: Darkest).
+	Zoom *int64
+}
+
+// Request to create the `Fill` Generate effect.
+type CreateFillOptions struct {
+	// All Masks.
+	AllMasks *bool
+	// Color.
+	Color *osb.Color4
+	// Fill Mask.
+	FillMask *float64
+	// Horizontal Feather [range 0..5000].
+	HorizontalFeather *float64
+	// Invert.
+	Invert *bool
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Vertical Feather [range 0..5000].
+	VerticalFeather *float64
+}
+
+// Request to create the `Film Burn` Stylize effect.
+type CreateFilmBurnOptions struct {
+	// Burn [range 0..100].
+	Burn *float64
+	// Center.
+	Center *osb.Vector2
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+}
+
+// Request to create the `Find Edges` Stylize effect.
+type CreateFindEdgesOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Invert.
+	Invert *bool
+}
+
+// Request to create the `Flange & Chorus` Audio effect.
+type CreateFlangeChorusOptions struct {
+	// Dry Out [range 0..100].
+	DryOut *float64
+	// Invert Phase.
+	InvertPhase *bool
+	// Modulation Depth [range 0..100].
+	ModulationDepth *float64
+	// Modulation Rate [range 0..10].
+	ModulationRate *float64
+	// Stereo Voices.
+	StereoVoices *bool
+	// Voice Phase Change.
+	VoicePhaseChange *float64
+	// Voices [range 1..8].
+	Voices *float64
+	// Voice Separation Time (ms) [range 0..100].
+	VoiceSeparationTime *float64
+	// Wet Out [range 0..100].
+	WetOut *float64
+}
+
+// Request to create the `Flexible Bend` Distort effect.
+type CreateFlexibleBendOptions struct {
+	// Adjust To Distance.
+	AdjustToDistance *bool
+	// Amount [range -200..200].
+	Amount *float64
+	// Base.
+	Base *osb.Vector2
+	// Style (0: Bend, 1: Marilyn, 2: Sharp, 3: Boxer).
+	Style *int64
+	// Top.
+	Top *osb.Vector2
+}
+
+// Request to create the `Foam` Simulation effect.
+type CreateFoamOptions struct {
+	// Bubble Growth Speed [range 0.0001..10].
+	BubblesGrowthSpeed *float64
+	// Lifespan [range 1..30000].
+	BubblesLifespan *float64
+	// Size [range 0..10].
+	BubblesSize *float64
+	// Size Variance [range 0..1].
+	BubblesSizeVariance *float64
+	// Strength [range 0..100].
+	BubblesStrength *float64
+	// Flow Map.
+	FlowMapFlowMap *int32
+	// Flow Map Fits (0: Background, 1: Universe).
+	FlowMapFlowMapFits *int64
+	// Flow Map Steepness [range -100..100].
+	FlowMapFlowMapSteepness *float64
+	// Simulation Quality (0: Normal, 1: High, 2: Intense).
+	FlowMapSimulationQuality *int64
+	// Initial Direction.
+	PhysicsInitialDirection *float64
+	// Initial Speed [range -100..100].
+	PhysicsInitialSpeed *float64
+	// Pop Velocity [range -100..100].
+	PhysicsPopVelocity *float64
+	// Repulsion [range 0..10].
+	PhysicsRepulsion *float64
+	// Stickiness [range 0..1].
+	PhysicsStickiness *float64
+	// Turbulence [range 0..10].
+	PhysicsTurbulence *float64
+	// Viscosity [range 0..1].
+	PhysicsViscosity *float64
+	// Wind Direction.
+	PhysicsWindDirection *float64
+	// Wind Speed [range -100..100].
+	PhysicsWindSpeed *float64
+	// Wobble Amount [range 0..10].
+	PhysicsWobbleAmount *float64
+	// Producer Orientation.
+	ProducerProducerOrientation *float64
+	// Producer Point.
+	ProducerProducerPoint *osb.Vector2
+	// Producer X Size [range 0..2].
+	ProducerProducerXSize *float64
+	// Producer Y Size [range 0..2].
+	ProducerProducerYSize *float64
+	// Production Rate [range 0..50].
+	ProducerProductionRate *float64
+	// Zoom Producer Point.
+	ProducerZoomProducerPoint *bool
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Blend Mode (0: Transparent, 1: Solid Old on Top, 2: Solid New on Top).
+	RenderingBlendMode *int64
+	// Bubble Orientation (0: Fixed, 1: Physical Orientation, 2: Bubble Velocity).
+	RenderingBubbleOrientation *int64
+	// Bubble Texture (0: Default Bubble, 1: Spit, 2: Bubblegum, 3: Dishwater, 4: Milky, 5: User Defined).
+	RenderingBubbleTexture *int64
+	// Bubble Texture Layer.
+	RenderingBubbleTextureLayer *int32
+	// Environment Map.
+	RenderingEnvironmentMap *int32
+	// Reflection Convergence [range 0..1].
+	RenderingReflectionConvergence *float64
+	// Reflection Strength [range 0..1].
+	RenderingReflectionStrength *float64
+	// Universe Size [range 0.01..10].
+	UniverseSize *float64
+	// View (0: Draft, 1: Draft + Flow Map, 2: Rendered).
+	View *int64
+	// Zoom [range 0.01..50].
+	Zoom *float64
+}
+
+// Request to create the `Fog 3D` 3D Channel effect.
+type CreateFog3DOptions struct {
+	// Fog Color.
+	FogColor *osb.Color4
+	// Fog End Depth [range -1000000..1000000].
+	FogEndDepth *float64
+	// Foggy Background.
+	FoggyBackground *bool
+	// Fog Opacity [range 0..100].
+	FogOpacity *float64
+	// Fog Start Depth [range -1000000..1000000].
+	FogStartDepth *float64
+	// Gradient Layer.
+	GradientLayer *int32
+	// Layer Contribution [range 0..100].
+	LayerContribution *float64
+	// Scattering Density [range 0..100].
+	ScatteringDensity *float64
+}
+
+// Request to create the `Fractal Noise` Noise & Grain effect.
+type CreateFractalNoiseOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Stencil Luma, 20: Silhouette Alpha, 21: Silhouette Luma, 22: Alpha Add, 23: Luminescent Premul).
+	BlendingMode *int64
+	// Brightness [range -10000..10000].
+	Brightness *float64
+	// Complexity [range 1..20].
+	Complexity *float64
+	// Contrast [range 0..10000].
+	Contrast *float64
+	// Evolution.
+	Evolution *float64
+	// Cycle (in Revolutions) [range 1..1000].
+	EvolutionOptionsCycle *float64
+	// Cycle Evolution.
+	EvolutionOptionsCycleEvolution *bool
+	// Random Seed [range 0..100000].
+	EvolutionOptionsSeed *float64
+	// Fractal Type (0: Basic, 1: Turbulent Smooth, 2: Turbulent Basic, 3: Turbulent Sharp, 4: Dynamic, 5: Dynamic Twist, 6: Dynamic Progressive, 7: Max, 8: Strings).
+	FractalType *int64
+	// Invert.
+	Invert *bool
+	// Noise Type (0: Block, 1: Linear, 2: Soft Linear, 3: Spline).
+	NoiseType *int64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back, 3: Allow HDR Results).
+	Overflow *int64
+	// Center Subscale.
+	SubSettingsCenterSubscale *bool
+	// Sub Influence (%) [range 0..100].
+	SubSettingsSubInfluence *float64
+	// Sub Offset.
+	SubSettingsSubOffset *osb.Vector2
+	// Sub Rotation.
+	SubSettingsSubRotation *float64
+	// Sub Scaling [range 10..10000].
+	SubSettingsSubScaling *float64
+	// Offset Turbulence.
+	TransformOffset *osb.Vector2
+	// Perspective Offset.
+	TransformPerspectiveOffset *bool
+	// Rotation.
+	TransformRotation *float64
+	// Scale [range 1..10000].
+	TransformScale *float64
+	// Scale Height [range 1..10000].
+	TransformScaleHeight *float64
+	// Scale Width [range 1..10000].
+	TransformScaleWidth *float64
+	// Uniform Scaling.
+	TransformUniformScaling *bool
+}
+
+// Request to create the `Fractal` Generate effect.
+type CreateFractalOptions struct {
+	// Equation (0: z = z^2 + c, 1: z = z^3 + c, 2: z = z^4 + c).
+	Equation *int64
+	// Cycle Offset.
+	FractalColorCycleOffset *float64
+	// Cycle Steps [range 1..1000].
+	FractalColorCycleSteps *float64
+	// Edge Highlight.
+	FractalColorEdgeHighlight *bool
+	// Hue.
+	FractalColorHue *float64
+	// Overlay.
+	FractalColorOverlay *bool
+	// Palette (0: Lightness Gradient, 1: Hue Wheel, 2: Black And White, 3: Solid Color).
+	FractalColorPalette *int64
+	// Transparency.
+	FractalColorTransparency *bool
+	// Oversample Factor [range 1..9].
+	HighQualitySettingsSamplingFactor *float64
+	// Oversample Method (0: Edge Detect-Fast-May Miss Pixels, 1: Brute Force-Slow-Every Pixel).
+	HighQualitySettingsSamplingMethod *int64
+	// Escape Limit [range 1..1000].
+	JuliaJuliaEscapeLimit *float64
+	// Magnification [range -5..30].
+	JuliaJuliaMagnification *float64
+	// X (Real) [range -2..2].
+	JuliaJuliaX *float64
+	// Y (Imaginary) [range -2..2].
+	JuliaJuliaY *float64
+	// Escape Limit [range 1..1000].
+	MandelbrotMandelbrotEscapeLimit *float64
+	// Magnification [range -5..30].
+	MandelbrotMandelbrotMagnification *float64
+	// X (Real) [range -2..2].
+	MandelbrotMandelbrotX *float64
+	// Y (Imaginary) [range -2..2].
+	MandelbrotMandelbrotY *float64
+	// X Offset [range -2..2].
+	PostInversionOffsetPostInversionX *float64
+	// Y Offset [range -2..2].
+	PostInversionOffsetPostInversionY *float64
+	// Set Choice (0: Mandelbrot, 1: Mandelbrot Inverse, 2: Mandelbrot Over Julia, 3: Mandelbrot Inverse Over Julia, 4: Julia, 5: Julia Inverse).
+	SetChoice *int64
+}
+
+// Request to create the `Gamma/Pedestal/Gain` Color Correction effect.
+type CreateGammaPedestalGainOptions struct {
+	// Black Stretch [range 0..4].
+	BlackStretch *float64
+	// Blue Gain [range 0..4].
+	BlueGain *float64
+	// Blue Gamma [range 0.1..10].
+	BlueGamma *float64
+	// Blue Pedestal [range -2..2].
+	BluePedestal *float64
+	// Green Gain [range 0..4].
+	GreenGain *float64
+	// Green Gamma [range 0.1..10].
+	GreenGamma *float64
+	// Green Pedestal [range -2..2].
+	GreenPedestal *float64
+	// Red Gain [range 0..4].
+	RedGain *float64
+	// Red Gamma [range 0.1..10].
+	RedGamma *float64
+	// Red Pedestal [range -2..2].
+	RedPedestal *float64
+}
+
+// Request to create the `Gate` Audio effect.
+type CreateGateOptions struct {
+	// Attack (ms) [range 0..1000].
+	Attack *float64
+	// Hold (ms) [range 0..2500].
+	Hold *float64
+	// Release (ms) [range 5..4000].
+	Release *float64
+	// Threshold (dB) [range -60..0].
+	Threshold *float64
+}
+
+// Request to create the `Gaussian Blur (Legacy)` Obsolete effect.
+type CreateGaussianBlurLegacyOptions struct {
+	// Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+	BlurDimensions *int64
+	// Blurriness [range 0..1000].
+	Blurriness *float64
+}
+
+// Request to create the `Gaussian Blur` Blur & Sharpen effect.
+type CreateGaussianBlurOptions struct {
+	// Blurriness [range 0..30000].
+	Blurriness *float64
+	// Blur Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+	Dimensions *int64
+	// Repeat Edge Pixels.
+	RepeatEdge *bool
+}
+
+// Request to create the `Glass Relief` Stylize effect.
+type CreateGlassReliefOptions struct {
+	// Ambient [range 0..200].
+	Ambient *float64
+	// Bump Map.
+	BumpMap *int32
+	// Diffuse [range 0..200].
+	Diffuse *float64
+	// Displacement [range -500..500].
+	Displacement *float64
+	// Height [range -100..100].
+	Height *float64
+	// Light Color.
+	LightColor *osb.Color4
+	// Light Direction.
+	LightDirection *float64
+	// Light Height [range -100..100].
+	LightHeight *float64
+	// Light Intensity [range 0..400].
+	LightIntensity *float64
+	// Light Position.
+	LightPosition *osb.Vector2
+	// Light Type (0: Distant Light, 1: Point Light).
+	LightType *int64
+	// Metal [range 0..100].
+	Metal *float64
+	// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness).
+	Property *int64
+	// Roughness [range 0.001..0.5].
+	Roughness *float64
+	// Softness [range 0..200].
+	Softness *float64
+	// Specular [range 0..200].
+	Specular *float64
+	// Using (0: Effect Light, 1: AE Lights).
+	Using *int64
+}
+
+// Request to create the `Glass Wipe` Transition effect.
+type CreateGlassWipeOptions struct {
+	// Completion [range 0..100].
+	Completion *float64
+	// Displacement Amount [range -100..100].
+	DisplacementAmount *float64
+	// Gradient Layer.
+	GradientLayer *int32
+	// Layer to Reveal.
+	LayerToReveal *int32
+	// Softness [range 0..100].
+	Softness *float64
+}
+
+// Request to create the `Glow` Stylize effect.
+type CreateGlowOptions struct {
+	// A & B Midpoint [range 0..100].
+	AbMidpoint *float64
+	// Glow Based On (0: Alpha Channel, 1: Color Channels).
+	Based *int64
+	// Color A.
+	ColorA *osb.Color4
+	// Color B.
+	ColorB *osb.Color4
+	// Color Looping (0: Sawtooth A>B, 1: Sawtooth B>A, 2: Triangle A>B>A, 3: Triangle B>A>B).
+	ColorLooping *int64
+	// Color Loops [range 1..127].
+	ColorLoops *float64
+	// Color Phase.
+	ColorPhase *float64
+	// Glow Colors (0: Original Colors, 1: A & B Colors, 2: Arbitrary Map).
+	Colors *int64
+	// Glow Dimensions (0: Horizontal and Vertical, 1: Horizontal, 2: Vertical).
+	GlowDimensions *int64
+	// Glow Operation (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Color Dodge, 8: Color Burn, 9: Darken, 10: Lighten, 11: Difference, 12: Exclusion, 13: Hue, 14: Saturation, 15: Color, 16: Luminosity).
+	GlowOperation *int64
+	// Glow Intensity [range 0..255].
+	Intensity *float64
+	// Composite Original (0: On Top, 1: Behind, 2: None).
+	Operation *int64
+	// Glow Radius [range 0..1000].
+	Radius *float64
+	// Glow Threshold [range 0..100].
+	Threshold *float64
+}
+
+// Request to create the `Gradient Ramp` Generate effect.
+type CreateGradientRampOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// End of Ramp.
+	End *osb.Vector2
+	// End Color.
+	EndColor *osb.Color4
+	// Ramp Scatter [range 0..512].
+	Scatter *float64
+	// Ramp Shape (0: Linear Ramp, 1: Radial Ramp).
+	Shape *int64
+	// Start of Ramp.
+	Start *osb.Vector2
+	// Start Color.
+	StartColor *osb.Color4
+}
+
+// Request to create the `Gradient Wipe` Transition effect.
+type CreateGradientWipeOptions struct {
+	// Transition Completion [range 0..100].
+	Completion *float64
+	// Gradient Layer.
+	GradientLayer *int32
+	// Gradient Placement (0: Tile Gradient, 1: Center Gradient, 2: Stretch Gradient to Fit).
+	GradientPlacement *int64
+	// Invert Gradient.
+	Invert *bool
+	// Transition Softness [range 0..100].
+	Softness *float64
+}
+
+// Request to create the `Grid` Generate effect.
+type CreateGridOptions struct {
+	// Anchor.
+	Anchor *osb.Vector2
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Silhouette Alpha).
+	BlendingMode *int64
+	// Border [range 0..2000].
+	Border *float64
+	// Color.
+	Color *osb.Color4
+	// Corner.
+	Corner *osb.Vector2
+	// Height [range 0..1000].
+	FeatherFeatherHeight *float64
+	// Width [range 0..1000].
+	FeatherFeatherWidth *float64
+	// Height [range 1..4000].
+	Height *float64
+	// Invert Grid.
+	InvertGrid *bool
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Size From (0: Corner Point, 1: Width Slider, 2: Width & Height Sliders).
+	SizeFrom *int64
+	// Width [range 1..4000].
+	Width *float64
+}
+
+// Request to create the `Grid Wipe` Transition effect.
+type CreateGridWipeOptions struct {
+	// Border [range 0..100].
+	Border *float64
+	// Center.
+	Center *osb.Vector2
+	// Completion [range 0..100].
+	Completion *float64
+	// Reverse Transition.
+	Reverse *bool
+	// Rotation.
+	Rotation *float64
+	// Shape (0: Doors, 1: Radial, 2: Rectangular).
+	Shape *int64
+	// Tiles [range 1..500].
+	Tiles *float64
+}
+
+// Request to create the `Grow Bounds` Utility effect.
+type CreateGrowBoundsOptions struct {
+	// Pixels [range 0..4000].
+	Pixels *float64
+}
+
+// Request to create the `HDR Compander` Utility effect.
+type CreateHDRCompanderOptions struct {
+	// Gain [range 1..100].
+	Gain *float64
+	// Gamma [range 0.1..10].
+	Gamma *float64
+	// Mode (0: Compress Range, 1: Expand Range).
+	Mode *int64
+}
+
+// Request to create the `HDR Highlight Compression` Utility effect.
+type CreateHDRHighlightCompressionOptions struct {
+	// Amount [range 0..100].
+	Amount *float64
+}
+
+// Request to create the `Hexagonal Tiles` Stylize effect.
+type CreateHexagonalTilesOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Lock Center Tile.
+	LockCenterTile *bool
+	// Radius [range 1..4000].
+	Radius *float64
+	// Render (0: Normal, 1: Mirrored, 2: Rotated).
+	Render *int64
+	// Rotate.
+	Rotate *float64
+	// Smearing [range 0..100].
+	Smearing *float64
+}
+
+// Request to create the `High-Low Pass` Audio effect.
+type CreateHighLowPassOptions struct {
+	// Cutoff Frequency [range 20..20000].
+	CutoffFrequency *float64
+	// Dry Out [range 0..100].
+	DryOut *float64
+	// Filter Options (0: High Pass, 1: Low Pass).
+	FilterOptions *int64
+	// Wet Out [range 0..100].
+	WetOut *float64
+}
+
+// Request to create the `Hue/Saturation` Color Correction effect.
+type CreateHueSaturationOptions struct {
+	// Blue End Falloff [range 0..180].
+	BluesEndFalloff *float64
+	// Blue Hue.
+	BluesHue *float64
+	// Blue Lightness [range -100..100].
+	BluesLightness *float64
+	// Blue Range End [range -360..720].
+	BluesRangeEnd *float64
+	// Blue Range Start [range -360..720].
+	BluesRangeStart *float64
+	// Blue Saturation [range -100..100].
+	BluesSaturation *float64
+	// Blue Start Falloff [range 0..180].
+	BluesStartFalloff *float64
+	// Channel Control (0: Master, 1: Reds, 2: Yellows, 3: Greens, 4: Cyans, 5: Blues, 6: Magentas).
+	ChannelControl *int64
+	// Colorize.
+	Colorize *bool
+	// Colorize Hue.
+	ColorizeHue *float64
+	// Colorize Lightness [range -100..100].
+	ColorizeLightness *float64
+	// Colorize Saturation [range 0..100].
+	ColorizeSaturation *float64
+	// Cyan End Falloff [range 0..180].
+	CyansEndFalloff *float64
+	// Cyan Hue.
+	CyansHue *float64
+	// Cyan Lightness [range -100..100].
+	CyansLightness *float64
+	// Cyan Range End [range -360..720].
+	CyansRangeEnd *float64
+	// Cyan Range Start [range -360..720].
+	CyansRangeStart *float64
+	// Cyan Saturation [range -100..100].
+	CyansSaturation *float64
+	// Cyan Start Falloff [range 0..180].
+	CyansStartFalloff *float64
+	// Green End Falloff [range 0..180].
+	GreensEndFalloff *float64
+	// Green Hue.
+	GreensHue *float64
+	// Green Lightness [range -100..100].
+	GreensLightness *float64
+	// Green Range End [range -360..720].
+	GreensRangeEnd *float64
+	// Green Range Start [range -360..720].
+	GreensRangeStart *float64
+	// Green Saturation [range -100..100].
+	GreensSaturation *float64
+	// Green Start Falloff [range 0..180].
+	GreensStartFalloff *float64
+	// Master Hue.
+	Hue *float64
+	// Master Lightness [range -100..100].
+	Lightness *float64
+	// Magenta End Falloff [range 0..180].
+	MagentasEndFalloff *float64
+	// Magenta Hue.
+	MagentasHue *float64
+	// Magenta Lightness [range -100..100].
+	MagentasLightness *float64
+	// Magenta Range End [range -360..720].
+	MagentasRangeEnd *float64
+	// Magenta Range Start [range -360..720].
+	MagentasRangeStart *float64
+	// Magenta Saturation [range -100..100].
+	MagentasSaturation *float64
+	// Magenta Start Falloff [range 0..180].
+	MagentasStartFalloff *float64
+	// Red End Falloff [range 0..180].
+	RedsEndFalloff *float64
+	// Red Hue.
+	RedsHue *float64
+	// Red Lightness [range -100..100].
+	RedsLightness *float64
+	// Red Range End [range -360..720].
+	RedsRangeEnd *float64
+	// Red Range Start [range -360..720].
+	RedsRangeStart *float64
+	// Red Saturation [range -100..100].
+	RedsSaturation *float64
+	// Red Start Falloff [range 0..180].
+	RedsStartFalloff *float64
+	// Master Saturation [range -100..100].
+	Saturation *float64
+	// Yellow End Falloff [range 0..180].
+	YellowsEndFalloff *float64
+	// Yellow Hue.
+	YellowsHue *float64
+	// Yellow Lightness [range -100..100].
+	YellowsLightness *float64
+	// Yellow Range End [range -360..720].
+	YellowsRangeEnd *float64
+	// Yellow Range Start [range -360..720].
+	YellowsRangeStart *float64
+	// Yellow Saturation [range -100..100].
+	YellowsSaturation *float64
+	// Yellow Start Falloff [range 0..180].
+	YellowsStartFalloff *float64
+}
+
+// Request to create the `ID Matte` 3D Channel effect.
+type CreateIDMatteOptions struct {
+	// Aux. Channel (0: Object ID, 1: Material ID).
+	AuxChannel *int64
+	// Feather [range 0..100].
+	Feather *float64
+	// ID Selection [range 0..65535].
+	IdSelection *float64
+	// Invert.
+	Invert *bool
+	// Use Coverage.
+	UseCoverage *bool
+}
+
+// Request to create the `IDentifier` 3D Channel effect.
+type CreateIDentifierOptions struct {
+	// Channel Type (0: Object ID, 1: Material ID).
+	ChannelType *int64
+	// Display (0: Colors, 1: Luma Matte, 2: Alpha Matte, 3: Raw).
+	Display *int64
+	// ID [range 0..65535].
+	Id *float64
+}
+
+// Request to create the `Inner/Outer Key` Keying effect.
+type CreateInnerOuterKeyOptions struct {
+	// Background 1 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground1 *int64
+	// Background 10 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground10 *int64
+	// Background 2 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground2 *int64
+	// Background 3 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground3 *int64
+	// Background 4 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground4 *int64
+	// Background 5 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground5 *int64
+	// Background 6 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground6 *int64
+	// Background 7 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground7 *int64
+	// Background 8 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground8 *int64
+	// Background 9 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalBackgroundBackground9 *int64
+	// Foreground 1 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground1 *int64
+	// Foreground 10 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground10 *int64
+	// Foreground 2 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground2 *int64
+	// Foreground 3 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground3 *int64
+	// Foreground 4 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground4 *int64
+	// Foreground 5 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground5 *int64
+	// Foreground 6 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground6 *int64
+	// Foreground 7 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground7 *int64
+	// Foreground 8 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground8 *int64
+	// Foreground 9 (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	AdditionalForegroundForeground9 *int64
+	// Background (Outside) (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	Background *int64
+	// Blend with Original [range 0..100].
+	BlendWithOriginal *float64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground10BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground10BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground10Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground1BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground1BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground1Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground2BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground2BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground2Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground3BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground3BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground3Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground4BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground4BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground4Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground5BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground5BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground5Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground6BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground6BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground6Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground7BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground7BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground7Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground8BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground8BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground8Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupBackgroundCleanupBackground9BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupBackgroundCleanupBackground9BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupBackgroundCleanupBackground9Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground10BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground10BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground10Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground1BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground1BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground1Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground2BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground2BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground2Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground3BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground3BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground3Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground4BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground4BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground4Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground5BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground5BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground5Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground6BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground6BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground6Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground7BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground7BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground7Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground8BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground8BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground8Path *int64
+	// Brush Pressure [range 0..100].
+	CleanupForegroundCleanupForeground9BrushPressure *float64
+	// Brush Radius [range 0..1000].
+	CleanupForegroundCleanupForeground9BrushRadius *float64
+	// Path (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	CleanupForegroundCleanupForeground9Path *int64
+	// Edge Feather [range 0..100].
+	EdgeFeather *float64
+	// Edge Thin [range -10..10].
+	EdgeThin *float64
+	// Edge Threshold [range 0..100].
+	EdgeThreshold *float64
+	// Foreground (Inside) (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	Foreground *int64
+	// Invert Extraction.
+	InvertExtraction *bool
+	// Single Mask Highlight Radius [range 0..100].
+	SingleMaskHighlightRadius *float64
+}
+
+// Request to create the `Invert` Channel effect.
+type CreateInvertOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Channel (0: RGB, 1: Red, 2: Green, 3: Blue, 4: HLS, 5: Hue, 6: Lightness, 7: Saturation, 8: YIQ, 9: Luminance, 10: In Phase Chrominance, 11: Quadrature Chrominance, 12: Alpha).
+	Channel *int64
+}
+
+// Request to create the `Iris Wipe` Transition effect.
+type CreateIrisWipeOptions struct {
+	// Iris Center.
+	Center *osb.Vector2
+	// Feather [range 0..1000].
+	Feather *float64
+	// Inner Radius [range 0..32000].
+	InnerRadius *float64
+	// Outer Radius [range 0..32000].
+	OuterRadius *float64
+	// Iris Points [range 6..32].
+	Points *float64
+	// Rotation.
+	Rotation *float64
+	// Use Inner Radius.
+	UseInnerRadius *bool
+}
+
+// Request to create the `Kaleidoscope` Stylize effect.
+type CreateKaleidoscopeOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Floating Center.
+	FloatingCenter *bool
+	// Mirroring (0: Flower, 1: Starlish, 2: Unfold, 3: Wheel, 4: Triangles).
+	Mirroring *int64
+	// Rotation.
+	Rotation *float64
+	// Size [range 1..1000].
+	Size *float64
+}
+
+// Request to create the `Key Cleaner` Keying effect.
+type CreateKeyCleanerOptions struct {
+	// Additional Edge Radius [range 0..100].
+	AdditionalEdgeRadius *float64
+	// Alpha Contrast [range 100..500].
+	AlphaContrast *float64
+	// Reduce Chatter.
+	ReduceChatter *bool
+	// Strength [range 0..100].
+	Strength *float64
+}
+
+// Request to create the `Layer Control` Expression Controls effect.
+type CreateLayerControlOptions struct {
+	// Layer.
+	Layer *int32
+}
+
+// Request to create the `Leave Color` Color Correction effect.
+type CreateLeaveColorOptions struct {
+	// Amount to Decolor [range 0..100].
+	Amount *float64
+	// Color To Leave.
+	Color *osb.Color4
+	// Edge Softness [range 0..100].
+	EdgeSoftness *float64
+	// Match Colors (0: Using RGB, 1: Using Hue).
+	MatchColors *int64
+	// Tolerance [range 0..100].
+	Tolerance *float64
+}
+
+// Request to create the `Lens Distortion` Distort effect.
+type CreateLensDistortionOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Convergence [range -100..100].
+	Convergence *float64
+	// Size [range 0..400].
+	Size *float64
+}
+
+// Request to create the `Lens Flare` Generate effect.
+type CreateLensFlareOptions struct {
+	// Blend With Original [range 0..100].
+	BlendWithOriginal *float64
+	// Flare Brightness [range 0..300].
+	FlareBrightness *float64
+	// Flare Center.
+	FlareCenter *osb.Vector2
+	// Flare Color.
+	FlareColor *osb.Color4
+	// Lens Type (0: 50-300mm Zoom, 1: 35mm Prime, 2: 105mm Prime).
+	LensType *int64
+	// Spike Color.
+	SpikeColor *osb.Color4
+	// Spike Length [range 0..400].
+	SpikeLength *float64
+	// Spike Rotation.
+	SpikeRotation *float64
+}
+
+// Request to create the `Levels (Individual Controls)` Color Correction effect.
+type CreateLevelsIndividualControlsOptions struct {
+	// Alpha Gamma [range 0..10].
+	AlphaAlphaGamma *float64
+	// Alpha Input Black [range -10000..10000].
+	AlphaAlphaInBlack *float64
+	// Alpha Input White [range -10000..10000].
+	AlphaAlphaInWhite *float64
+	// Alpha Output Black [range -10000..10000].
+	AlphaAlphaOutBlack *float64
+	// Alpha Output White [range -10000..10000].
+	AlphaAlphaOutWhite *float64
+	// Blue Gamma [range 0..10].
+	BlueBlueGamma *float64
+	// Blue Input Black [range -10000..10000].
+	BlueBlueInBlack *float64
+	// Blue Input White [range -10000..10000].
+	BlueBlueInWhite *float64
+	// Blue Output Black [range -10000..10000].
+	BlueBlueOutBlack *float64
+	// Blue Output White [range -10000..10000].
+	BlueBlueOutWhite *float64
+	// Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+	ClipToOutputBlack *int64
+	// Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+	ClipToOutputWhite *int64
+	// Green Gamma [range 0..10].
+	GreenGreenGamma *float64
+	// Green Input Black [range -10000..10000].
+	GreenGreenInBlack *float64
+	// Green Input White [range -10000..10000].
+	GreenGreenInWhite *float64
+	// Green Output Black [range -10000..10000].
+	GreenGreenOutBlack *float64
+	// Green Output White [range -10000..10000].
+	GreenGreenOutWhite *float64
+	// Red Gamma [range 0..10].
+	RedRedGamma *float64
+	// Red Input Black [range -10000..10000].
+	RedRedInBlack *float64
+	// Red Input White [range -10000..10000].
+	RedRedInWhite *float64
+	// Red Output Black [range -10000..10000].
+	RedRedOutBlack *float64
+	// Red Output White [range -10000..10000].
+	RedRedOutWhite *float64
+	// Gamma [range 0..10].
+	RgbRgbGamma *float64
+	// Input Black [range -10000..10000].
+	RgbRgbInBlack *float64
+	// Input White [range -10000..10000].
+	RgbRgbInWhite *float64
+	// Output Black [range -10000..10000].
+	RgbRgbOutBlack *float64
+	// Output White [range -10000..10000].
+	RgbRgbOutWhite *float64
+}
+
+// Request to create the `Levels` Color Correction effect.
+type CreateLevelsOptions struct {
+	// Alpha Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+	AlphaClipToOutputBlack *int64
+	// Alpha Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+	AlphaClipToOutputWhite *int64
+	// Alpha Gamma [range 0.1..10].
+	AlphaGamma *float64
+	// Alpha Input Black [range -1..2].
+	AlphaInBlack *float64
+	// Alpha Input White [range -1..2].
+	AlphaInWhite *float64
+	// Alpha Output Black [range -1..2].
+	AlphaOutBlack *float64
+	// Alpha Output White [range -1..2].
+	AlphaOutWhite *float64
+	// Blue Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+	BlueClipToOutputBlack *int64
+	// Blue Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+	BlueClipToOutputWhite *int64
+	// Blue Gamma [range 0.1..10].
+	BlueGamma *float64
+	// Blue Input Black [range -1..2].
+	BlueInBlack *float64
+	// Blue Input White [range -1..2].
+	BlueInWhite *float64
+	// Blue Output Black [range -1..2].
+	BlueOutBlack *float64
+	// Blue Output White [range -1..2].
+	BlueOutWhite *float64
+	// Channel (0: RGB, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+	Channel *int64
+	// Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+	ClipToOutputBlack *int64
+	// Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+	ClipToOutputWhite *int64
+	// Gamma [range 0.1..10].
+	Gamma *float64
+	// Green Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+	GreenClipToOutputBlack *int64
+	// Green Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+	GreenClipToOutputWhite *int64
+	// Green Gamma [range 0.1..10].
+	GreenGamma *float64
+	// Green Input Black [range -1..2].
+	GreenInBlack *float64
+	// Green Input White [range -1..2].
+	GreenInWhite *float64
+	// Green Output Black [range -1..2].
+	GreenOutBlack *float64
+	// Green Output White [range -1..2].
+	GreenOutWhite *float64
+	// Input Black [range -1..2].
+	InBlack *float64
+	// Input White [range -1..2].
+	InWhite *float64
+	// Output Black [range -1..2].
+	OutBlack *float64
+	// Output White [range -1..2].
+	OutWhite *float64
+	// Red Clip To Output Black (0: Off, 1: On, 2: Off for 32 bpc Color).
+	RedClipToOutputBlack *int64
+	// Red Clip To Output White (0: Off, 1: On, 2: Off for 32 bpc Color).
+	RedClipToOutputWhite *int64
+	// Red Gamma [range 0.1..10].
+	RedGamma *float64
+	// Red Input Black [range -1..2].
+	RedInBlack *float64
+	// Red Input White [range -1..2].
+	RedInWhite *float64
+	// Red Output Black [range -1..2].
+	RedOutBlack *float64
+	// Red Output White [range -1..2].
+	RedOutWhite *float64
+}
+
+// Request to create the `Light Rays` Generate effect.
+type CreateLightRaysOptions struct {
+	// Allow Brightening.
+	AllowBrightening *bool
+	// Center.
+	Center *osb.Vector2
+	// Color.
+	Color *osb.Color4
+	// Color from Source.
+	ColorFromSource *bool
+	// Direction (0: Away From Center, 1: Toward Center).
+	Direction *int64
+	// Intensity [range 0..600].
+	Intensity *float64
+	// Radius [range 0..4000].
+	Radius *float64
+	// Shape (0: Round, 1: Square).
+	Shape *int64
+	// Transfer Mode (0: Add, 1: Lighten, 2: Screen, 3: None).
+	TransferMode *int64
+	// Warp Softness [range 0..400].
+	WarpSoftness *float64
+}
+
+// Request to create the `Light Sweep` Generate effect.
+type CreateLightSweepOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Direction.
+	Direction *float64
+	// Edge Intensity [range 0..500].
+	EdgeIntensity *float64
+	// Edge Thickness [range 0..100].
+	EdgeThickness *float64
+	// Light Color.
+	LightColor *osb.Color4
+	// Light Reception (0: Add, 1: Composite, 2: Cutout).
+	LightReceptionMode *int64
+	// Shape (0: Linear, 1: Smooth, 2: Sharp).
+	Shape *int64
+	// Sweep Intensity [range 0..500].
+	SweepIntensity *float64
+	// Width [range 0..4000].
+	Width *float64
+}
+
+// Request to create the `Light Wipe` Transition effect.
+type CreateLightWipeOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Color.
+	Color *osb.Color4
+	// Color from Source.
+	ColorFromSource *bool
+	// Completion [range 0..100].
+	Completion *float64
+	// Direction.
+	Direction *float64
+	// Intensity [range 0..1000].
+	Intensity *float64
+	// Reverse Transition.
+	Reverse *bool
+	// Shape (0: Doors, 1: Round, 2: Square).
+	Shape *int64
+}
+
+// Request to create the `Lightning` Obsolete effect.
+type CreateLightningOptions struct {
+	// Amplitude [range 0..1000].
+	Amplitude *float64
+	// Blending Mode (0: Normal, 1: Add, 2: Screen).
+	BlendingMode *int64
+	// Branch Angle.
+	BranchAngle *float64
+	// Branching [range 0..1].
+	Branching *float64
+	// Branch Seg. Length [range 0..2].
+	BranchSegLength *float64
+	// Branch Segments [range 1..32].
+	BranchSegments *float64
+	// Branch Width [range 0..1].
+	BranchWidth *float64
+	// Core Width [range 0..1].
+	CoreWidth *float64
+	// Detail Amplitude [range 0..1].
+	DetailAmplitude *float64
+	// Detail Level [range 0..6].
+	DetailLevel *float64
+	// End Point.
+	EndPoint *osb.Vector2
+	// Fixed Endpoint.
+	FixedEndpoint *bool
+	// Inside Color.
+	InsideColor *osb.Color4
+	// Outside Color.
+	OutsideColor *osb.Color4
+	// Pull Direction.
+	PullDirection *float64
+	// Pull Force [range -100..100].
+	PullForce *float64
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Rebranching [range 0..1].
+	Rebranching *float64
+	// Rerun At Each Frame.
+	RerunAtEachFrame *bool
+	// Segments [range 1..64].
+	Segments *float64
+	// Speed [range -100..100].
+	Speed *float64
+	// Stability [range 0..1].
+	Stability *float64
+	// Start Point.
+	StartPoint *osb.Vector2
+	// Width [range 0..100].
+	Width *float64
+	// Width Variation [range 0..1].
+	WidthVariation *float64
+}
+
+// Request to create the `Line Removal` Keying effect.
+type CreateLineRemovalOptions struct {
+	// Frame Offset [range -100..100].
+	FrameOffset *float64
+	// Mirror Blend [range 0..100].
+	MirrorBlend *float64
+	// Point A.
+	PointA *osb.Vector2
+	// Point B.
+	PointB *osb.Vector2
+	// Removal Style (0: Fade, 1: Frame Offset, 2: Displace, 3: Displace Horizontal).
+	RemovalStyle *int64
+	// Slope [range 0..100].
+	Slope *float64
+	// Thickness [range 0..100].
+	Thickness *float64
+}
+
+// Request to create the `Line Sweep` Transition effect.
+type CreateLineSweepOptions struct {
+	// Completion [range 0..100].
+	Completion *float64
+	// Direction.
+	Direction *float64
+	// Flip Direction.
+	FlipDirection *bool
+	// Slant [range -500..500].
+	Slant *float64
+	// Thickness [range 1..500].
+	Thickness *float64
+}
+
+// Request to create the `Linear Color Key` Keying effect.
+type CreateLinearColorKeyOptions struct {
+	// Key Color.
+	KeyColor *osb.Color4
+	// Key Operation (0: Key Colors, 1: Keep Colors).
+	KeyOperation *int64
+	// Match colors (0: Using RGB, 1: Using Hue, 2: Using Chroma).
+	MatchColors *int64
+	// Matching Softness [range 0..100].
+	Softness *float64
+	// Matching Tolerance [range 0..100].
+	Tolerance *float64
+	// View (0: Final Output, 1: Source Only, 2: Matte Only).
+	View *int64
+}
+
+// Request to create the `Linear Wipe` Transition effect.
+type CreateLinearWipeOptions struct {
+	// Wipe Angle.
+	Angle *float64
+	// Transition Completion [range 0..100].
+	Completion *float64
+	// Feather [range 0..32000].
+	Feather *float64
+}
+
+// Request to create the `Liquid Particles` Simulation effect.
+type CreateLiquidParticlesOptions struct {
+	// Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+	Animation *int64
+	// Birth Rate [range 0..20].
+	BirthRate *float64
+	// Blob Birth Size [range 0..10].
+	BlobBirthSize *float64
+	// Blob Death Size [range 0..10].
+	BlobDeathSize *float64
+	// Blob Influence [range 0..400].
+	BlobInfluence *float64
+	// Direction.
+	Direction *float64
+	// Extra [range 0..10].
+	Extra *float64
+	// Gravity [range -20..20].
+	Gravity *float64
+	// Influence Map (0: Constant Blobs, 1: Blob In, 2: Blob Out, 3: Blob In & Out).
+	InfluenceMap *int64
+	// Light Color.
+	LightLightColor *osb.Color4
+	// Light Direction.
+	LightLightDirection *float64
+	// Light Height [range -100..100].
+	LightLightHeight *float64
+	// Light Intensity [range 0..400].
+	LightLightIntensity *float64
+	// Light Position.
+	LightLightPosition *osb.Vector2
+	// Light Type (0: Distant Light, 1: Point Light).
+	LightLightType *int64
+	// Using (0: Effect Light, 1: Comp Lights).
+	LightUsing *int64
+	// Longevity (sec) [range 0..100].
+	Longevity *float64
+	// Producer.
+	Producer *osb.Vector2
+	// Radius X [range 0..2000].
+	RadiusX *float64
+	// Radius Y [range 0..2000].
+	RadiusY *float64
+	// Resistance [range 0..20].
+	Resistance *float64
+	// Ambient [range -200..200].
+	ShadingAmbient *float64
+	// Diffuse [range 0..200].
+	ShadingDiffuse *float64
+	// Material Opacity [range 0..100].
+	ShadingMaterialOpacity *float64
+	// Metal [range 0..100].
+	ShadingMetal *float64
+	// Roughness [range 0.001..1].
+	ShadingRoughness *float64
+	// Specular [range 0..200].
+	ShadingSpecular *float64
+	// Velocity [range -20..20].
+	Velocity *float64
+}
+
+// Request to create the `Liquify` Distort effect.
+type CreateLiquifyOptions struct {
+	// Brush Pressure [range 1..100].
+	BrushPressure *float64
+	// Brush Size [range 1..600].
+	BrushSize *float64
+	// Distortion Display Quality (0: Draft, 1: Smooth).
+	DistortionDisplayQuality *int64
+	// Distortion Mesh Offset.
+	DistortionMeshOffset *osb.Vector2
+	// Distortion Percentage [range 0..200].
+	DistortionPercentage *float64
+	// Freeze Area Mask.
+	FreezeAreaMask *float64
+	// Mesh Color.
+	MeshColor *osb.Color4
+	// Mesh Size (0: Small, 1: Medium, 2: Large).
+	MeshSize *int64
+	// Reconstruction Mode (0: Revert, 1: Displace, 2: Amplitwist, 3: Affine).
+	ReconstructionMode *int64
+	// Tool (0: Warp, 1: Turbulence, 2: Twirl Clockwise, 3: Twirl Counterclockwise, 4: Pucker, 5: Bloat, 6: Shift Pixels, 7: Reflection, 8: Clone, 9: Reconstruction, 10: Freeze, 11: Thaw).
+	Tool *int64
+	// Turbulent Jitter [range 1..100].
+	TurbulentJitter *float64
+	// View Freeze Area Mask.
+	ViewFreezeAreaMask *bool
+	// View Mesh.
+	ViewMesh *bool
+}
+
+// Request to create the `Luma Key` Obsolete effect.
+type CreateLumaKeyOptions struct {
+	// Edge Feather [range 0..100].
+	EdgeFeather *float64
+	// Edge Thin [range -5..5].
+	EdgeThin *float64
+	// Key Type (0: Key Out Brighter, 1: Key Out Darker, 2: Key Out Similar, 3: Key Out Dissimilar).
+	KeyType *int64
+	// Threshold [range 0..255].
+	Threshold *float64
+	// Tolerance [range 0..255].
+	Tolerance *float64
+}
+
+// Request to create the `Luminance Image Wipe` Transition effect.
+type CreateLuminanceImageWipeOptions struct {
+	// Auto Softness.
+	AutoSoftness *bool
+	// Blur [range 0..200].
+	Blur *float64
+	// Border Softness [range 0..100].
+	BorderSoftness *float64
+	// Completion [range 0..100].
+	Completion *float64
+	// Inverse Gradient.
+	InverseGradient *bool
+	// Layer.
+	Layer *int32
+	// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness, 6: Saturation).
+	Property *int64
+}
+
+// Request to create the `Magnify` Distort effect.
+type CreateMagnifyOptions struct {
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity).
+	BlendingMode *int64
+	// Center.
+	Center *osb.Vector2
+	// Feather [range 0..4000].
+	Feather *float64
+	// Link (0: None, 1: Size To Magnification, 2: Size & Feather To Magnification).
+	Link *int64
+	// Magnification [range 1..10000].
+	Magnification *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Resize Layer.
+	ResizeLayer *bool
+	// Scaling (0: Standard, 1: Soft, 2: Scatter).
+	Scaling *int64
+	// Shape (0: Circle, 1: Square).
+	Shape *int64
+	// Size [range 0..4000].
+	Size *float64
+}
+
+// Request to create the `Match Grain` Noise & Grain effect.
+type CreateMatchGrainOptions struct {
+	// Animate Smoothly.
+	AnimationAnimateSmoothly *bool
+	// Animation Speed [range 0..100].
+	AnimationAnimationSpeed *float64
+	// Random Seed [range 0..100000].
+	AnimationRandomSeed *float64
+	// Blending Mode (0: Film, 1: Multiply, 2: Add, 3: Screen, 4: Overlay).
+	ApplicationBlendingMode *int64
+	// Blue Highlights [range 0..10].
+	ApplicationChannelBalanceBlueHighlights *float64
+	// Blue Midtones [range 0..10].
+	ApplicationChannelBalanceBlueMidtones *float64
+	// Blue Shadows [range 0..10].
+	ApplicationChannelBalanceBlueShadows *float64
+	// Green Highlights [range 0..10].
+	ApplicationChannelBalanceGreenHighlights *float64
+	// Green Midtones [range 0..10].
+	ApplicationChannelBalanceGreenMidtones *float64
+	// Green Shadows [range 0..10].
+	ApplicationChannelBalanceGreenShadows *float64
+	// Red Highlights [range 0..10].
+	ApplicationChannelBalanceRedHighlights *float64
+	// Red Midtones [range 0..10].
+	ApplicationChannelBalanceRedMidtones *float64
+	// Red Shadows [range 0..10].
+	ApplicationChannelBalanceRedShadows *float64
+	// Highlights [range 0..10].
+	ApplicationHighlights *float64
+	// Midpoint [range 0..1].
+	ApplicationMidpoint *float64
+	// Midtones [range 0..10].
+	ApplicationMidtones *float64
+	// Shadows [range 0..10].
+	ApplicationShadows *float64
+	// Amount [range 0..100].
+	BlendWithOriginalAmount *float64
+	// Blur Matte [range 0..1000].
+	BlendWithOriginalBlurMatte *float64
+	// Invert Match.
+	BlendWithOriginalColorMatchingInvertMatch *bool
+	// Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+	BlendWithOriginalColorMatchingMatchColorUsing *int64
+	// Matching Color.
+	BlendWithOriginalColorMatchingMatchingColor *osb.Color4
+	// Matching Softness [range 0..100].
+	BlendWithOriginalColorMatchingMatchingSoftness *float64
+	// Matching Tolerance [range 0..100].
+	BlendWithOriginalColorMatchingMatchingTolerance *float64
+	// Combine Match and Mask Using (0: Add, 1: Multiply).
+	BlendWithOriginalCombineMatchAndMaskUsing *int64
+	// If Mask Size Differs (0: Center, 1: Stretch to Fit).
+	BlendWithOriginalMaskingLayerIfMaskSizeDiffers *int64
+	// Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+	BlendWithOriginalMaskingLayerMaskingMode *int64
+	// Mask Layer.
+	BlendWithOriginalMaskingLayerMaskLayer *int32
+	// Blue Balance [range 0..10].
+	ColorBlueBalance *float64
+	// Green Balance [range 0..10].
+	ColorGreenBalance *float64
+	// Monochromatic.
+	ColorMonochromatic *bool
+	// Red Balance [range 0..10].
+	ColorRedBalance *float64
+	// Saturation [range 0..10].
+	ColorSaturation *float64
+	// Tint Amount [range 0..1].
+	ColorTintAmount *float64
+	// Tint Color.
+	ColorTintColor *osb.Color4
+	// Compensate for Existing Noise [range 0..100].
+	CompensateForExistingNoise *float64
+	// Noise Source Layer.
+	NoiseSourceLayer *int32
+	// Box Color.
+	PreviewRegionBoxColor *osb.Color4
+	// Center.
+	PreviewRegionCenter *osb.Vector2
+	// Height [range 1..10000].
+	PreviewRegionHeight *float64
+	// Show Box.
+	PreviewRegionShowBox *bool
+	// Width [range 1..10000].
+	PreviewRegionWidth *float64
+	// 1 [range 0..10].
+	SamplingIntensityIntensity1 *float64
+	// 10 [range 0..10].
+	SamplingIntensityIntensity10 *float64
+	// 2 [range 0..10].
+	SamplingIntensityIntensity2 *float64
+	// 3 [range 0..10].
+	SamplingIntensityIntensity3 *float64
+	// 4 [range 0..10].
+	SamplingIntensityIntensity4 *float64
+	// 5 [range 0..10].
+	SamplingIntensityIntensity5 *float64
+	// 6 [range 0..10].
+	SamplingIntensityIntensity6 *float64
+	// 7 [range 0..10].
+	SamplingIntensityIntensity7 *float64
+	// 8 [range 0..10].
+	SamplingIntensityIntensity8 *float64
+	// 9 [range 0..10].
+	SamplingIntensityIntensity9 *float64
+	// 1.
+	SamplingNoiseSamplePointsPoint1 *osb.Vector2
+	// 10.
+	SamplingNoiseSamplePointsPoint10 *osb.Vector2
+	// 2.
+	SamplingNoiseSamplePointsPoint2 *osb.Vector2
+	// 3.
+	SamplingNoiseSamplePointsPoint3 *osb.Vector2
+	// 4.
+	SamplingNoiseSamplePointsPoint4 *osb.Vector2
+	// 5.
+	SamplingNoiseSamplePointsPoint5 *osb.Vector2
+	// 6.
+	SamplingNoiseSamplePointsPoint6 *osb.Vector2
+	// 7.
+	SamplingNoiseSamplePointsPoint7 *osb.Vector2
+	// 8.
+	SamplingNoiseSamplePointsPoint8 *osb.Vector2
+	// 9.
+	SamplingNoiseSamplePointsPoint9 *osb.Vector2
+	// Number of Samples [range 1..500].
+	SamplingNumberOfSamples *float64
+	// Sample Box Color.
+	SamplingSampleBoxColor *osb.Color4
+	// Sample Size [range 3..64].
+	SamplingSampleSize *float64
+	// Sampling Process (0: Automatic, 1: Manual).
+	SamplingSamplingProcess *int64
+	// Source Frame [range -1..100000].
+	SamplingSourceFrame *float64
+	// Aspect Ratio [range 0.05..20].
+	TweakingAspectRatio *float64
+	// Blue Intensity [range 0..10].
+	TweakingChannelIntensitiesBlueIntensity *float64
+	// Green Intensity [range 0..10].
+	TweakingChannelIntensitiesGreenIntensity *float64
+	// Red Intensity [range 0..10].
+	TweakingChannelIntensitiesRedIntensity *float64
+	// Blue Size [range 0..10].
+	TweakingChannelSizeBlueSize *float64
+	// Green Size [range 0..10].
+	TweakingChannelSizeGreenSize *float64
+	// Red Size [range 0..10].
+	TweakingChannelSizeRedSize *float64
+	// Intensity [range 0..100].
+	TweakingIntensity *float64
+	// Size [range 0.05..100].
+	TweakingSize *float64
+	// Softness [range 0..100].
+	TweakingSoftness *float64
+	// Viewing Mode (0: Preview, 1: Noise Samples, 2: Compensation Samples, 3: Blending Matte, 4: Final Output).
+	ViewingMode *int64
+}
+
+// Request to create the `Matte Choker` Matte effect.
+type CreateMatteChokerOptions struct {
+	// Choke 1 [range -127..127].
+	Choke1 *float64
+	// Choke 2 [range -127..127].
+	Choke2 *float64
+	// Geometric Softness 1 [range 0..1000].
+	GeometricSoftness1 *float64
+	// Geometric Softness 2 [range 0..1000].
+	GeometricSoftness2 *float64
+	// Gray Level Softness 1 [range 0..100].
+	GrayLevelSoftness1 *float64
+	// Gray Level Softness 2 [range 0..100].
+	GrayLevelSoftness2 *float64
+	// Iterations [range 1..100].
+	Iterations *float64
+}
+
+// Request to create the `Median (Legacy)` Noise & Grain effect.
+type CreateMedianLegacyOptions struct {
+	// Operate On Alpha Channel.
+	OperateOnAlphaChannel *bool
+	// Radius [range 0..255].
+	Radius *float64
+}
+
+// Request to create the `Median` Noise & Grain effect.
+type CreateMedianOptions struct {
+	// Operate On Alpha Channel.
+	OperateOnAlpha *bool
+	// Radius [range 0..255].
+	Radius *float64
+}
+
+// Request to create the `Mesh Warp` Distort effect.
+type CreateMeshWarpOptions struct {
+	// Columns [range 1..31].
+	Columns *float64
+	// Quality [range 1..10].
+	Quality *float64
+	// Rows [range 1..31].
+	Rows *float64
+}
+
+// Request to create the `Minimax` Channel effect.
+type CreateMinimaxOptions struct {
+	// Channel (0: Color, 1: Alpha, 2: Alpha and Color, 3: Red, 4: Green, 5: Blue).
+	Channel *int64
+	// Direction (0: Horizontal & Vertical, 1: Just Horizontal, 2: Just Vertical).
+	Direction *int64
+	// Don't Shrink Edges.
+	DontShrinkEdges *bool
+	// Operation (0: Minimum, 1: Maximum, 2: Minimum Then Maximum, 3: Maximum Then Minimum).
+	Operation *int64
+	// Radius [range 0..500].
+	Radius *float64
+}
+
+// Request to create the `Mirror` Distort effect.
+type CreateMirrorOptions struct {
+	// Reflection Angle.
+	Angle *float64
+	// Reflection Center.
+	Center *osb.Vector2
+}
+
+// Request to create the `Modulator` Audio effect.
+type CreateModulatorOptions struct {
+	// Amplitude Modulation [range 0..100].
+	AmplitudeModulation *float64
+	// Modulation Depth [range 0..100].
+	ModulationDepth *float64
+	// Modulation Rate [range 0..100].
+	ModulationRate *float64
+	// Modulation Type (0: Sine, 1: Triangle).
+	ModulationType *int64
+}
+
+// Request to create the `Mosaic` Stylize effect.
+type CreateMosaicOptions struct {
+	// Horizontal Blocks [range 1..4000].
+	Horizontal *float64
+	// Sharp Colors.
+	SharpColors *bool
+	// Vertical Blocks [range 1..4000].
+	Vertical *float64
+}
+
+// Request to create the `Motion Tile` Stylize effect.
+type CreateMotionTileOptions struct {
+	// Horizontal Phase Shift.
+	HorizontalPhaseShift *bool
+	// Mirror Edges.
+	MirrorEdges *bool
+	// Output Height [range 1..1000].
+	OutputHeight *float64
+	// Output Width [range 1..1000].
+	OutputWidth *float64
+	// Phase.
+	Phase *float64
+	// Tile Center.
+	TileCenter *osb.Vector2
+	// Tile Height [range 1..1000].
+	TileHeight *float64
+	// Tile Width [range 1..1000].
+	TileWidth *float64
+}
+
+// Request to create the `Multi-Tone Tint` Color Correction effect.
+type CreateMultiToneTintOptions struct {
+	// Blend w. Original [range 0..100].
+	Blend *float64
+	// Brights.
+	Brights *osb.Color4
+	// Darktones.
+	Darktones *osb.Color4
+	// Highlights.
+	Highlights *osb.Color4
+	// Midtones.
+	Midtones *osb.Color4
+	// Shadows.
+	Shadows *osb.Color4
+	// Tones (0: Duotone, 1: Tritone, 2: Pentone, 3: Solid).
+	Tones *int64
+}
+
+// Request to create the `Noise Alpha` Noise & Grain effect.
+type CreateNoiseAlphaOptions struct {
+	// Amount [range 0..100].
+	Amount *float64
+	// Noise (0: Uniform Random, 1: Squared Random, 2: Uniform Animation, 3: Squared Animation).
+	Noise *int64
+	// Cycle [range 1..100].
+	NoiseOptionsCycle *float64
+	// Cycle Noise.
+	NoiseOptionsCycleNoise *bool
+	// Noise Phase.
+	NoisePhase *float64
+	// Original Alpha (0: Add, 1: Clamp, 2: Scale, 3: Edges).
+	OriginalAlpha *int64
+	// Overflow (0: Clip, 1: Wrap Back, 2: Wrap).
+	Overflow *int64
+	// Random Seed [range 0..100000].
+	RandomSeed *float64
+}
+
+// Request to create the `Noise HLS Auto` Noise & Grain effect.
+type CreateNoiseHLSAutoOptions struct {
+	// Grain Size [range 0..100].
+	GrainSize *float64
+	// Hue [range 0..1000].
+	Hue *float64
+	// Lightness [range 0..1000].
+	Lightness *float64
+	// Noise (0: Uniform, 1: Squared, 2: Grain).
+	Noise *int64
+	// Noise Animation Speed [range 0..1000].
+	NoiseAnimationSpeed *float64
+	// Saturation [range 0..1000].
+	Saturation *float64
+}
+
+// Request to create the `Noise HLS` Noise & Grain effect.
+type CreateNoiseHLSOptions struct {
+	// Grain Size [range 0..100].
+	GrainSize *float64
+	// Hue [range 0..1000].
+	Hue *float64
+	// Lightness [range 0..1000].
+	Lightness *float64
+	// Noise (0: Uniform, 1: Squared, 2: Grain).
+	Noise *int64
+	// Noise Phase.
+	NoisePhase *float64
+	// Saturation [range 0..1000].
+	Saturation *float64
+}
+
+// Request to create the `Noise` Noise & Grain effect.
+type CreateNoiseOptions struct {
+	// Amount of Noise [range 0..100].
+	Amount *float64
+	// Clip Result Values.
+	Clip *bool
+	// Use Color Noise.
+	Color *bool
+}
+
+// Request to create the `Numbers` Text effect.
+type CreateNumbersOptions struct {
+	// Composite On Original.
+	CompositeOnOriginal *bool
+	// Display Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+	FillAndStrokeDisplayOptions *int64
+	// Fill Color.
+	FillAndStrokeFillColor *osb.Color4
+	// Position.
+	FillAndStrokePosition *osb.Vector2
+	// Stroke Color.
+	FillAndStrokeStrokeColor *osb.Color4
+	// Stroke Width [range 0..50].
+	FillAndStrokeStrokeWidth *float64
+	// Current Time/Date.
+	FormatCurrentTimeDate *bool
+	// Decimal Places [range 0..10].
+	FormatDecimalPlaces *float64
+	// Random Values.
+	FormatRandomValues *bool
+	// Type (0: Number, 1: Number [Leading Zeros], 2: Timecode [30], 3: Timecode [25], 4: Timecode [24], 5: Time, 6: Numerical Date, 7: Short Date, 8: Long Date, 9: Hexadecimal).
+	FormatType *int64
+	// Value/Offset/Random Max [range -30000..30000].
+	FormatValue *float64
+	// Proportional Spacing.
+	ProportionalSpacing *bool
+	// Size [range 0..512].
+	Size *float64
+	// Tracking [range -100..100].
+	Tracking *float64
+}
+
+// Request to create the `OCIO CDL Transform` Color Correction effect.
+type CreateOCIOCDLTransformOptions struct {
+	// CCC ID.
+	CccId *string
+	// Direction (0: Forward, 1: Inverse).
+	Direction *int64
+	// File.
+	File *string
+	// Offset Blue [range -100..100].
+	OffsetBlue *float64
+	// Offset Green [range -100..100].
+	OffsetGreen *float64
+	// Offset Red [range -100..100].
+	OffsetRed *float64
+	// Power Blue [range 0..100].
+	PowerBlue *float64
+	// Power Green [range 0..100].
+	PowerGreen *float64
+	// Power Red [range 0..100].
+	PowerRed *float64
+	// Saturation [range 0..100].
+	Saturation *float64
+	// Slope Blue [range 0..100].
+	SlopeBlue *float64
+	// Slope Green [range 0..100].
+	SlopeGreen *float64
+	// Slope Red [range 0..100].
+	SlopeRed *float64
+	// Style (0: ASC CDL v1.2, 1: No Clamp).
+	Style *int64
+}
+
+// Request to create the `OCIO Color Space Transform` Color Correction effect.
+type CreateOCIOColorSpaceTransformOptions struct {
+	// Configuration (0: Built-in (EffectCraft minimal), 1: Custom (.ocio file)).
+	Config *int64
+	// Config File (.ocio).
+	ConfigFile *string
+	// Destination (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+	Destination *int64
+	// Destination (config name).
+	DestinationName *string
+	// Direction (0: Forward, 1: Inverse).
+	Direction *int64
+	// Source (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+	Source *int64
+	// Source (config name).
+	SourceName *string
+}
+
+// Request to create the `OCIO Display Transform` Color Correction effect.
+type CreateOCIODisplayTransformOptions struct {
+	// Configuration (0: Built-in (EffectCraft minimal), 1: Custom (.ocio file)).
+	Config *int64
+	// Config File (.ocio).
+	ConfigFile *string
+	// Direction (0: Forward, 1: Inverse).
+	Direction *int64
+	// Display Device (0: sRGB, 1: Rec.1886 Rec.709, 2: Display P3, 3: Rec.2100-PQ).
+	Display *int64
+	// Display (config name).
+	DisplayName *string
+	// Input Color Space (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+	Source *int64
+	// Source (config name).
+	SourceName *string
+	// View Transform (0: Standard, 1: Tone Mapped, 2: Raw).
+	View *int64
+	// View (config name).
+	ViewName *string
+}
+
+// Request to create the `OCIO File Transform` Color Correction effect.
+type CreateOCIOFileTransformOptions struct {
+	// CCC ID.
+	CccId *string
+	// Direction (0: Forward, 1: Inverse).
+	Direction *int64
+	// File.
+	File *string
+	// Interpolation (0: Nearest, 1: Linear, 2: Tetrahedral, 3: Best).
+	Interpolation *int64
+}
+
+// Request to create the `OCIO Look Transform` Color Correction effect.
+type CreateOCIOLookTransformOptions struct {
+	// Configuration (0: Built-in (EffectCraft minimal)).
+	Config *int64
+	// Destination (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+	Destination *int64
+	// Direction (0: Forward, 1: Inverse).
+	Direction *int64
+	// Look (0: None, 1: Warm, 2: Cool, 3: High Contrast, 4: Low Contrast, 5: Desaturated, 6: Vivid).
+	Look *int64
+	// Looks.
+	Looks *string
+	// Source (0: ACES2065-1, 1: ACEScg, 2: ACEScct, 3: Linear Rec.709 (sRGB), 4: sRGB, 5: Gamma 2.4 Rec.709, 6: Linear Rec.2020, 7: Gamma 2.4 Rec.2020, 8: Linear P3-D65, 9: Display P3, 10: CIE-XYZ-D65, 11: Raw).
+	Source *int64
+}
+
+// Request to create the `Object Matte` Matte effect.
+type CreateObjectMatteOptions struct {
+	// Box Bottom Right.
+	BoxBottomRight *osb.Vector2
+	// Box Top Left.
+	BoxTopLeft *osb.Vector2
+	// Invert.
+	Invert *bool
+	// Contrast [range 0..100].
+	ObjectMatteContrast *float64
+	// Feather [range 0..100].
+	ObjectMatteFeather *float64
+	// Shift Edge [range -100..100].
+	ObjectMatteShiftEdge *float64
+	// Object Point.
+	ObjectPoint *osb.Vector2
+	// Frames After [range 0..600].
+	ObjectTrackingFramesAfter *float64
+	// Frames Before [range 0..600].
+	ObjectTrackingFramesBefore *float64
+	// Reference Frame.
+	ObjectTrackingReferenceFrame *float64
+	// Track Object.
+	ObjectTrackingTrackObject *bool
+	// Use Box.
+	UseBox *bool
+	// View (0: Final Output, 1: Matte).
+	View *int64
+}
+
+// Request to create the `Offset` Distort effect.
+type CreateOffsetOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Shift Center To.
+	Shift *osb.Vector2
+}
+
+// Request to create the `Optics Compensation` Distort effect.
+type CreateOpticsCompensationOptions struct {
+	// Field Of View (FOV) [range 0..180].
+	FieldOfView *float64
+	// FOV Orientation (0: Horizontal, 1: Vertical, 2: Diagonal).
+	FovOrientation *int64
+	// Optimal Pixels (Invalidates Resize).
+	OptimalPixels *bool
+	// Resize (0: Off, 1: Max 2X, 2: Max 4X, 3: Unlimited).
+	Resize *int64
+	// Reverse Lens Distortion.
+	ReverseLensDistortion *bool
+	// View Center.
+	ViewCenter *osb.Vector2
+}
+
+// Request to create the `Organic Displacement` Distort effect.
+type CreateOrganicDisplacementOptions struct {
+	// Ambient [range 0..200].
+	Ambient *float64
+	// Blob Layer.
+	BlobLayer *int32
+	// Cut Away [range 0..100].
+	CutAway *float64
+	// Diffuse [range 0..200].
+	Diffuse *float64
+	// Light Color.
+	LightColor *osb.Color4
+	// Light Direction.
+	LightDirection *float64
+	// Light Height [range 0..100].
+	LightHeight *float64
+	// Light Intensity [range 0..1000].
+	LightIntensity *float64
+	// Light Position.
+	LightPosition *osb.Vector2
+	// Light Type (0: Distant Light, 1: Point Light).
+	LightType *int64
+	// Metal [range 0..100].
+	Metal *float64
+	// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+	Property *int64
+	// Roughness [range 0.001..1].
+	Roughness *float64
+	// Softness [range 0..500].
+	Softness *float64
+	// Specular [range 0..200].
+	Specular *float64
+	// Using (0: Effect Light, 1: AE Lights).
+	Using *int64
+}
+
+// Request to create the `Out-of-Range Display` Utility effect.
+type CreateOutOfRangeDisplayOptions struct {
+	// Channel (0: Max RGB, 1: Red, 2: Green, 3: Blue, 4: Alpha, 5: Luminance).
+	Channel *int64
+	// Highlight Color.
+	HighlightColor *osb.Color4
+}
+
+// Request to create the `PS Arbitrary Map` Color Correction effect.
+type CreatePSArbitraryMapOptions struct {
+	// Apply Phase Map To Alpha.
+	ApplyPhaseMapToAlpha *bool
+	// Phase [range -1000..1000].
+	Phase *float64
+}
+
+// Request to create the `Page Curl` Distort effect.
+type CreatePageCurlOptions struct {
+	// Back Page.
+	BackPage *int32
+	// Back Opacity [range 0..100].
+	BackPageOpacity *float64
+	// Controls (0: Classic UI, 1: Top Left Corner, 2: Top Right Corner, 3: Bottom Left Corner, 4: Bottom Right Corner).
+	Controls *int64
+	// Fold Direction.
+	FoldDirection *float64
+	// Fold Position.
+	FoldPosition *osb.Vector2
+	// Fold Radius [range 0..1000].
+	FoldRadius *float64
+	// Light Direction.
+	LightDirection *float64
+	// Paper Color.
+	PaperColor *osb.Color4
+	// Render (0: Front & Back Page, 1: Back Page, 2: Front Page).
+	Render *int64
+}
+
+// Request to create the `Paint Beads` Generate effect.
+type CreatePaintBeadsOptions struct {
+	// Brush Position.
+	BrushPosition *osb.Vector2
+	// Density [range 0..32].
+	Density *float64
+	// Light Color.
+	LightLightColor *osb.Color4
+	// Light Direction.
+	LightLightDirection *float64
+	// Light Height [range -100..100].
+	LightLightHeight *float64
+	// Light Intensity [range 0..1000].
+	LightLightIntensity *float64
+	// Light Position.
+	LightLightPosition *osb.Vector2
+	// Light Type (0: Distant Light, 1: Point Light).
+	LightLightType *int64
+	// Using (0: Effect Light, 1: AE Lights).
+	LightUsing *int64
+	// Reflection.
+	Reflection *float64
+	// Ambient [range 0..200].
+	ShadingAmbient *float64
+	// Diffuse [range 0..200].
+	ShadingDiffuse *float64
+	// Metal [range 0..100].
+	ShadingMetal *float64
+	// Roughness [range 0.001..1].
+	ShadingRoughness *float64
+	// Specular [range 0..200].
+	ShadingSpecular *float64
+	// Strength [range 0..100].
+	Strength *float64
+	// Stroke Width [range 0..500].
+	StrokeWidth *float64
+	// Style (0: Over Layer, 1: Glue Only).
+	Style *int64
+	// Time Span (sec) [range 0..60].
+	TimeSpan *float64
+	// Wobble Height [range 0..1000].
+	WobbleHeight *float64
+	// Wobble Speed [range -100..100].
+	WobbleSpeed *float64
+	// Wobble Width [range 0..1000].
+	WobbleWidth *float64
+}
+
+// Request to create the `Paint Bucket` Generate effect.
+type CreatePaintBucketOptions struct {
+	// Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Hue, 5: Saturation, 6: Color, 7: Luminosity, 8: Behind, 9: Fill Only).
+	BlendingMode *int64
+	// Color.
+	Color *osb.Color4
+	// Feather Softness [range 0..100].
+	FeatherSoftness *float64
+	// Fill Point.
+	FillPoint *osb.Vector2
+	// Fill Selector (0: Color & Alpha, 1: Straight Color, 2: Transparency, 3: Opacity, 4: Alpha Channel).
+	FillSelector *int64
+	// Invert Fill.
+	InvertFill *bool
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Spread Radius [range 0..100].
+	SpreadRadius *float64
+	// Stroke (0: Antialias, 1: Feather, 2: Spread, 3: Choke, 4: Stroke).
+	Stroke *int64
+	// Stroke Width [range 0..100].
+	StrokeWidth *float64
+	// Tolerance [range 0..255].
+	Tolerance *float64
+	// View Threshold.
+	ViewThreshold *bool
+}
+
+// Request to create the `Paint` Paint effect.
+type CreatePaintOptions struct {
+	// Paint on Transparent.
+	OnTransparent *bool
+}
+
+// Request to create the `Palette Map` Stylize effect.
+type CreatePaletteMapOptions struct {
+	// Color Loop (0: 1x, 1: 2x, 2: 3x, 3: 4x).
+	ColorLoop *int64
+	// Flow Layer.
+	FlowLayer *int32
+	// Phase.
+	Phase *float64
+	// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness, 6: Hue, 7: Saturation).
+	Property *int64
+	// Sample A.
+	SampleA *osb.Vector2
+	// Sample B.
+	SampleB *osb.Vector2
+	// Smoothness [range 0..200].
+	Smoothness *float64
+}
+
+// Request to create the `Parametric EQ` Audio effect.
+type CreateParametricEQOptions struct {
+	// Band 1 Bandwidth [range 1..100].
+	Band1Bandwidth *float64
+	// Band 1 Boost/Cut [range -24..24].
+	Band1BoostCut *float64
+	// Band 1 Enabled.
+	Band1Enable *bool
+	// Band 1 Frequency [range 20..20000].
+	Band1Frequency *float64
+	// Band 2 Bandwidth [range 1..100].
+	Band2Bandwidth *float64
+	// Band 2 Boost/Cut [range -24..24].
+	Band2BoostCut *float64
+	// Band 2 Enabled.
+	Band2Enable *bool
+	// Band 2 Frequency [range 20..20000].
+	Band2Frequency *float64
+	// Band 3 Bandwidth [range 1..100].
+	Band3Bandwidth *float64
+	// Band 3 Boost/Cut [range -24..24].
+	Band3BoostCut *float64
+	// Band 3 Enabled.
+	Band3Enable *bool
+	// Band 3 Frequency [range 20..20000].
+	Band3Frequency *float64
+}
+
+// Request to create the `Particle Emitter 2D` Simulation effect.
+type CreateParticleEmitter2DOptions struct {
+	// Birth Rate [range 0..100].
+	BirthRate *float64
+	// Longevity (sec) [range 0..100].
+	Longevity *float64
+	// Birth Color.
+	ParticleBirthColor *osb.Color4
+	// Birth Size [range 0..20].
+	ParticleBirthSize *float64
+	// Color Map (0: Birth to Death, 1: Origin to Death, 2: Origin Constant).
+	ParticleColorMap *int64
+	// Death Color.
+	ParticleDeathColor *osb.Color4
+	// Death Size [range 0..20].
+	ParticleDeathSize *float64
+	// Max Opacity [range 0..100].
+	ParticleMaxOpacity *float64
+	// Opacity Map (0: Fade In and Out, 1: Constant, 2: Fade In, 3: Fade Out).
+	ParticleOpacityMap *int64
+	// Particle Type (0: Line, 1: Shaded Sphere, 2: Faded Sphere, 3: Bubble, 4: Star, 5: Motion Polygon, 6: Tri-Polygon, 7: Cube, 8: Textured Square).
+	ParticleParticleType *int64
+	// Size Variation [range 0..100].
+	ParticleSizeVariation *float64
+	// Source Alpha Inheritance.
+	ParticleSourceAlphaInheritance *bool
+	// Transfer Mode (0: Composite, 1: Screen, 2: Add, 3: Black Matte).
+	ParticleTransferMode *int64
+	// Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+	PhysicsAnimation *int64
+	// Direction.
+	PhysicsDirection *float64
+	// Extra [range 0..10].
+	PhysicsExtra *float64
+	// Gravity [range -20..20].
+	PhysicsGravity *float64
+	// Inherit Velocity % [range -100..100].
+	PhysicsInheritVelocity *float64
+	// Resistance [range 0..20].
+	PhysicsResistance *float64
+	// Velocity [range -20..20].
+	PhysicsVelocity *float64
+	// Position.
+	ProducerPosition *osb.Vector2
+	// Radius X [range 0..2000].
+	ProducerRadiusX *float64
+	// Radius Y [range 0..2000].
+	ProducerRadiusY *float64
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+}
+
+// Request to create the `Particle Emitter 3D` Simulation effect.
+type CreateParticleEmitter3DOptions struct {
+	// Birth Rate [range 0..100].
+	BirthRate *float64
+	// Composite With Original.
+	ExtrasCompositeWithOriginal *bool
+	// Distance [range 0.01..100].
+	ExtrasDepthCueDistance *float64
+	// Fog Color.
+	ExtrasDepthCueFogColor *osb.Color4
+	// Type (0: None, 1: Fade, 2: Fog).
+	ExtrasDepthCueType *int64
+	// Distance [range 0..100].
+	ExtrasEffectCameraDistance *float64
+	// FOV [range 1..179].
+	ExtrasEffectCameraFov *float64
+	// Rotation X.
+	ExtrasEffectCameraRotationX *float64
+	// Rotation Y.
+	ExtrasEffectCameraRotationY *float64
+	// Rotation Z.
+	ExtrasEffectCameraRotationZ *float64
+	// Hold Particle Release.
+	ExtrasHoldParticleRelease *bool
+	// Light X [range -1..1].
+	ExtrasLightDirectionLightX *float64
+	// Light Y [range -1..1].
+	ExtrasLightDirectionLightY *float64
+	// Light Z [range -1..1].
+	ExtrasLightDirectionLightZ *float64
+	// Random Seed [range 0..10000].
+	ExtrasRandomSeed *float64
+	// Longevity (sec) [range 0..100].
+	Longevity *float64
+	// Birth Color.
+	ParticleBirthColor *osb.Color4
+	// Birth Size [range 0..10].
+	ParticleBirthSize *float64
+	// Color Map (0: Birth to Death, 1: Custom).
+	ParticleColorMap *int64
+	// Color At 25%.
+	ParticleCustomColorMapColorAt25 *osb.Color4
+	// Color At 50%.
+	ParticleCustomColorMapColorAt50 *osb.Color4
+	// Color At 75%.
+	ParticleCustomColorMapColorAt75 *osb.Color4
+	// Color At Birth.
+	ParticleCustomColorMapColorAtBirth *osb.Color4
+	// Color At Death.
+	ParticleCustomColorMapColorAtDeath *osb.Color4
+	// Death Color.
+	ParticleDeathColor *osb.Color4
+	// Death Size [range 0..10].
+	ParticleDeathSize *float64
+	// Max Opacity [range 0..100].
+	ParticleMaxOpacity *float64
+	// Opacity Map (0: Fade In and Out, 1: Constant, 2: Fade In, 3: Fade Out).
+	ParticleOpacityMap *int64
+	// Particle Type (0: Line, 1: Shaded Sphere, 2: Faded Sphere, 3: Bubble, 4: Star, 5: Motion Polygon, 6: Tri-Polygon, 7: Cube, 8: Textured Square).
+	ParticleParticleType *int64
+	// Rotation Axis (0: Z Axis, 1: X Axis, 2: Y Axis, 3: Random Axis).
+	ParticleRotationAxis *int64
+	// Initial Rotation.
+	ParticleRotationInitial *float64
+	// Random Initial Rotation [range 0..360].
+	ParticleRotationInitialVariation *float64
+	// Rotation Speed (°/s) [range -3600..3600].
+	ParticleRotationSpeed *float64
+	// Random Rotation Speed [range 0..100].
+	ParticleRotationSpeedVariation *float64
+	// Size Variation [range 0..100].
+	ParticleSizeVariation *float64
+	// Align To Direction.
+	ParticleTextureAlignToDirection *bool
+	// Scatter [range 0..100].
+	ParticleTextureScatter *float64
+	// Texture Layer.
+	ParticleTextureTextureLayer *int32
+	// Texture Time (0: Current, 1: Birth).
+	ParticleTextureTextureTime *int64
+	// Transfer Mode (0: Composite, 1: Screen, 2: Add, 3: Black Matte).
+	ParticleTransferMode *int64
+	// Volume Shade (approx.) [range 0..100].
+	ParticleVolumeShade *float64
+	// Animation (0: Explosive, 1: Direction Axis, 2: Cone Axis, 3: Viscouse, 4: Twirly, 5: Vortex, 6: Fire, 7: Jet Sideways, 8: Fractal Omni, 9: Fractal Uni).
+	PhysicsAnimation *int64
+	// Axis X [range -1..1].
+	PhysicsDirectionAxisAxisX *float64
+	// Axis Y [range -1..1].
+	PhysicsDirectionAxisAxisY *float64
+	// Axis Z [range -1..1].
+	PhysicsDirectionAxisAxisZ *float64
+	// Extra [range 0..10].
+	PhysicsExtra *float64
+	// Extra Angle.
+	PhysicsExtraAngle *float64
+	// Bounce Spread [range 0..100].
+	PhysicsFloorBounceSpread *float64
+	// Bounciness [range 0..200].
+	PhysicsFloorBounciness *float64
+	// Floor Action (0: None, 1: Bounce, 2: Stick).
+	PhysicsFloorFloorAction *int64
+	// Floor Position [range -10..10].
+	PhysicsFloorFloorPosition *float64
+	// Particle Visibility (0: All, 1: Above Floor, 2: Below Floor).
+	PhysicsFloorParticleVisibility *int64
+	// Random Bounciness [range 0..100].
+	PhysicsFloorRandomBounciness *float64
+	// Render Animation.
+	PhysicsFloorRenderAnimation *bool
+	// Gravity [range -10..10].
+	PhysicsGravity *float64
+	// Gravity X [range -1..1].
+	PhysicsGravityVectorGravityX *float64
+	// Gravity Y [range -1..1].
+	PhysicsGravityVectorGravityY *float64
+	// Gravity Z [range -1..1].
+	PhysicsGravityVectorGravityZ *float64
+	// Inherit Velocity % [range -100..100].
+	PhysicsInheritVelocity *float64
+	// Resistance [range 0..20].
+	PhysicsResistance *float64
+	// Velocity [range -10..10].
+	PhysicsVelocity *float64
+	// Position X [range -10..10].
+	ProducerProducerX *float64
+	// Position Y [range -10..10].
+	ProducerProducerY *float64
+	// Position Z [range -10..10].
+	ProducerProducerZ *float64
+	// Radius X [range 0..10].
+	ProducerRadiusX *float64
+	// Radius Y [range 0..10].
+	ProducerRadiusY *float64
+	// Radius Z [range 0..10].
+	ProducerRadiusZ *float64
+}
+
+// Request to create the `Particle Playground` Simulation effect.
+type CreateParticlePlaygroundOptions struct {
+	// Direction.
+	CannonBarrelAngle *float64
+	// Barrel Radius [range -1000..1000].
+	CannonBarrelRadius *float64
+	// Color.
+	CannonCannonColor *osb.Color4
+	// Particle Radius [range 0..500].
+	CannonCannonParticleRadius *float64
+	// Position.
+	CannonCannonPosition *osb.Vector2
+	// Direction Random Spread [range 0..3600].
+	CannonDirectionRandomSpread *float64
+	// Particles Per Second [range 0..5000].
+	CannonParticlesPerSecond *float64
+	// Velocity [range 0..10000].
+	CannonVelocity *float64
+	// Velocity Random Spread [range 0..5000].
+	CannonVelocityRandomSpread *float64
+	// Age Feather [range 0..1000].
+	EphemeralPropertyMapperAffectsAgeFeather *float64
+	// Characters.
+	EphemeralPropertyMapperAffectsCharacters *string
+	// Older/Younger than [range -1000..1000].
+	EphemeralPropertyMapperAffectsOlderYoungerThan *float64
+	// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+	EphemeralPropertyMapperAffectsParticlesFrom *int64
+	// Selection Map.
+	EphemeralPropertyMapperAffectsSelectionMap *int32
+	// Max [range -10000..10000].
+	EphemeralPropertyMapperBlueMax *float64
+	// Min [range -10000..10000].
+	EphemeralPropertyMapperBlueMin *float64
+	// Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+	EphemeralPropertyMapperBlueOperator *int64
+	// Max [range -10000..10000].
+	EphemeralPropertyMapperGreenMax *float64
+	// Min [range -10000..10000].
+	EphemeralPropertyMapperGreenMin *float64
+	// Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+	EphemeralPropertyMapperGreenOperator *int64
+	// Map Blue To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+	EphemeralPropertyMapperMapBlueTo *int64
+	// Map Green To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+	EphemeralPropertyMapperMapGreenTo *int64
+	// Map Red To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+	EphemeralPropertyMapperMapRedTo *int64
+	// Max [range -10000..10000].
+	EphemeralPropertyMapperRedMax *float64
+	// Min [range -10000..10000].
+	EphemeralPropertyMapperRedMin *float64
+	// Operator (0: Set, 1: Add, 2: Difference, 3: Subtract, 4: Multiply, 5: Min, 6: Max).
+	EphemeralPropertyMapperRedOperator *int64
+	// Use Layer As Map.
+	EphemeralPropertyMapperUseLayerAsMap *int32
+	// Age Feather [range 0..1000].
+	GravityAffectsAgeFeather *float64
+	// Characters.
+	GravityAffectsCharacters *string
+	// Older/Younger than [range -1000..1000].
+	GravityAffectsOlderYoungerThan *float64
+	// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+	GravityAffectsParticlesFrom *int64
+	// Selection Map.
+	GravityAffectsSelectionMap *int32
+	// Direction.
+	GravityGravityDirection *float64
+	// Force [range 0..10000].
+	GravityGravityForce *float64
+	// Force Random Spread [range 0..1000].
+	GravityGravityForceRandomSpread *float64
+	// Color.
+	GridGridColor *osb.Color4
+	// Height [range 0..20000].
+	GridGridHeight *float64
+	// Particle Radius [range 0..500].
+	GridGridParticleRadius *float64
+	// Position.
+	GridGridPosition *osb.Vector2
+	// Width [range 0..20000].
+	GridGridWidth *float64
+	// Particles Across [range 0..1000].
+	GridParticlesAcross *float64
+	// Particles Down [range 0..1000].
+	GridParticlesDown *float64
+	// Explode Layer.
+	LayerExploderExplodeLayer *int32
+	// Radius of New Particles [range 0..500].
+	LayerExploderRadiusOfNewParticles *float64
+	// Velocity Dispersion [range 0..5000].
+	LayerExploderVelocityDispersion *float64
+	// Age Feather [range 0..1000].
+	LayerMapAffectsAgeFeather *float64
+	// Characters.
+	LayerMapAffectsCharacters *string
+	// Older/Younger than [range -1000..1000].
+	LayerMapAffectsOlderYoungerThan *float64
+	// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+	LayerMapAffectsParticlesFrom *int64
+	// Selection Map.
+	LayerMapAffectsSelectionMap *int32
+	// Use Layer.
+	LayerMapLayerMapLayer *int32
+	// Time Offset [range -1000..1000].
+	LayerMapTimeOffset *float64
+	// Time Offset Type (0: Relative, 1: Absolute, 2: Relative Random, 3: Absolute Random).
+	LayerMapTimeOffsetType *int64
+	// Auto-Orient Rotation.
+	OptionsAutoOrientRotation *bool
+	// Cannon Text.
+	OptionsCannonText *string
+	// Grid Text.
+	OptionsGridText *string
+	// Age Feather [range 0..1000].
+	ParticleExploderAffectsAgeFeather *float64
+	// Characters.
+	ParticleExploderAffectsCharacters *string
+	// Older/Younger than [range -1000..1000].
+	ParticleExploderAffectsOlderYoungerThan *float64
+	// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+	ParticleExploderAffectsParticlesFrom *int64
+	// Selection Map.
+	ParticleExploderAffectsSelectionMap *int32
+	// Radius of New Particles [range 0..500].
+	ParticleExploderRadiusOfNewParticles *float64
+	// Velocity Dispersion [range 0..5000].
+	ParticleExploderVelocityDispersion *float64
+	// Age Feather [range 0..1000].
+	PersistentPropertyMapperAffectsAgeFeather *float64
+	// Characters.
+	PersistentPropertyMapperAffectsCharacters *string
+	// Older/Younger than [range -1000..1000].
+	PersistentPropertyMapperAffectsOlderYoungerThan *float64
+	// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+	PersistentPropertyMapperAffectsParticlesFrom *int64
+	// Selection Map.
+	PersistentPropertyMapperAffectsSelectionMap *int32
+	// Max [range -10000..10000].
+	PersistentPropertyMapperBlueMax *float64
+	// Min [range -10000..10000].
+	PersistentPropertyMapperBlueMin *float64
+	// Max [range -10000..10000].
+	PersistentPropertyMapperGreenMax *float64
+	// Min [range -10000..10000].
+	PersistentPropertyMapperGreenMin *float64
+	// Map Blue To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+	PersistentPropertyMapperMapBlueTo *int64
+	// Map Green To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+	PersistentPropertyMapperMapGreenTo *int64
+	// Map Red To (0: None, 1: Red, 2: Green, 3: Blue, 4: Kinetic Friction, 5: Static Friction, 6: Angle, 7: Angular Velocity, 8: Torque, 9: Scale, 10: X Scale, 11: Y Scale, 12: X, 13: Y, 14: Gradient Velocity, 15: X Speed, 16: Y Speed, 17: Gradient Force, 18: X Force, 19: Y Force, 20: Opacity, 21: Mass, 22: Lifespan, 23: Character, 24: Font Size, 25: Time Offset, 26: Scale Speed).
+	PersistentPropertyMapperMapRedTo *int64
+	// Max [range -10000..10000].
+	PersistentPropertyMapperRedMax *float64
+	// Min [range -10000..10000].
+	PersistentPropertyMapperRedMin *float64
+	// Use Layer As Map.
+	PersistentPropertyMapperUseLayerAsMap *int32
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Age Feather [range 0..1000].
+	RepelAffectsAgeFeather *float64
+	// Characters.
+	RepelAffectsCharacters *string
+	// Older/Younger than [range -1000..1000].
+	RepelAffectsOlderYoungerThan *float64
+	// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+	RepelAffectsParticlesFrom *int64
+	// Selection Map.
+	RepelAffectsSelectionMap *int32
+	// Force [range -100..100].
+	RepelRepelForce *float64
+	// Force Radius [range 0..1000].
+	RepelRepelForceRadius *float64
+	// Age Feather [range 0..1000].
+	RepelRepellerAgeFeather *float64
+	// Characters.
+	RepelRepellerCharacters *string
+	// Older/Younger than [range -1000..1000].
+	RepelRepellerOlderYoungerThan *float64
+	// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+	RepelRepellerParticlesFrom *int64
+	// Selection Map.
+	RepelRepellerSelectionMap *int32
+	// Age Feather [range 0..1000].
+	WallAffectsAgeFeather *float64
+	// Characters.
+	WallAffectsCharacters *string
+	// Older/Younger than [range -1000..1000].
+	WallAffectsOlderYoungerThan *float64
+	// Particles From (0: All, 1: Cannon, 2: Grid, 3: Layer Exploder, 4: Particle Exploder, 5: Grid & Layer Exploder, 6: Cannon & Grid, 7: Cannon & Particle Exploder).
+	WallAffectsParticlesFrom *int64
+	// Selection Map.
+	WallAffectsSelectionMap *int32
+	// Boundary.
+	WallWallBoundary *float64
+}
+
+// Request to create the `Path Text` Obsolete effect.
+type CreatePathTextOptions struct {
+	// Fade Time [range 0..100].
+	AdvancedFadeTime *float64
+	// Baseline Jitter Max [range 0..1000].
+	AdvancedJitterSettingsBaselineJitterMax *float64
+	// Kerning Jitter Max [range 0..1000].
+	AdvancedJitterSettingsKerningJitterMax *float64
+	// Rotation Jitter Max [range 0..360].
+	AdvancedJitterSettingsRotationJitterMax *float64
+	// Scale Jitter Max [range 0..1000].
+	AdvancedJitterSettingsScaleJitterMax *float64
+	// Visible Characters [range 0..1024].
+	AdvancedVisibleCharacters *float64
+	// Horizontal Scale [range 1..1000].
+	CharacterHorizontalScale *float64
+	// Horizontal Shear [range -70..70].
+	CharacterHorizontalShear *float64
+	// Kerning.
+	CharacterKerning *string
+	// Character Rotation.
+	CharacterOrientationCharacterRotation *float64
+	// Character Shear [range -70..70].
+	CharacterOrientationCharacterShear *float64
+	// Size [range 0..512].
+	CharacterSize *float64
+	// Tracking [range -100..100].
+	CharacterTracking *float64
+	// Vertical Scale [range 1..1000].
+	CharacterVerticalScale *float64
+	// Composite On Original.
+	CompositeOnOriginal *bool
+	// Options (0: Fill Only, 1: Stroke Only, 2: Fill Over Stroke, 3: Stroke Over Fill).
+	FillAndStrokeDisplayOptions *int64
+	// Fill Color.
+	FillAndStrokeFillColor *osb.Color4
+	// Stroke Color.
+	FillAndStrokeStrokeColor *osb.Color4
+	// Stroke Width [range 0..50].
+	FillAndStrokeStrokeWidth *float64
+	// Alignment (0: Left, 1: Right, 2: Center, 3: Force).
+	ParagraphAlignment *int64
+	// Baseline Shift [range -1000..1000].
+	ParagraphBaselineShift *float64
+	// Left Margin [range -10000..10000].
+	ParagraphLeftMargin *float64
+	// Line Spacing [range -1000..1000].
+	ParagraphLineSpacing *float64
+	// Right Margin [range -10000..10000].
+	ParagraphRightMargin *float64
+	// Tangent 1/Circle Point.
+	PathOptionsControlPointsTangent1 *osb.Vector2
+	// Tangent 2.
+	PathOptionsControlPointsTangent2 *osb.Vector2
+	// Vertex 1/Circle Center.
+	PathOptionsControlPointsVertex1 *osb.Vector2
+	// Vertex 2/Line Right.
+	PathOptionsControlPointsVertex2 *osb.Vector2
+	// Custom Path [range 0..32].
+	PathOptionsCustomPath *float64
+	// Reverse Path.
+	PathOptionsReversePath *bool
+	// Shape Type (0: Bezier, 1: Circle, 2: Loop, 3: Line).
+	PathOptionsShapeType *int64
+	// Text.
+	Text *string
+}
+
+// Request to create the `Perspective Pin` Distort effect.
+type CreatePerspectivePinOptions struct {
+	// Bottom Left.
+	BottomLeft *osb.Vector2
+	// Bottom Right.
+	BottomRight *osb.Vector2
+	// Bottom [range -200..1000].
+	ExpandBottom *float64
+	// Left [range -200..1000].
+	ExpandLeft *float64
+	// Right [range -200..1000].
+	ExpandRight *float64
+	// Top [range -200..1000].
+	ExpandTop *float64
+	// Perspective [range 0..100].
+	Perspective *float64
+	// Top Left.
+	TopLeft *osb.Vector2
+	// Top Right.
+	TopRight *osb.Vector2
+	// Unstretch.
+	Unstretch *bool
+}
+
+// Request to create the `Photo Filter` Color Correction effect.
+type CreatePhotoFilterOptions struct {
+	// Color.
+	Color *osb.Color4
+	// Density [range 0..100].
+	Density *float64
+	// Filter (0: Warming Filter (85), 1: Warming Filter (LBA), 2: Warming Filter (81), 3: Cooling Filter (80), 4: Cooling Filter (LBB), 5: Cooling Filter (82), 6: Red, 7: Orange, 8: Yellow, 9: Green, 10: Cyan, 11: Blue, 12: Violet, 13: Magenta, 14: Sepia, 15: Deep Red, 16: Deep Blue, 17: Deep Emerald, 18: Deep Yellow, 19: Underwater, 20: Custom).
+	Filter *int64
+	// Preserve Luminosity.
+	PreserveLuminosity *bool
+}
+
+// Request to create the `Pixel Motion Blur` Time effect.
+type CreatePixelMotionBlurOptions struct {
+	// Shutter Angle [range 0..720].
+	ShutterAngle *float64
+	// Shutter Control (0: Automatic, 1: Manual).
+	ShutterControl *int64
+	// Shutter Samples [range 1..64].
+	ShutterSamples *float64
+	// Vector Detail [range 0..100].
+	VectorDetail *float64
+}
+
+// Request to create the `Pixel Scatter` Simulation effect.
+type CreatePixelScatterOptions struct {
+	// Left Twist.
+	LeftTwist *float64
+	// Right Twist.
+	RightTwist *float64
+	// Scatter [range 0..1000].
+	Scatter *float64
+	// Transfer Mode (0: Composite, 1: Add).
+	TransferMode *int64
+}
+
+// Request to create the `Pixel Shatter` Simulation effect.
+type CreatePixelShatterOptions struct {
+	// Direction Randomness [range 0..100].
+	DirectionRandomness *float64
+	// Enable Depth Sort.
+	EnableDepthSort *bool
+	// Force [range -1000..1000].
+	Force *float64
+	// Force Center.
+	ForceCenter *osb.Vector2
+	// Gravity [range -20..20].
+	Gravity *float64
+	// Grid Spacing [range 1..500].
+	GridSpacing *float64
+	// Object (0: Polygon, 1: Textured Polygon, 2: Square, 3: Textured Square).
+	Object *int64
+	// Speed Randomness [range 0..100].
+	SpeedRandomness *float64
+	// Spinning.
+	Spinning *float64
+	// Start Time (sec) [range -1000..1000].
+	StartTime *float64
+}
+
+// Request to create the `Plastic Shading` Stylize effect.
+type CreatePlasticShadingOptions struct {
+	// Ambient [range 0..200].
+	Ambient *float64
+	// Ambient Light Color.
+	AmbientLightColor *osb.Color4
+	// Bump Layer.
+	BumpLayer *int32
+	// Cut Max [range 0..100].
+	CutMax *float64
+	// Cut Min [range 0..100].
+	CutMin *float64
+	// Diffuse [range 0..200].
+	Diffuse *float64
+	// Dust [range 0..100].
+	Dust *float64
+	// Height [range -100..100].
+	Height *float64
+	// Light Color.
+	LightColor *osb.Color4
+	// Light Direction.
+	LightDirection *float64
+	// Light Height [range -100..100].
+	LightHeight *float64
+	// Light Intensity [range 0..400].
+	LightIntensity *float64
+	// Light Position.
+	LightPosition *osb.Vector2
+	// Light Type (0: Distant Light, 1: Point Light).
+	LightType *int64
+	// Metal [range 0..100].
+	Metal *float64
+	// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Lightness).
+	Property *int64
+	// Roughness [range 0.001..0.5].
+	Roughness *float64
+	// Softness [range 0..200].
+	Softness *float64
+	// Specular [range 0..200].
+	Specular *float64
+	// Using (0: Effect Light, 1: AE Lights).
+	Using *int64
+}
+
+// Request to create the `Point Control` Expression Controls effect.
+type CreatePointControlOptions struct {
+	// Point.
+	Point *osb.Vector2
+}
+
+// Request to create the `Polar Coordinates` Distort effect.
+type CreatePolarCoordinatesOptions struct {
+	// Type of Conversion (0: Rect to Polar, 1: Polar to Rect).
+	Conversion *int64
+	// Interpolation [range 0..100].
+	Interpolation *float64
+}
+
+// Request to create the `Posterize` Stylize effect.
+type CreatePosterizeOptions struct {
+	// Level [range 2..255].
+	Level *float64
+}
+
+// Request to create the `Posterize Time` Time effect.
+type CreatePosterizeTimeOptions struct {
+	// Frame Rate [range 0.1..99].
+	FrameRate *float64
+}
+
+// Request to create the `Pulsed Ripple` Distort effect.
+type CreatePulsedRippleOptions struct {
+	// Amplitude [range -1000..1000].
+	Amplitude *float64
+	// Center.
+	Center *osb.Vector2
+	// Pulse Level (animate) [range -1000..1000].
+	PulseLevel *float64
+	// Render Bump As Well.
+	RenderBump *bool
+	// Time Span (sec) [range 0.01..100].
+	TimeSpan *float64
+}
+
+// Request to create the `Puppet` Distort effect.
+type CreatePuppetOptions struct {
+	// Mesh Rotation Refinement [range 0..100].
+	Refinement *float64
+}
+
+// Request to create the `RGB Threshold` Stylize effect.
+type CreateRGBThresholdOptions struct {
+	// Blend w. Original [range 0..100].
+	Blend *float64
+	// Blue Threshold [range 0..255].
+	BlueThreshold *float64
+	// Green Threshold [range 0..255].
+	GreenThreshold *float64
+	// Invert Blue Channel.
+	InvertBlue *bool
+	// Invert Green Channel.
+	InvertGreen *bool
+	// Invert Red Channel.
+	InvertRed *bool
+	// Red Threshold [range 0..255].
+	RedThreshold *float64
+}
+
+// Request to create the `Radial Blur` Blur & Sharpen effect.
+type CreateRadialBlurOptions struct {
+	// Amount [range 0..1000].
+	Amount *float64
+	// Antialiasing (Best Quality) (0: Low, 1: High).
+	Antialiasing *int64
+	// Center.
+	Center *osb.Vector2
+	// Random Seed [range 0..100000].
+	RandomSeed *float64
+	// Type (0: Spin, 1: Zoom).
+	Type *int64
+}
+
+// Request to create the `Radial Light Burst` Generate effect.
+type CreateRadialLightBurstOptions struct {
+	// Burst (0: Straight, 1: Fade, 2: Center).
+	Burst *int64
+	// Center.
+	Center *osb.Vector2
+	// Color.
+	Color *osb.Color4
+	// Halo Alpha.
+	HaloAlpha *bool
+	// Intensity [range 0..600].
+	Intensity *float64
+	// Ray Length [range 0..100].
+	RayLength *float64
+	// Set Color.
+	SetColor *bool
+}
+
+// Request to create the `Radial Scale Wipe` Transition effect.
+type CreateRadialScaleWipeOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Completion [range 0..100].
+	Completion *float64
+	// Reverse Transition.
+	Reverse *bool
+}
+
+// Request to create the `Radial Shadow` Perspective effect.
+type CreateRadialShadowOptions struct {
+	// Shadow Color.
+	Color *osb.Color4
+	// Color Influence [range 0..100].
+	ColorInfluence *float64
+	// Light Source.
+	LightSource *osb.Vector2
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Projection Distance [range 0..1000].
+	ProjectionDistance *float64
+	// Render (0: Regular, 1: Glass Edge).
+	Render *int64
+	// Resize Layer.
+	ResizeLayer *bool
+	// Shadow Only.
+	ShadowOnly *bool
+	// Softness [range 0..1000].
+	Softness *float64
+}
+
+// Request to create the `Radial Wipe` Transition effect.
+type CreateRadialWipeOptions struct {
+	// Wipe Center.
+	Center *osb.Vector2
+	// Transition Completion [range 0..100].
+	Completion *float64
+	// Feather [range 0..32000].
+	Feather *float64
+	// Start Angle.
+	StartAngle *float64
+	// Wipe (0: Clockwise, 1: Counterclockwise, 2: Both).
+	Wipe *int64
+}
+
+// Request to create the `Radio Waves` Generate effect.
+type CreateRadioWavesOptions struct {
+	// Contour [range 0..100].
+	ImageContourContour *float64
+	// Invert Input.
+	ImageContourInvertInput *bool
+	// Pre-Blur [range 0..100].
+	ImageContourPreBlur *float64
+	// Source Center.
+	ImageContourSourceCenter *osb.Vector2
+	// Source Layer.
+	ImageContourSourceLayer *int32
+	// Tolerance [range 0..100].
+	ImageContourTolerance *float64
+	// Value Channel (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+	ImageContourValueChannel *int64
+	// Value Threshold [range 0..255].
+	ImageContourValueThreshold *float64
+	// Parameters Are Set At (0: Birth, 1: Each Frame).
+	ParametersAreSetAt *int64
+	// Curve Size [range 0..100].
+	PolygonCurveSize *float64
+	// Curvyness [range -100..100].
+	PolygonCurvyness *float64
+	// Sides [range 3..64].
+	PolygonSides *float64
+	// Star.
+	PolygonStar *bool
+	// Star Depth [range -1..1].
+	PolygonStarDepth *float64
+	// Producer Point.
+	ProducerPoint *osb.Vector2
+	// Render Quality [range 1..10].
+	RenderQuality *float64
+	// Mask.
+	WaveMaskMask *float64
+	// Direction.
+	WaveMotionDirection *float64
+	// Expansion [range 0..10000].
+	WaveMotionExpansion *float64
+	// Frequency [range 0.01..100].
+	WaveMotionFrequency *float64
+	// Lifespan (sec) [range 0.01..100].
+	WaveMotionLifespan *float64
+	// Orientation.
+	WaveMotionOrientation *float64
+	// Reflection.
+	WaveMotionReflection *bool
+	// Spin [range -3600..3600].
+	WaveMotionSpin *float64
+	// Velocity [range 0..10000].
+	WaveMotionVelocity *float64
+	// Color.
+	WaveStrokeColor *osb.Color4
+	// End Width [range 0..1000].
+	WaveStrokeEndWidth *float64
+	// Fade-in Time [range 0..100].
+	WaveStrokeFadeInTime *float64
+	// Fade-out Time [range 0..100].
+	WaveStrokeFadeOutTime *float64
+	// Opacity [range 0..100].
+	WaveStrokeOpacity *float64
+	// Profile (0: Square, 1: Taper Front, 2: Taper Back, 3: Taper Both, 4: Sine, 5: Sawtooth Out, 6: Sawtooth In).
+	WaveStrokeProfile *int64
+	// Start Width [range 0..1000].
+	WaveStrokeStartWidth *float64
+	// Wave Type (0: Polygon, 1: Image Contours, 2: Mask).
+	WaveType *int64
+}
+
+// Request to create the `Rainfall` Simulation effect.
+type CreateRainfallOptions struct {
+	// Influence % [range 0..100].
+	BackgroundReflectionInfluence *float64
+	// Spread Height [range 0..1000].
+	BackgroundReflectionSpreadHeight *float64
+	// Spread Width [range 0..1000].
+	BackgroundReflectionSpreadWidth *float64
+	// Color.
+	Color *osb.Color4
+	// Composite With Original.
+	CompositeWithOriginal *bool
+	// Drops [range 0..100000].
+	Drops *float64
+	// Appearance (0: Refracting, 1: Soft Solid).
+	ExtrasAppearance *int64
+	// Embed Depth % [range 0..100].
+	ExtrasEmbedDepth *float64
+	// Ground Level % [range 0..100].
+	ExtrasGroundLevel *float64
+	// Offset.
+	ExtrasOffset *osb.Vector2
+	// Random Seed [range 0..10000].
+	ExtrasRandomSeed *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Scene Depth [range 0..20000].
+	SceneDepth *float64
+	// Size [range 0..50].
+	Size *float64
+	// Speed [range 0..20000].
+	Speed *float64
+	// Spread [range 0..1000].
+	Spread *float64
+	// Transfer Mode (0: Composite, 1: Lighten).
+	TransferMode *int64
+	// Wind [range -10000..10000].
+	Wind *float64
+	// Variation % (Wind) [range 0..100].
+	WindVariation *float64
+}
+
+// Request to create the `Reduce Interlace Flicker` Obsolete effect.
+type CreateReduceInterlaceFlickerOptions struct {
+	// Softness [range 0..100].
+	Softness *float64
+}
+
+// Request to create the `Refine Hard Matte` Matte effect.
+type CreateRefineHardMatteOptions struct {
+	// Alpha Contrast [range 100..1000].
+	AlphaContrast *float64
+	// Choke [range -100..100].
+	Choke *float64
+	// Decontaminate Edge Colors.
+	Decontaminate *bool
+	// Decontamination Amount [range 0..100].
+	DecontaminationAmount *float64
+	// Extend Where Smoothed.
+	ExtendWhereSmoothed *bool
+	// Feather [range 0..100].
+	Feather *float64
+	// Increase Decontamination Radius [range 0..100].
+	IncreaseDecontaminationRadius *float64
+	// Invert.
+	Invert *bool
+	// Higher Quality.
+	MotionBlurHigherQuality *bool
+	// Motion Blur Samples [range 1..64].
+	MotionBlurMotionBlurSamples *float64
+	// Shutter Angle [range 0..720].
+	MotionBlurShutterAngle *float64
+	// Additional Edge Radius [range 1..200].
+	Radius *float64
+	// Reduce Chatter [range 0..100].
+	ReduceChatter *float64
+	// Smooth [range 0..100].
+	Smooth *float64
+	// Use Motion Blur.
+	UseMotionBlur *bool
+	// View Decontamination Map.
+	ViewDecontaminationMap *bool
+}
+
+// Request to create the `Refine Soft Matte` Matte effect.
+type CreateRefineSoftMatteOptions struct {
+	// Calculate Edge Details.
+	CalculateEdgeDetails *bool
+	// Chatter Reduction [range 1..4].
+	ChatterReduction *float64
+	// Contrast [range 0..100].
+	Contrast *float64
+	// Decontaminate Edge Colors.
+	Decontaminate *bool
+	// Decontamination Amount [range 0..100].
+	DecontaminationDecontaminationAmount *float64
+	// Extend Where Smoothed.
+	DecontaminationExtendWhereSmoothed *bool
+	// Increase Decontamination Radius [range 0..100].
+	DecontaminationIncreaseDecontaminationRadius *float64
+	// View Decontamination Map.
+	DecontaminationViewDecontaminationMap *bool
+	// Feather [range 0..100].
+	Feather *float64
+	// Invert.
+	Invert *bool
+	// Higher Quality.
+	MotionBlurHigherQuality *bool
+	// Motion Blur Samples [range 1..64].
+	MotionBlurMotionBlurSamples *float64
+	// Shutter Angle [range 0..720].
+	MotionBlurShutterAngle *float64
+	// Additional Edge Radius [range 1..200].
+	Radius *float64
+	// Reduce Chatter [range 0..100].
+	ReduceChatter *float64
+	// Shift Edge [range -100..100].
+	ShiftEdge *float64
+	// Smooth [range 0..100].
+	Smooth *float64
+	// Use Motion Blur.
+	UseMotionBlur *bool
+	// View Edge Region.
+	ViewEdgeRegion *bool
+}
+
+// Request to create the `Remove Color Matting` Channel effect.
+type CreateRemoveColorMattingOptions struct {
+	// Background Color.
+	BackgroundColor *osb.Color4
+	// Clip HDR Values.
+	ClipHdr *bool
+}
+
+// Request to create the `Remove Grain` Noise & Grain effect.
+type CreateRemoveGrainOptions struct {
+	// Amount [range 0..100].
+	BlendWithOriginalAmount *float64
+	// Blur Matte [range 0..1000].
+	BlendWithOriginalBlurMatte *float64
+	// Invert Match.
+	BlendWithOriginalColorMatchingInvertMatch *bool
+	// Match Color Using (0: RGB, 1: Hue, 2: Chroma).
+	BlendWithOriginalColorMatchingMatchColorUsing *int64
+	// Matching Color.
+	BlendWithOriginalColorMatchingMatchingColor *osb.Color4
+	// Matching Softness [range 0..100].
+	BlendWithOriginalColorMatchingMatchingSoftness *float64
+	// Matching Tolerance [range 0..100].
+	BlendWithOriginalColorMatchingMatchingTolerance *float64
+	// Combine Match and Mask Using (0: Add, 1: Multiply).
+	BlendWithOriginalCombineMatchAndMaskUsing *int64
+	// If Mask Size Differs (0: Center, 1: Stretch to Fit).
+	BlendWithOriginalMaskingLayerIfMaskSizeDiffers *int64
+	// Masking Mode (0: Luminance, 1: Inverted Luminance, 2: Alpha, 3: Inverted Alpha).
+	BlendWithOriginalMaskingLayerMaskingMode *int64
+	// Mask Layer.
+	BlendWithOriginalMaskingLayerMaskLayer *int32
+	// Chroma Suppression [range 0..10].
+	FineTuningChromaSuppression *float64
+	// Clean Solid Areas [range 0..1].
+	FineTuningCleanSolidAreas *float64
+	// Noise Size Bias [range -1..1].
+	FineTuningNoiseSizeBias *float64
+	// Texture [range 0..1].
+	FineTuningTexture *float64
+	// Blue Noise Reduction [range 0..100].
+	NoiseReductionSettingsChannelNoiseReductionBlueNoiseReduction *float64
+	// Green Noise Reduction [range 0..100].
+	NoiseReductionSettingsChannelNoiseReductionGreenNoiseReduction *float64
+	// Red Noise Reduction [range 0..100].
+	NoiseReductionSettingsChannelNoiseReductionRedNoiseReduction *float64
+	// Mode (0: Multichannel, 1: Single Channel).
+	NoiseReductionSettingsMode *int64
+	// Noise Reduction [range 0..100].
+	NoiseReductionSettingsNoiseReduction *float64
+	// Passes [range 1..8].
+	NoiseReductionSettingsPasses *float64
+	// Box Color.
+	PreviewRegionBoxColor *osb.Color4
+	// Center.
+	PreviewRegionCenter *osb.Vector2
+	// Height [range 1..10000].
+	PreviewRegionHeight *float64
+	// Show Box.
+	PreviewRegionShowBox *bool
+	// Width [range 1..10000].
+	PreviewRegionWidth *float64
+	// 1.
+	SamplingNoiseSamplePointsPoint1 *osb.Vector2
+	// 10.
+	SamplingNoiseSamplePointsPoint10 *osb.Vector2
+	// 2.
+	SamplingNoiseSamplePointsPoint2 *osb.Vector2
+	// 3.
+	SamplingNoiseSamplePointsPoint3 *osb.Vector2
+	// 4.
+	SamplingNoiseSamplePointsPoint4 *osb.Vector2
+	// 5.
+	SamplingNoiseSamplePointsPoint5 *osb.Vector2
+	// 6.
+	SamplingNoiseSamplePointsPoint6 *osb.Vector2
+	// 7.
+	SamplingNoiseSamplePointsPoint7 *osb.Vector2
+	// 8.
+	SamplingNoiseSamplePointsPoint8 *osb.Vector2
+	// 9.
+	SamplingNoiseSamplePointsPoint9 *osb.Vector2
+	// Number of Samples [range 1..500].
+	SamplingNumberOfSamples *float64
+	// Sample Box Color.
+	SamplingSampleBoxColor *osb.Color4
+	// Sample Size [range 3..256].
+	SamplingSampleSize *float64
+	// Sampling Process (0: Automatic, 1: Manual).
+	SamplingSamplingProcess *int64
+	// Source Frame [range -1..100000].
+	SamplingSourceFrame *float64
+	// Amount [range 0..100].
+	TemporalFilteringAmount *float64
+	// Enabled.
+	TemporalFilteringEnabled *bool
+	// Motion Sensitivity [range 0..1].
+	TemporalFilteringMotionSensitivity *float64
+	// Amount [range 0..500].
+	UnsharpMaskAmount *float64
+	// Radius [range 0.1..100].
+	UnsharpMaskRadius *float64
+	// Threshold [range 0..255].
+	UnsharpMaskThreshold *float64
+	// Viewing Mode (0: Preview, 1: Noise Samples, 2: Blending Matte, 3: Final Output).
+	ViewingMode *int64
+}
+
+// Request to create the `Reshape` Distort effect.
+type CreateReshapeOptions struct {
+	// Boundary Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+	BoundaryMask *int64
+	// Destination Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+	DestinationMask *int64
+	// Elasticity (0: Stiff, 1: Less Stiff, 2: Below Normal, 3: Absolutely Normal, 4: Above Average, 5: Loose, 6: Liquid, 7: Super Fluid).
+	Elasticity *int64
+	// Interpolation Method (0: Discrete, 1: Linear, 2: Smooth).
+	Interpolation *int64
+	// Percent [range 0..100].
+	Percent *float64
+	// Source Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+	SourceMask *int64
+}
+
+// Request to create the `Reverb` Audio effect.
+type CreateReverbOptions struct {
+	// Brightness [range 0..100].
+	Brightness *float64
+	// Decay [range 0..100].
+	Decay *float64
+	// Diffusion [range 0..100].
+	Diffusion *float64
+	// Dry Out [range 0..100].
+	DryOut *float64
+	// Reverb Time (milliseconds) [range 1..5000].
+	ReverbTime *float64
+	// Wet Out [range 0..100].
+	WetOut *float64
+}
+
+// Request to create the `Ripple` Distort effect.
+type CreateRippleOptions struct {
+	// Center of Ripple.
+	Center *osb.Vector2
+	// Type of Conversion (0: Asymmetric, 1: Symmetric).
+	Conversion *int64
+	// Ripple Phase.
+	Phase *float64
+	// Radius [range 0..100].
+	Radius *float64
+	// Wave Speed [range -15..15].
+	Speed *float64
+	// Wave Height [range 0..400].
+	WaveHeight *float64
+	// Wave Width [range 1..1000].
+	WaveWidth *float64
+}
+
+// Request to create the `Rolling Shutter Repair` Distort effect.
+type CreateRollingShutterRepairOptions struct {
+	// Detailed Analysis.
+	AdvancedDetailedAnalysis *bool
+	// Method (0: Warp, 1: Pixel Motion).
+	AdvancedMethod *int64
+	// Pixel Motion Detail [range 0..100].
+	AdvancedPixelMotionDetail *float64
+	// Rolling Shutter Rate [range 0..100].
+	RollingShutterRate *float64
+	// Scan Direction (0: Top → Bottom, 1: Bottom → Top, 2: Left → Right, 3: Right → Left).
+	ScanDirection *int64
+}
+
+// Request to create the `Roto Brush & Refine Edge` Matte effect.
+type CreateRotoBrushRefineEdgeOptions struct {
+	// Quality (0: Standard, 1: Best).
+	Quality *int64
+	// Contrast [range 0..100].
+	RefineEdgeMatteContrast *float64
+	// Decontaminate Edge Colors.
+	RefineEdgeMatteDecontaminateEdgeColors *bool
+	// Decontamination Amount [range 0..100].
+	RefineEdgeMatteDecontaminationDecontaminationAmount *float64
+	// Extend Where Smoothed.
+	RefineEdgeMatteDecontaminationExtendWhereSmoothed *bool
+	// Increase Decontamination Radius [range 0..100].
+	RefineEdgeMatteDecontaminationIncreaseDecontaminationRadius *float64
+	// View Decontamination Map.
+	RefineEdgeMatteDecontaminationViewDecontaminationMap *bool
+	// Feather [range 0..100].
+	RefineEdgeMatteFeather *float64
+	// Higher Quality.
+	RefineEdgeMatteMotionBlurHigherQuality *bool
+	// Samples [range 1..64].
+	RefineEdgeMatteMotionBlurMotionBlurSamples *float64
+	// Shutter Angle [range 0..720].
+	RefineEdgeMatteMotionBlurShutterAngle *float64
+	// Reduce Chatter [range 0..100].
+	RefineEdgeMatteReduceChatter *float64
+	// Shift Edge [range -100..100].
+	RefineEdgeMatteShiftEdge *float64
+	// Smooth [range 0..100].
+	RefineEdgeMatteSmooth *float64
+	// Use Motion Blur.
+	RefineEdgeMatteUseMotionBlur *bool
+	// Contrast [range 0..100].
+	RotoBrushMatteContrast *float64
+	// Feather [range 0..100].
+	RotoBrushMatteFeather *float64
+	// Show Object [range 0..32].
+	RotoBrushMatteObject *float64
+	// Reduce Chatter [range 0..100].
+	RotoBrushMatteReduceChatter *float64
+	// Shift Edge [range -100..100].
+	RotoBrushMatteShiftEdge *float64
+	// Motion Damping [range 0..100].
+	RotoBrushPropagationMotionDamping *float64
+	// Motion Threshold [range 0..100].
+	RotoBrushPropagationMotionThreshold *float64
+	// Search Radius [range 0..100].
+	RotoBrushPropagationSearchRadius *float64
+	// View Search Region.
+	RotoBrushPropagationViewSearchRegion *bool
+	// Version (0: 1.0, 1: 2.0, 2: 3.0).
+	Version *int64
+}
+
+// Request to create the `Roughen Edges` Stylize effect.
+type CreateRoughenEdgesOptions struct {
+	// Border [range 0..500].
+	Border *float64
+	// Complexity [range 1..10].
+	Complexity *float64
+	// Edge Color.
+	EdgeColor *osb.Color4
+	// Edge Sharpness [range 0..10].
+	EdgeSharpness *float64
+	// Edge Type (0: Roughen, 1: Roughen Color, 2: Cut, 3: Spiky, 4: Rusty, 5: Rusty Color, 6: Photocopy, 7: Photocopy Color).
+	EdgeType *int64
+	// Evolution.
+	Evolution *float64
+	// Cycle (in Revolutions) [range 1..1000].
+	EvolutionOptionsCycle *float64
+	// Cycle Evolution.
+	EvolutionOptionsCycleEvolution *bool
+	// Random Seed [range 0..10000].
+	EvolutionOptionsRandomSeed *float64
+	// Fractal Influence [range 0..1].
+	FractalInfluence *float64
+	// Offset (Turbulence).
+	Offset *osb.Vector2
+	// Scale [range 10..1000].
+	Scale *float64
+	// Stretch Width or Height [range -10..10].
+	Stretch *float64
+}
+
 // Create a sound sample on a layer.
 type CreateSampleOptions struct {
 	// The target layer name.
@@ -1646,6 +7373,752 @@ func NewCreateSampleOptions(path string, time float64) CreateSampleOptions {
 	return CreateSampleOptions{Path: path, Time: time}
 }
 
+// Request to create the `Scale Wipe` Transition effect.
+type CreateScaleWipeOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Direction.
+	Direction *float64
+	// Stretch [range 0..1000].
+	Stretch *float64
+}
+
+// Request to create the `Scaled Tiles` Distort effect.
+type CreateScaledTilesOptions struct {
+	// Blend w. Original [range 0..100].
+	BlendWithOriginal *float64
+	// Center.
+	Center *osb.Vector2
+	// Scale [range 1..10000].
+	Scale *float64
+}
+
+// Request to create the `Scatter` Stylize effect.
+type CreateScatterOptions struct {
+	// Scatter Amount [range 0..1000].
+	Amount *float64
+	// Grain (0: Both, 1: Horizontal, 2: Vertical).
+	Grain *int64
+	// Scatter Randomness.
+	RandomizeEveryFrame *bool
+}
+
+// Request to create the `Screen Color Key` Keying effect.
+type CreateScreenColorKeyOptions struct {
+	// Alpha Bias.
+	AlphaBias *osb.Color4
+	// Despill Bias.
+	DespillBias *osb.Color4
+	// Brightness [range -100..100].
+	EdgeColourCorrectionEdgeBrightness *float64
+	// Colour Balance Hue.
+	EdgeColourCorrectionEdgeColourBalanceHue *float64
+	// Colour Balance Saturation [range 0..100].
+	EdgeColourCorrectionEdgeColourBalanceSaturation *float64
+	// Colour Suppression (0: None, 1: Red, 2: Green, 3: Blue, 4: Cyan, 5: Magenta, 6: Yellow).
+	EdgeColourCorrectionEdgeColourSuppression *int64
+	// Contrast [range -100..100].
+	EdgeColourCorrectionEdgeContrast *float64
+	// Edge Grow [range 0..100].
+	EdgeColourCorrectionEdgeGrow *float64
+	// Edge Hardness [range 0..100].
+	EdgeColourCorrectionEdgeHardness *float64
+	// Saturation [range 0..400].
+	EdgeColourCorrectionEdgeSaturation *float64
+	// Edge Softness [range 0..100].
+	EdgeColourCorrectionEdgeSoftness *float64
+	// Suppression Amount [range 0..100].
+	EdgeColourCorrectionEdgeSuppressionAmount *float64
+	// Suppression Balance [range 0..100].
+	EdgeColourCorrectionEdgeSuppressionBalance *float64
+	// Enable Edge Colour Correction.
+	EdgeColourCorrectionEnableEdgeColourCorrection *bool
+	// Brightness [range -100..100].
+	ForegroundColourCorrectionBrightness *float64
+	// Colour Balance Hue.
+	ForegroundColourCorrectionColourBalanceHue *float64
+	// Colour Balance Saturation [range 0..100].
+	ForegroundColourCorrectionColourBalanceSaturation *float64
+	// Colour Suppression (0: None, 1: Red, 2: Green, 3: Blue, 4: Cyan, 5: Magenta, 6: Yellow).
+	ForegroundColourCorrectionColourSuppression *int64
+	// Contrast [range -100..100].
+	ForegroundColourCorrectionContrast *float64
+	// Enable Colour Correction.
+	ForegroundColourCorrectionEnableColourCorrection *bool
+	// Saturation [range 0..400].
+	ForegroundColourCorrectionSaturation *float64
+	// Suppression Amount [range 0..100].
+	ForegroundColourCorrectionSuppressionAmount *float64
+	// Suppression Balance [range 0..100].
+	ForegroundColourCorrectionSuppressionBalance *float64
+	// Inside Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	InsideMaskInsideMask *int64
+	// Inside Mask Softness [range 0..100].
+	InsideMaskInsideMaskSoftness *float64
+	// Replace Colour.
+	InsideMaskInsideReplaceColour *osb.Color4
+	// Replace Method (0: None, 1: Source, 2: Hard Colour, 3: Soft Colour).
+	InsideMaskInsideReplaceMethod *int64
+	// Invert.
+	InsideMaskInvertInsideMask *bool
+	// Source Alpha (0: Ignore, 1: Add to Inside Mask, 2: Normal).
+	InsideMaskSourceAlpha *int64
+	// Lock Biases Together.
+	LockBiasesTogether *bool
+	// Invert.
+	OutsideMaskInvertOutsideMask *bool
+	// Outside Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8, 9: Mask 9, 10: Mask 10).
+	OutsideMaskOutsideMask *int64
+	// Outside Mask Softness [range 0..100].
+	OutsideMaskOutsideMaskSoftness *float64
+	// Screen Balance [range 0..100].
+	ScreenBalance *float64
+	// Screen Colour.
+	ScreenColour *osb.Color4
+	// Screen Gain [range 0..200].
+	ScreenGain *float64
+	// Clip Black [range 0..100].
+	ScreenMatteClipBlack *float64
+	// Clip Rollback [range 0..100].
+	ScreenMatteClipRollback *float64
+	// Clip White [range 0..100].
+	ScreenMatteClipWhite *float64
+	// Replace Colour.
+	ScreenMatteReplaceColour *osb.Color4
+	// Replace Method (0: None, 1: Source, 2: Hard Colour, 3: Soft Colour).
+	ScreenMatteReplaceMethod *int64
+	// Screen Despot Black [range 0..100].
+	ScreenMatteScreenDespotBlack *float64
+	// Screen Despot White [range 0..100].
+	ScreenMatteScreenDespotWhite *float64
+	// Screen Shrink/Grow [range -100..100].
+	ScreenMatteScreenShrinkGrow *float64
+	// Screen Softness [range 0..100].
+	ScreenMatteScreenSoftness *float64
+	// Screen Pre-blur [range 0..100].
+	ScreenPreblur *float64
+	// Bottom [range 0..100].
+	SourceCropsCropBottom *float64
+	// Left [range 0..100].
+	SourceCropsCropLeft *float64
+	// Right [range 0..100].
+	SourceCropsCropRight *float64
+	// Top [range 0..100].
+	SourceCropsCropTop *float64
+	// Edge Colour.
+	SourceCropsEdgeColour *osb.Color4
+	// Edge Colour Alpha [range 0..100].
+	SourceCropsEdgeColourAlpha *float64
+	// X Method (0: Colour, 1: Repeat, 2: Reflect, 3: Wrap).
+	SourceCropsXMethod *int64
+	// Y Method (0: Colour, 1: Repeat, 2: Reflect, 3: Wrap).
+	SourceCropsYMethod *int64
+	// Unpremultiply Result.
+	UnpremultiplyResult *bool
+	// View (0: Source, 1: Source Alpha, 2: Corrected Source, 3: Colour Correction Edges, 4: Screen Matte, 5: Inside Mask, 6: Outside Mask, 7: Combined Matte, 8: Status, 9: Intermediate Result, 10: Final Result).
+	View *int64
+}
+
+// Request to create the `Screen Key` Keying effect.
+type CreateScreenKeyOptions struct {
+	// Clip Black [range 0..100].
+	ClipBlack *float64
+	// Clip White [range 0..100].
+	ClipWhite *float64
+	// Despill [range 0..100].
+	Despill *float64
+	// Edge Colour (0: Screen Subtract, 1: Source).
+	EdgeColor *int64
+	// Screen Balance [range 0..100].
+	ScreenBalance *float64
+	// Screen Colour.
+	ScreenColor *osb.Color4
+	// Screen Gain [range 0..200].
+	ScreenGain *float64
+	// Screen Pre-blur [range 0..100].
+	ScreenPreblur *float64
+	// Screen Shrink/Grow [range -50..50].
+	ScreenShrinkGrow *float64
+	// Screen Softness [range 0..100].
+	ScreenSoftness *float64
+	// View (0: Final Result, 1: Screen Matte, 2: Status, 3: Source).
+	View *int64
+}
+
+// Request to create the `Scribble` Generate effect.
+type CreateScribbleOptions struct {
+	// Angle.
+	Angle *float64
+	// Color.
+	Color *osb.Color4
+	// Composite (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+	Composite *int64
+	// Edge Width [range 0..1000].
+	EdgeOptionsEdgeWidth *float64
+	// End Cap (0: Round, 1: Butt, 2: Projecting).
+	EdgeOptionsEndCap *int64
+	// Join (0: Round, 1: Miter, 2: Bevel).
+	EdgeOptionsJoin *int64
+	// Miter Limit [range 1..100].
+	EdgeOptionsMiterLimit *float64
+	// End [range 0..100].
+	End *float64
+	// Fill Paths Sequentially.
+	FillPathsSequentially *bool
+	// Fill Type (0: Inside, 1: Centered Edge, 2: Inside Edge, 3: Outside Edge, 4: Left Edge, 5: Right Edge).
+	FillType *int64
+	// Mask.
+	Mask *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Scribble (0: Single Mask, 1: All Masks, 2: All Masks Using Modes).
+	Scribble *int64
+	// Start [range 0..100].
+	Start *float64
+	// Start/End Apply To (0: All Strokes, 1: Each Stroke).
+	StartEndApplyTo *int64
+	// Curviness [range 0..100].
+	StrokeOptionsCurviness *float64
+	// Curviness Variation [range 0..100].
+	StrokeOptionsCurvinessVariation *float64
+	// Path Overlap [range -100..100].
+	StrokeOptionsPathOverlap *float64
+	// Path Overlap Variation [range 0..100].
+	StrokeOptionsPathOverlapVariation *float64
+	// Spacing [range 0.1..100].
+	StrokeOptionsSpacing *float64
+	// Spacing Variation [range 0..100].
+	StrokeOptionsSpacingVariation *float64
+	// Stroke Width [range 0.1..50].
+	StrokeWidth *float64
+	// Wiggles/Second [range 0..100].
+	WigglesPerSecond *float64
+	// Wiggle Type (0: Static, 1: Jumpy, 2: Smooth).
+	WiggleType *int64
+}
+
+// Request to create the `Selective Color` Color Correction effect.
+type CreateSelectiveColorOptions struct {
+	// Colors (0: Reds, 1: Yellows, 2: Greens, 3: Cyans, 4: Blues, 5: Magentas, 6: Whites, 7: Neutrals, 8: Blacks).
+	Colors *int64
+	// Blacks Black [range -100..100].
+	DetailsBlacksBlacksBlack *float64
+	// Blacks Cyan [range -100..100].
+	DetailsBlacksBlacksCyan *float64
+	// Blacks Magenta [range -100..100].
+	DetailsBlacksBlacksMagenta *float64
+	// Blacks Yellow [range -100..100].
+	DetailsBlacksBlacksYellow *float64
+	// Blues Black [range -100..100].
+	DetailsBluesBluesBlack *float64
+	// Blues Cyan [range -100..100].
+	DetailsBluesBluesCyan *float64
+	// Blues Magenta [range -100..100].
+	DetailsBluesBluesMagenta *float64
+	// Blues Yellow [range -100..100].
+	DetailsBluesBluesYellow *float64
+	// Cyans Black [range -100..100].
+	DetailsCyansCyansBlack *float64
+	// Cyans Cyan [range -100..100].
+	DetailsCyansCyansCyan *float64
+	// Cyans Magenta [range -100..100].
+	DetailsCyansCyansMagenta *float64
+	// Cyans Yellow [range -100..100].
+	DetailsCyansCyansYellow *float64
+	// Greens Black [range -100..100].
+	DetailsGreensGreensBlack *float64
+	// Greens Cyan [range -100..100].
+	DetailsGreensGreensCyan *float64
+	// Greens Magenta [range -100..100].
+	DetailsGreensGreensMagenta *float64
+	// Greens Yellow [range -100..100].
+	DetailsGreensGreensYellow *float64
+	// Magentas Black [range -100..100].
+	DetailsMagentasMagentasBlack *float64
+	// Magentas Cyan [range -100..100].
+	DetailsMagentasMagentasCyan *float64
+	// Magentas Magenta [range -100..100].
+	DetailsMagentasMagentasMagenta *float64
+	// Magentas Yellow [range -100..100].
+	DetailsMagentasMagentasYellow *float64
+	// Neutrals Black [range -100..100].
+	DetailsNeutralsNeutralsBlack *float64
+	// Neutrals Cyan [range -100..100].
+	DetailsNeutralsNeutralsCyan *float64
+	// Neutrals Magenta [range -100..100].
+	DetailsNeutralsNeutralsMagenta *float64
+	// Neutrals Yellow [range -100..100].
+	DetailsNeutralsNeutralsYellow *float64
+	// Reds Black [range -100..100].
+	DetailsRedsRedsBlack *float64
+	// Reds Cyan [range -100..100].
+	DetailsRedsRedsCyan *float64
+	// Reds Magenta [range -100..100].
+	DetailsRedsRedsMagenta *float64
+	// Reds Yellow [range -100..100].
+	DetailsRedsRedsYellow *float64
+	// Whites Black [range -100..100].
+	DetailsWhitesWhitesBlack *float64
+	// Whites Cyan [range -100..100].
+	DetailsWhitesWhitesCyan *float64
+	// Whites Magenta [range -100..100].
+	DetailsWhitesWhitesMagenta *float64
+	// Whites Yellow [range -100..100].
+	DetailsWhitesWhitesYellow *float64
+	// Yellows Black [range -100..100].
+	DetailsYellowsYellowsBlack *float64
+	// Yellows Cyan [range -100..100].
+	DetailsYellowsYellowsCyan *float64
+	// Yellows Magenta [range -100..100].
+	DetailsYellowsYellowsMagenta *float64
+	// Yellows Yellow [range -100..100].
+	DetailsYellowsYellowsYellow *float64
+	// Method (0: Relative, 1: Absolute).
+	Method *int64
+}
+
+// Request to create the `Serrated Wipe` Transition effect.
+type CreateSerratedWipeOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Completion [range 0..100].
+	Completion *float64
+	// Direction.
+	Direction *float64
+	// Height [range 0..100].
+	Height *float64
+	// Shape (0: Spikes, 1: RoboJaw, 2: Block, 3: Waves).
+	Shape *int64
+	// Width [range 1..1000].
+	Width *float64
+}
+
+// Request to create the `Set Channels` Channel effect.
+type CreateSetChannelsOptions struct {
+	// Set Alpha To Source 4's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+	SetAlphaTo *int64
+	// Set Blue To Source 3's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+	SetBlueTo *int64
+	// Set Green To Source 2's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+	SetGreenTo *int64
+	// Set Red To Source 1's (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Half, 10: Off).
+	SetRedTo *int64
+	// Source Layer 1.
+	SourceLayer1 *int32
+	// Source Layer 2.
+	SourceLayer2 *int32
+	// Source Layer 3.
+	SourceLayer3 *int32
+	// Source Layer 4.
+	SourceLayer4 *int32
+	// Stretch Layers to Fit.
+	StretchLayersToFit *bool
+}
+
+// Request to create the `Set Matte` Channel effect.
+type CreateSetMatteOptions struct {
+	// Composite Matte with Original.
+	CompositeMatteWithOriginal *bool
+	// Invert Matte.
+	InvertMatte *bool
+	// Premultiply Matte Layer.
+	PremultiplyMatteLayer *bool
+	// Stretch Matte to Fit.
+	StretchMatteToFit *bool
+	// Use For Matte (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full, 9: Off).
+	TakeMatteFrom *int64
+	// Take Matte From Layer.
+	TakeMatteFromLayer *int32
+}
+
+// Request to create the `Shadow/Highlight` Color Correction effect.
+type CreateShadowHighlightOptions struct {
+	// Auto Amounts.
+	AutoAmounts *bool
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Highlight Amount [range 0..100].
+	HighlightAmount *float64
+	// Black Clip [range 0..49].
+	MoreOptionsBlackClip *float64
+	// Color Correction [range -100..100].
+	MoreOptionsColorCorrection *float64
+	// Highlight Radius [range 0..2500].
+	MoreOptionsHighlightRadius *float64
+	// Highlight Tonal Width [range 0..100].
+	MoreOptionsHighlightTonalWidth *float64
+	// Midtone Contrast [range -100..100].
+	MoreOptionsMidtoneContrast *float64
+	// Shadow Radius [range 0..2500].
+	MoreOptionsShadowRadius *float64
+	// Shadow Tonal Width [range 0..100].
+	MoreOptionsShadowTonalWidth *float64
+	// White Clip [range 0..49].
+	MoreOptionsWhiteClip *float64
+	// Scene Detect.
+	SceneDetect *bool
+	// Shadow Amount [range 0..100].
+	ShadowAmount *float64
+	// Temporal Smoothing (seconds) [range 0..4].
+	TemporalSmoothing *float64
+}
+
+// Request to create the `Sharpen` Blur & Sharpen effect.
+type CreateSharpenOptions struct {
+	// Sharpen Amount [range 0..4000].
+	Amount *float64
+}
+
+// Request to create the `Shatter` Simulation effect.
+type CreateShatterOptions struct {
+	// Z Position [range 0.05..10].
+	CameraPositionCameraZ *float64
+	// Focal Length [range 1..500].
+	CameraPositionFocalLength *float64
+	// Transform Order (0: Rotate XYZ, Position, 1: Rotate XZY, Position, 2: Rotate YXZ, Position, 3: Rotate YZX, Position, 4: Rotate ZXY, Position, 5: Rotate ZYX, Position, 6: Position, Rotate XYZ, 7: Position, Rotate XZY, 8: Position, Rotate YXZ, 9: Position, Rotate YZX, 10: Position, Rotate ZXY, 11: Position, Rotate ZYX).
+	CameraPositionTransformOrder *int64
+	// X Rotation.
+	CameraPositionXRotation *float64
+	// X, Y Position.
+	CameraPositionXyPosition *osb.Vector2
+	// Y Rotation.
+	CameraPositionYRotation *float64
+	// Z Rotation.
+	CameraPositionZRotation *float64
+	// Camera System (0: Camera Position, 1: Corner Pins, 2: Comp Camera).
+	CameraSystem *int64
+	// Auto Focal Length.
+	CornerPinsAutoFocalLength *bool
+	// Focal Length [range 1..500].
+	CornerPinsFocalLength *float64
+	// Lower Left Corner.
+	CornerPinsLowerLeftCorner *osb.Vector2
+	// Lower Right Corner.
+	CornerPinsLowerRightCorner *osb.Vector2
+	// Upper Left Corner.
+	CornerPinsUpperLeftCorner *osb.Vector2
+	// Upper Right Corner.
+	CornerPinsUpperRightCorner *osb.Vector2
+	// Depth [range -1..1].
+	Force1Force1Depth *float64
+	// Position.
+	Force1Force1Position *osb.Vector2
+	// Radius [range 0..4].
+	Force1Force1Radius *float64
+	// Strength [range -20..20].
+	Force1Force1Strength *float64
+	// Depth [range -1..1].
+	Force2Force2Depth *float64
+	// Position.
+	Force2Force2Position *osb.Vector2
+	// Radius [range 0..4].
+	Force2Force2Radius *float64
+	// Strength [range -20..20].
+	Force2Force2Strength *float64
+	// Gradient Layer.
+	GradientGradientLayer *int32
+	// Invert Gradient.
+	GradientInvertGradient *bool
+	// Shatter Threshold [range 0..100].
+	GradientShatterThreshold *float64
+	// Ambient Light [range 0..2].
+	LightingAmbientLight *float64
+	// Light Color.
+	LightingLightColor *osb.Color4
+	// Light Depth [range -10..10].
+	LightingLightDepth *float64
+	// Light Intensity [range 0..4].
+	LightingLightIntensity *float64
+	// Light Position.
+	LightingLightPosition *osb.Vector2
+	// Light Type (0: Distant Source, 1: Point Source, 2: First Comp Light).
+	LightingLightType *int64
+	// Diffuse Reflection [range 0..2].
+	MaterialDiffuse *float64
+	// Highlight Sharpness [range 1..100].
+	MaterialHighlightSharpness *float64
+	// Specular Reflection [range 0..2].
+	MaterialSpecular *float64
+	// Gravity [range 0..100].
+	PhysicsGravity *float64
+	// Gravity Direction.
+	PhysicsGravityDirection *float64
+	// Gravity Inclination [range -90..90].
+	PhysicsGravityInclination *float64
+	// Mass Variance [range 0..100].
+	PhysicsMassVariance *float64
+	// Randomness [range 0..1].
+	PhysicsRandomness *float64
+	// Rotation Speed [range 0..5].
+	PhysicsRotationSpeed *float64
+	// Tumble Axis (0: Free, 1: None, 2: X, 3: Y, 4: Z, 5: XY, 6: XZ, 7: YZ).
+	PhysicsTumbleAxis *int64
+	// Viscosity [range 0..1].
+	PhysicsViscosity *float64
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Render (0: All, 1: Layer, 2: Pieces).
+	Render *int64
+	// Custom Shatter Map.
+	ShapeCustomShatterMap *int32
+	// Direction.
+	ShapeDirection *float64
+	// Extrusion Depth [range 0..1].
+	ShapeExtrusionDepth *float64
+	// Origin.
+	ShapeOrigin *osb.Vector2
+	// Pattern (0: Bricks, 1: Glass, 2: Hexagons, 3: Squares, 4: Triangles, 5: Custom).
+	ShapePattern *int64
+	// Repetitions [range 1..500].
+	ShapeRepetitions *float64
+	// White Tiles Fixed.
+	ShapeWhiteTilesFixed *bool
+	// Back Layer.
+	TexturesBackLayer *int32
+	// Back Mode (0: Color, 1: Layer, 2: Tinted Layer).
+	TexturesBackMode *int64
+	// Color.
+	TexturesColor *osb.Color4
+	// Front Layer.
+	TexturesFrontLayer *int32
+	// Front Mode (0: Color, 1: Layer, 2: Tinted Layer).
+	TexturesFrontMode *int64
+	// Opacity [range 0..1].
+	TexturesOpacity *float64
+	// Side Layer.
+	TexturesSideLayer *int32
+	// Side Mode (0: Color, 1: Layer, 2: Tinted Layer).
+	TexturesSideMode *int64
+	// View (0: Rendered, 1: Wireframe Front View, 2: Wireframe, 3: Wireframe Front View + Forces, 4: Wireframe + Forces).
+	View *int64
+}
+
+// Request to create the `Shift Channels` Channel effect.
+type CreateShiftChannelsOptions struct {
+	// Take Alpha From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+	TakeAlphaFrom *int64
+	// Take Blue From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+	TakeBlueFrom *int64
+	// Take Green From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+	TakeGreenFrom *int64
+	// Take Red From (0: Alpha, 1: Red, 2: Green, 3: Blue, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation, 8: Full On, 9: Full Off, 10: Half On).
+	TakeRedFrom *int64
+}
+
+// Request to create the `Simple Choker` Matte effect.
+type CreateSimpleChokerOptions struct {
+	// Choke Matte [range -100..100].
+	ChokeMatte *float64
+	// View (0: Final Output, 1: Matte).
+	View *int64
+}
+
+// Request to create the `Slant` Distort effect.
+type CreateSlantOptions struct {
+	// Color.
+	Color *osb.Color4
+	// Floor.
+	Floor *osb.Vector2
+	// Height [range -1000..1000].
+	Height *float64
+	// Set Color.
+	SetColor *bool
+	// Slant [range -1000..1000].
+	Slant *float64
+	// Stretching.
+	Stretching *bool
+}
+
+// Request to create the `Slider Control` Expression Controls effect.
+type CreateSliderControlOptions struct {
+	// Slider [range -1000000..1000000].
+	Slider *float64
+}
+
+// Request to create the `Smart Blur` Blur & Sharpen effect.
+type CreateSmartBlurOptions struct {
+	// Mode (0: Normal, 1: Edge Only, 2: Overlay Edge).
+	Mode *int64
+	// Radius [range 0..100].
+	Radius *float64
+	// Threshold [range 0..100].
+	Threshold *float64
+}
+
+// Request to create the `Smear` Distort effect.
+type CreateSmearOptions struct {
+	// Boundary Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+	BoundaryMask *int64
+	// Elasticity (0: Stiff, 1: Less Stiff, 2: Below Normal, 3: Absolutely Normal, 4: Above Average, 5: Loose, 6: Liquid, 7: Super Fluid).
+	Elasticity *int64
+	// Interpolation Method (0: Discrete, 1: Linear, 2: Smooth).
+	Interpolation *int64
+	// Mask Offset.
+	MaskOffset *osb.Vector2
+	// Mask Rotation.
+	MaskRotation *float64
+	// Mask Scale [range 1..1000].
+	MaskScale *float64
+	// Percent [range 0..100].
+	Percent *float64
+	// Source Mask (0: None, 1: Mask 1, 2: Mask 2, 3: Mask 3, 4: Mask 4, 5: Mask 5, 6: Mask 6, 7: Mask 7, 8: Mask 8).
+	SourceMask *int64
+}
+
+// Request to create the `Snowfall` Simulation effect.
+type CreateSnowfallOptions struct {
+	// Influence % [range 0..100].
+	BackgroundIlluminationInfluence *float64
+	// Spread Height [range 0..1000].
+	BackgroundIlluminationSpreadHeight *float64
+	// Spread Width [range 0..1000].
+	BackgroundIlluminationSpreadWidth *float64
+	// Color.
+	Color *osb.Color4
+	// Composite With Original.
+	CompositeWithOriginal *bool
+	// Embed Depth % [range 0..100].
+	ExtrasEmbedDepth *float64
+	// Ground Level % [range 0..100].
+	ExtrasGroundLevel *float64
+	// Offset.
+	ExtrasOffset *osb.Vector2
+	// Random Seed [range 0..10000].
+	ExtrasRandomSeed *float64
+	// Flakes [range 0..200000].
+	Flakes *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Scene Depth [range 0..20000].
+	SceneDepth *float64
+	// Size [range 0..50].
+	Size *float64
+	// Variation % (Size) [range 0..100].
+	SizeVariation *float64
+	// Speed [range 0..5000].
+	Speed *float64
+	// Variation % (Speed) [range 0..100].
+	SpeedVariation *float64
+	// Spread [range 0..1000].
+	Spread *float64
+	// Transfer Mode (0: Composite, 1: Lighten).
+	TransferMode *int64
+	// Flake Flatness % [range 0..100].
+	WiggleFlakeFlatness *float64
+	// Stochastic Wiggle.
+	WiggleStochasticWiggle *bool
+	// Amount [range 0..100].
+	WiggleWiggleAmount *float64
+	// Variation % (Amount) [range 0..100].
+	WiggleWiggleAmountVariation *float64
+	// Frequency [range 0..20].
+	WiggleWiggleFrequency *float64
+	// Variation % (Frequency) [range 0..100].
+	WiggleWiggleFrequencyVariation *float64
+	// Wind [range -5000..5000].
+	Wind *float64
+	// Variation % (Wind) [range 0..100].
+	WindVariation *float64
+}
+
+// Request to create the `Solid Composite` Channel effect.
+type CreateSolidCompositeOptions struct {
+	// Blending Mode (0: Normal, 1: Add, 2: Multiply, 3: Screen, 4: Overlay, 5: Soft Light, 6: Hard Light, 7: Darken, 8: Lighten, 9: Difference, 10: Color, 11: Luminosity).
+	BlendingMode *int64
+	// Color.
+	Color *osb.Color4
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Source Opacity [range 0..100].
+	SourceOpacity *float64
+}
+
+// Request to create the `Source Composite` Channel effect.
+type CreateSourceCompositeOptions struct {
+	// Composite Original (0: In Front, 1: In Back, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Darken, 9: Lighten, 10: Difference, 11: Hue, 12: Saturation, 13: Color, 14: Luminosity, 15: Stencil Alpha).
+	CompositeOriginal *int64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// RGB Only.
+	RgbOnly *bool
+	// Top Layer.
+	TopLayer *int32
+}
+
+// Request to create the `Sphere Wrap` Perspective effect.
+type CreateSphereWrapOptions struct {
+	// Ambient [range 0..200].
+	Ambient *float64
+	// Diffuse [range 0..200].
+	Diffuse *float64
+	// Internal Shadows [range 0..100].
+	InternalShadows *float64
+	// Light Color.
+	LightColor *osb.Color4
+	// Light Direction.
+	LightDirection *float64
+	// Light Height [range -90..90].
+	LightHeight *float64
+	// Light Intensity [range 0..400].
+	LightIntensity *float64
+	// Metal [range 0..100].
+	Metal *float64
+	// Offset.
+	Offset *osb.Vector2
+	// Radius [range 0..4000].
+	Radius *float64
+	// Reflection Map.
+	ReflectionMap *int32
+	// Reflective [range 0..100].
+	Reflective *float64
+	// Render (0: Full, 1: Outside, 2: Inside).
+	Render *int64
+	// Rotation Order (0: X, Y, Z, 1: X, Z, Y, 2: Y, X, Z, 3: Y, Z, X, 4: Z, X, Y, 5: Z, Y, X).
+	RotationOrder *int64
+	// Rotation X.
+	RotationX *float64
+	// Rotation Y.
+	RotationY *float64
+	// Rotation Z.
+	RotationZ *float64
+	// Roughness [range 0.001..0.5].
+	Roughness *float64
+	// Specular [range 0..200].
+	Specular *float64
+	// Transparency Falloff [range 0..100].
+	TransparencyFalloff *float64
+}
+
+// Request to create the `Spherize` Distort effect.
+type CreateSpherizeOptions struct {
+	// Center of Sphere.
+	Center *osb.Vector2
+	// Radius [range 0..2500].
+	Radius *float64
+}
+
+// Request to create the `Spill Suppressor` Obsolete effect.
+type CreateSpillSuppressorOptions struct {
+	// Color Accuracy (0: Faster, 1: Better).
+	ColorAccuracy *int64
+	// Color To Suppress.
+	ColorToSuppress *osb.Color4
+	// Suppression [range 0..200].
+	Suppression *float64
+}
+
+// Request to create the `Split Warp` Distort effect.
+type CreateSplitWarpOptions struct {
+	// Point A.
+	PointA *osb.Vector2
+	// Point B.
+	PointB *osb.Vector2
+	// Split [range 0..1000].
+	Split *float64
+}
+
 // Create a sprite.
 type CreateSpriteOptions struct {
 	// The target layer name.
@@ -1661,6 +8134,1348 @@ type CreateSpriteOptions struct {
 // NewCreateSpriteOptions creates CreateSpriteOptions with its required fields populated.
 func NewCreateSpriteOptions(path string, origin osb.OsbOrigin) CreateSpriteOptions {
 	return CreateSpriteOptions{Path: path, Origin: origin}
+}
+
+// Request to create the `Starfield` Simulation effect.
+type CreateStarfieldOptions struct {
+	// Blend w. Original [range 0..100].
+	BlendWithOriginal *float64
+	// Grid Spacing [range 1..100].
+	GridSpacing *float64
+	// Phase.
+	Phase *float64
+	// Scatter [range 0..1000].
+	Scatter *float64
+	// Shading [range -100..100].
+	Shading *float64
+	// Size [range 0..1000].
+	Size *float64
+	// Speed [range -10..10].
+	Speed *float64
+}
+
+// Request to create the `Stereo 3D Controls` Expression Controls effect.
+type CreateStereo3DControlsOptions struct {
+	// Configuration (0: Stereo Pair (Left & Right), 1: Center & Right, 2: Center & Left).
+	Configuration *int64
+	// Enable Convergence.
+	Convergence *bool
+	// Convergence Of (0: Camera Point of Interest, 1: Camera Zoom Plane).
+	ConvergenceOf *int64
+	// Stereo Scene Depth [range 0..100].
+	SceneDepth *float64
+	// Convergence Z Offset [range -100000..100000].
+	ZOffset *float64
+}
+
+// Request to create the `Stereo Mixer` Audio effect.
+type CreateStereoMixerOptions struct {
+	// Invert Phase.
+	InvertPhase *bool
+	// Left Level [range 0..400].
+	LeftLevel *float64
+	// Left Pan [range -100..100].
+	LeftPan *float64
+	// Right Level [range 0..400].
+	RightLevel *float64
+	// Right Pan [range -100..100].
+	RightPan *float64
+}
+
+// Request to create the `Strobe Light` Stylize effect.
+type CreateStrobeLightOptions struct {
+	// Blend With Original [range 0..100].
+	BlendWithOriginal *float64
+	// Random Seed [range 0..100000].
+	RandomSeed *float64
+	// Random Strobe Probability [range 0..100].
+	RandomStrobeProbability *float64
+	// Strobe (0: Operates On Color Only, 1: Makes Layer Transparent).
+	Strobe *int64
+	// Strobe Color.
+	StrobeColor *osb.Color4
+	// Strobe Duration (secs) [range 0..30].
+	StrobeDuration *float64
+	// Strobe Operator (0: Copy, 1: Add, 2: Subtract, 3: Multiply, 4: Difference, 5: Screen, 6: Lighten, 7: Darken).
+	StrobeOperator *int64
+	// Strobe Period (secs) [range 0..30].
+	StrobePeriod *float64
+}
+
+// Request to create the `Stroke` Generate effect.
+type CreateStrokeOptions struct {
+	// All Masks.
+	AllMasks *bool
+	// Brush Hardness [range 0..100].
+	BrushHardness *float64
+	// Brush Size [range 0..200].
+	BrushSize *float64
+	// Color.
+	Color *osb.Color4
+	// End [range 0..100].
+	End *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Paint Style (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+	PaintStyle *int64
+	// Path.
+	Path *float64
+	// Spacing [range 0..100].
+	Spacing *float64
+	// Start [range 0..100].
+	Start *float64
+	// Stroke Sequentially.
+	StrokeSequentially *bool
+}
+
+// Request to create the `Surface Fibers` Simulation effect.
+type CreateSurfaceFibersOptions struct {
+	// Constant Mass.
+	ConstantMass *bool
+	// Density [range 0..10000].
+	Density *float64
+	// Brightness [range 0..4000].
+	HairColorBrightness *float64
+	// Color Inheritance [range 0..100].
+	HairColorColorInheritance *float64
+	// Color.
+	HairColorHairColor *osb.Color4
+	// Opacity [range 0..100].
+	HairColorOpacity *float64
+	// Add Noise [range 0..100].
+	HairfallMapAddNoise *float64
+	// Map Layer.
+	HairfallMapMapLayer *int32
+	// Map Property (0: Length, 1: Thickness, 2: Density).
+	HairfallMapMapProperty *int64
+	// Map Softness [range 0..1000].
+	HairfallMapMapSoftness *float64
+	// Map Strength [range 0..100].
+	HairfallMapMapStrength *float64
+	// Length [range 0..2000].
+	Length *float64
+	// Light Direction.
+	LightLightDirection *float64
+	// Light Intensity [range 0..4000].
+	LightLightIntensity *float64
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Ambient [range 0..100].
+	ShadingAmbient *float64
+	// Diffuse [range 0..100].
+	ShadingDiffuse *float64
+	// Roughness [range 0..100].
+	ShadingRoughness *float64
+	// Specular [range 0..100].
+	ShadingSpecular *float64
+	// Thickness [range 0.05..20].
+	Thickness *float64
+	// Weight [range -10..10].
+	Weight *float64
+}
+
+// Request to create the `Surface Spotlight` Perspective effect.
+type CreateSurfaceSpotlightOptions struct {
+	// Color.
+	Color *osb.Color4
+	// Cone Angle [range 0.1..89.9].
+	ConeAngle *float64
+	// Edge Softness [range 0..100].
+	EdgeSoftness *float64
+	// From.
+	From *osb.Vector2
+	// Gel Layer.
+	GelLayer *int32
+	// Height [range 0..1000].
+	Height *float64
+	// Intensity [range 0..400].
+	Intensity *float64
+	// Render (0: Light, 1: Light Only).
+	Render *int64
+	// To.
+	To *osb.Vector2
+}
+
+// Request to create the `Temporal Blend` Time effect.
+type CreateTemporalBlendOptions struct {
+	// Backward Steps [range 0..45].
+	BackwardSteps *float64
+	// Forward Steps [range 0..45].
+	ForwardSteps *float64
+	// Native Motion Blur (0: Off, 1: On).
+	NativeMotionBlur *int64
+}
+
+// Request to create the `Temporal Motion Blur` Time effect.
+type CreateTemporalMotionBlurOptions struct {
+	// Motion Blur Levels [range 2..64].
+	MotionBlurLevels *float64
+	// Native Motion Blur (0: Off, 1: On).
+	NativeMotionBlur *int64
+	// Override Shutter Angle.
+	OverrideShutterAngle *bool
+	// Shutter Angle [range 0..3600].
+	ShutterAngle *float64
+	// Shutter Phase [range -3600..3600].
+	ShutterPhase *float64
+}
+
+// Request to create the `Texturize` Stylize effect.
+type CreateTexturizeOptions struct {
+	// Light Direction.
+	LightDirection *float64
+	// Texture Contrast [range 0..2].
+	TextureContrast *float64
+	// Texture Layer.
+	TextureLayer *int32
+	// Texture Placement (0: Tile Texture, 1: Center Texture, 2: Stretch Texture to Fit).
+	TexturePlacement *int64
+}
+
+// Request to create the `Threshold` Stylize effect.
+type CreateThresholdOptions struct {
+	// Level [range 0..255].
+	Level *float64
+}
+
+// Request to create the `Tile Grid` Distort effect.
+type CreateTileGridOptions struct {
+	// Cut Tiles.
+	CutTiles *bool
+	// Horizontal Scale [range 1..1000].
+	HorizontalScale *float64
+	// Rotation.
+	Rotation *float64
+	// Tile Size [range 0.5..100].
+	TileSize *float64
+	// Vertical Scale [range 1..1000].
+	VerticalScale *float64
+}
+
+// Request to create the `Time Difference` Time effect.
+type CreateTimeDifferenceOptions struct {
+	// Absolute Difference.
+	AbsoluteDifference *bool
+	// Alpha Channel (0: Original, 1: Target, 2: Blend, 3: Max, 4: Full On, 5: Lightness Of Result, 6: Max Of Result, 7: Alpha Difference, 8: Alpha Difference Only).
+	AlphaChannel *int64
+	// Contrast [range 0..100].
+	Contrast *float64
+	// Target.
+	TargetLayer *int32
+	// Time Offset (sec) [range -30..30].
+	TimeOffset *float64
+}
+
+// Request to create the `Time Displacement` Time effect.
+type CreateTimeDisplacementOptions struct {
+	// Time Displacement Layer.
+	DisplacementMapLayer *int32
+	// Max Displacement Time (sec) [range -30..30].
+	MaxDisplacementTime *float64
+	// Stretch Map To Fit.
+	StretchMap *bool
+	// Time Resolution (fps) [range 1..999].
+	TimeResolution *float64
+}
+
+// Request to create the `Timecode` Text effect.
+type CreateTimecodeOptions struct {
+	// Box Color.
+	BoxColor *osb.Color4
+	// Display Format (0: SMPTE HH:MM:SS:FF, 1: Frames, 2: Feet + Frames (35mm), 3: Feet + Frames (16mm)).
+	DisplayFormat *int64
+	// Drop Frame.
+	DropFrame *bool
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Composite on Original.
+	RenderOnOriginal *bool
+	// Show Box.
+	ShowBox *bool
+	// Starting Frame [range -1000000..1000000].
+	StartingFrame *float64
+	// Text Color.
+	TextColor *osb.Color4
+	// Text Position.
+	TextPosition *osb.Vector2
+	// Text Size [range 0..512].
+	TextSize *float64
+	// Time Source (0: Layer Source, 1: Composition, 2: Custom).
+	TimeSource *int64
+	// Time Units [range 1..120].
+	TimeUnits *float64
+}
+
+// Request to create the `Timewarp` Time effect.
+type CreateTimewarpOptions struct {
+	// Adjust Time By (0: Speed, 1: Source Frame).
+	AdjustTimeBy *int64
+	// Matte Channel (0: Alpha, 1: Inverted Alpha, 2: Luminance, 3: Inverted Luminance).
+	MatteChannel *int64
+	// Matte Layer.
+	MatteLayer *int32
+	// Method (0: Whole Frames, 1: Frame Mix, 2: Pixel Motion).
+	Method *int64
+	// Enable Motion Blur.
+	MotionBlurEnableMotionBlur *bool
+	// Shutter Angle [range 0..720].
+	MotionBlurShutterAngle *float64
+	// Shutter Control (0: Automatic, 1: Manual).
+	MotionBlurShutterControl *int64
+	// Shutter Samples [range 1..64].
+	MotionBlurShutterSamples *float64
+	// Show (0: Normal, 1: Foreground Only, 2: Background Only, 3: Matte).
+	Show *int64
+	// Bottom Crop [range 0..4000].
+	SourceCropsBottomCrop *float64
+	// Left Crop [range 0..4000].
+	SourceCropsLeftCrop *float64
+	// Right Crop [range 0..4000].
+	SourceCropsRightCrop *float64
+	// Top Crop [range 0..4000].
+	SourceCropsTopCrop *float64
+	// Source Frame [range -100000..100000].
+	SourceFrame *float64
+	// Speed [range -10000..10000].
+	Speed *float64
+	// Block Size [range 4..64].
+	TuningBlockSize *float64
+	// Build From One Image.
+	TuningBuildFromOneImage *bool
+	// Correct Luminance Changes.
+	TuningCorrectLuminanceChanges *bool
+	// Error Threshold [range 0..100].
+	TuningErrorThreshold *float64
+	// Filtering (0: Normal, 1: Extreme).
+	TuningFiltering *int64
+	// Global Smoothness [range 0..1].
+	TuningSmoothingGlobalSmoothness *float64
+	// Local Smoothness [range 0..1].
+	TuningSmoothingLocalSmoothness *float64
+	// Smoothing Iterations [range 0..200].
+	TuningSmoothingSmoothingIterations *float64
+	// Vector Detail [range 0..100].
+	TuningVectorDetail *float64
+	// Blue Weighting [range 0..1].
+	TuningWeightingBlueWeighting *float64
+	// Green Weighting [range 0..1].
+	TuningWeightingGreenWeighting *float64
+	// Red Weighting [range 0..1].
+	TuningWeightingRedWeighting *float64
+	// Warp Layer.
+	WarpLayer *int32
+}
+
+// Request to create the `Tint` Color Correction effect.
+type CreateTintOptions struct {
+	// Amount to Tint [range 0..100].
+	Amount *float64
+	// Map Black To.
+	Black *osb.Color4
+	// Map White To.
+	White *osb.Color4
+}
+
+// Request to create the `Tone` Audio effect.
+type CreateToneOptions struct {
+	// Frequency 1 [range 0..22000].
+	Frequency1 *float64
+	// Frequency 2 [range 0..22000].
+	Frequency2 *float64
+	// Frequency 3 [range 0..22000].
+	Frequency3 *float64
+	// Frequency 4 [range 0..22000].
+	Frequency4 *float64
+	// Frequency 5 [range 0..22000].
+	Frequency5 *float64
+	// Level [range 0..100].
+	Level *float64
+	// Waveform Options (0: Sine, 1: Triangle, 2: Saw, 3: Square, 4: White Noise).
+	WaveformOptions *int64
+}
+
+// Request to create the `Tracked Shape Matte` Matte effect.
+type CreateTrackedShapeMatteOptions struct {
+	// Blend mode (0: Add, 1: Subtract, 2: Intersect, 3: Difference).
+	BlendMode *int64
+	// Invert.
+	Invert *bool
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Render edge width.
+	RenderEdgeWidth *bool
+	// Render type (0: Shape cutout, 1: Color composite, 2: Color shape cutout).
+	RenderType *int64
+	// Shape colour.
+	ShapeColour *osb.Color4
+}
+
+// Request to create the `Transform` Distort effect.
+type CreateTransformOptions struct {
+	// Anchor Point.
+	Anchor *osb.Vector2
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Position.
+	Position *osb.Vector2
+	// Rotation.
+	Rotation *float64
+	// Sampling (0: Bilinear, 1: Bicubic).
+	Sampling *int64
+	// Scale Height [range -30000..30000].
+	ScaleHeight *float64
+	// Scale Width [range -30000..30000].
+	ScaleWidth *float64
+	// Shutter Angle [range 0..720].
+	ShutterAngle *float64
+	// Skew [range -70..70].
+	Skew *float64
+	// Skew Axis.
+	SkewAxis *float64
+	// Uniform Scale.
+	Uniform *bool
+	// Use Composition's Shutter Angle.
+	UseCompositionShutterAngle *bool
+}
+
+// Request to create the `Tritone` Color Correction effect.
+type CreateTritoneOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Highlights.
+	Highlights *osb.Color4
+	// Midtones.
+	Midtones *osb.Color4
+	// Shadows.
+	Shadows *osb.Color4
+}
+
+// Request to create the `Turbulent Displace` Distort effect.
+type CreateTurbulentDisplaceOptions struct {
+	// Amount [range -10000..10000].
+	Amount *float64
+	// Antialiasing for Best Quality (0: Low, 1: High).
+	Antialiasing *int64
+	// Complexity [range 1..10].
+	Complexity *float64
+	// Displacement (0: Turbulent, 1: Bulge, 2: Twist, 3: Turbulent Smoother, 4: Bulge Smoother, 5: Twist Smoother, 6: Vertical Displacement, 7: Horizontal Displacement, 8: Cross Displacement).
+	Displacement *int64
+	// Evolution.
+	Evolution *float64
+	// Cycle (in Revolutions) [range 1..1000].
+	EvolutionOptionsCycle *float64
+	// Cycle Evolution.
+	EvolutionOptionsCycleEvolution *bool
+	// Random Seed [range 0..100000].
+	EvolutionOptionsRandomSeed *float64
+	// Offset (Turbulence).
+	Offset *osb.Vector2
+	// Pinning (0: None, 1: Pin All, 2: Pin Horizontal, 3: Pin Vertical, 4: Pin Left, 5: Pin Top, 6: Pin Right, 7: Pin Bottom, 8: Pin All Locked, 9: Pin Horizontal Locked, 10: Pin Vertical Locked, 11: Pin Left Locked, 12: Pin Top Locked, 13: Pin Right Locked, 14: Pin Bottom Locked).
+	Pinning *int64
+	// Resize Layer.
+	ResizeLayer *bool
+	// Size [range 2..4000].
+	Size *float64
+}
+
+// Request to create the `Turbulent Noise` Noise & Grain effect.
+type CreateTurbulentNoiseOptions struct {
+	// Blend With Original [range 0..100].
+	Blend *float64
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay, 6: Soft Light, 7: Hard Light, 8: Color Dodge, 9: Color Burn, 10: Darken, 11: Lighten, 12: Difference, 13: Exclusion, 14: Hue, 15: Saturation, 16: Color, 17: Luminosity, 18: Stencil Alpha, 19: Stencil Luma, 20: Silhouette Alpha, 21: Silhouette Luma, 22: Alpha Add, 23: Luminescent Premul).
+	BlendingMode *int64
+	// Brightness [range -10000..10000].
+	Brightness *float64
+	// Complexity [range 1..20].
+	Complexity *float64
+	// Contrast [range 0..10000].
+	Contrast *float64
+	// Evolution.
+	Evolution *float64
+	// Random Seed [range 0..100000].
+	EvolutionOptionsRandomSeed *float64
+	// Turbulence Factor [range 0..10].
+	EvolutionOptionsTurbulenceFactor *float64
+	// Fractal Type (0: Basic, 1: Turbulent Smooth, 2: Turbulent Basic, 3: Turbulent Sharp, 4: Dynamic, 5: Dynamic Twist, 6: Dynamic Progressive, 7: Max, 8: Strings).
+	FractalType *int64
+	// Invert.
+	Invert *bool
+	// Noise Type (0: Block, 1: Linear, 2: Soft Linear, 3: Spline).
+	NoiseType *int64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Overflow (0: Clip, 1: Soft Clamp, 2: Wrap Back, 3: Allow HDR Results).
+	Overflow *int64
+	// Sub Influence (%) [range 0..100].
+	SubSettingsSubInfluence *float64
+	// Sub Scaling [range 10..10000].
+	SubSettingsSubScaling *float64
+	// Offset Turbulence.
+	TransformOffset *osb.Vector2
+	// Perspective Offset.
+	TransformPerspectiveOffset *bool
+	// Rotation.
+	TransformRotation *float64
+	// Scale [range 1..10000].
+	TransformScale *float64
+	// Scale Height [range 1..10000].
+	TransformScaleHeight *float64
+	// Scale Width [range 1..10000].
+	TransformScaleWidth *float64
+	// Uniform Scaling.
+	TransformUniformScaling *bool
+}
+
+// Request to create the `Twirl (Legacy)` Distort effect.
+type CreateTwirlLegacyOptions struct {
+	// Angle.
+	Angle *float64
+	// Twirl Center.
+	Center *osb.Vector2
+	// Twirl Radius [range 0..100].
+	Radius *float64
+}
+
+// Request to create the `Twirl` Distort effect.
+type CreateTwirlOptions struct {
+	// Angle.
+	Angle *float64
+	// Twirl Center.
+	Center *osb.Vector2
+	// Twirl Radius [range 0..100].
+	Radius *float64
+}
+
+// Request to create the `Twist Wipe` Transition effect.
+type CreateTwistWipeOptions struct {
+	// Axis.
+	Axis *float64
+	// Backside.
+	Backside *int32
+	// Center.
+	Center *osb.Vector2
+	// Completion [range 0..100].
+	Completion *float64
+	// Shading.
+	Shading *bool
+}
+
+// Request to create the `Two-Point Bend` Distort effect.
+type CreateTwoPointBendOptions struct {
+	// Bend.
+	Bend *float64
+	// Distort (0: Normal, 1: Preserve Length).
+	Distort *int64
+	// End.
+	End *osb.Vector2
+	// Render Prestart (0: None, 1: Static).
+	RenderPrestart *int64
+	// Start.
+	Start *osb.Vector2
+}
+
+// Request to create the `Unmult` Keying effect.
+type CreateUnmultOptions struct {
+	// Background Color (0: Black, 1: White).
+	BackgroundColor *int64
+	// Black Level [range 0..100].
+	BlackLevel *float64
+	// Clip HDR Results.
+	ClipHdrResults *bool
+	// Remove Color Matting.
+	RemoveColorMatting *bool
+	// Softness [range 0..100].
+	Softness *float64
+	// White Level [range 0..100].
+	WhiteLevel *float64
+}
+
+// Request to create the `Unsharp Mask` Blur & Sharpen effect.
+type CreateUnsharpMaskOptions struct {
+	// Amount [range 0..500].
+	Amount *float64
+	// Radius [range 0.1..500].
+	Radius *float64
+	// Threshold [range 0..255].
+	Threshold *float64
+}
+
+// Request to create the `VR Blur` Immersive Video effect.
+type CreateVRBlurOptions struct {
+	// Blurriness [range 0..1000].
+	Blurriness *float64
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Chromatic Aberrations` Immersive Video effect.
+type CreateVRChromaticAberrationsOptions struct {
+	// Aberration (Blue) [range -100..100].
+	AberrationBlue *float64
+	// Aberration (Green) [range -100..100].
+	AberrationGreen *float64
+	// Aberration (Red) [range -100..100].
+	AberrationRed *float64
+	// Center Pan.
+	CenterPan *float64
+	// Center Tilt.
+	CenterTilt *float64
+	// Falloff Distance [range 0..100].
+	Falloff *float64
+	// Falloff Invert.
+	FalloffInvert *bool
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Color Gradients` Immersive Video effect.
+type CreateVRColorGradientsOptions struct {
+	// Gradient Power [range 0.1..10].
+	Blend *float64
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay).
+	BlendingMode *int64
+	// Color 1.
+	Color1 *osb.Color4
+	// Color 2.
+	Color2 *osb.Color4
+	// Color 3.
+	Color3 *osb.Color4
+	// Color 4.
+	Color4 *osb.Color4
+	// Color 5.
+	Color5 *osb.Color4
+	// Color 6.
+	Color6 *osb.Color4
+	// Color 7.
+	Color7 *osb.Color4
+	// Color 8.
+	Color8 *osb.Color4
+	// Enable Point 1.
+	EnablePoint1 *bool
+	// Enable Point 2.
+	EnablePoint2 *bool
+	// Enable Point 3.
+	EnablePoint3 *bool
+	// Enable Point 4.
+	EnablePoint4 *bool
+	// Enable Point 5.
+	EnablePoint5 *bool
+	// Enable Point 6.
+	EnablePoint6 *bool
+	// Enable Point 7.
+	EnablePoint7 *bool
+	// Enable Point 8.
+	EnablePoint8 *bool
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Gradient Blend [range 0..100].
+	GradientBlend *float64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Point 1.
+	Point1 *osb.Vector2
+	// Point 2.
+	Point2 *osb.Vector2
+	// Point 3.
+	Point3 *osb.Vector2
+	// Point 4.
+	Point4 *osb.Vector2
+	// Point 5.
+	Point5 *osb.Vector2
+	// Point 6.
+	Point6 *osb.Vector2
+	// Point 7.
+	Point7 *osb.Vector2
+	// Point 8.
+	Point8 *osb.Vector2
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Converter` Immersive Video effect.
+type CreateVRConverterOptions struct {
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Invert Rotation.
+	InvertRotation *bool
+	// Output Frame Width [range 0..16384].
+	OutputFrameWidth *float64
+	// Pan (Y Axis).
+	Pan *float64
+	// Roll (Z Axis).
+	Roll *float64
+	// Source FullDome FOV [range 1..360].
+	SourceFullDomeFov *float64
+	// Source Horizontal FOV [range 1..360].
+	SourceHorizontalFov *float64
+	// Source Projection (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+	SourceProjection *int64
+	// Target FullDome FOV [range 1..360].
+	TargetFullDomeFov *float64
+	// Target Horizontal FOV [range 1..360].
+	TargetHorizontalFov *float64
+	// Target Projection (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+	TargetProjection *int64
+	// Tilt (X Axis).
+	Tilt *float64
+}
+
+// Request to create the `VR De-Noise` Immersive Video effect.
+type CreateVRDeNoiseOptions struct {
+	// Detail [range 0..100].
+	Detail *float64
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Noise Level [range 0..100].
+	NoiseLevel *float64
+	// Noise Type (0: Random Valued, 1: Salt-and-Pepper).
+	NoiseType *int64
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Digital Glitch` Immersive Video effect.
+type CreateVRDigitalGlitchOptions struct {
+	// Blue Offset [range -10..10].
+	ColorBlueOffset *float64
+	// Color Distortion [range 0..100].
+	ColorDistortion *float64
+	// Color Evolution.
+	ColorEvolution *float64
+	// Green Offset [range -10..10].
+	ColorGreenOffset *float64
+	// Red Offset [range -10..10].
+	ColorRedOffset *float64
+	// Distortion Complexity [range 1..100].
+	DistortionComplexity *float64
+	// Distortion Evolution.
+	DistortionEvolution *float64
+	// Distortion Rate [range 0..60].
+	DistortionRate *float64
+	// Cycle (in Revolutions) [range 1..1000].
+	EvolutionOptionsCycle *float64
+	// Cycle Evolution.
+	EvolutionOptionsCycleEvolution *bool
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Geometric Distortion [range 0..100].
+	GeometricDistortion *float64
+	// Horizontal Displacement [range 0..400].
+	GeometricHorizontalDisplacement *float64
+	// Vertical Displacement [range 0..400].
+	GeometricVerticalDisplacement *float64
+	// Geometry Distortion X [range 0..400].
+	GeometryDistortionX *float64
+	// Geometry Distortion Y [range 0..400].
+	GeometryDistortionY *float64
+	// Geometry Distortion Z [range 0..400].
+	GeometryDistortionZ *float64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Master Amplitude [range 0..500].
+	MasterAmplitude *float64
+	// Color Noise [range 0..100].
+	NoiseColorNoise *float64
+	// Noise Evolution.
+	NoiseEvolution *float64
+	// Noise Quantity [range 0..100].
+	NoiseQuantity *float64
+	// Noise Scale [range 1..100].
+	NoiseScale *float64
+	// Noise Strength [range 0..100].
+	NoiseStrength *float64
+	// POI Aspect [range 0.01..100].
+	PoiAspect *float64
+	// POI Scale [range 0..1000].
+	PoiScale *float64
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Scanlines [range 0..100].
+	Scanlines *float64
+	// Scanline Spacing [range 2..100].
+	ScanlineSpacing *float64
+	// Sub Influence [range 0..100].
+	SubSettingsSubInfluence *float64
+	// Sub Scaling [range 10..100].
+	SubSettingsSubScaling *float64
+	// Target Feather [range 0..180].
+	TargetFeather *float64
+	// Target Pan.
+	TargetPan *float64
+	// Target Radius [range 0..180].
+	TargetRadius *float64
+	// Target Tilt.
+	TargetTilt *float64
+	// Scale X [range 1..10000].
+	TransformScaleX *float64
+	// Scale Y [range 1..10000].
+	TransformScaleY *float64
+	// Scale Z [range 1..10000].
+	TransformScaleZ *float64
+	// Translate X [range -10000..10000].
+	TransformTranslateX *float64
+	// Translate Y [range -10000..10000].
+	TransformTranslateY *float64
+	// Translate Z [range -10000..10000].
+	TransformTranslateZ *float64
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Fractal Noise` Immersive Video effect.
+type CreateVRFractalNoiseOptions struct {
+	// Blending Mode (0: None, 1: Normal, 2: Add, 3: Multiply, 4: Screen, 5: Overlay).
+	BlendingMode *int64
+	// Brightness [range -10000..10000].
+	Brightness *float64
+	// Complexity [range 1..20].
+	Complexity *float64
+	// Contrast [range 0..10000].
+	Contrast *float64
+	// Evolution.
+	Evolution *float64
+	// Fractal Type (0: Basic, 1: Turbulent Sharp, 2: Max, 3: Strings).
+	FractalType *int64
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Invert.
+	Invert *bool
+	// Opacity [range 0..100].
+	Opacity *float64
+	// Random Seed [range 0..10000].
+	RandomSeed *float64
+	// Sub Influence [range 0..100].
+	SubSettingsSubInfluence *float64
+	// Sub Pan (Y Axis).
+	SubSettingsSubPan *float64
+	// Sub Roll (Z Axis).
+	SubSettingsSubRoll *float64
+	// Sub Scaling [range 10..100].
+	SubSettingsSubScaling *float64
+	// Sub Tilt (X Axis).
+	SubSettingsSubTilt *float64
+	// Pan (Y Axis).
+	TransformPan *float64
+	// Roll (Z Axis).
+	TransformRoll *float64
+	// Scale [range 1..10000].
+	TransformScale *float64
+	// Tilt (X Axis).
+	TransformTilt *float64
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Glow` Immersive Video effect.
+type CreateVRGlowOptions struct {
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Glow Brightness [range 0..1000].
+	GlowBrightness *float64
+	// Glow Radius [range 0..1000].
+	GlowRadius *float64
+	// Glow Saturation [range 0..400].
+	GlowSaturation *float64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Luma Threshold [range 0..100].
+	LuminanceThreshold *float64
+	// Tint Color.
+	TintColor *osb.Color4
+	// Use Tint Color.
+	UseTintColor *bool
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Plane to Sphere` Immersive Video effect.
+type CreateVRPlaneToSphereOptions struct {
+	// Feather [range 0..100].
+	Feather *float64
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Pan (Y Axis).
+	Pan *float64
+	// Roll (Z Axis).
+	Roll *float64
+	// Projection Pan (Y Axis).
+	RotateProjectionPan *float64
+	// Projection Roll (Z Axis).
+	RotateProjectionRoll *float64
+	// Projection Tilt (X Axis).
+	RotateProjectionTilt *float64
+	// Scale (Degrees) [range 1..179].
+	Scale *float64
+	// Stereo Disparity (Degrees) [range -90..90].
+	StereoDisparity *float64
+	// Tilt (X Axis).
+	Tilt *float64
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Rotate Sphere` Immersive Video effect.
+type CreateVRRotateSphereOptions struct {
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Invert Rotation.
+	InvertRotation *bool
+	// Pan (Y Axis).
+	Pan *float64
+	// Roll (Z Axis).
+	Roll *float64
+	// Tilt (X Axis).
+	Tilt *float64
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Sharpen` Immersive Video effect.
+type CreateVRSharpenOptions struct {
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Horizontal Field of View [range 1..360].
+	HorizontalFieldOfView *float64
+	// Sharpen Amount [range 0..100].
+	SharpenAmount *float64
+	// Vertical Field of View [range 1..180].
+	VerticalFieldOfView *float64
+}
+
+// Request to create the `VR Sphere to Plane` Immersive Video effect.
+type CreateVRSphereToPlaneOptions struct {
+	// Frame Layout (0: Monoscopic, 1: Stereo - Over/Under, 2: Stereo - Side by Side).
+	FrameLayout *int64
+	// Horizontal FOV [range 1..179].
+	HorizontalFov *float64
+	// Input Format (0: Equirectangular 2:1, 1: Cube-map 4:3, 2: Cube-map Pano2VR 3:2, 3: Cube-map GearVR 6:1, 4: Sphere-map, 5: 2D Source, 6: Cube-map Facebook 3:2, 7: Cube-map EAC 3:2, 8: Fisheye (FullDome)).
+	InputFormat *int64
+	// Invert Rotation.
+	InvertRotation *bool
+	// Output Frame Ratio [range 0..20].
+	OutputFrameRatio *float64
+	// Output Frame Width [range 0..16384].
+	OutputFrameWidth *float64
+	// Pan (Y Axis).
+	Pan *float64
+	// Roll (Z Axis).
+	Roll *float64
+	// Tilt (X Axis).
+	Tilt *float64
+}
+
+// Request to create the `Variable Radial Blur` Blur & Sharpen effect.
+type CreateVariableRadialBlurOptions struct {
+	// Amount [range -100..100].
+	Amount *float64
+	// Center.
+	Center *osb.Vector2
+	// Quality [range 1..100].
+	Quality *float64
+	// Type (0: Straight Zoom, 1: Fading Zoom, 2: Centered, 3: Rotate, 4: Rotate Fading).
+	Type *int64
+}
+
+// Request to create the `Vector Blur` Blur & Sharpen effect.
+type CreateVectorBlurOptions struct {
+	// Amount [range 0..500].
+	Amount *float64
+	// Angle Offset.
+	AngleOffset *float64
+	// Map Softness [range 0..100].
+	MapSoftness *float64
+	// Property (0: Red, 1: Green, 2: Blue, 3: Alpha, 4: Luminance, 5: Hue, 6: Lightness, 7: Saturation).
+	Property *int64
+	// Ridge Smoothness [range 0..100].
+	RidgeSmoothness *float64
+	// Type (0: Natural, 1: Constant Length, 2: Perpendicular, 3: Direction Center, 4: Direction Fading).
+	Type *int64
+	// Vector Map.
+	VectorMap *int32
+}
+
+// Request to create the `Vegas` Generate effect.
+type CreateVegasOptions struct {
+	// Rendering: Blend Mode (0: Transparent, 1: Over, 2: Under, 3: Stencil).
+	BlendMode *int64
+	// Image Contours: Channel (0: Intensity, 1: Red, 2: Green, 3: Blue, 4: Alpha).
+	Channel *int64
+	// Rendering: Color.
+	Color *osb.Color4
+	// Rendering: End Opacity [range 0..1].
+	EndOpacity *float64
+	// Rendering: Hardness [range 0..1].
+	Hardness *float64
+	// Image Contours: If Layer Sizes Differ (0: Center, 1: Stretch to Fit).
+	IfLayerSizesDiffer *int64
+	// Image Contours: Input Layer.
+	InputLayer *int32
+	// Image Contours: Invert Input.
+	InvertInput *bool
+	// Segments: Length [range 0..1].
+	Length *float64
+	// Rendering: Mid-point Opacity [range 0..1].
+	MidpointOpacity *float64
+	// Rendering: Mid-point Position [range 0..1].
+	MidpointPosition *float64
+	// Mask/Path: Path.
+	Path *float64
+	// Image Contours: Pre-Blur [range 0..100].
+	PreBlur *float64
+	// Segments: Random Phase.
+	RandomPhase *bool
+	// Segments: Random Seed [range 1..10000].
+	RandomSeed *float64
+	// Image Contours: Render (0: All Contours, 1: Selected Contour).
+	RenderMode *int64
+	// Segments: Rotation.
+	Rotation *float64
+	// Segments: Segment Distribution (0: Bunched, 1: Even).
+	SegmentDistribution *int64
+	// Segments: Segments [range 1..1000].
+	Segments *float64
+	// Image Contours: Selected Contour [range 1..1000].
+	SelectedContour *float64
+	// Image Contours: Shorter Contours Have (0: Same Number of Segments, 1: Fewer Segments).
+	ShorterContoursHave *int64
+	// Rendering: Start Opacity [range 0..1].
+	StartOpacity *float64
+	// Stroke (0: Image Contours, 1: Mask/Path).
+	Stroke *int64
+	// Image Contours: Threshold [range 0..100].
+	Threshold *float64
+	// Image Contours: Tolerance [range 0..1].
+	Tolerance *float64
+	// Rendering: Width [range 0..100].
+	Width *float64
+}
+
+// Request to create the `Venetian Blinds` Transition effect.
+type CreateVenetianBlindsOptions struct {
+	// Transition Completion [range 0..100].
+	Completion *float64
+	// Direction.
+	Direction *float64
+	// Feather [range 0..32000].
+	Feather *float64
+	// Width [range 1..32000].
+	Width *float64
+}
+
+// Request to create the `Vibrance` Color Correction effect.
+type CreateVibranceOptions struct {
+	// Saturation [range -100..100].
+	Saturation *float64
+	// Vibrance [range -100..100].
+	Vibrance *float64
+}
+
+// Request to create the `Video Limiter` Color Correction effect.
+type CreateVideoLimiterOptions struct {
+	// Clip Level (0: 90%, 1: 95%, 2: 100%, 3: 105%, 4: 109%).
+	ClipLevel *int64
+	// Clip Method (0: Luma, 1: Chroma, 2: Smart Limit).
+	ClipMethod *int64
+	// Compression before Clipping (0: None, 1: 3%, 2: 5%, 3: 10%, 4: 20%).
+	CompressionBeforeClipping *int64
+	// Gamut Warning.
+	GamutWarning *bool
+	// Gamut Warning Color.
+	GamutWarningColor *osb.Color4
+}
+
+// Request to create the `Vignette` Stylize effect.
+type CreateVignetteOptions struct {
+	// Amount [range -100..100].
+	Amount *float64
+	// Angle of View [range 0..179].
+	AngleOfView *float64
+	// Center.
+	Center *osb.Vector2
+	// Pin Highlights [range 0..100].
+	PinHighlights *float64
+}
+
+// Request to create the `Warp Dissolve` Transition effect.
+type CreateWarpDissolveOptions struct {
+	// Blend Span [range 0..100].
+	BlendSpan *float64
+	// Completion [range 0..100].
+	Completion *float64
+	// Layer to Reveal.
+	LayerToReveal *int32
+	// Reactor (0: Brightness, 1: Contrast Differences, 2: Local Differences).
+	Reactor *int64
+	// Reactor Layer.
+	ReactorLayer *int32
+	// Smoothness [range 0..200].
+	Smoothness *float64
+	// Warp Amount [range -1000..1000].
+	WarpAmount *float64
+	// Warp Direction (0: Joint, 1: Opposing, 2: Twisting).
+	WarpDirection *int64
+}
+
+// Request to create the `Warp` Distort effect.
+type CreateWarpOptions struct {
+	// Bend [range -100..100].
+	Bend *float64
+	// Horizontal Distortion [range -100..100].
+	HorizontalDistortion *float64
+	// Vertical Distortion [range -100..100].
+	VerticalDistortion *float64
+	// Warp Axis (0: Horizontal, 1: Vertical).
+	WarpAxis *int64
+	// Warp Style (0: Arc, 1: Arc Lower, 2: Arc Upper, 3: Arch, 4: Bulge, 5: Shell Lower, 6: Shell Upper, 7: Flag, 8: Wave, 9: Fish, 10: Rise, 11: Fisheye, 12: Inflate, 13: Squeeze, 14: Twist).
+	WarpStyle *int64
+}
+
+// Request to create the `Warp Stabilizer` Distort effect.
+type CreateWarpStabilizerOptions struct {
+	// Auto-delete Points Across Time.
+	AdvancedAutoDeletePoints *bool
+	// Crop Less <-> Smooth More [range 0..100].
+	AdvancedCropLessSmoothMore *float64
+	// Detailed Analysis.
+	AdvancedDetailedAnalysis *bool
+	// Bottom [range 0..1000].
+	AdvancedEdgeCroppingBottom *float64
+	// Left [range 0..1000].
+	AdvancedEdgeCroppingLeft *float64
+	// Right [range 0..1000].
+	AdvancedEdgeCroppingRight *float64
+	// Top [range 0..1000].
+	AdvancedEdgeCroppingTop *float64
+	// Fast Analysis.
+	AdvancedFastAnalysis *bool
+	// Hide Warning Banner.
+	AdvancedHideWarningBanner *bool
+	// Objective (0: Stabilize This Layer, 1: Stabilize Target Layer).
+	AdvancedObjective *int64
+	// Rolling Shutter Ripple (0: Automatic Reduction, 1: Enhanced Reduction).
+	AdvancedRollingShutterRipple *int64
+	// Show Track Points.
+	AdvancedShowTrackPoints *bool
+	// Synthesis Edge Feather [range 0..100].
+	AdvancedSynthesizeEdgeFeather *float64
+	// Synthesis Input Range (seconds) [range 0..10].
+	AdvancedSynthesizeInputRange *float64
+	// Target Layer.
+	AdvancedTargetLayer *int32
+	// Track Point Size [range 0..1000].
+	AdvancedTrackPointSize *float64
+	// Additional Scale [range 1..1000].
+	BordersAdditionalScale *float64
+	// Action-safe Margin [range 0..45].
+	BordersAutoScaleActionSafeMargin *float64
+	// Maximum Scale [range 100..1000].
+	BordersAutoScaleMaximumScale *float64
+	// Framing (0: Stabilize Only, 1: Stabilize, Crop, 2: Stabilize, Crop, Auto-scale, 3: Stabilize, Synthesize Edges).
+	BordersFraming *int64
+	// Method (0: Position, 1: Position, Scale, Rotation, 2: Perspective, 3: Subspace Warp).
+	StabilizationMethod *int64
+	// Preserve Scale.
+	StabilizationPreserveScale *bool
+	// Result (0: Smooth Motion, 1: No Motion).
+	StabilizationResult *int64
+	// Smoothness [range 0..1000].
+	StabilizationSmoothness *float64
+}
+
+// Request to create the `Water Ripples` Simulation effect.
+type CreateWaterRipplesOptions struct {
+	// Displacement [range 0..100].
+	Displacement *float64
+	// Drip Rate [range 0..200].
+	DripRate *float64
+	// Light Color.
+	LightLightColor *osb.Color4
+	// Light Direction.
+	LightLightDirection *float64
+	// Light Height [range -100..100].
+	LightLightHeight *float64
+	// Light Intensity [range 0..400].
+	LightLightIntensity *float64
+	// Light Position.
+	LightLightPosition *osb.Vector2
+	// Light Type (0: Distant Light, 1: Point Light).
+	LightLightType *int64
+	// Using (0: Effect Light, 1: Comp Lights).
+	LightUsing *int64
+	// Longevity (sec) [range 0..30].
+	Longevity *float64
+	// Ripple Height [range 0..200].
+	RippleHeight *float64
+	// Rippling.
+	Rippling *float64
+	// Ambient [range -200..200].
+	ShadingAmbient *float64
+	// Diffuse [range 0..200].
+	ShadingDiffuse *float64
+	// Metal [range 0..100].
+	ShadingMetal *float64
+	// Roughness [range 0.001..1].
+	ShadingRoughness *float64
+	// Specular [range 0..200].
+	ShadingSpecular *float64
+	// Spreading [range 0..1000].
+	Spreading *float64
+}
+
+// Request to create the `Wave Warp` Distort effect.
+type CreateWaveWarpOptions struct {
+	// Antialiasing (Best Quality) (0: Low, 1: High).
+	Antialiasing *int64
+	// Direction.
+	Direction *float64
+	// Wave Height [range -1000..1000].
+	Height *float64
+	// Phase.
+	Phase *float64
+	// Pinning (0: None, 1: All Edges, 2: Center, 3: Left Edge, 4: Top Edge, 5: Right Edge, 6: Bottom Edge, 7: Horizontal Edges, 8: Vertical Edges).
+	Pinning *int64
+	// Wave Speed [range -100..100].
+	Speed *float64
+	// Wave Type (0: Sine, 1: Square, 2: Triangle, 3: Sawtooth, 4: Circle, 5: Semicircle, 6: Uncircle, 7: Noise, 8: Smooth Noise).
+	WaveType *int64
+	// Wave Width [range 1..10000].
+	Width *float64
+}
+
+// Request to create the `Wave World` Simulation effect.
+type CreateWaveWorldOptions struct {
+	// Ground.
+	GroundGround *int32
+	// Height [range 0..2].
+	GroundHeight *float64
+	// Steepness [range 0..2].
+	GroundSteepness *float64
+	// Wave Strength [range 0..1].
+	GroundWaveStrength *float64
+	// Brightness [range -1..2].
+	HeightMapControlsBrightness *float64
+	// Contrast [range 0..4].
+	HeightMapControlsContrast *float64
+	// Gamma Adjustment [range 0.01..10].
+	HeightMapControlsGamma *float64
+	// Render Dry Areas As (0: Solid, 1: Transparent).
+	HeightMapControlsRenderDryAreasAs *int64
+	// Transparency [range 0..1].
+	HeightMapControlsTransparency *float64
+	// Amplitude [range -5..5].
+	Producer1Producer1Amplitude *float64
+	// Angle.
+	Producer1Producer1Angle *float64
+	// Frequency [range 0..30].
+	Producer1Producer1Frequency *float64
+	// Height/Length [range 0..2].
+	Producer1Producer1Length *float64
+	// Phase.
+	Producer1Producer1Phase *float64
+	// Position.
+	Producer1Producer1Position *osb.Vector2
+	// Type (0: Ring, 1: Line).
+	Producer1Producer1Type *int64
+	// Width [range 0..2].
+	Producer1Producer1Width *float64
+	// Amplitude [range -5..5].
+	Producer2Producer2Amplitude *float64
+	// Angle.
+	Producer2Producer2Angle *float64
+	// Frequency [range 0..30].
+	Producer2Producer2Frequency *float64
+	// Height/Length [range 0..2].
+	Producer2Producer2Length *float64
+	// Phase.
+	Producer2Producer2Phase *float64
+	// Position.
+	Producer2Producer2Position *osb.Vector2
+	// Type (0: Ring, 1: Line).
+	Producer2Producer2Type *int64
+	// Width [range 0..2].
+	Producer2Producer2Width *float64
+	// Damping [range 0..5].
+	SimulationDamping *float64
+	// Grid Res Downsamples.
+	SimulationGridResDownsamples *bool
+	// Grid Resolution [range 1..400].
+	SimulationGridResolution *float64
+	// Pre-roll (seconds) [range 0..30].
+	SimulationPreRoll *float64
+	// Reflect Edges (0: None, 1: Left, 2: Top, 3: Right, 4: Bottom, 5: All).
+	SimulationReflectEdges *int64
+	// Wave Speed [range 0..5].
+	SimulationWaveSpeed *float64
+	// View (0: Wireframe Preview, 1: Height Map).
+	View *int64
+	// Horizontal Rotation.
+	WireframeControlsHorizontalRotation *float64
+	// Vertical Rotation [range 0..90].
+	WireframeControlsVerticalRotation *float64
+	// Vertical Scale [range 0..10].
+	WireframeControlsVerticalScale *float64
+}
+
+// Request to create the `Woven Threads` Generate effect.
+type CreateWovenThreadsOptions struct {
+	// Center.
+	Center *osb.Vector2
+	// Coverage [range 0..100].
+	Coverage *float64
+	// Direction.
+	Direction *float64
+	// Height [range 1..1000].
+	Height *float64
+	// Overlaps [range 1..20].
+	Overlaps *float64
+	// Shadowing [range 0..100].
+	Shadowing *float64
+	// Texture [range 0..100].
+	Texture *float64
+	// Width [range 1..1000].
+	Width *float64
+}
+
+// Request to create the `Write-on` Generate effect.
+type CreateWriteOnOptions struct {
+	// Brush Hardness [range 0..100].
+	BrushHardness *float64
+	// Brush Opacity [range 0..100].
+	BrushOpacity *float64
+	// Brush Position.
+	BrushPosition *osb.Vector2
+	// Brush Size [range 0..200].
+	BrushSize *float64
+	// Brush Spacing (secs) [range 0.001..5].
+	BrushSpacing *float64
+	// Brush Time Properties (0: None, 1: Size, 2: Hardness, 3: Size & Hardness).
+	BrushTimeProperties *int64
+	// Color.
+	Color *osb.Color4
+	// Paint Style (0: On Original Image, 1: On Transparent, 2: Reveal Original Image).
+	PaintStyle *int64
+	// Paint Time Properties (0: None, 1: Opacity, 2: Color).
+	PaintTimeProperties *int64
+	// Stroke Length (secs) [range 0..30].
+	StrokeLength *float64
 }
 
 // A curve hit-test request.
@@ -2011,6 +9826,189 @@ func NewEasingValueOptions(t float64) EasingValueOptions {
 	return EasingValueOptions{T: t}
 }
 
+// Add several effects to a 2D layer (`EffectLayer2d.addEffects`).
+type EffectLayer2dAddEffectsOptions struct {
+	// The effects to add.
+	Effects []osb.Effect
+}
+
+// NewEffectLayer2dAddEffectsOptions creates EffectLayer2dAddEffectsOptions with its required fields populated.
+func NewEffectLayer2dAddEffectsOptions(effects []osb.Effect) EffectLayer2dAddEffectsOptions {
+	return EffectLayer2dAddEffectsOptions{Effects: effects}
+}
+
+// Add one effect to a 2D layer (`EffectLayer2d.addEffect`).
+type EffectLayer2dAddOptions struct {
+	// The effect to add.
+	Effect osb.Effect
+	// An optional insertion index (appends when omitted).
+	Index *int32
+}
+
+// NewEffectLayer2dAddOptions creates EffectLayer2dAddOptions with its required fields populated.
+func NewEffectLayer2dAddOptions(effect osb.Effect) EffectLayer2dAddOptions {
+	return EffectLayer2dAddOptions{Effect: effect}
+}
+
+// Look up one effect on a 2D layer (`EffectLayer2d.getEffect`).
+type EffectLayer2dGetOptions struct {
+	// The effect index to look up.
+	Index int32
+}
+
+// NewEffectLayer2dGetOptions creates EffectLayer2dGetOptions with its required fields populated.
+func NewEffectLayer2dGetOptions(index int32) EffectLayer2dGetOptions {
+	return EffectLayer2dGetOptions{Index: index}
+}
+
+// Remove several effects from a 2D layer (`EffectLayer2d.removeEffects`).
+type EffectLayer2dRemoveEffectsOptions struct {
+	// The effect indexes to remove.
+	Indexes []int32
+}
+
+// NewEffectLayer2dRemoveEffectsOptions creates EffectLayer2dRemoveEffectsOptions with its required fields populated.
+func NewEffectLayer2dRemoveEffectsOptions(indexes []int32) EffectLayer2dRemoveEffectsOptions {
+	return EffectLayer2dRemoveEffectsOptions{Indexes: indexes}
+}
+
+// Remove one effect from a 2D layer (`EffectLayer2d.removeEffect`).
+type EffectLayer2dRemoveOptions struct {
+	// The effect index to remove.
+	Index int32
+}
+
+// NewEffectLayer2dRemoveOptions creates EffectLayer2dRemoveOptions with its required fields populated.
+func NewEffectLayer2dRemoveOptions(index int32) EffectLayer2dRemoveOptions {
+	return EffectLayer2dRemoveOptions{Index: index}
+}
+
+// Add several effects to a 3D layer (`EffectLayer3d.addEffects`).
+type EffectLayer3dAddEffectsOptions struct {
+	// The effects to add.
+	Effects []osb.Effect
+}
+
+// NewEffectLayer3dAddEffectsOptions creates EffectLayer3dAddEffectsOptions with its required fields populated.
+func NewEffectLayer3dAddEffectsOptions(effects []osb.Effect) EffectLayer3dAddEffectsOptions {
+	return EffectLayer3dAddEffectsOptions{Effects: effects}
+}
+
+// Add one effect to a 3D layer (`EffectLayer3d.addEffect`).
+type EffectLayer3dAddOptions struct {
+	// The effect to add.
+	Effect osb.Effect
+	// An optional insertion index (appends when omitted).
+	Index *int32
+}
+
+// NewEffectLayer3dAddOptions creates EffectLayer3dAddOptions with its required fields populated.
+func NewEffectLayer3dAddOptions(effect osb.Effect) EffectLayer3dAddOptions {
+	return EffectLayer3dAddOptions{Effect: effect}
+}
+
+// Look up one effect on a 3D layer (`EffectLayer3d.getEffect`).
+type EffectLayer3dGetOptions struct {
+	// The effect index to look up.
+	Index int32
+}
+
+// NewEffectLayer3dGetOptions creates EffectLayer3dGetOptions with its required fields populated.
+func NewEffectLayer3dGetOptions(index int32) EffectLayer3dGetOptions {
+	return EffectLayer3dGetOptions{Index: index}
+}
+
+// Remove several effects from a 3D layer (`EffectLayer3d.removeEffects`).
+type EffectLayer3dRemoveEffectsOptions struct {
+	// The effect indexes to remove.
+	Indexes []int32
+}
+
+// NewEffectLayer3dRemoveEffectsOptions creates EffectLayer3dRemoveEffectsOptions with its required fields populated.
+func NewEffectLayer3dRemoveEffectsOptions(indexes []int32) EffectLayer3dRemoveEffectsOptions {
+	return EffectLayer3dRemoveEffectsOptions{Indexes: indexes}
+}
+
+// Remove one effect from a 3D layer (`EffectLayer3d.removeEffect`).
+type EffectLayer3dRemoveOptions struct {
+	// The effect index to remove.
+	Index int32
+}
+
+// NewEffectLayer3dRemoveOptions creates EffectLayer3dRemoveOptions with its required fields populated.
+func NewEffectLayer3dRemoveOptions(index int32) EffectLayer3dRemoveOptions {
+	return EffectLayer3dRemoveOptions{Index: index}
+}
+
+// Add several effects to a layer handle (`EffectLayer.addEffects`).
+type EffectLayerAddEffectsOptions struct {
+	// The effects to add.
+	Effects []osb.Effect
+}
+
+// NewEffectLayerAddEffectsOptions creates EffectLayerAddEffectsOptions with its required fields populated.
+func NewEffectLayerAddEffectsOptions(effects []osb.Effect) EffectLayerAddEffectsOptions {
+	return EffectLayerAddEffectsOptions{Effects: effects}
+}
+
+// Add one effect to a layer handle (`EffectLayer.addEffect`).
+type EffectLayerAddOptions struct {
+	// The effect to add.
+	Effect osb.Effect
+	// An optional insertion index (appends when omitted).
+	Index *int32
+}
+
+// NewEffectLayerAddOptions creates EffectLayerAddOptions with its required fields populated.
+func NewEffectLayerAddOptions(effect osb.Effect) EffectLayerAddOptions {
+	return EffectLayerAddOptions{Effect: effect}
+}
+
+// Create an effect layer (or resolve an existing layer bound to the
+// effect-layer model).
+type EffectLayerCreateOptions struct {
+	// The layer index to look up.
+	Index *int32
+	// The layer name. When supplied without an index, the layer is created on
+	// first use.
+	Name *string
+	// The standard osu! layer to assign when creating a custom layer.
+	OsbLayer *osb.OsbLayer
+}
+
+// Look up one effect on a layer handle (`EffectLayer.getEffect`).
+type EffectLayerGetOptions struct {
+	// The effect index to look up.
+	Index int32
+}
+
+// NewEffectLayerGetOptions creates EffectLayerGetOptions with its required fields populated.
+func NewEffectLayerGetOptions(index int32) EffectLayerGetOptions {
+	return EffectLayerGetOptions{Index: index}
+}
+
+// Remove several effects from a layer handle (`EffectLayer.removeEffects`).
+type EffectLayerRemoveEffectsOptions struct {
+	// The effect indexes to remove.
+	Indexes []int32
+}
+
+// NewEffectLayerRemoveEffectsOptions creates EffectLayerRemoveEffectsOptions with its required fields populated.
+func NewEffectLayerRemoveEffectsOptions(indexes []int32) EffectLayerRemoveEffectsOptions {
+	return EffectLayerRemoveEffectsOptions{Indexes: indexes}
+}
+
+// Remove one effect from a layer handle (`EffectLayer.removeEffect`).
+type EffectLayerRemoveOptions struct {
+	// The effect index to remove.
+	Index int32
+}
+
+// NewEffectLayerRemoveOptions creates EffectLayerRemoveOptions with its required fields populated.
+func NewEffectLayerRemoveOptions(index int32) EffectLayerRemoveOptions {
+	return EffectLayerRemoveOptions{Index: index}
+}
+
 // An ellipse sampling request.
 type EllipseOptions struct {
 	// The ellipse centre.
@@ -2260,6 +10258,9 @@ type GenerateOptionsCreateOptions struct {
 	MaxMemoryMb *int32
 	// Generate concurrently with multiple threads (default `true`).
 	Multithreaded *bool
+	// Occlusion culling / hidden-surface removal / visible-surface
+	// determination options applied to the bake.
+	Occlusion *osb.OcclusionOptions
 	// Time offsets, from `Generator.createCommandOffset`.
 	Offsets []osb.CommandOffset
 	// How 3D layers and cameras are projected (`auto`/`flat2d`/
@@ -2326,6 +10327,8 @@ type GeneratorCamera3dCreateOptions struct {
 	Kind *osb.Camera3dKind
 	// An optional camera name for generator lookups.
 	Name *string
+	// Occlusion culling / hidden-surface removal options.
+	Occlusion *osb.OcclusionOptions
 }
 
 // Configure generator context paths and metadata.
@@ -3879,6 +11882,8 @@ type Line2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// The line end channel.
 	End *osb.Channel2d
 	// Whether the object is excluded from output.
@@ -3945,6 +11950,8 @@ type Line3dConfigureOptions struct {
 	EdgeOverlap *float64
 	// The optional extended-line edge sprite.
 	EdgeSprite *string
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the extended-line end cap is enabled.
 	EnableEndCap *bool
 	// Whether the extended-line start cap is enabled.
@@ -4700,6 +12707,8 @@ type Mesh2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The mesh faces.
@@ -4768,6 +12777,8 @@ type Mesh3dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The mesh faces.
@@ -4911,6 +12922,8 @@ type Node2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -5150,6 +13163,8 @@ type Node3dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -5379,6 +13394,8 @@ type Object2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -5558,6 +13575,8 @@ type Object3dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -6551,6 +14570,8 @@ type Scene2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -6659,6 +14680,8 @@ type Scene3dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -6714,6 +14737,8 @@ type SceneCamera3dCreateOptions struct {
 	Kind *osb.Camera3dKind
 	// An optional camera name.
 	Name *string
+	// Occlusion culling / hidden-surface removal options.
+	Occlusion *osb.OcclusionOptions
 }
 
 // A 2D scene camera factory request.
@@ -6838,6 +14863,8 @@ type Sprite2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -6906,6 +14933,8 @@ type Sprite3dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -7285,6 +15314,8 @@ type StoryboardVideoOptions struct {
 	AudioCodec *osb.AudioCodec
 	// An optional audio track to mux.
 	AudioPath *string
+	// Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+	Backend *osb.ProcessingBackend
 	// An optional beatmap model: its audio timeline, metadata, background,
 	// hit objects and replay timing are used for the export.
 	Beatmap *osb.Beatmap
@@ -7293,6 +15324,8 @@ type StoryboardVideoOptions struct {
 	// `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
 	// HEVC, VP8, VP9, AV1 or ProRes).
 	Codec *osb.VideoCodec
+	// Explicit logical CPU core indices to use.
+	CpuCores []int32
 	// The constant-rate-factor quality (`0`-`51`; lower is better). In the
 	// browser it is the encoder's quantizer.
 	Crf *int32
@@ -7315,6 +15348,12 @@ type StoryboardVideoOptions struct {
 	Fps *float64
 	// Gameplay rendering options and per-element visibility toggles.
 	Gameplay *osb.GameplayOptions
+	// Preferred GPU adapter name substring.
+	GpuAdapter *string
+	// Explicit GPU adapter index.
+	GpuIndex *int32
+	// Use GPU hardware acceleration for frame rendering when available (default `true`).
+	HardwareAcceleration *bool
 	// The output height in pixels.
 	Height int32
 	// Draw the beatmap's osu! hit objects (default when a beatmap is given).
@@ -7328,6 +15367,14 @@ type StoryboardVideoOptions struct {
 	// The mapset folder (or `.osz` archive / `.osu` file) used to load
 	// beatmap hitsound samples and default audio/background assets.
 	MapsetPath *string
+	// Maximum CPU worker threads used while rendering frames.
+	MaxCpuCores *int32
+	// Maximum number of GPU frames in flight.
+	MaxGpuFrames *int32
+	// Maximum GPU VRAM budget in MiB.
+	MaxGpuVramMb *int32
+	// Maximum CPU memory budget in MiB.
+	MaxMemoryMb *int32
 	// Enabled osu!standard mods by acronym or name (for example `["HD",
 	// "HR"]`). Defaults to `["CN"]` (Cinema, which auto-plays and hides
 	// gameplay for storyboard showcases) when neither `replayPath` nor
@@ -7890,6 +15937,8 @@ type Triangle2dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -7944,6 +15993,8 @@ type Triangle3dConfigureOptions struct {
 	DofLevel *int32
 	// Depth-of-field fallback textures.
 	DofSprites []osb.DOFSpriteInfo
+	// The effects applied to this object and its descendants.
+	Effects []osb.Effect
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.

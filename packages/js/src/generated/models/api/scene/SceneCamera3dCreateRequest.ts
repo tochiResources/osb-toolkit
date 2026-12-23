@@ -20,6 +20,13 @@ import {
     Camera3dKindToJSON,
     Camera3dKindToJSONTyped,
 } from '../../scene/Camera3dKind';
+import type { OcclusionOptions } from '../../scene/OcclusionOptions';
+import {
+    OcclusionOptionsFromJSON,
+    OcclusionOptionsFromJSONTyped,
+    OcclusionOptionsToJSON,
+    OcclusionOptionsToJSONTyped,
+} from '../../scene/OcclusionOptions';
 
 /**
  * A 3D scene camera factory request.
@@ -39,6 +46,10 @@ export interface SceneCamera3dCreateRequest {
      * An optional camera name.
      */
     name?: string | null;
+    /**
+     * Occlusion culling / hidden-surface removal options.
+     */
+    occlusion?: OcclusionOptions | null;
 }
 
 
@@ -70,6 +81,7 @@ export function SceneCamera3dCreateRequestFromJSONTyped(json: any, ignoreDiscrim
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromJSON(json['kind']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
     };
 }
 
@@ -93,6 +105,7 @@ export function SceneCamera3dCreateRequestToJSONTyped(value?: SceneCamera3dCreat
         'index': value['index'],
         'kind': Camera3dKindToJSON(value['kind']),
         'name': value['name'],
+        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
     };
 }
 

@@ -62,6 +62,13 @@ import {
     GenerateFilterToJSON,
     GenerateFilterToJSONTyped,
 } from './GenerateFilter';
+import type { OcclusionOptions } from '../scene/OcclusionOptions';
+import {
+    OcclusionOptionsFromJSON,
+    OcclusionOptionsFromJSONTyped,
+    OcclusionOptionsToJSON,
+    OcclusionOptionsToJSONTyped,
+} from '../scene/OcclusionOptions';
 import type { ProcessingBackend } from '../interop/ProcessingBackend';
 import {
     ProcessingBackendFromJSON,
@@ -169,6 +176,11 @@ export interface GenerateOptions {
      */
     multithreaded?: boolean;
     /**
+     * Occlusion culling / hidden-surface removal / visible-surface
+     * determination options applied to the bake.
+     */
+    occlusion?: OcclusionOptions | null;
+    /**
      * Time offsets applied to the generated commands.
      */
     offsets?: Array<CommandOffset>;
@@ -248,6 +260,7 @@ export function GenerateOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
         'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
         'multithreaded': json['multithreaded'] == null ? undefined : json['multithreaded'],
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
         'offsets': json['offsets'] == null ? undefined : ((json['offsets'] as Array<any>).map(CommandOffsetFromJSON)),
         'projection': json['projection'] == null ? undefined : AeProjectionModeFromJSON(json['projection']),
         'projectionDepthFade': json['projectionDepthFade'] == null ? undefined : json['projectionDepthFade'],
@@ -297,6 +310,7 @@ export function GenerateOptionsToJSONTyped(value?: GenerateOptions | null, ignor
         'maxGpuVramMb': value['maxGpuVramMb'],
         'maxMemoryMb': value['maxMemoryMb'],
         'multithreaded': value['multithreaded'],
+        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
         'offsets': value['offsets'] == null ? undefined : ((value['offsets'] as Array<any>).map(CommandOffsetToJSON)),
         'projection': AeProjectionModeToJSON(value['projection']),
         'projectionDepthFade': value['projectionDepthFade'],

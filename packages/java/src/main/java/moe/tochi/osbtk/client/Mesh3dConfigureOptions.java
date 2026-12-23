@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.Effect;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.MeshFace;
@@ -42,6 +43,10 @@ public final class Mesh3dConfigureOptions {
      * Depth-of-field fallback textures.
      */
     public final List<DOFSpriteInfo> dofSprites;
+    /**
+     * The effects applied to this object and its descendants.
+     */
+    public final List<Effect> effects;
     /**
      * Whether the object is excluded from output.
      */
@@ -114,6 +119,7 @@ public final class Mesh3dConfigureOptions {
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.dofSprites = builder.dofSprites;
+        this.effects = builder.effects;
         this.exclude = builder.exclude;
         this.faces = builder.faces;
         this.layer = builder.layer;
@@ -142,6 +148,7 @@ public final class Mesh3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.faces = null;
         this.layer = null;
@@ -170,6 +177,7 @@ public final class Mesh3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.faces = null;
         this.layer = null;
@@ -198,6 +206,7 @@ public final class Mesh3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.faces = null;
         this.layer = null;
@@ -226,6 +235,7 @@ public final class Mesh3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.faces = null;
         this.layer = null;
@@ -254,6 +264,7 @@ public final class Mesh3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.faces = null;
         this.layer = null;
@@ -282,6 +293,7 @@ public final class Mesh3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = null;
+        this.effects = null;
         this.exclude = null;
         this.faces = null;
         this.layer = null;
@@ -310,6 +322,7 @@ public final class Mesh3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = null;
         this.exclude = null;
         this.faces = null;
         this.layer = null;
@@ -331,13 +344,43 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
+        this.exclude = null;
+        this.faces = null;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.materials = null;
+        this.name = null;
+        this.origin = null;
+        this.pivot = null;
+        this.points = null;
+        this.sorter = null;
+        this.sortIndex = null;
+        this.texturePath = null;
+        this.vertices = null;
+        this.zDepth = null;
+    }
+
+    /**
+     * Creates options for `Mesh3dConfigureOptions` with positional values.
+     */
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude) {
+        this.activeSpans = activeSpans;
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = null;
         this.layer = null;
@@ -359,13 +402,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = null;
@@ -387,13 +431,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -415,13 +460,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -443,13 +489,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -471,13 +518,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -499,13 +547,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -527,13 +576,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -555,13 +605,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -583,13 +634,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -611,13 +663,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -639,13 +692,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -667,13 +721,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -695,13 +750,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -723,13 +779,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath, List<Vector3> vertices) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath, List<Vector3> vertices) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -751,13 +808,14 @@ public final class Mesh3dConfigureOptions {
     /**
      * Creates options for `Mesh3dConfigureOptions` with positional values.
      */
-    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath, List<Vector3> vertices, Double zDepth) {
+    public Mesh3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, List<Effect> effects, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, Map<String, String> materials, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath, List<Vector3> vertices, Double zDepth) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.dofSprites = dofSprites;
+        this.effects = effects;
         this.exclude = exclude;
         this.faces = faces;
         this.layer = layer;
@@ -795,6 +853,7 @@ public final class Mesh3dConfigureOptions {
         private Boolean dofDisabled;
         private Integer dofLevel;
         private List<DOFSpriteInfo> dofSprites;
+        private List<Effect> effects;
         private Boolean exclude;
         private List<MeshFace> faces;
         private OsbLayer layer;
@@ -860,6 +919,14 @@ public final class Mesh3dConfigureOptions {
          */
         public Builder dofSprites(List<DOFSpriteInfo> value) {
             this.dofSprites = value;
+            return this;
+        }
+
+        /**
+         * The effects applied to this object and its descendants.
+         */
+        public Builder effects(List<Effect> value) {
+            this.effects = value;
             return this;
         }
 

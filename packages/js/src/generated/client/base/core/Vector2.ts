@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { Vector2API } from '../../../api/core/Vector2API';
 import type { Vector2 as Vector2Model } from '../../../models/core/Vector2';
 import type { Vector2AddOptions, Vector2DistanceOptions, Vector2DotOptions, Vector2LengthOptions, Vector2LengthSquaredOptions, Vector2LerpOptions, Vector2MaxOptions, Vector2MinOptions, Vector2MultiplyOptions, Vector2NegateOptions, Vector2NormalizeOptions, Vector2PerpendicularOptions, Vector2ReflectOptions, Vector2ScaleOptions, Vector2SubtractOptions } from '../../options';
@@ -51,7 +52,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`add: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).add(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).add(options)).value;
     }
 
     /**
@@ -87,7 +88,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`distance: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).distance(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).distance(options)).value;
     }
 
     /**
@@ -123,7 +124,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`dot: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).dot(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).dot(options)).value;
     }
 
     /**
@@ -158,7 +159,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).length(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).length(options)).value;
     }
 
     /**
@@ -193,7 +194,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`lengthSquared: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).lengthSquared(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).lengthSquared(options)).value;
     }
 
     /**
@@ -230,7 +231,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`lerp: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).lerp(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).lerp(options)).value;
     }
 
     /**
@@ -266,7 +267,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`max: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).max(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).max(options)).value;
     }
 
     /**
@@ -302,7 +303,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`min: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).min(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).min(options)).value;
     }
 
     /**
@@ -338,7 +339,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`multiply: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).multiply(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).multiply(options)).value;
     }
 
     /**
@@ -373,7 +374,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`negate: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).negate(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).negate(options)).value;
     }
 
     /**
@@ -408,7 +409,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`normalize: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).normalize(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).normalize(options)).value;
     }
 
     /**
@@ -443,7 +444,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`perpendicular: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).perpendicular(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).perpendicular(options)).value;
     }
 
     /**
@@ -479,7 +480,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`reflect: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).reflect(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).reflect(options)).value;
     }
 
     /**
@@ -515,7 +516,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).scale(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).scale(options)).value;
     }
 
     /**
@@ -551,6 +552,6 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`subtract: unsupported arguments`);
               })();
-        return new Vector2API(this.configuration).subtract(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector2API(this.configuration).subtract(options)).value;
     }
 }

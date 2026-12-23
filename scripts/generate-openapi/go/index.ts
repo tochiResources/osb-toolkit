@@ -42,10 +42,24 @@ function annotateGoSpec(document: any): void {
       schema[`x-osbtk-go-ctor-${ctor}`] = true;
     }
     if (name === 'EasingValue') schema['x-osbtk-go-easing-value-helpers'] = true;
-    for (const definition of Object.values<any>(schema.properties ?? {})) {
+    const resolveGoPropertyName = (name: string): string => {
+      const pem = name.charAt(0).toUpperCase() + name.slice(1);
+      const properties = Object.keys(schema.properties ?? {});
+      const collides = properties.some(other => {
+        if (other === name) return false;
+        const otherName = other.charAt(0).toUpperCase() + other.slice(1);
+        return ['Get', 'Set', 'Has', 'Unset'].some(prefix => `${prefix}${otherName}` === pem);
+      });
+      return collides ? `${pem}Value` : pem;
+    };
+    for (const [propertyName, definition] of Object.entries<any>(schema.properties ?? {})) {
+      if (!definition || typeof definition !== 'object') continue;
+      const renamed = resolveGoPropertyName(propertyName);
+      const natural = propertyName.charAt(0).toUpperCase() + propertyName.slice(1);
+      if (renamed !== natural) {
+        definition['x-osbtk-go-field-name'] = renamed;
+      }
       if (
-        definition &&
-        typeof definition === 'object' &&
         definition.default !== null &&
         typeof definition.default === 'object' &&
         !Array.isArray(definition.default)

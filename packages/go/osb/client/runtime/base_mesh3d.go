@@ -72,6 +72,9 @@ func (c *mesh3dBase) Configure(ctx context.Context, options osbClient.Mesh3dConf
 	if options.DofSprites != nil {
 		body.SetDofSprites(options.DofSprites)
 	}
+	if options.Effects != nil {
+		body.SetEffects(options.Effects)
+	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}

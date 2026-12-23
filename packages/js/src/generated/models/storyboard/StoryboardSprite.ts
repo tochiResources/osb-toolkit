@@ -27,6 +27,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
+import type { Effect } from '../effects/Effect';
+import {
+    EffectFromJSON,
+    EffectFromJSONTyped,
+    EffectToJSON,
+    EffectToJSONTyped,
+} from '../effects/Effect';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -126,6 +133,11 @@ export interface StoryboardSprite {
      */
     commands: Array<StoryboardCommand>;
     /**
+     * The effects attached to this sprite (including effects inherited from an
+     * effect layer).
+     */
+    effects?: Array<Effect>;
+    /**
      * Whether the sprite is excluded from output (`DiscardSprite`).
      */
     exclude: boolean;
@@ -211,6 +223,7 @@ export function StoryboardSpriteFromJSONTyped(json: any, ignoreDiscriminator: bo
         'animation': json['animation'] === undefined ? undefined : json['animation'] === null ? null : AnimationMetaFromJSON(json['animation']),
         'commandSplitThreshold': json['commandSplitThreshold'],
         'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
         'exclude': json['exclude'],
         'index': json['index'],
         'loops': ((json['loops'] as Array<any>).map(StoryboardLoopFromJSON)),
@@ -250,6 +263,7 @@ export function StoryboardSpriteToJSONTyped(value?: StoryboardSprite | null, ign
         'animation': AnimationMetaToJSON(value['animation']),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
         'exclude': value['exclude'],
         'index': value['index'],
         'loops': ((value['loops'] as Array<any>).map(StoryboardLoopToJSON)),

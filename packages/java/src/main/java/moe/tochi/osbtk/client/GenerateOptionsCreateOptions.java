@@ -7,6 +7,7 @@ import moe.tochi.osbtk.model.CommandSampling;
 import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.EasingIntensity;
 import moe.tochi.osbtk.model.GenerateFilter;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.ProcessingBackend;
 import java.util.List;
 import java.util.Map;
@@ -106,6 +107,11 @@ public final class GenerateOptionsCreateOptions {
      */
     public final Boolean multithreaded;
     /**
+     * Occlusion culling / hidden-surface removal / visible-surface
+     * determination options applied to the bake.
+     */
+    public final OcclusionOptions occlusion;
+    /**
      * Time offsets, from `Generator.createCommandOffset`.
      */
     public final List<CommandOffset> offsets;
@@ -159,6 +165,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = builder.maxGpuVramMb;
         this.maxMemoryMb = builder.maxMemoryMb;
         this.multithreaded = builder.multithreaded;
+        this.occlusion = builder.occlusion;
         this.offsets = builder.offsets;
         this.projection = builder.projection;
         this.projectionDepthFade = builder.projectionDepthFade;
@@ -194,6 +201,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -229,6 +237,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -264,6 +273,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -299,6 +309,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -334,6 +345,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -369,6 +381,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -404,6 +417,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -439,6 +453,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -474,6 +489,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -509,6 +525,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -544,6 +561,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -579,6 +597,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -614,6 +633,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -649,6 +669,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -684,6 +705,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -719,6 +741,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -754,6 +777,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -789,6 +813,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -824,6 +849,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -859,6 +885,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -894,6 +921,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -929,6 +957,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = null;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -964,6 +993,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = maxGpuVramMb;
         this.maxMemoryMb = null;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -999,6 +1029,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = maxGpuVramMb;
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = null;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -1034,6 +1065,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = maxGpuVramMb;
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
+        this.occlusion = null;
         this.offsets = null;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -1046,7 +1078,7 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, OcclusionOptions occlusion) {
         this.adobeDiskCache = adobeDiskCache;
         this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
         this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
@@ -1069,6 +1101,43 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = maxGpuVramMb;
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
+        this.occlusion = occlusion;
+        this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
+        this.sampling = sampling;
+        this.spriteScale = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, OcclusionOptions occlusion, List<CommandOffset> offsets) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
+        this.animationScale = animationScale;
+        this.backend = backend;
+        this.cache = cache;
+        this.cacheDirectories = cacheDirectories;
+        this.cpuCores = cpuCores;
+        this.diskCache = diskCache;
+        this.easingBake = easingBake;
+        this.easingIntensities = easingIntensities;
+        this.exclude = exclude;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.include = include;
+        this.loops = loops;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
+        this.multithreaded = multithreaded;
+        this.occlusion = occlusion;
         this.offsets = offsets;
         this.projection = null;
         this.projectionDepthFade = null;
@@ -1081,7 +1150,7 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, OcclusionOptions occlusion, List<CommandOffset> offsets, AeProjectionMode projection) {
         this.adobeDiskCache = adobeDiskCache;
         this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
         this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
@@ -1104,6 +1173,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = maxGpuVramMb;
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
+        this.occlusion = occlusion;
         this.offsets = offsets;
         this.projection = projection;
         this.projectionDepthFade = null;
@@ -1116,7 +1186,7 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, OcclusionOptions occlusion, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade) {
         this.adobeDiskCache = adobeDiskCache;
         this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
         this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
@@ -1139,6 +1209,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = maxGpuVramMb;
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
+        this.occlusion = occlusion;
         this.offsets = offsets;
         this.projection = projection;
         this.projectionDepthFade = projectionDepthFade;
@@ -1151,7 +1222,7 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, OcclusionOptions occlusion, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp) {
         this.adobeDiskCache = adobeDiskCache;
         this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
         this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
@@ -1174,6 +1245,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = maxGpuVramMb;
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
+        this.occlusion = occlusion;
         this.offsets = offsets;
         this.projection = projection;
         this.projectionDepthFade = projectionDepthFade;
@@ -1186,7 +1258,7 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp, Double spriteScale) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, OcclusionOptions occlusion, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp, Double spriteScale) {
         this.adobeDiskCache = adobeDiskCache;
         this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
         this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
@@ -1209,6 +1281,7 @@ public final class GenerateOptionsCreateOptions {
         this.maxGpuVramMb = maxGpuVramMb;
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
+        this.occlusion = occlusion;
         this.offsets = offsets;
         this.projection = projection;
         this.projectionDepthFade = projectionDepthFade;
@@ -1253,6 +1326,7 @@ public final class GenerateOptionsCreateOptions {
         private Integer maxGpuVramMb;
         private Integer maxMemoryMb;
         private Boolean multithreaded;
+        private OcclusionOptions occlusion;
         private List<CommandOffset> offsets;
         private AeProjectionMode projection;
         private Boolean projectionDepthFade;
@@ -1436,6 +1510,15 @@ public final class GenerateOptionsCreateOptions {
          */
         public Builder multithreaded(Boolean value) {
             this.multithreaded = value;
+            return this;
+        }
+
+        /**
+         * Occlusion culling / hidden-surface removal / visible-surface
+         * determination options applied to the bake.
+         */
+        public Builder occlusion(OcclusionOptions value) {
+            this.occlusion = value;
             return this;
         }
 

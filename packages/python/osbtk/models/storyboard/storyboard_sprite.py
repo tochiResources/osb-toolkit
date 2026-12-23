@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.storyboard.animation_meta import AnimationMeta
 from osbtk.models.color.color4 import Color4
+from osbtk.models.effects.effect import Effect
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.storyboard.sprite_state import SpriteState
 from osbtk.models.command.storyboard_command import StoryboardCommand
@@ -51,6 +52,7 @@ class StoryboardSprite(BaseModel):
     animation: Optional[AnimationMeta] = Field(default=None, description="Animation metadata, or `null` for a plain sprite.")
     command_split_threshold: Union[StrictFloat, StrictInt] = Field(description="The command split threshold for `.osb` export (`0` disables splitting).", alias="commandSplitThreshold")
     commands: List[StoryboardCommand] = Field(description="The sprite's top-level commands.")
+    effects: Optional[List[Effect]] = Field(default=None, description="The effects attached to this sprite (including effects inherited from an effect layer).")
     exclude: StrictBool = Field(description="Whether the sprite is excluded from output (`DiscardSprite`).")
     index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The sprite's zero-based index within its layer.")
     loops: List[StoryboardLoop] = Field(description="The sprite's loop groups.")
@@ -58,7 +60,7 @@ class StoryboardSprite(BaseModel):
     origin: OsbOrigin = Field(description="The sprite anchor origin.")
     texture_path: StrictStr = Field(description="The sprite's texture path (relative to the mapset).", alias="texturePath")
     triggers: List[StoryboardTrigger] = Field(description="The sprite's trigger groups.")
-    __properties: ClassVar[List[str]] = ["additive", "anchor", "color", "flipH", "flipV", "opacity", "position", "rotation", "scale", "animation", "commandSplitThreshold", "commands", "exclude", "index", "loops", "name", "origin", "texturePath", "triggers"]
+    __properties: ClassVar[List[str]] = ["additive", "anchor", "color", "flipH", "flipV", "opacity", "position", "rotation", "scale", "animation", "commandSplitThreshold", "commands", "effects", "exclude", "index", "loops", "name", "origin", "texturePath", "triggers"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -180,6 +182,12 @@ class StoryboardSprite(BaseModel):
             for _item_commands in self.commands:
                 _items.append(_item_commands.to_dict() if _item_commands is not None else None)
             _dict['commands'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
+        _items = []
+        if self.effects:
+            for _item_effects in self.effects:
+                _items.append(_item_effects.to_dict() if _item_effects is not None else None)
+            _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in loops (list)
         _items = []
         if self.loops:
@@ -221,6 +229,7 @@ class StoryboardSprite(BaseModel):
             "animation": AnimationMeta.from_dict(obj["animation"]) if obj.get("animation") is not None else None,
             "commandSplitThreshold": obj.get("commandSplitThreshold"),
             "commands": [StoryboardCommand.from_dict(_item) for _item in obj["commands"]] if obj.get("commands") is not None else None,
+            "effects": [Effect.from_dict(_item) for _item in obj["effects"]] if obj.get("effects") is not None else None,
             "exclude": obj.get("exclude"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "loops": [StoryboardLoop.from_dict(_item) for _item in obj["loops"]] if obj.get("loops") is not None else None,

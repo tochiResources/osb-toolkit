@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ParsingAPI } from '../../../../api/storyboarding/ParsingAPI';
 import type { Beatmap } from '../../../../models/beatmap/Beatmap';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
@@ -64,7 +65,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseGltf: unsupported arguments`);
               })();
-        return new ParsingAPI(this.configuration).parseGltf(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseGltf(options));
     }
 
     /**
@@ -110,7 +111,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseObj: unsupported arguments`);
               })();
-        return new ParsingAPI(this.configuration).parseObj(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseObj(options));
     }
 
     /**
@@ -145,7 +146,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseOsb: unsupported arguments`);
               })();
-        return new ParsingAPI(this.configuration).parseOsb(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseOsb(options));
     }
 
     /**
@@ -180,7 +181,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseOsu: unsupported arguments`);
               })();
-        return new ParsingAPI(this.configuration).parseOsu(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseOsu(options));
     }
 
     /**
@@ -226,7 +227,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseStl: unsupported arguments`);
               })();
-        return new ParsingAPI(this.configuration).parseStl(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseStl(options));
     }
 
     /**
@@ -261,6 +262,6 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseStoryboard: unsupported arguments`);
               })();
-        return new ParsingAPI(this.configuration).parseStoryboard(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseStoryboard(options));
     }
 }

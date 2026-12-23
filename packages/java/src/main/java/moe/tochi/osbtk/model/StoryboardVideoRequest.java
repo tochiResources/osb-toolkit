@@ -28,6 +28,7 @@ import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.FrameImageFormat;
 import moe.tochi.osbtk.model.GameplayOptions;
 import moe.tochi.osbtk.model.PixelFormat;
+import moe.tochi.osbtk.model.ProcessingBackend;
 import moe.tochi.osbtk.model.ReplayMode;
 import moe.tochi.osbtk.model.VideoCodec;
 import moe.tochi.osbtk.model.VideoPreset;
@@ -77,6 +78,11 @@ public class StoryboardVideoRequest {
   @javax.annotation.Nullable
   private String audioPath;
 
+  public static final String SERIALIZED_NAME_BACKEND = "backend";
+  @SerializedName(SERIALIZED_NAME_BACKEND)
+  @javax.annotation.Nullable
+  private ProcessingBackend backend;
+
   public static final String SERIALIZED_NAME_BEATMAP = "beatmap";
   @SerializedName(SERIALIZED_NAME_BEATMAP)
   @javax.annotation.Nullable
@@ -86,6 +92,11 @@ public class StoryboardVideoRequest {
   @SerializedName(SERIALIZED_NAME_CODEC)
   @javax.annotation.Nullable
   private VideoCodec codec;
+
+  public static final String SERIALIZED_NAME_CPU_CORES = "cpuCores";
+  @SerializedName(SERIALIZED_NAME_CPU_CORES)
+  @javax.annotation.Nullable
+  private List<Integer> cpuCores = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_CRF = "crf";
   @SerializedName(SERIALIZED_NAME_CRF)
@@ -132,6 +143,21 @@ public class StoryboardVideoRequest {
   @javax.annotation.Nullable
   private GameplayOptions gameplay;
 
+  public static final String SERIALIZED_NAME_GPU_ADAPTER = "gpuAdapter";
+  @SerializedName(SERIALIZED_NAME_GPU_ADAPTER)
+  @javax.annotation.Nullable
+  private String gpuAdapter;
+
+  public static final String SERIALIZED_NAME_GPU_INDEX = "gpuIndex";
+  @SerializedName(SERIALIZED_NAME_GPU_INDEX)
+  @javax.annotation.Nullable
+  private Integer gpuIndex;
+
+  public static final String SERIALIZED_NAME_HARDWARE_ACCELERATION = "hardwareAcceleration";
+  @SerializedName(SERIALIZED_NAME_HARDWARE_ACCELERATION)
+  @javax.annotation.Nullable
+  private Boolean hardwareAcceleration = true;
+
   public static final String SERIALIZED_NAME_HEIGHT = "height";
   @SerializedName(SERIALIZED_NAME_HEIGHT)
   @javax.annotation.Nonnull
@@ -156,6 +182,26 @@ public class StoryboardVideoRequest {
   @SerializedName(SERIALIZED_NAME_MAPSET_PATH)
   @javax.annotation.Nullable
   private String mapsetPath;
+
+  public static final String SERIALIZED_NAME_MAX_CPU_CORES = "maxCpuCores";
+  @SerializedName(SERIALIZED_NAME_MAX_CPU_CORES)
+  @javax.annotation.Nullable
+  private Integer maxCpuCores;
+
+  public static final String SERIALIZED_NAME_MAX_GPU_FRAMES = "maxGpuFrames";
+  @SerializedName(SERIALIZED_NAME_MAX_GPU_FRAMES)
+  @javax.annotation.Nullable
+  private Integer maxGpuFrames;
+
+  public static final String SERIALIZED_NAME_MAX_GPU_VRAM_MB = "maxGpuVramMb";
+  @SerializedName(SERIALIZED_NAME_MAX_GPU_VRAM_MB)
+  @javax.annotation.Nullable
+  private Integer maxGpuVramMb;
+
+  public static final String SERIALIZED_NAME_MAX_MEMORY_MB = "maxMemoryMb";
+  @SerializedName(SERIALIZED_NAME_MAX_MEMORY_MB)
+  @javax.annotation.Nullable
+  private Integer maxMemoryMb;
 
   public static final String SERIALIZED_NAME_MODS = "mods";
   @SerializedName(SERIALIZED_NAME_MODS)
@@ -329,6 +375,25 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest backend(@javax.annotation.Nullable ProcessingBackend backend) {
+    this.backend = backend;
+    return this;
+  }
+
+  /**
+   * Processing backend preference for frame rendering (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;).
+   * @return backend
+   */
+  @javax.annotation.Nullable
+  public ProcessingBackend getBackend() {
+    return backend;
+  }
+
+  public void setBackend(@javax.annotation.Nullable ProcessingBackend backend) {
+    this.backend = backend;
+  }
+
+
   public StoryboardVideoRequest beatmap(@javax.annotation.Nullable Beatmap beatmap) {
     this.beatmap = beatmap;
     return this;
@@ -364,6 +429,33 @@ public class StoryboardVideoRequest {
 
   public void setCodec(@javax.annotation.Nullable VideoCodec codec) {
     this.codec = codec;
+  }
+
+
+  public StoryboardVideoRequest cpuCores(@javax.annotation.Nullable List<Integer> cpuCores) {
+    this.cpuCores = cpuCores;
+    return this;
+  }
+
+  public StoryboardVideoRequest addCpuCoresItem(Integer cpuCoresItem) {
+    if (this.cpuCores == null) {
+      this.cpuCores = new ArrayList<>();
+    }
+    this.cpuCores.add(cpuCoresItem);
+    return this;
+  }
+
+  /**
+   * Explicit logical CPU core indices to use.
+   * @return cpuCores
+   */
+  @javax.annotation.Nullable
+  public List<Integer> getCpuCores() {
+    return cpuCores;
+  }
+
+  public void setCpuCores(@javax.annotation.Nullable List<Integer> cpuCores) {
+    this.cpuCores = cpuCores;
   }
 
 
@@ -539,6 +631,64 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest gpuAdapter(@javax.annotation.Nullable String gpuAdapter) {
+    this.gpuAdapter = gpuAdapter;
+    return this;
+  }
+
+  /**
+   * Preferred GPU adapter name substring.
+   * @return gpuAdapter
+   */
+  @javax.annotation.Nullable
+  public String getGpuAdapter() {
+    return gpuAdapter;
+  }
+
+  public void setGpuAdapter(@javax.annotation.Nullable String gpuAdapter) {
+    this.gpuAdapter = gpuAdapter;
+  }
+
+
+  public StoryboardVideoRequest gpuIndex(@javax.annotation.Nullable Integer gpuIndex) {
+    this.gpuIndex = gpuIndex;
+    return this;
+  }
+
+  /**
+   * Explicit GPU adapter index.
+   * minimum: 0
+   * @return gpuIndex
+   */
+  @javax.annotation.Nullable
+  public Integer getGpuIndex() {
+    return gpuIndex;
+  }
+
+  public void setGpuIndex(@javax.annotation.Nullable Integer gpuIndex) {
+    this.gpuIndex = gpuIndex;
+  }
+
+
+  public StoryboardVideoRequest hardwareAcceleration(@javax.annotation.Nullable Boolean hardwareAcceleration) {
+    this.hardwareAcceleration = hardwareAcceleration;
+    return this;
+  }
+
+  /**
+   * Use GPU hardware acceleration for frame rendering when available (default &#x60;true&#x60;).
+   * @return hardwareAcceleration
+   */
+  @javax.annotation.Nullable
+  public Boolean getHardwareAcceleration() {
+    return hardwareAcceleration;
+  }
+
+  public void setHardwareAcceleration(@javax.annotation.Nullable Boolean hardwareAcceleration) {
+    this.hardwareAcceleration = hardwareAcceleration;
+  }
+
+
   public StoryboardVideoRequest height(@javax.annotation.Nonnull Integer height) {
     this.height = height;
     return this;
@@ -633,6 +783,86 @@ public class StoryboardVideoRequest {
 
   public void setMapsetPath(@javax.annotation.Nullable String mapsetPath) {
     this.mapsetPath = mapsetPath;
+  }
+
+
+  public StoryboardVideoRequest maxCpuCores(@javax.annotation.Nullable Integer maxCpuCores) {
+    this.maxCpuCores = maxCpuCores;
+    return this;
+  }
+
+  /**
+   * Maximum CPU worker threads used while rendering frames.
+   * minimum: 0
+   * @return maxCpuCores
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxCpuCores() {
+    return maxCpuCores;
+  }
+
+  public void setMaxCpuCores(@javax.annotation.Nullable Integer maxCpuCores) {
+    this.maxCpuCores = maxCpuCores;
+  }
+
+
+  public StoryboardVideoRequest maxGpuFrames(@javax.annotation.Nullable Integer maxGpuFrames) {
+    this.maxGpuFrames = maxGpuFrames;
+    return this;
+  }
+
+  /**
+   * Maximum number of GPU frames in flight.
+   * minimum: 0
+   * @return maxGpuFrames
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxGpuFrames() {
+    return maxGpuFrames;
+  }
+
+  public void setMaxGpuFrames(@javax.annotation.Nullable Integer maxGpuFrames) {
+    this.maxGpuFrames = maxGpuFrames;
+  }
+
+
+  public StoryboardVideoRequest maxGpuVramMb(@javax.annotation.Nullable Integer maxGpuVramMb) {
+    this.maxGpuVramMb = maxGpuVramMb;
+    return this;
+  }
+
+  /**
+   * Maximum GPU VRAM budget in MiB.
+   * minimum: 0
+   * @return maxGpuVramMb
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxGpuVramMb() {
+    return maxGpuVramMb;
+  }
+
+  public void setMaxGpuVramMb(@javax.annotation.Nullable Integer maxGpuVramMb) {
+    this.maxGpuVramMb = maxGpuVramMb;
+  }
+
+
+  public StoryboardVideoRequest maxMemoryMb(@javax.annotation.Nullable Integer maxMemoryMb) {
+    this.maxMemoryMb = maxMemoryMb;
+    return this;
+  }
+
+  /**
+   * Maximum CPU memory budget in MiB.
+   * minimum: 0
+   * @return maxMemoryMb
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxMemoryMb() {
+    return maxMemoryMb;
+  }
+
+  public void setMaxMemoryMb(@javax.annotation.Nullable Integer maxMemoryMb) {
+    this.maxMemoryMb = maxMemoryMb;
   }
 
 
@@ -1020,8 +1250,10 @@ public class StoryboardVideoRequest {
     return Objects.equals(this.audioBitrate, storyboardVideoRequest.audioBitrate) &&
         Objects.equals(this.audioCodec, storyboardVideoRequest.audioCodec) &&
         Objects.equals(this.audioPath, storyboardVideoRequest.audioPath) &&
+        Objects.equals(this.backend, storyboardVideoRequest.backend) &&
         Objects.equals(this.beatmap, storyboardVideoRequest.beatmap) &&
         Objects.equals(this.codec, storyboardVideoRequest.codec) &&
+        Objects.equals(this.cpuCores, storyboardVideoRequest.cpuCores) &&
         Objects.equals(this.crf, storyboardVideoRequest.crf) &&
         Objects.equals(this.embedMetadata, storyboardVideoRequest.embedMetadata) &&
         Objects.equals(this.embedThumbnail, storyboardVideoRequest.embedThumbnail) &&
@@ -1031,11 +1263,18 @@ public class StoryboardVideoRequest {
         Objects.equals(this.format, storyboardVideoRequest.format) &&
         Objects.equals(this.fps, storyboardVideoRequest.fps) &&
         Objects.equals(this.gameplay, storyboardVideoRequest.gameplay) &&
+        Objects.equals(this.gpuAdapter, storyboardVideoRequest.gpuAdapter) &&
+        Objects.equals(this.gpuIndex, storyboardVideoRequest.gpuIndex) &&
+        Objects.equals(this.hardwareAcceleration, storyboardVideoRequest.hardwareAcceleration) &&
         Objects.equals(this.height, storyboardVideoRequest.height) &&
         Objects.equals(this.hitobjects, storyboardVideoRequest.hitobjects) &&
         Objects.equals(this.hitsounds, storyboardVideoRequest.hitsounds) &&
         Objects.equals(this.jpegQuality, storyboardVideoRequest.jpegQuality) &&
         Objects.equals(this.mapsetPath, storyboardVideoRequest.mapsetPath) &&
+        Objects.equals(this.maxCpuCores, storyboardVideoRequest.maxCpuCores) &&
+        Objects.equals(this.maxGpuFrames, storyboardVideoRequest.maxGpuFrames) &&
+        Objects.equals(this.maxGpuVramMb, storyboardVideoRequest.maxGpuVramMb) &&
+        Objects.equals(this.maxMemoryMb, storyboardVideoRequest.maxMemoryMb) &&
         Objects.equals(this.mods, storyboardVideoRequest.mods) &&
         Objects.equals(this.output, storyboardVideoRequest.output) &&
         Objects.equals(this.outputDir, storyboardVideoRequest.outputDir) &&
@@ -1063,7 +1302,7 @@ public class StoryboardVideoRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioBitrate, audioCodec, audioPath, beatmap, codec, crf, embedMetadata, embedThumbnail, end, ffmpegPath, ffprobePath, format, fps, gameplay, height, hitobjects, hitsounds, jpegQuality, mapsetPath, mods, output, outputDir, pixelFormat, preset, replayMode, replayPath, resolutionX, resolutionY, resourceDir, skinHitsounds, skinPath, start, storyboardDim, text, thumbnailPath, thumbnailTime, videoBitrate, width);
+    return Objects.hash(audioBitrate, audioCodec, audioPath, backend, beatmap, codec, cpuCores, crf, embedMetadata, embedThumbnail, end, ffmpegPath, ffprobePath, format, fps, gameplay, gpuAdapter, gpuIndex, hardwareAcceleration, height, hitobjects, hitsounds, jpegQuality, mapsetPath, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, mods, output, outputDir, pixelFormat, preset, replayMode, replayPath, resolutionX, resolutionY, resourceDir, skinHitsounds, skinPath, start, storyboardDim, text, thumbnailPath, thumbnailTime, videoBitrate, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1080,8 +1319,10 @@ public class StoryboardVideoRequest {
     sb.append("    audioBitrate: ").append(toIndentedString(audioBitrate)).append("\n");
     sb.append("    audioCodec: ").append(toIndentedString(audioCodec)).append("\n");
     sb.append("    audioPath: ").append(toIndentedString(audioPath)).append("\n");
+    sb.append("    backend: ").append(toIndentedString(backend)).append("\n");
     sb.append("    beatmap: ").append(toIndentedString(beatmap)).append("\n");
     sb.append("    codec: ").append(toIndentedString(codec)).append("\n");
+    sb.append("    cpuCores: ").append(toIndentedString(cpuCores)).append("\n");
     sb.append("    crf: ").append(toIndentedString(crf)).append("\n");
     sb.append("    embedMetadata: ").append(toIndentedString(embedMetadata)).append("\n");
     sb.append("    embedThumbnail: ").append(toIndentedString(embedThumbnail)).append("\n");
@@ -1091,11 +1332,18 @@ public class StoryboardVideoRequest {
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
     sb.append("    gameplay: ").append(toIndentedString(gameplay)).append("\n");
+    sb.append("    gpuAdapter: ").append(toIndentedString(gpuAdapter)).append("\n");
+    sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
+    sb.append("    hardwareAcceleration: ").append(toIndentedString(hardwareAcceleration)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    hitobjects: ").append(toIndentedString(hitobjects)).append("\n");
     sb.append("    hitsounds: ").append(toIndentedString(hitsounds)).append("\n");
     sb.append("    jpegQuality: ").append(toIndentedString(jpegQuality)).append("\n");
     sb.append("    mapsetPath: ").append(toIndentedString(mapsetPath)).append("\n");
+    sb.append("    maxCpuCores: ").append(toIndentedString(maxCpuCores)).append("\n");
+    sb.append("    maxGpuFrames: ").append(toIndentedString(maxGpuFrames)).append("\n");
+    sb.append("    maxGpuVramMb: ").append(toIndentedString(maxGpuVramMb)).append("\n");
+    sb.append("    maxMemoryMb: ").append(toIndentedString(maxMemoryMb)).append("\n");
     sb.append("    mods: ").append(toIndentedString(mods)).append("\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
     sb.append("    outputDir: ").append(toIndentedString(outputDir)).append("\n");
@@ -1133,7 +1381,7 @@ public class StoryboardVideoRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "beatmap", "codec", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "backend", "beatmap", "codec", "cpuCores", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("height", "output", "resourceDir", "text", "width"));
@@ -1174,6 +1422,10 @@ public class StoryboardVideoRequest {
       if ((jsonObj.get("audioPath") != null && !jsonObj.get("audioPath").isJsonNull()) && !jsonObj.get("audioPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `audioPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("audioPath").toString()));
       }
+      // validate the optional field `backend`
+      if (jsonObj.get("backend") != null && !jsonObj.get("backend").isJsonNull()) {
+        ProcessingBackend.validateJsonElement(jsonObj.get("backend"));
+      }
       // validate the optional field `beatmap`
       if (jsonObj.get("beatmap") != null && !jsonObj.get("beatmap").isJsonNull()) {
         Beatmap.validateJsonElement(jsonObj.get("beatmap"));
@@ -1181,6 +1433,10 @@ public class StoryboardVideoRequest {
       // validate the optional field `codec`
       if (jsonObj.get("codec") != null && !jsonObj.get("codec").isJsonNull()) {
         VideoCodec.validateJsonElement(jsonObj.get("codec"));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("cpuCores") != null && !jsonObj.get("cpuCores").isJsonNull() && !jsonObj.get("cpuCores").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cpuCores` to be an array in the JSON string but got `%s`", jsonObj.get("cpuCores").toString()));
       }
       if ((jsonObj.get("ffmpegPath") != null && !jsonObj.get("ffmpegPath").isJsonNull()) && !jsonObj.get("ffmpegPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ffmpegPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ffmpegPath").toString()));
@@ -1195,6 +1451,9 @@ public class StoryboardVideoRequest {
       // validate the optional field `gameplay`
       if (jsonObj.get("gameplay") != null && !jsonObj.get("gameplay").isJsonNull()) {
         GameplayOptions.validateJsonElement(jsonObj.get("gameplay"));
+      }
+      if ((jsonObj.get("gpuAdapter") != null && !jsonObj.get("gpuAdapter").isJsonNull()) && !jsonObj.get("gpuAdapter").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gpuAdapter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gpuAdapter").toString()));
       }
       if ((jsonObj.get("mapsetPath") != null && !jsonObj.get("mapsetPath").isJsonNull()) && !jsonObj.get("mapsetPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mapsetPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mapsetPath").toString()));

@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { DiagnosticsAPI } from '../../../api/diagnostics/DiagnosticsAPI';
 import type { Beatmap } from '../../../models/beatmap/Beatmap';
 import type { DiagnosticReport } from '../../../models/diagnostics/DiagnosticReport';
@@ -53,7 +54,7 @@ export abstract class Diagnostics {
             : (() => {
                   throw new TypeError(`diagnoseBeatmap: unsupported arguments`);
               })();
-        return new DiagnosticsAPI(this.configuration).diagnoseBeatmap(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DiagnosticsAPI(this.configuration).diagnoseBeatmap(options));
     }
 
     /**
@@ -88,7 +89,7 @@ export abstract class Diagnostics {
             : (() => {
                   throw new TypeError(`diagnoseOsb: unsupported arguments`);
               })();
-        return new DiagnosticsAPI(this.configuration).diagnoseOsb(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DiagnosticsAPI(this.configuration).diagnoseOsb(options));
     }
 
     /**
@@ -123,7 +124,7 @@ export abstract class Diagnostics {
             : (() => {
                   throw new TypeError(`diagnoseOsu: unsupported arguments`);
               })();
-        return new DiagnosticsAPI(this.configuration).diagnoseOsu(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DiagnosticsAPI(this.configuration).diagnoseOsu(options));
     }
 
     /**
@@ -158,7 +159,7 @@ export abstract class Diagnostics {
             : (() => {
                   throw new TypeError(`diagnoseStoryboard: unsupported arguments`);
               })();
-        return new DiagnosticsAPI(this.configuration).diagnoseStoryboard(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DiagnosticsAPI(this.configuration).diagnoseStoryboard(options));
     }
 
     /**
@@ -204,6 +205,6 @@ export abstract class Diagnostics {
             : (() => {
                   throw new TypeError(`frameStats: unsupported arguments`);
               })();
-        return new DiagnosticsAPI(this.configuration).frameStats(options);
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DiagnosticsAPI(this.configuration).frameStats(options));
     }
 }

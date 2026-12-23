@@ -16,6 +16,7 @@ from osbtk.models.api.media.media_info_request import MediaInfoRequest
 from osbtk.models.api.media.media_set_tools_request import MediaSetToolsRequest
 from osbtk.models.media.media_tools import MediaTools
 from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.interop.processing_backend import ProcessingBackend
 from osbtk.models.media.replay_mode import ReplayMode
 from osbtk.models.media.resolved_media_tools import ResolvedMediaTools
 from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
@@ -131,7 +132,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_frames(cls, text: str, resourceDir: str, output: str, width: int, height: int) -> FrameResult:
-        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 
         Args:
             text: The `.osb` storyboard text.
@@ -147,8 +148,8 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard_frames(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, mods: Optional[List[str]] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayMode: Optional[ReplayMode] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> FrameResult:
-        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+    def export_storyboard_frames(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, backend: Optional[ProcessingBackend] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, cpuCores: Optional[List[int]] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, gpuAdapter: Optional[str] = None, gpuIndex: Optional[int] = None, hardwareAcceleration: Optional[bool] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, maxCpuCores: Optional[int] = None, maxGpuFrames: Optional[int] = None, maxGpuVramMb: Optional[int] = None, maxMemoryMb: Optional[int] = None, mods: Optional[List[str]] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayMode: Optional[ReplayMode] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> FrameResult:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 
         Args:
             text: The `.osb` storyboard text.
@@ -165,7 +166,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_frames(cls, options: StoryboardVideoOptions) -> FrameResult:
-        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 
         Args:
             options: A storyboard-to-video export request.
@@ -177,7 +178,7 @@ class Media(ABC):
 
     @classmethod
     def export_storyboard_frames(cls, *args: object, **kwargs: object) -> FrameResult:
-        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 
         Returns:
             The exported frame count, directory and filename pattern
@@ -188,7 +189,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_gif(cls, text: str, resourceDir: str, output: str, width: int, height: int) -> MediaInfo:
-        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 
         Args:
             text: The `.osb` storyboard text.
@@ -204,8 +205,8 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard_gif(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, mods: Optional[List[str]] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayMode: Optional[ReplayMode] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> MediaInfo:
-        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+    def export_storyboard_gif(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, backend: Optional[ProcessingBackend] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, cpuCores: Optional[List[int]] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, gpuAdapter: Optional[str] = None, gpuIndex: Optional[int] = None, hardwareAcceleration: Optional[bool] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, maxCpuCores: Optional[int] = None, maxGpuFrames: Optional[int] = None, maxGpuVramMb: Optional[int] = None, maxMemoryMb: Optional[int] = None, mods: Optional[List[str]] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayMode: Optional[ReplayMode] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> MediaInfo:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 
         Args:
             text: The `.osb` storyboard text.
@@ -222,7 +223,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_gif(cls, options: StoryboardVideoOptions) -> MediaInfo:
-        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 
         Args:
             options: A storyboard-to-video export request.
@@ -234,7 +235,7 @@ class Media(ABC):
 
     @classmethod
     def export_storyboard_gif(cls, *args: object, **kwargs: object) -> MediaInfo:
-        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 
         Returns:
             The exported GIF's metadata
@@ -245,7 +246,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int) -> MediaInfo:
-        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
 
         Args:
             text: The `.osb` storyboard text.
@@ -261,8 +262,8 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, mods: Optional[List[str]] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayMode: Optional[ReplayMode] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> MediaInfo:
-        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, backend: Optional[ProcessingBackend] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, cpuCores: Optional[List[int]] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, gpuAdapter: Optional[str] = None, gpuIndex: Optional[int] = None, hardwareAcceleration: Optional[bool] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, maxCpuCores: Optional[int] = None, maxGpuFrames: Optional[int] = None, maxGpuVramMb: Optional[int] = None, maxMemoryMb: Optional[int] = None, mods: Optional[List[str]] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayMode: Optional[ReplayMode] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> MediaInfo:
+        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
 
         Args:
             text: The `.osb` storyboard text.
@@ -279,7 +280,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_video(cls, options: StoryboardVideoOptions) -> MediaInfo:
-        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
 
         Args:
             options: A storyboard-to-video export request.
@@ -291,7 +292,7 @@ class Media(ABC):
 
     @classmethod
     def export_storyboard_video(cls, *args: object, **kwargs: object) -> MediaInfo:
-        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
 
         Returns:
             The exported video's metadata
@@ -413,7 +414,7 @@ class Media(ABC):
     @overload
     @classmethod
     def info(cls, path: str) -> MediaInfo:
-        """Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+        """Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
 
         Args:
             path: The media file to read.
@@ -426,7 +427,7 @@ class Media(ABC):
     @overload
     @classmethod
     def info(cls, path: str, *, ffprobePath: Optional[str] = None) -> MediaInfo:
-        """Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+        """Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
 
         Args:
             path: The media file to read.
@@ -439,7 +440,7 @@ class Media(ABC):
     @overload
     @classmethod
     def info(cls, options: MediaInfoOptions) -> MediaInfo:
-        """Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+        """Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
 
         Args:
             options: A media probe request (`Media.info`).
@@ -451,7 +452,7 @@ class Media(ABC):
 
     @classmethod
     def info(cls, *args: object, **kwargs: object) -> MediaInfo:
-        """Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+        """Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
 
         Returns:
             The media metadata

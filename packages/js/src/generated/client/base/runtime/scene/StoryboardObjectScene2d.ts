@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { StoryboardObjectScene2dAPI } from '../../../../api/scene/StoryboardObjectScene2dAPI';
 import { Object2d as Object2dBase } from '../storyboard/Object2d';
@@ -102,7 +103,7 @@ export abstract class StoryboardObjectScene2d extends Object2dBase implements Di
             : (() => {
                   throw new TypeError(`getLayer2d: unsupported arguments`);
               })();
-        const value = new StoryboardObjectScene2dAPI(this.configuration).getLayer2d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectScene2dAPI(this.configuration).getLayer2d(options));
         return this.createValueClient('Layer2d', value) as Layer2d;
     }
 
@@ -169,7 +170,7 @@ export abstract class StoryboardObjectScene2d extends Object2dBase implements Di
             : (() => {
                   throw new TypeError(`getLayer3d: unsupported arguments`);
               })();
-        const value = new StoryboardObjectScene2dAPI(this.configuration).getLayer3d(options);
+        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectScene2dAPI(this.configuration).getLayer3d(options));
         return this.createValueClient('Layer3d', value) as Layer3d;
     }
 }

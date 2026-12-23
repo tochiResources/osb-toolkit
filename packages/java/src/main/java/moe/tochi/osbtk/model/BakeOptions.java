@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -86,6 +87,11 @@ public class BakeOptions {
   @SerializedName(SERIALIZED_NAME_MULTITHREADED)
   @javax.annotation.Nullable
   private Boolean multithreaded;
+
+  public static final String SERIALIZED_NAME_OCCLUSION = "occlusion";
+  @SerializedName(SERIALIZED_NAME_OCCLUSION)
+  @javax.annotation.Nullable
+  private OcclusionOptions occlusion;
 
   public static final String SERIALIZED_NAME_START_TIME = "startTime";
   @SerializedName(SERIALIZED_NAME_START_TIME)
@@ -245,6 +251,25 @@ public class BakeOptions {
   }
 
 
+  public BakeOptions occlusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+    return this;
+  }
+
+  /**
+   * Occlusion culling / hidden-surface removal options.
+   * @return occlusion
+   */
+  @javax.annotation.Nullable
+  public OcclusionOptions getOcclusion() {
+    return occlusion;
+  }
+
+  public void setOcclusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+  }
+
+
   public BakeOptions startTime(@javax.annotation.Nullable Double startTime) {
     this.startTime = startTime;
     return this;
@@ -338,6 +363,7 @@ public class BakeOptions {
         Objects.equals(this.depthSort, bakeOptions.depthSort) &&
         Objects.equals(this.endTime, bakeOptions.endTime) &&
         Objects.equals(this.multithreaded, bakeOptions.multithreaded) &&
+        Objects.equals(this.occlusion, bakeOptions.occlusion) &&
         Objects.equals(this.startTime, bakeOptions.startTime) &&
         Objects.equals(this.timeStep, bakeOptions.timeStep) &&
         Objects.equals(this.tolerance1d, bakeOptions.tolerance1d) &&
@@ -350,7 +376,7 @@ public class BakeOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adaptiveSampling, adaptiveTolerancePx, decimals, depthBuckets, depthSort, endTime, multithreaded, startTime, timeStep, tolerance1d, tolerance2d);
+    return Objects.hash(adaptiveSampling, adaptiveTolerancePx, decimals, depthBuckets, depthSort, endTime, multithreaded, occlusion, startTime, timeStep, tolerance1d, tolerance2d);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -371,6 +397,7 @@ public class BakeOptions {
     sb.append("    depthSort: ").append(toIndentedString(depthSort)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
     sb.append("    multithreaded: ").append(toIndentedString(multithreaded)).append("\n");
+    sb.append("    occlusion: ").append(toIndentedString(occlusion)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
     sb.append("    tolerance1d: ").append(toIndentedString(tolerance1d)).append("\n");
@@ -393,7 +420,7 @@ public class BakeOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("adaptiveSampling", "adaptiveTolerancePx", "decimals", "depthBuckets", "depthSort", "endTime", "multithreaded", "startTime", "timeStep", "tolerance1d", "tolerance2d"));
+    openapiFields = new HashSet<String>(Arrays.asList("adaptiveSampling", "adaptiveTolerancePx", "decimals", "depthBuckets", "depthSort", "endTime", "multithreaded", "occlusion", "startTime", "timeStep", "tolerance1d", "tolerance2d"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -420,6 +447,10 @@ public class BakeOptions {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `occlusion`
+      if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {
+        OcclusionOptions.validateJsonElement(jsonObj.get("occlusion"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

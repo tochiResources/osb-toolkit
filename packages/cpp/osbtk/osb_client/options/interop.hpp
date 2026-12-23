@@ -22,6 +22,16 @@ struct AdapterRegisterOptions {
     AdapterDescriptor adapter = {};
 };
 
+/// `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
+struct AeBuildAepOptions {
+    /// Build options.
+    std::optional<AeBuildOptions> options;
+    /// An already planned import (alternative to `storyboard`).
+    std::optional<ImportPlanModel> plan;
+    /// The storyboard model to plan and convert (alternative to `plan`).
+    std::optional<Storyboard> storyboard;
+};
+
 /// `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
 struct AeDocumentParseOptions {
     /// The file bytes.

@@ -6,6 +6,100 @@
 
 namespace osbtk::osb_client::detail {
 
+inline Json StoryboardObjectGeneratorBase::create_effect_layer(const EffectLayerCreateOptions& options) {
+    return detail::call(*library_, "StoryboardObjectGenerator.createEffectLayer", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json StoryboardObjectGeneratorBase::create_effect_layer(T&& value) {
+    EffectLayerCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return StoryboardObjectGeneratorBase::create_effect_layer(positional_options);
+}
+
+inline Json StoryboardObjectGeneratorBase::create_effect_layer(std::optional<int> index, EffectLayerCreateOptions positional_options) {
+    positional_options.index = index;
+    return StoryboardObjectGeneratorBase::create_effect_layer(positional_options);
+}
+
+inline EffectLayer2d StoryboardObjectGeneratorBase::create_effect_layer2d(const EffectLayerCreateOptions& options) {
+    Json response = detail::call(*library_, "StoryboardObjectGenerator.createEffectLayer2d", request_json(options));
+            return EffectLayer2d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline EffectLayer2d StoryboardObjectGeneratorBase::create_effect_layer2d(T&& value) {
+    EffectLayerCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return StoryboardObjectGeneratorBase::create_effect_layer2d(positional_options);
+}
+
+inline EffectLayer2d StoryboardObjectGeneratorBase::create_effect_layer2d(std::optional<int> index, EffectLayerCreateOptions positional_options) {
+    positional_options.index = index;
+    return StoryboardObjectGeneratorBase::create_effect_layer2d(positional_options);
+}
+
+inline EffectLayer3d StoryboardObjectGeneratorBase::create_effect_layer3d(const EffectLayerCreateOptions& options) {
+    Json response = detail::call(*library_, "StoryboardObjectGenerator.createEffectLayer3d", request_json(options));
+            return EffectLayer3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline EffectLayer3d StoryboardObjectGeneratorBase::create_effect_layer3d(T&& value) {
+    EffectLayerCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return StoryboardObjectGeneratorBase::create_effect_layer3d(positional_options);
+}
+
+inline EffectLayer3d StoryboardObjectGeneratorBase::create_effect_layer3d(std::optional<int> index, EffectLayerCreateOptions positional_options) {
+    positional_options.index = index;
+    return StoryboardObjectGeneratorBase::create_effect_layer3d(positional_options);
+}
+
+inline Json StoryboardObjectGeneratorBase::get_effect_layer(const EffectLayerCreateOptions& options) {
+    return detail::call(*library_, "StoryboardObjectGenerator.getEffectLayer", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json StoryboardObjectGeneratorBase::get_effect_layer(T&& value) {
+    EffectLayerCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return StoryboardObjectGeneratorBase::get_effect_layer(positional_options);
+}
+
+inline Json StoryboardObjectGeneratorBase::get_effect_layer(std::optional<int> index, EffectLayerCreateOptions positional_options) {
+    positional_options.index = index;
+    return StoryboardObjectGeneratorBase::get_effect_layer(positional_options);
+}
+
+inline EffectLayer2d StoryboardObjectGeneratorBase::get_effect_layer2d(const EffectLayerCreateOptions& options) {
+    Json response = detail::call(*library_, "StoryboardObjectGenerator.getEffectLayer2d", request_json(options));
+            return EffectLayer2d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline EffectLayer2d StoryboardObjectGeneratorBase::get_effect_layer2d(T&& value) {
+    EffectLayerCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return StoryboardObjectGeneratorBase::get_effect_layer2d(positional_options);
+}
+
+inline EffectLayer2d StoryboardObjectGeneratorBase::get_effect_layer2d(std::optional<int> index, EffectLayerCreateOptions positional_options) {
+    positional_options.index = index;
+    return StoryboardObjectGeneratorBase::get_effect_layer2d(positional_options);
+}
+
+inline EffectLayer3d StoryboardObjectGeneratorBase::get_effect_layer3d(const EffectLayerCreateOptions& options) {
+    Json response = detail::call(*library_, "StoryboardObjectGenerator.getEffectLayer3d", request_json(options));
+            return EffectLayer3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline EffectLayer3d StoryboardObjectGeneratorBase::get_effect_layer3d(T&& value) {
+    EffectLayerCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return StoryboardObjectGeneratorBase::get_effect_layer3d(positional_options);
+}
+
+inline EffectLayer3d StoryboardObjectGeneratorBase::get_effect_layer3d(std::optional<int> index, EffectLayerCreateOptions positional_options) {
+    positional_options.index = index;
+    return StoryboardObjectGeneratorBase::get_effect_layer3d(positional_options);
+}
+
 inline Layer2d StoryboardObjectGeneratorBase::get_layer2d(const LayerHandleOptions& options) {
     Json response = detail::call(*library_, "StoryboardObjectGenerator.getLayer2d", request_json(options));
             return Layer2d(response, *library_);

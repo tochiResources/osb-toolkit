@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.scene.occlusion_options import OcclusionOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,11 +36,12 @@ class BakeOptions(BaseModel):
     depth_sort: Optional[StrictBool] = Field(default=None, description="Sort sprites by depth.", alias="depthSort")
     end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Bake end time.", alias="endTime")
     multithreaded: Optional[StrictBool] = Field(default=None, description="Bake with multiple threads.")
+    occlusion: Optional[OcclusionOptions] = Field(default=None, description="Occlusion culling / hidden-surface removal options.")
     start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Bake start time.", alias="startTime")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Fixed time step (when adaptive sampling is off).", alias="timeStep")
     tolerance1d: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="1D simplification tolerance.")
     tolerance2d: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="2D simplification tolerance.")
-    __properties: ClassVar[List[str]] = ["adaptiveSampling", "adaptiveTolerancePx", "decimals", "depthBuckets", "depthSort", "endTime", "multithreaded", "startTime", "timeStep", "tolerance1d", "tolerance2d"]
+    __properties: ClassVar[List[str]] = ["adaptiveSampling", "adaptiveTolerancePx", "decimals", "depthBuckets", "depthSort", "endTime", "multithreaded", "occlusion", "startTime", "timeStep", "tolerance1d", "tolerance2d"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class BakeOptions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of occlusion
+        if self.occlusion:
+            _dict['occlusion'] = self.occlusion.to_dict()
         # set to None if adaptive_sampling (nullable) is None
         # and model_fields_set contains the field
         if self.adaptive_sampling is None and "adaptive_sampling" in self.model_fields_set:
@@ -114,6 +119,11 @@ class BakeOptions(BaseModel):
         # and model_fields_set contains the field
         if self.multithreaded is None and "multithreaded" in self.model_fields_set:
             _dict['multithreaded'] = None
+
+        # set to None if occlusion (nullable) is None
+        # and model_fields_set contains the field
+        if self.occlusion is None and "occlusion" in self.model_fields_set:
+            _dict['occlusion'] = None
 
         # set to None if start_time (nullable) is None
         # and model_fields_set contains the field
@@ -154,6 +164,7 @@ class BakeOptions(BaseModel):
             "depthSort": obj.get("depthSort"),
             "endTime": obj.get("endTime"),
             "multithreaded": obj.get("multithreaded"),
+            "occlusion": OcclusionOptions.from_dict(obj["occlusion"]) if obj.get("occlusion") is not None else None,
             "startTime": obj.get("startTime"),
             "timeStep": obj.get("timeStep"),
             "tolerance1d": obj.get("tolerance1d"),

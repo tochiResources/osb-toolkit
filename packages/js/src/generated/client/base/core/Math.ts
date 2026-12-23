@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import { withProgress, type ProgressCallback } from '../../../../progress';
 import { MathAPI } from '../../../api/core/MathAPI';
 import type { MathAbsOptions, MathAcosOptions, MathAsinOptions, MathAtan2Options, MathAtanOptions, MathCeilOptions, MathClamp01Options, MathClampOptions, MathCosOptions, MathDegreesOptions, MathExpOptions, MathFloorOptions, MathHypotOptions, MathLerpOptions, MathLog10Options, MathLog2Options, MathLogOptions, MathMapRangeOptions, MathMaxOptions, MathMinOptions, MathPowOptions, MathRadiansOptions, MathRoundOptions, MathRoundToOptions, MathSignOptions, MathSinOptions, MathSmoothstepOptions, MathSqrtOptions, MathTanOptions, MathTruncOptions } from '../../options';
 import { isMathAbsOptions, isMathAcosOptions, isMathAsinOptions, isMathAtan2Options, isMathAtanOptions, isMathCeilOptions, isMathClamp01Options, isMathClampOptions, isMathCosOptions, isMathDegreesOptions, isMathExpOptions, isMathFloorOptions, isMathHypotOptions, isMathLerpOptions, isMathLog10Options, isMathLog2Options, isMathLogOptions, isMathMapRangeOptions, isMathMaxOptions, isMathMinOptions, isMathPowOptions, isMathRadiansOptions, isMathRoundOptions, isMathRoundToOptions, isMathSignOptions, isMathSinOptions, isMathSmoothstepOptions, isMathSqrtOptions, isMathTanOptions, isMathTruncOptions } from '../../options';
@@ -79,7 +80,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`abs: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).abs(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).abs(options)).value;
     }
 
     /**
@@ -114,7 +115,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`acos: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).acos(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).acos(options)).value;
     }
 
     /**
@@ -149,7 +150,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`asin: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).asin(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).asin(options)).value;
     }
 
     /**
@@ -184,7 +185,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`atan: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).atan(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).atan(options)).value;
     }
 
     /**
@@ -220,7 +221,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`atan2: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).atan2(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).atan2(options)).value;
     }
 
     /**
@@ -255,7 +256,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`ceil: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).ceil(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).ceil(options)).value;
     }
 
     /**
@@ -292,7 +293,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`clamp: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).clamp(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).clamp(options)).value;
     }
 
     /**
@@ -327,7 +328,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`clamp01: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).clamp01(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).clamp01(options)).value;
     }
 
     /**
@@ -362,7 +363,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`cos: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).cos(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).cos(options)).value;
     }
 
     /**
@@ -397,7 +398,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`degrees: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).degrees(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).degrees(options)).value;
     }
 
     /**
@@ -432,7 +433,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`exp: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).exp(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).exp(options)).value;
     }
 
     /**
@@ -467,7 +468,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`floor: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).floor(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).floor(options)).value;
     }
 
     /**
@@ -503,7 +504,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`hypot: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).hypot(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).hypot(options)).value;
     }
 
     /**
@@ -540,7 +541,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`lerp: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).lerp(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).lerp(options)).value;
     }
 
     /**
@@ -575,7 +576,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`log: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).log(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).log(options)).value;
     }
 
     /**
@@ -610,7 +611,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`log10: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).log10(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).log10(options)).value;
     }
 
     /**
@@ -645,7 +646,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`log2: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).log2(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).log2(options)).value;
     }
 
     /**
@@ -684,7 +685,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`mapRange: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).mapRange(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).mapRange(options)).value;
     }
 
     /**
@@ -720,7 +721,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`max: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).max(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).max(options)).value;
     }
 
     /**
@@ -756,7 +757,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`min: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).min(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).min(options)).value;
     }
 
     /**
@@ -792,7 +793,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`pow: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).pow(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).pow(options)).value;
     }
 
     /**
@@ -827,7 +828,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`radians: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).radians(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).radians(options)).value;
     }
 
     /**
@@ -862,7 +863,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`round: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).round(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).round(options)).value;
     }
 
     /**
@@ -898,7 +899,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`roundTo: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).roundTo(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).roundTo(options)).value;
     }
 
     /**
@@ -933,7 +934,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`sign: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).sign(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).sign(options)).value;
     }
 
     /**
@@ -968,7 +969,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`sin: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).sin(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).sin(options)).value;
     }
 
     /**
@@ -1005,7 +1006,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`smoothstep: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).smoothstep(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).smoothstep(options)).value;
     }
 
     /**
@@ -1040,7 +1041,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`sqrt: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).sqrt(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).sqrt(options)).value;
     }
 
     /**
@@ -1075,7 +1076,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`tan: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).tan(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).tan(options)).value;
     }
 
     /**
@@ -1110,6 +1111,6 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`trunc: unsupported arguments`);
               })();
-        return new MathAPI(this.configuration).trunc(options).value;
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MathAPI(this.configuration).trunc(options)).value;
     }
 }

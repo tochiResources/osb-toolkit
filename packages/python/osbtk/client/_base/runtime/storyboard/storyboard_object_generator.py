@@ -3,13 +3,18 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.storyboard_object_generator_api import StoryboardObjectGeneratorAPI
+from osbtk.models.api.effects.effect_layer_create_request import EffectLayerCreateRequest
 from osbtk.models.api.storyboard.layer_handle_request import LayerHandleRequest
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import LayerHandleOptions, to_kwargs
+from osbtk.client.options import EffectLayerCreateOptions, LayerHandleOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from osbtk.client.runtime.storyboard.effect_layer import EffectLayer
 
 
 class StoryboardObjectGenerator(Disposable, ABC):
@@ -53,6 +58,10 @@ class StoryboardObjectGenerator(Disposable, ABC):
     def _client_kind(self) -> str:
         """The concrete superset client kind."""
 
+    @abstractmethod
+    def _create_effect_layer_client(self, handle: int) -> EffectLayer:
+        """Creates the public effect-layer client for a layer handle."""
+
     def _create_value_client(self, tag: str, value: Any) -> Any:
         """Wraps an operation result as its public runtime value client."""
         raise RuntimeError(f"Unsupported runtime value client: {tag}")
@@ -64,6 +73,332 @@ class StoryboardObjectGenerator(Disposable, ABC):
             return value
         data = value.to_dict() if hasattr(value, "to_dict") else value
         return model.from_dict(data)
+
+    @overload
+    def create_effect_layer(self) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        """
+        ...
+
+    @overload
+    def create_effect_layer(self, index: Optional[int]) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        """
+        ...
+
+    @overload
+    def create_effect_layer(self, index: Optional[int], *, name: Optional[str] = None, osbLayer: Optional[OsbLayer] = None) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        """
+        ...
+
+    @overload
+    def create_effect_layer(self, options: EffectLayerCreateOptions) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+
+        Args:
+            options: Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        """
+        ...
+
+    def create_effect_layer(self, *args: object, **kwargs: object) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+        """
+        options = args[0] if args and isinstance(args[0], EffectLayerCreateOptions) else EffectLayerCreateOptions(*args, **kwargs)
+        handle = StoryboardObjectGeneratorAPI(self._configuration).create_effect_layer(EffectLayerCreateRequest(**to_kwargs(options)))
+        return self._create_effect_layer_client(handle.layer)
+
+    @overload
+    def create_effect_layer2d(self) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        ...
+
+    @overload
+    def create_effect_layer2d(self, index: Optional[int]) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        ...
+
+    @overload
+    def create_effect_layer2d(self, index: Optional[int], *, name: Optional[str] = None, osbLayer: Optional[OsbLayer] = None) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        ...
+
+    @overload
+    def create_effect_layer2d(self, options: EffectLayerCreateOptions) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Args:
+            options: Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        ...
+
+    def create_effect_layer2d(self, *args: object, **kwargs: object) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        options = args[0] if args and isinstance(args[0], EffectLayerCreateOptions) else EffectLayerCreateOptions(*args, **kwargs)
+        return self._create_value_client("EffectLayer2d", StoryboardObjectGeneratorAPI(self._configuration).create_effect_layer2d(EffectLayerCreateRequest(**to_kwargs(options))))
+
+    @overload
+    def create_effect_layer3d(self) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        ...
+
+    @overload
+    def create_effect_layer3d(self, index: Optional[int]) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        ...
+
+    @overload
+    def create_effect_layer3d(self, index: Optional[int], *, name: Optional[str] = None, osbLayer: Optional[OsbLayer] = None) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        ...
+
+    @overload
+    def create_effect_layer3d(self, options: EffectLayerCreateOptions) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Args:
+            options: Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        ...
+
+    def create_effect_layer3d(self, *args: object, **kwargs: object) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        options = args[0] if args and isinstance(args[0], EffectLayerCreateOptions) else EffectLayerCreateOptions(*args, **kwargs)
+        return self._create_value_client("EffectLayer3d", StoryboardObjectGeneratorAPI(self._configuration).create_effect_layer3d(EffectLayerCreateRequest(**to_kwargs(options))))
+
+    @overload
+    def get_effect_layer(self) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer(self, index: Optional[int]) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer(self, index: Optional[int], *, name: Optional[str] = None, osbLayer: Optional[OsbLayer] = None) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer(self, options: EffectLayerCreateOptions) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model.
+
+        Args:
+            options: Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model.
+        """
+        ...
+
+    def get_effect_layer(self, *args: object, **kwargs: object) -> EffectLayer:
+        """Resolve or create a storyboard layer and bind it to the effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the effect-layer model.
+        """
+        options = args[0] if args and isinstance(args[0], EffectLayerCreateOptions) else EffectLayerCreateOptions(*args, **kwargs)
+        handle = StoryboardObjectGeneratorAPI(self._configuration).get_effect_layer(EffectLayerCreateRequest(**to_kwargs(options)))
+        return self._create_effect_layer_client(handle.layer)
+
+    @overload
+    def get_effect_layer2d(self) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer2d(self, index: Optional[int]) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer2d(self, index: Optional[int], *, name: Optional[str] = None, osbLayer: Optional[OsbLayer] = None) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer2d(self, options: EffectLayerCreateOptions) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Args:
+            options: Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        ...
+
+    def get_effect_layer2d(self, *args: object, **kwargs: object) -> EffectLayer2d:
+        """Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+        """
+        options = args[0] if args and isinstance(args[0], EffectLayerCreateOptions) else EffectLayerCreateOptions(*args, **kwargs)
+        return self._create_value_client("EffectLayer2d", StoryboardObjectGeneratorAPI(self._configuration).get_effect_layer2d(EffectLayerCreateRequest(**to_kwargs(options))))
+
+    @overload
+    def get_effect_layer3d(self) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer3d(self, index: Optional[int]) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer3d(self, index: Optional[int], *, name: Optional[str] = None, osbLayer: Optional[OsbLayer] = None) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        ...
+
+    @overload
+    def get_effect_layer3d(self, options: EffectLayerCreateOptions) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Args:
+            options: Create an effect layer (or resolve an existing layer bound to the effect-layer model).
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        ...
+
+    def get_effect_layer3d(self, *args: object, **kwargs: object) -> EffectLayer3d:
+        """Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+
+        Returns:
+            Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+        """
+        options = args[0] if args and isinstance(args[0], EffectLayerCreateOptions) else EffectLayerCreateOptions(*args, **kwargs)
+        return self._create_value_client("EffectLayer3d", StoryboardObjectGeneratorAPI(self._configuration).get_effect_layer3d(EffectLayerCreateRequest(**to_kwargs(options))))
 
     @overload
     def get_layer2d(self) -> Layer2d:

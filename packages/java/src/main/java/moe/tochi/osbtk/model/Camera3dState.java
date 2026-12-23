@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Matrix4;
+import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -100,6 +101,11 @@ public class Camera3dState extends Node3dState {
   @SerializedName(SERIALIZED_NAME_NEAR_FADE)
   @javax.annotation.Nullable
   private Double nearFade;
+
+  public static final String SERIALIZED_NAME_OCCLUSION = "occlusion";
+  @SerializedName(SERIALIZED_NAME_OCCLUSION)
+  @javax.annotation.Nullable
+  private OcclusionOptions occlusion;
 
   public static final String SERIALIZED_NAME_RESOLUTION_SCALE = "resolutionScale";
   @SerializedName(SERIALIZED_NAME_RESOLUTION_SCALE)
@@ -307,6 +313,25 @@ public class Camera3dState extends Node3dState {
   }
 
 
+  public Camera3dState occlusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+    return this;
+  }
+
+  /**
+   * Resolved occlusion culling / hidden-surface removal options.
+   * @return occlusion
+   */
+  @javax.annotation.Nullable
+  public OcclusionOptions getOcclusion() {
+    return occlusion;
+  }
+
+  public void setOcclusion(@javax.annotation.Nullable OcclusionOptions occlusion) {
+    this.occlusion = occlusion;
+  }
+
+
   public Camera3dState resolutionScale(@javax.annotation.Nullable Double resolutionScale) {
     this.resolutionScale = resolutionScale;
     return this;
@@ -386,6 +411,7 @@ public class Camera3dState extends Node3dState {
         Objects.equals(this.focusDistance, camera3dState.focusDistance) &&
         Objects.equals(this.nearClip, camera3dState.nearClip) &&
         Objects.equals(this.nearFade, camera3dState.nearFade) &&
+        Objects.equals(this.occlusion, camera3dState.occlusion) &&
         Objects.equals(this.resolutionScale, camera3dState.resolutionScale) &&
         Objects.equals(this.viewProjection, camera3dState.viewProjection);
   }
@@ -396,7 +422,7 @@ public class Camera3dState extends Node3dState {
 
   @Override
   public int hashCode() {
-    return Objects.hash(super.getColor(), super.getDeterminant(), super.getDofDisabled(), super.getDofLevel(), super.getLodDisabled(), super.getLodLevel(), super.getOpacity(), super.getPosition(), super.getRotation(), super.getRotationBefore(), super.getRotationXyz(), super.getScale(), super.getTime(), super.getWorldTransform(), super.getzDepth(), super.getDimensions(), super.getOrigin(), super.getSortIndex(), super.getSorter(), super.getWorldPosition(), super.getWorldRotation(), super.getWorldScale(), aspectRatio, dofFocus, dofMaxBlur, dofRange, farClip, farFade, focusDistance, nearClip, nearFade, resolutionScale, viewProjection);
+    return Objects.hash(super.getColor(), super.getDeterminant(), super.getDofDisabled(), super.getDofLevel(), super.getLodDisabled(), super.getLodLevel(), super.getOpacity(), super.getPosition(), super.getRotation(), super.getRotationBefore(), super.getRotationXyz(), super.getScale(), super.getTime(), super.getWorldTransform(), super.getzDepth(), super.getDimensions(), super.getOrigin(), super.getSortIndex(), super.getSorter(), super.getWorldPosition(), super.getWorldRotation(), super.getWorldScale(), aspectRatio, dofFocus, dofMaxBlur, dofRange, farClip, farFade, focusDistance, nearClip, nearFade, occlusion, resolutionScale, viewProjection);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -441,6 +467,7 @@ public class Camera3dState extends Node3dState {
     sb.append("    focusDistance: ").append(toIndentedString(focusDistance)).append("\n");
     sb.append("    nearClip: ").append(toIndentedString(nearClip)).append("\n");
     sb.append("    nearFade: ").append(toIndentedString(nearFade)).append("\n");
+    sb.append("    occlusion: ").append(toIndentedString(occlusion)).append("\n");
     sb.append("    resolutionScale: ").append(toIndentedString(resolutionScale)).append("\n");
     sb.append("    viewProjection: ").append(toIndentedString(viewProjection)).append("\n");
     sb.append("}");
@@ -461,7 +488,7 @@ public class Camera3dState extends Node3dState {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("color", "determinant", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "rotationBefore", "rotationXyz", "scale", "time", "worldTransform", "zDepth", "dimensions", "origin", "sortIndex", "sorter", "worldPosition", "worldRotation", "worldScale", "aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "resolutionScale", "viewProjection"));
+    openapiFields = new HashSet<String>(Arrays.asList("color", "determinant", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "rotationBefore", "rotationXyz", "scale", "time", "worldTransform", "zDepth", "dimensions", "origin", "sortIndex", "sorter", "worldPosition", "worldRotation", "worldScale", "aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "occlusion", "resolutionScale", "viewProjection"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -535,6 +562,10 @@ public class Camera3dState extends Node3dState {
       // validate the optional field `worldScale`
       if (jsonObj.get("worldScale") != null && !jsonObj.get("worldScale").isJsonNull()) {
         Vector3.validateJsonElement(jsonObj.get("worldScale"));
+      }
+      // validate the optional field `occlusion`
+      if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {
+        OcclusionOptions.validateJsonElement(jsonObj.get("occlusion"));
       }
       // validate the optional field `viewProjection`
       if (jsonObj.get("viewProjection") != null && !jsonObj.get("viewProjection").isJsonNull()) {
