@@ -86,6 +86,30 @@ export interface IOStreamChunk {
 }
 
 /**
+ * One file-type filter offered by a native file picker (`IO.pickFile` and
+ * friends). Extensions such as `png`, `.jpg` or `*`; an empty list matches
+ * all files.
+ */
+export interface IOPickerFilter {
+  /** The label shown in the picker's file-type menu. */
+  name: string;
+  /** The extensions matched by the filter (empty matches all files). */
+  extensions?: string[];
+}
+
+/** Options for a native file, folder or save picker dialog. */
+export interface IOPickerOptions {
+  /** The dialog title (the host default when omitted). */
+  title?: string | null;
+  /** The directory shown initially when it exists. */
+  initialDirectory?: string | null;
+  /** File-type filters (ignored by folder pickers). */
+  filters?: IOPickerFilter[] | null;
+  /** Suggested file name shown by save pickers (ignored by open pickers). */
+  suggestedName?: string | null;
+}
+
+/**
  * The file-operations library (`osb-core`): the toolkit's filesystem API.
  * Every context-specific implementation shares this interface; only the
  * installed WASM host differs between contexts.
@@ -273,6 +297,26 @@ export interface IO {
   createTempDir(prefix?: string): Promise<string>;
   /** Creates and returns a unique temporary directory, synchronously. */
   createTempDirSync(prefix?: string): string;
+  /** Opens the host's native file picker for one file, returning the chosen paths (empty on cancel). */
+  pickFile(options?: IOPickerOptions): Promise<string[]>;
+  /** Opens the host's native file picker for one file, synchronously. */
+  pickFileSync(options?: IOPickerOptions): string[];
+  /** Opens the host's native file picker for one or more files. */
+  pickFiles(options?: IOPickerOptions): Promise<string[]>;
+  /** Opens the host's native file picker for one or more files, synchronously. */
+  pickFilesSync(options?: IOPickerOptions): string[];
+  /** Opens the host's native folder picker for one folder, returning the chosen paths (empty on cancel). */
+  pickFolder(options?: IOPickerOptions): Promise<string[]>;
+  /** Opens the host's native folder picker for one folder, synchronously. */
+  pickFolderSync(options?: IOPickerOptions): string[];
+  /** Opens the host's native folder picker for one or more folders. */
+  pickFolders(options?: IOPickerOptions): Promise<string[]>;
+  /** Opens the host's native folder picker for one or more folders, synchronously. */
+  pickFoldersSync(options?: IOPickerOptions): string[];
+  /** Opens the host's native save picker for one file, returning the chosen path (empty on cancel). */
+  saveFile(options?: IOPickerOptions): Promise<string[]>;
+  /** Opens the host's native save picker for one file, synchronously. */
+  saveFileSync(options?: IOPickerOptions): string[];
 }
 
 /** The host bridge a context installs for WASM file operations. */

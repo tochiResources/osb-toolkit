@@ -235,9 +235,10 @@ export interface Node3d {
     /**
      * The id a live runtime gives an object it stores (layer objects, created
      * values and their children). Operations on a value with an id update and
-     * read the stored object, so the value never needs refreshing.
+     * read the stored object, so the value never needs refreshing. Kept
+     * serializable so stored-object requests keep addressing the runtime value.
      */
-    readonly id?: number | null;
+    id?: number | null;
     /**
      * The node's zero-based index among its parent's children (`0` for a root node).
      */

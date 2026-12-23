@@ -90,6 +90,11 @@ impl ProcessingSettings {
     }
 }
 
+/// Enumerate the GPU adapters visible to the toolkit, including software adapters.
+pub fn gpu_adapters() -> Vec<osb_gpu::GpuAdapterInfo> {
+    osb_gpu::adapters()
+}
+
 /// The resolved backend and worker budgets for one operation.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ResolvedProcessing {

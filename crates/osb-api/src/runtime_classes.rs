@@ -191,6 +191,18 @@ pub struct HitObjectsResult {
     pub hit_objects: Vec<HitObject>,
 }
 
+/// A position query against a beatmap's hit objects.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct HitObjectPositionRequest {
+    /// The beatmap whose hit object is queried.
+    pub beatmap: Beatmap,
+    /// The zero-based index in the beatmap's hit-object list.
+    pub index: usize,
+    /// The query time in milliseconds.
+    pub time: f64,
+}
+
 /// A list of control points (red and green lines).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

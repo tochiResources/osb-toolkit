@@ -882,6 +882,278 @@ public abstract class IO
     public static Model.IoStreamHandle OpenWriteStreamSync(PathOptions options) => Api.OpenWriteStreamSync(new Model.PathRequest(path: options.Path));
 
     /// <summary>
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <returns>The chosen file paths (at most one)</returns>
+    public static Model.IoPickResult PickFile() =>
+        PickFile(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen file paths (at most one)</returns>
+    public static Model.IoPickResult PickFile(List<Model.IoPickerFilter> filters) =>
+        PickFile(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen file paths (at most one)</returns>
+    public static Model.IoPickResult PickFile(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return PickFile(options);
+    }
+
+    /// <summary>
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen file paths (at most one)</returns>
+    public static Model.IoPickResult PickFile(IoPickerOptions options) => Api.PickFile(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+    /// </summary>
+    /// <returns>The chosen file paths (at most one)</returns>
+    public static Model.IoPickResult PickFileSync() =>
+        PickFileSync(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen file paths (at most one)</returns>
+    public static Model.IoPickResult PickFileSync(List<Model.IoPickerFilter> filters) =>
+        PickFileSync(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen file paths (at most one)</returns>
+    public static Model.IoPickResult PickFileSync(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return PickFileSync(options);
+    }
+
+    /// <summary>
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen file paths (at most one)</returns>
+    public static Model.IoPickResult PickFileSync(IoPickerOptions options) => Api.PickFileSync(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <returns>The chosen file paths</returns>
+    public static Model.IoPickResult PickFiles() =>
+        PickFiles(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen file paths</returns>
+    public static Model.IoPickResult PickFiles(List<Model.IoPickerFilter> filters) =>
+        PickFiles(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen file paths</returns>
+    public static Model.IoPickResult PickFiles(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return PickFiles(options);
+    }
+
+    /// <summary>
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen file paths</returns>
+    public static Model.IoPickResult PickFiles(IoPickerOptions options) => Api.PickFiles(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+    /// </summary>
+    /// <returns>The chosen file paths</returns>
+    public static Model.IoPickResult PickFilesSync() =>
+        PickFilesSync(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen file paths</returns>
+    public static Model.IoPickResult PickFilesSync(List<Model.IoPickerFilter> filters) =>
+        PickFilesSync(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen file paths</returns>
+    public static Model.IoPickResult PickFilesSync(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return PickFilesSync(options);
+    }
+
+    /// <summary>
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen file paths</returns>
+    public static Model.IoPickResult PickFilesSync(IoPickerOptions options) => Api.PickFilesSync(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <returns>The chosen folder paths (at most one)</returns>
+    public static Model.IoPickResult PickFolder() =>
+        PickFolder(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen folder paths (at most one)</returns>
+    public static Model.IoPickResult PickFolder(List<Model.IoPickerFilter> filters) =>
+        PickFolder(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen folder paths (at most one)</returns>
+    public static Model.IoPickResult PickFolder(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return PickFolder(options);
+    }
+
+    /// <summary>
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen folder paths (at most one)</returns>
+    public static Model.IoPickResult PickFolder(IoPickerOptions options) => Api.PickFolder(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+    /// </summary>
+    /// <returns>The chosen folder paths (at most one)</returns>
+    public static Model.IoPickResult PickFolderSync() =>
+        PickFolderSync(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen folder paths (at most one)</returns>
+    public static Model.IoPickResult PickFolderSync(List<Model.IoPickerFilter> filters) =>
+        PickFolderSync(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen folder paths (at most one)</returns>
+    public static Model.IoPickResult PickFolderSync(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return PickFolderSync(options);
+    }
+
+    /// <summary>
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen folder paths (at most one)</returns>
+    public static Model.IoPickResult PickFolderSync(IoPickerOptions options) => Api.PickFolderSync(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <returns>The chosen folder paths</returns>
+    public static Model.IoPickResult PickFolders() =>
+        PickFolders(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen folder paths</returns>
+    public static Model.IoPickResult PickFolders(List<Model.IoPickerFilter> filters) =>
+        PickFolders(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen folder paths</returns>
+    public static Model.IoPickResult PickFolders(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return PickFolders(options);
+    }
+
+    /// <summary>
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen folder paths</returns>
+    public static Model.IoPickResult PickFolders(IoPickerOptions options) => Api.PickFolders(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+    /// </summary>
+    /// <returns>The chosen folder paths</returns>
+    public static Model.IoPickResult PickFoldersSync() =>
+        PickFoldersSync(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen folder paths</returns>
+    public static Model.IoPickResult PickFoldersSync(List<Model.IoPickerFilter> filters) =>
+        PickFoldersSync(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen folder paths</returns>
+    public static Model.IoPickResult PickFoldersSync(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return PickFoldersSync(options);
+    }
+
+    /// <summary>
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen folder paths</returns>
+    public static Model.IoPickResult PickFoldersSync(IoPickerOptions options) => Api.PickFoldersSync(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
     /// Read a file into a byte array.
     /// </summary>
     /// <param name="path">The input file path.</param>
@@ -1184,6 +1456,74 @@ public abstract class IO
     {
         Api.RenameSync(new Model.IoTransferRequest(from: options.From, to: options.To));
     }
+
+    /// <summary>
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <returns>The chosen save file path (at most one)</returns>
+    public static Model.IoPickResult SaveFile() =>
+        SaveFile(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen save file path (at most one)</returns>
+    public static Model.IoPickResult SaveFile(List<Model.IoPickerFilter> filters) =>
+        SaveFile(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen save file path (at most one)</returns>
+    public static Model.IoPickResult SaveFile(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return SaveFile(options);
+    }
+
+    /// <summary>
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen save file path (at most one)</returns>
+    public static Model.IoPickResult SaveFile(IoPickerOptions options) => Api.SaveFile(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
+
+    /// <summary>
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+    /// </summary>
+    /// <returns>The chosen save file path (at most one)</returns>
+    public static Model.IoPickResult SaveFileSync() =>
+        SaveFileSync(new IoPickerOptions {  });
+
+    /// <summary>
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <returns>The chosen save file path (at most one)</returns>
+    public static Model.IoPickResult SaveFileSync(List<Model.IoPickerFilter> filters) =>
+        SaveFileSync(new IoPickerOptions { Filters = filters });
+
+    /// <summary>
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+    /// </summary>
+    /// <param name="filters">File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The chosen save file path (at most one)</returns>
+    public static Model.IoPickResult SaveFileSync(List<Model.IoPickerFilter> filters, IoPickerOptions options)
+    {
+        options.Filters = filters;
+        return SaveFileSync(options);
+    }
+
+    /// <summary>
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+    /// </summary>
+    /// <param name="options">A request for a native file, folder or save picker dialog.</param>
+    /// <returns>The chosen save file path (at most one)</returns>
+    public static Model.IoPickResult SaveFileSync(IoPickerOptions options) => Api.SaveFileSync(new Model.IoPickerRequest(filters: options.Filters, initialDirectory: options.InitialDirectory, suggestedName: options.SuggestedName, title: options.Title));
 
     /// <summary>
     /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).

@@ -68,6 +68,20 @@ inline std::string request_json(const DifficultyRangeOptions& value) {
     return body;
 }
 
+inline std::string request_json(const HitObjectPositionOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const TimingTickOptions& value) {
     std::string body = "{";
     bool first = true;

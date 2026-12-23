@@ -58,6 +58,18 @@ struct IoListEntriesOptions {
     std::optional<bool> recursive;
 };
 
+/// A request for a native file, folder or save picker dialog.
+struct IoPickerOptions {
+    /// File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+    std::optional<std::vector<IoPickerFilter>> filters;
+    /// The directory shown initially when it exists.
+    std::optional<std::string> initial_directory;
+    /// Suggested file name shown by save pickers (ignored by open pickers).
+    std::optional<std::string> suggested_name;
+    /// The dialog title (the host default when omitted).
+    std::optional<std::string> title;
+};
+
 /// A request to read the next chunk of an open read stream.
 struct IoReadStreamChunkOptions {
     /// The stream session id returned by `IO.openReadStream`.

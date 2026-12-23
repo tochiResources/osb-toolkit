@@ -7,6 +7,7 @@ import type {
   IODataSource,
   IOEntry,
   IOFileHost,
+  IOPickerOptions,
   IOStat,
   IOStreamChunk,
   IOStreamSource,
@@ -15,6 +16,8 @@ import type {
 } from '../types/index.js';
 import {
   stringValue,
+  pickerPaths,
+  pickerRequest,
   isArrayBuffer,
   toUint8Array,
   toArrayBuffer,
@@ -497,6 +500,46 @@ export abstract class StatelessIO implements IO {
 
   createTempDirSync(prefix?: string): string {
     return stringValue(Stateless.IO.createTempDirSync(prefix === undefined ? {} : { prefix }));
+  }
+
+  async pickFile(options?: IOPickerOptions): Promise<string[]> {
+    return this.pickFileSync(options);
+  }
+
+  pickFileSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(Stateless.IO.pickFileSync(pickerRequest(options)));
+  }
+
+  async pickFiles(options?: IOPickerOptions): Promise<string[]> {
+    return this.pickFilesSync(options);
+  }
+
+  pickFilesSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(Stateless.IO.pickFilesSync(pickerRequest(options)));
+  }
+
+  async pickFolder(options?: IOPickerOptions): Promise<string[]> {
+    return this.pickFolderSync(options);
+  }
+
+  pickFolderSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(Stateless.IO.pickFolderSync(pickerRequest(options)));
+  }
+
+  async pickFolders(options?: IOPickerOptions): Promise<string[]> {
+    return this.pickFoldersSync(options);
+  }
+
+  pickFoldersSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(Stateless.IO.pickFoldersSync(pickerRequest(options)));
+  }
+
+  async saveFile(options?: IOPickerOptions): Promise<string[]> {
+    return this.saveFileSync(options);
+  }
+
+  saveFileSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(Stateless.IO.saveFileSync(pickerRequest(options)));
   }
 }
 

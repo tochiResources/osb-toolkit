@@ -311,6 +311,17 @@ pub(crate) fn media_reset_tools() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Media.gpuAdapters",
+    tag = "Media",
+    operation_id = "Media.gpuAdapters",
+    description = "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.",
+    responses((status = 200, description = "The visible GPU adapters", body = MediaGpuAdaptersResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn media_gpu_adapters() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/IO.environment",
     tag = "IO",
     operation_id = "IO.environment",
@@ -1286,3 +1297,123 @@ pub(crate) fn io_temp_path_sync() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn io_create_temp_dir_sync() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.pickFile",
+    tag = "IO",
+    operation_id = "IO.pickFile",
+    description = "Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen file paths (at most one)", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_pick_file() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.pickFiles",
+    tag = "IO",
+    operation_id = "IO.pickFiles",
+    description = "Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen file paths", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_pick_files() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.pickFolder",
+    tag = "IO",
+    operation_id = "IO.pickFolder",
+    description = "Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen folder paths (at most one)", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_pick_folder() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.pickFolders",
+    tag = "IO",
+    operation_id = "IO.pickFolders",
+    description = "Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen folder paths", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_pick_folders() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.pickFileSync",
+    tag = "IO",
+    operation_id = "IO.pickFileSync",
+    description = "Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen file paths (at most one)", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_pick_file_sync() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.pickFilesSync",
+    tag = "IO",
+    operation_id = "IO.pickFilesSync",
+    description = "Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen file paths", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_pick_files_sync() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.pickFolderSync",
+    tag = "IO",
+    operation_id = "IO.pickFolderSync",
+    description = "Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen folder paths (at most one)", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_pick_folder_sync() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.pickFoldersSync",
+    tag = "IO",
+    operation_id = "IO.pickFoldersSync",
+    description = "Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen folder paths", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_pick_folders_sync() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.saveFile",
+    tag = "IO",
+    operation_id = "IO.saveFile",
+    description = "Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen save file path (at most one)", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_save_file() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.saveFileSync",
+    tag = "IO",
+    operation_id = "IO.saveFileSync",
+    description = "Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.",
+    request_body = IoPickerRequest,
+    responses((status = 200, description = "The chosen save file path (at most one)", body = IoPickResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_save_file_sync() {}

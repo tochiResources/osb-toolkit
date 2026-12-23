@@ -54,10 +54,10 @@ use crate::image::*;
 use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
 use crate::io::{
     IoBlob, IoBuffer, IoCreateTempDirRequest, IoListEntriesRequest, IoListEntriesResult,
-    IoListResult, IoReadResult, IoReadStreamChunkRequest, IoSetModifiedRequest, IoStat,
-    IoStreamChunk, IoStreamHandle, IoStreamIdRequest, IoTempPathRequest, IoTransferRequest,
-    IoWriteBlobRequest, IoWriteBufferRequest, IoWriteRequest, IoWriteResult,
-    IoWriteStreamChunkRequest, IoWriteTextRequest, IoWriteTextResult,
+    IoListResult, IoPickResult, IoPickerRequest, IoReadResult, IoReadStreamChunkRequest,
+    IoSetModifiedRequest, IoStat, IoStreamChunk, IoStreamHandle, IoStreamIdRequest,
+    IoTempPathRequest, IoTransferRequest, IoWriteBlobRequest, IoWriteBufferRequest, IoWriteRequest,
+    IoWriteResult, IoWriteStreamChunkRequest, IoWriteTextRequest, IoWriteTextResult,
 };
 use crate::mapset::{
     Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, OszExportRequest, OszImportRequest,
@@ -93,8 +93,9 @@ use crate::math_ops::{
     Vector4Result, Vector4ScaleRequest, Vector4SubtractRequest,
 };
 use crate::media::{
-    EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
-    MediaInfoRequest, MediaSetToolsRequest, MediaTools, ResolvedMediaTools, StoryboardVideoRequest,
+    EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult,
+    MediaGpuAdaptersResult, MediaInfo, MediaInfoRequest, MediaSetToolsRequest, MediaTools,
+    ResolvedMediaTools, StoryboardVideoRequest,
 };
 use crate::model::{
     AnimationInfo, AnimationState, Handle, LayerHandle, SampleHandle, SampleInfo, SamplesResult,

@@ -80,10 +80,11 @@ pub use image_gen::{
 pub use import_plan::{AeProjectionMode, ProcessingBackend};
 pub use io::{
     IoBlob, IoBuffer, IoCreateTempDirRequest, IoEntry, IoListEntriesRequest, IoListEntriesResult,
-    IoListResult, IoReadResult, IoReadStreamChunkRequest, IoSetModifiedRequest, IoStat,
-    IoStreamChunk, IoStreamHandle, IoStreamIdRequest, IoTempPathRequest, IoTransferRequest,
-    IoWriteBlobRequest, IoWriteBufferRequest, IoWriteRequest, IoWriteResult,
-    IoWriteStreamChunkRequest, IoWriteTextRequest, IoWriteTextResult,
+    IoListResult, IoPickResult, IoPickerFilter, IoPickerRequest, IoReadResult,
+    IoReadStreamChunkRequest, IoSetModifiedRequest, IoStat, IoStreamChunk, IoStreamHandle,
+    IoStreamIdRequest, IoTempPathRequest, IoTransferRequest, IoWriteBlobRequest,
+    IoWriteBufferRequest, IoWriteRequest, IoWriteResult, IoWriteStreamChunkRequest,
+    IoWriteTextRequest, IoWriteTextResult,
 };
 pub use layers::*;
 pub use mapset::{
@@ -94,8 +95,8 @@ pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::*;
 pub use media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameImageFormat, FrameResult,
-    MediaInfo, MediaInfoRequest, MediaSetToolsRequest, MediaTools, ReplayMode, ResolvedMediaTools,
-    StoryboardVideoRequest,
+    MediaGpuAdapter, MediaGpuAdaptersResult, MediaInfo, MediaInfoRequest, MediaSetToolsRequest,
+    MediaTools, ReplayMode, ResolvedMediaTools, StoryboardVideoRequest,
 };
 pub use media_options::{GameplayElementToggles, GameplayOptions};
 pub use model::{
@@ -145,9 +146,9 @@ pub use runtime_classes::{
     BeatmapTimeRequest, BeatmapValueRequest, BeatmapsResult, ControlPointBpmResult,
     ControlPointInheritedResult, ControlPointValueRequest, ControlPointsResult,
     DiagnoseBeatmapRequest, DiagnoseStoryboardRequest, DiagnosticsReportResult,
-    DifficultyRangeRequest, FrameIndexResult, GeneratorContextInfo, HitObjectsResult,
-    OptionalControlPointResult, TimingPointsResult, TimingTick, TimingTickRequest,
-    TimingTickSpanRequest, TimingTicksResult,
+    DifficultyRangeRequest, FrameIndexResult, GeneratorContextInfo, HitObjectPositionRequest,
+    HitObjectsResult, OptionalControlPointResult, TimingPointsResult, TimingTick,
+    TimingTickRequest, TimingTickSpanRequest, TimingTicksResult,
 };
 pub use sampling::*;
 pub use scene_convert::{

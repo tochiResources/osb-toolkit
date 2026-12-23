@@ -703,6 +703,190 @@ func (c iOBase) OpenWriteStreamSync(ctx context.Context, options osbClient.PathO
 	return c.api().OpenWriteStreamSync(ctx).PathRequest(*body).Execute()
 }
 
+// PickFile: Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen file paths (at most one)
+func (c iOBase) PickFile(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().PickFile(ctx).IoPickerRequest(*body).Execute()
+}
+
+// PickFileSync: Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen file paths (at most one)
+func (c iOBase) PickFileSync(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().PickFileSync(ctx).IoPickerRequest(*body).Execute()
+}
+
+// PickFiles: Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen file paths
+func (c iOBase) PickFiles(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().PickFiles(ctx).IoPickerRequest(*body).Execute()
+}
+
+// PickFilesSync: Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen file paths
+func (c iOBase) PickFilesSync(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().PickFilesSync(ctx).IoPickerRequest(*body).Execute()
+}
+
+// PickFolder: Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen folder paths (at most one)
+func (c iOBase) PickFolder(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().PickFolder(ctx).IoPickerRequest(*body).Execute()
+}
+
+// PickFolderSync: Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen folder paths (at most one)
+func (c iOBase) PickFolderSync(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().PickFolderSync(ctx).IoPickerRequest(*body).Execute()
+}
+
+// PickFolders: Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen folder paths
+func (c iOBase) PickFolders(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().PickFolders(ctx).IoPickerRequest(*body).Execute()
+}
+
+// PickFoldersSync: Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen folder paths
+func (c iOBase) PickFoldersSync(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().PickFoldersSync(ctx).IoPickerRequest(*body).Execute()
+}
+
 // Read: Read a file into a byte array.
 //
 // ctx: The request context.
@@ -921,6 +1105,52 @@ func (c iOBase) RenameSync(ctx context.Context, options osbClient.IoTransferOpti
 	body := osb.NewIoTransferRequest(options.From, options.To)
 	_, resp, err := c.api().RenameSync(ctx).IoTransferRequest(*body).Execute()
 	return resp, err
+}
+
+// SaveFile: Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen save file path (at most one)
+func (c iOBase) SaveFile(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().SaveFile(ctx).IoPickerRequest(*body).Execute()
+}
+
+// SaveFileSync: Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+//
+// ctx: The request context.
+// options: A request for a native file, folder or save picker dialog.
+//
+// returns: The chosen save file path (at most one)
+func (c iOBase) SaveFileSync(ctx context.Context, options osbClient.IoPickerOptions) (*osb.IoPickResult, *http.Response, error) {
+	body := osb.NewIoPickerRequest()
+	if options.Filters != nil {
+		body.SetFilters(options.Filters)
+	}
+	if options.InitialDirectory != nil {
+		body.SetInitialDirectory(*options.InitialDirectory)
+	}
+	if options.SuggestedName != nil {
+		body.SetSuggestedName(*options.SuggestedName)
+	}
+	if options.Title != nil {
+		body.SetTitle(*options.Title)
+	}
+	return c.api().SaveFileSync(ctx).IoPickerRequest(*body).Execute()
 }
 
 // SetModifiedTime: Set when a file was last modified, in milliseconds since the Unix epoch (default: now).

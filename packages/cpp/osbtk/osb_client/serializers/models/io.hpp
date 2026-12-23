@@ -24,6 +24,20 @@ inline std::string json(const ExportSettings& value) {
     return body;
 }
 
+inline std::string json(const IoPickerFilter& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.extensions) add("extensions", json(*value.extensions));
+    add("name", sdk::detail::quote(value.name));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const IoBlob& value) {
     std::string body = "{";
     bool first = true;

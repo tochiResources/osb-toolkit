@@ -138,6 +138,17 @@ pub(super) fn control_point_bpm(value: &Value) -> String {
     })
 }
 
+pub(super) fn beatmap_hit_object_position_at(value: &Value) -> String {
+    let request: osb_api::HitObjectPositionRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let Some(hit_object) = request.beatmap.hit_objects.get(request.index) else {
+        return error_json("Beatmap.hitObjectPositionAt index is out of range");
+    };
+    to_json(&hit_object.position_at_time(request.time))
+}
+
 pub(super) fn control_point_is_inherited(value: &Value) -> String {
     let request: ControlPointValueRequest = match parse_request(value) {
         Ok(request) => request,

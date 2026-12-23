@@ -16,6 +16,7 @@ A library class: its methods are called on the class itself.
 | [extractAudio](#extractAudio)                     | Extract the audio track from a media file to the requested output path.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | [extractFrames](#extractFrames)                   | Extract image frames from a video file and return the frame count.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | [findTools](#findTools)                           | Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| [gpuAdapters](#gpuAdapters)                       | List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | [info](#info)                                     | Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | [resetTools](#resetTools)                         | Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | [setTools](#setTools)                             | Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -546,6 +547,48 @@ auto result = Media::find_tools();
 :::
 
 **Returns** [ResolvedMediaTools](/reference/sdk/models/r#ResolvedMediaTools): The executables found
+
+## gpuAdapters {#gpuAdapters}
+
+List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+
+::: code-group
+
+```ts [TypeScript]
+const result = Media.gpuAdapters();
+```
+
+```ts [WebAssembly]
+const result = Media.gpuAdapters();
+```
+
+```csharp [C#]
+var result = Media.GpuAdapters();
+```
+
+```java [Java]
+var result = Media.gpuAdapters();
+```
+
+```python [Python]
+result = Media.gpu_adapters()
+```
+
+```go [Go]
+result, _, err := client.Media.GpuAdapters(ctx)
+```
+
+```rust [Rust]
+let result = Media::gpu_adapters()?;
+```
+
+```cpp [C++]
+auto result = Media::gpu_adapters();
+```
+
+:::
+
+**Returns** [MediaGpuAdaptersResult](/reference/sdk/models/m#MediaGpuAdaptersResult): The visible GPU adapters
 
 ## info {#info}
 

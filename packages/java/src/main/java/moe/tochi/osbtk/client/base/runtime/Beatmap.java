@@ -10,14 +10,17 @@ import moe.tochi.osbtk.model.BeatmapTimeRequest;
 import moe.tochi.osbtk.model.BeatmapValueRequest;
 import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.DifficultyRangeRequest;
+import moe.tochi.osbtk.model.HitObjectPositionRequest;
 import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.OptionalControlPointResult;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
+import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.BeatmapConfigureOptions;
 import moe.tochi.osbtk.client.BeatmapTimeOptions;
 import moe.tochi.osbtk.client.DifficultyRangeOptions;
+import moe.tochi.osbtk.client.HitObjectPositionOptions;
 import moe.tochi.osbtk.client.TimingTickOptions;
 import java.util.List;
 import java.util.Map;
@@ -240,6 +243,32 @@ public abstract class Beatmap implements AutoCloseable {
     public double hitObjectCount() throws ApiException {
         return api.hitObjectCount(new BeatmapValueRequest()
             .beatmap(bindValue(moe.tochi.osbtk.model.Beatmap.class, this.value))).getValue();
+    }
+
+    /**
+     * Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+     *
+     * @param index The zero-based index in the beatmap's hit-object list.
+     * @param time The query time in milliseconds.
+     *
+     * @return The hit object's position
+     */
+    public moe.tochi.osbtk.model.Vector2 hitObjectPositionAt(Integer index, Double time) throws ApiException {
+        return hitObjectPositionAt(HitObjectPositionOptions.builder().index(index).time(time).build());
+    }
+
+    /**
+     * Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+     *
+     * @param options A position query against a beatmap's hit objects.
+     *
+     * @return The hit object's position
+     */
+    public moe.tochi.osbtk.model.Vector2 hitObjectPositionAt(HitObjectPositionOptions options) throws ApiException {
+        return api.hitObjectPositionAt(new HitObjectPositionRequest()
+            .beatmap(bindValue(moe.tochi.osbtk.model.Beatmap.class, this.value))
+            .index(options.index)
+            .time(options.time));
     }
 
     /**

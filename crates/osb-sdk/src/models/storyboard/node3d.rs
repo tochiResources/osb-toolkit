@@ -143,7 +143,7 @@ pub struct Node3d {
         skip_serializing_if = "Option::is_none"
     )]
     pub has3d: Option<Option<bool>>,
-    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value.
     #[serde(
         rename = "id",
         default,

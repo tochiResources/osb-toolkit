@@ -15,6 +15,7 @@ _EXPORTS = {
     "ControlPointsResult": "control_points_result",
     "ControlPointValueRequest": "control_point_value_request",
     "DifficultyRangeRequest": "difficulty_range_request",
+    "HitObjectPositionRequest": "hit_object_position_request",
     "HitObjectsResult": "hit_objects_result",
     "LoadBeatmapResult": "load_beatmap_result",
     "OptionalBeatmapResult": "optional_beatmap_result",

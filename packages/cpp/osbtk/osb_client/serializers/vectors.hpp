@@ -578,6 +578,12 @@ inline std::string json(const std::vector<sdk::OsbLayer>& value) {
     });
 }
 
+inline std::string json(const std::vector<IoPickerFilter>& value) {
+    return detail::array_json(value, [](const IoPickerFilter& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<LoopSample>& value) {
     return detail::array_json(value, [](const LoopSample& item) {
         return json(item);

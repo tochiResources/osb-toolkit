@@ -5,6 +5,8 @@ export type {
   IOEntry,
   IOFileHost,
   IOHostStat,
+  IOPickerFilter,
+  IOPickerOptions,
   IOStat,
   TextWriteResult,
 } from './index.js';

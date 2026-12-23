@@ -796,6 +796,7 @@ inline std::string json(const Node2dModel& value) {
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
     if (value.effects) add("effects", json(*value.effects));
+    if (value.id) add("id", std::to_string(*value.id));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
@@ -868,6 +869,7 @@ inline std::string json(const Node3dModel& value) {
     if (value.frame_delay) add("frameDelay", sdk::detail::number(*value.frame_delay));
     if (value.frames) add("frames", json(*value.frames));
     if (value.has3d) add("has3d", (*value.has3d ? "true" : "false"));
+    if (value.id) add("id", std::to_string(*value.id));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_rotation) add("inheritsRotation", (*value.inherits_rotation ? "true" : "false"));
@@ -959,6 +961,7 @@ inline std::string json(const Object2dModel& value) {
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
     if (value.effects) add("effects", json(*value.effects));
+    if (value.id) add("id", std::to_string(*value.id));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
@@ -1008,6 +1011,7 @@ inline std::string json(const Object3dModel& value) {
     if (value.frame_delay) add("frameDelay", sdk::detail::number(*value.frame_delay));
     if (value.frames) add("frames", json(*value.frames));
     if (value.has3d) add("has3d", (*value.has3d ? "true" : "false"));
+    if (value.id) add("id", std::to_string(*value.id));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_rotation) add("inheritsRotation", (*value.inherits_rotation ? "true" : "false"));

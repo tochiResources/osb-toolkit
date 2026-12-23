@@ -10,6 +10,7 @@ _EXPORTS = {
     "GameplayCursorCreateOptions": "gameplay_cursor_create_options",
     "GameplayElementToggles": "gameplay_element_toggles",
     "GameplayOptions": "gameplay_options",
+    "MediaGpuAdapter": "media_gpu_adapter",
     "MediaInfo": "media_info",
     "MediaTools": "media_tools",
     "PixelFormat": "pixel_format",

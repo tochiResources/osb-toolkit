@@ -168,6 +168,24 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of ResolvedMediaTools</returns>
         /// <summary>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </summary>
+        /// <remarks>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>MediaGpuAdaptersResult</returns>
+        MediaGpuAdaptersResult GpuAdapters();
+
+        /// <summary>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </summary>
+        /// <remarks>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of MediaGpuAdaptersResult</returns>
+        /// <summary>
         /// Read a media file&#39;s container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; &#x60;ffprobe&#x60; is an explicit fallback when &#x60;ffprobePath&#x60; is set or the format is not recognized, and the browser falls back to Mediabunny.
         /// </summary>
         /// <remarks>
@@ -404,6 +422,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ResolvedMediaTools)</returns>
+        /// <summary>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </summary>
+        /// <remarks>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaGpuAdaptersResult</returns>
+        System.Threading.Tasks.Task<MediaGpuAdaptersResult> GpuAdaptersAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </summary>
+        /// <remarks>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaGpuAdaptersResult)</returns>
         /// <summary>
         /// Read a media file&#39;s container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; &#x60;ffprobe&#x60; is an explicit fallback when &#x60;ffprobePath&#x60; is set or the format is not recognized, and the browser falls back to Mediabunny.
         /// </summary>
@@ -1498,6 +1536,107 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("FindTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable. List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>MediaGpuAdaptersResult</returns>
+        public MediaGpuAdaptersResult GpuAdapters()
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaGpuAdaptersResult> localVarResponse = _GpuAdaptersWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable. List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of MediaGpuAdaptersResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<MediaGpuAdaptersResult> _GpuAdaptersWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MediaGpuAdaptersResult>("/bridge/Media.gpuAdapters", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GpuAdapters", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable. List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaGpuAdaptersResult</returns>
+        public async System.Threading.Tasks.Task<MediaGpuAdaptersResult> GpuAdaptersAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaGpuAdaptersResult> localVarResponse = await _GpuAdaptersWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable. List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaGpuAdaptersResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<MediaGpuAdaptersResult>> _GpuAdaptersWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MediaGpuAdaptersResult>("/bridge/Media.gpuAdapters", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GpuAdapters", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

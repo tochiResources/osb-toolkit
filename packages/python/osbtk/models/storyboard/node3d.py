@@ -66,7 +66,7 @@ class Node3d(BaseModel):
     frame_delay: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Delay between animation frames, in milliseconds.", alias="frameDelay")
     frames: Optional[List[StrictStr]] = Field(default=None, description="Animation frame paths (empty = a still sprite).")
     has3d: Optional[StrictBool] = Field(default=None, description="Whether this node carries 3D content.")
-    id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.")
+    id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value.")
     index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's tint.", alias="inheritsColor")
     inherits_opacity: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's opacity.", alias="inheritsOpacity")
@@ -142,10 +142,8 @@ class Node3d(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
-            "id",
             "index",
         ])
 

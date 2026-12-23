@@ -67,7 +67,7 @@ type Object3d struct {
 	Frames []string `json:"frames,omitempty"`
 	// Whether this node carries 3D content.
 	Has3d NullableBool `json:"has3d,omitempty"`
-	// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+	// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value.
 	Id NullableInt64 `json:"id,omitempty"`
 	// The node's zero-based index among its parent's children (`0` for a root node).
 	Index int32 `json:"index"`
@@ -1058,6 +1058,21 @@ func (o *Object3d) HasId() bool {
 	}
 
 	return false
+}
+
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *Object3d) SetId(v int64) {
+	o.Id.Set(&v)
+}
+
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *Object3d) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *Object3d) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetIndex returns the Index field value
@@ -2678,6 +2693,9 @@ func (o Object3d) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Has3d.IsSet() {
 		toSerialize["has3d"] = o.Has3d.Get()
+	}
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()

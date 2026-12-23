@@ -10,6 +10,8 @@ mod frame_result;
 pub use self::frame_result::FrameResult;
 mod lod_sample_result;
 pub use self::lod_sample_result::LodSampleResult;
+mod media_gpu_adapters_result;
+pub use self::media_gpu_adapters_result::MediaGpuAdaptersResult;
 mod media_info_request;
 pub use self::media_info_request::MediaInfoRequest;
 mod media_set_tools_request;

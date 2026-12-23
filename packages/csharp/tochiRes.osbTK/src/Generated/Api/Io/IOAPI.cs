@@ -1062,6 +1062,166 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of IoStreamHandle</returns>
         /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult PickFile(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult PickFileSync(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult PickFiles(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult PickFilesSync(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult PickFolder(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult PickFolderSync(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult PickFolders(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult PickFoldersSync(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
         /// Read a file into a byte array.
         /// </summary>
         /// <remarks>
@@ -1421,6 +1581,46 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioTransferRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult SaveFile(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        IoPickResult SaveFileSync(IoPickerRequest ioPickerRequest);
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
         /// <summary>
         /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
         /// </summary>
@@ -2963,6 +3163,182 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
         /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> PickFileAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> PickFileSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> PickFilesAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> PickFilesSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> PickFolderAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> PickFolderSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> PickFoldersAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> PickFoldersSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
         /// Read a file into a byte array.
         /// </summary>
         /// <remarks>
@@ -3358,6 +3734,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="ioTransferRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> SaveFileAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        System.Threading.Tasks.Task<IoPickResult> SaveFileSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
         /// <summary>
         /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
         /// </summary>
@@ -10028,6 +10448,942 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult PickFile(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _PickFileWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _PickFileWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFile");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.pickFile", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> PickFileAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _PickFileWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _PickFileWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFile");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.pickFile", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;. Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult PickFileSync(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _PickFileSyncWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;. Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _PickFileSyncWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFileSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.pickFileSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFileSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;. Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> PickFileSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _PickFileSyncWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;. Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _PickFileSyncWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFileSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.pickFileSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFileSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult PickFiles(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _PickFilesWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _PickFilesWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFiles");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.pickFiles", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFiles", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> PickFilesAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _PickFilesWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _PickFilesWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFiles");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.pickFiles", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFiles", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;. Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult PickFilesSync(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _PickFilesSyncWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;. Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _PickFilesSyncWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFilesSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.pickFilesSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFilesSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;. Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> PickFilesSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _PickFilesSyncWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;. Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _PickFilesSyncWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFilesSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.pickFilesSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFilesSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult PickFolder(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _PickFolderWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _PickFolderWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFolder");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.pickFolder", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFolder", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> PickFolderAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _PickFolderWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _PickFolderWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFolder");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.pickFolder", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFolder", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;. Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult PickFolderSync(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _PickFolderSyncWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;. Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _PickFolderSyncWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFolderSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.pickFolderSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFolderSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;. Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> PickFolderSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _PickFolderSyncWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;. Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _PickFolderSyncWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFolderSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.pickFolderSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFolderSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult PickFolders(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _PickFoldersWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _PickFoldersWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFolders");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.pickFolders", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFolders", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> PickFoldersAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _PickFoldersWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _PickFoldersWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFolders");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.pickFolders", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFolders", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;. Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult PickFoldersSync(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _PickFoldersSyncWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;. Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _PickFoldersSyncWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFoldersSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.pickFoldersSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFoldersSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;. Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> PickFoldersSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _PickFoldersSyncWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;. Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _PickFoldersSyncWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->PickFoldersSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.pickFoldersSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PickFoldersSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Read a file into a byte array. Read a file into a byte array.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -12127,6 +13483,240 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RenameSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult SaveFile(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _SaveFileWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _SaveFileWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->SaveFile");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.saveFile", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SaveFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> SaveFileAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _SaveFileWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _SaveFileWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->SaveFile");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.saveFile", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SaveFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;. Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>IoPickResult</returns>
+        public IoPickResult SaveFileSync(IoPickerRequest ioPickerRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = _SaveFileSyncWithHttpInfo(ioPickerRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;. Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <returns>ApiResponse of IoPickResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoPickResult> _SaveFileSyncWithHttpInfo(IoPickerRequest ioPickerRequest)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->SaveFileSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoPickResult>("/bridge/IO.saveFileSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SaveFileSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;. Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoPickResult</returns>
+        public async System.Threading.Tasks.Task<IoPickResult> SaveFileSyncAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoPickResult> localVarResponse = await _SaveFileSyncWithHttpInfoAsync(ioPickerRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;. Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioPickerRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoPickResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoPickResult>> _SaveFileSyncWithHttpInfoAsync(IoPickerRequest ioPickerRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioPickerRequest' is set
+            if (ioPickerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioPickerRequest' when calling IOAPI->SaveFileSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioPickerRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoPickResult>("/bridge/IO.saveFileSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SaveFileSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

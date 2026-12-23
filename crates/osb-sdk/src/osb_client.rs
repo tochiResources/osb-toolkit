@@ -20298,6 +20298,34 @@ impl From<(String,)> for HelperOptions {
     }
 }
 
+/// A position query against a beatmap's hit objects.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HitObjectPositionOptions {
+    /// The zero-based index in the beatmap's hit-object list.
+    pub index: i32,
+    /// The query time in milliseconds.
+    pub time: f64,
+}
+
+impl HitObjectPositionOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32, time: f64) -> Self {
+        Self { index, time }
+    }
+}
+
+impl From<(i32, f64)> for HitObjectPositionOptions {
+    fn from(value: (i32, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            index: value0,
+            time: value1,
+        }
+    }
+}
+
 /// A request to apply one scalar adjustment to an image.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -21247,6 +21275,31 @@ impl From<(String,)> for IoListEntriesOptions {
             path: value.0,
             ..Self::default()
         }
+    }
+}
+
+/// A request for a native file, folder or save picker dialog.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoPickerOptions {
+    /// File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<models::IoPickerFilter>>,
+    /// The directory shown initially when it exists.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub initial_directory: Option<String>,
+    /// Suggested file name shown by save pickers (ignored by open pickers).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub suggested_name: Option<String>,
+    /// The dialog title (the host default when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+}
+
+impl IoPickerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -40452,6 +40505,22 @@ impl Beatmap {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 
+    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+    pub fn hit_object_position_at(
+        &self,
+        options: impl Into<HitObjectPositionOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: HitObjectPositionOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.hitObjectPositionAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Vector2>(request)
+    }
+
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
     pub fn hit_objects(&self) -> Result<models::HitObjectsResult, Error> {
         let mut request = serde_json::Map::new();
@@ -56126,6 +56195,96 @@ impl IO {
         crate::client::call::<models::IoStreamHandle>(request)
     }
 
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    pub fn pick_file(options: impl Into<IoPickerOptions>) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.pickFile"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+    pub fn pick_file_sync(
+        options: impl Into<IoPickerOptions>,
+    ) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.pickFileSync"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    pub fn pick_files(options: impl Into<IoPickerOptions>) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.pickFiles"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+    pub fn pick_files_sync(
+        options: impl Into<IoPickerOptions>,
+    ) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.pickFilesSync"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    pub fn pick_folder(options: impl Into<IoPickerOptions>) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.pickFolder"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+    pub fn pick_folder_sync(
+        options: impl Into<IoPickerOptions>,
+    ) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.pickFolderSync"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    pub fn pick_folders(
+        options: impl Into<IoPickerOptions>,
+    ) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.pickFolders"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+    pub fn pick_folders_sync(
+        options: impl Into<IoPickerOptions>,
+    ) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.pickFoldersSync"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
     /// Read a file into a byte array.
     pub fn read(options: impl Into<PathOptions>) -> Result<models::IoReadResult, Error> {
         let options: PathOptions = options.into();
@@ -56326,6 +56485,28 @@ impl IO {
         }
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    pub fn save_file(options: impl Into<IoPickerOptions>) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.saveFile"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
+    }
+
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+    pub fn save_file_sync(
+        options: impl Into<IoPickerOptions>,
+    ) -> Result<models::IoPickResult, Error> {
+        let options: IoPickerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.saveFileSync"));
+        }
+        crate::client::call::<models::IoPickResult>(request)
     }
 
     /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
@@ -58688,6 +58869,12 @@ impl Media {
     pub fn find_tools() -> Result<models::ResolvedMediaTools, Error> {
         let request = json!({ "op": "Media.findTools" });
         crate::client::call::<models::ResolvedMediaTools>(request)
+    }
+
+    /// List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+    pub fn gpu_adapters() -> Result<models::MediaGpuAdaptersResult, Error> {
+        let request = json!({ "op": "Media.gpuAdapters" });
+        crate::client::call::<models::MediaGpuAdaptersResult>(request)
     }
 
     /// Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.

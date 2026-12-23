@@ -74,13 +74,42 @@ fn run_tool(
     options: &PickerOptions,
 ) -> PickerResult<Vec<PathBuf>> {
     let mut command = Command::new(executable);
+    let suggested_name = options
+        .suggested_name
+        .as_deref()
+        .map(str::trim)
+        .filter(|name| !name.is_empty());
     match tool {
         Tool::Zenity | Tool::Yad => {
             command.arg("--file-selection");
+            if kind == PickKind::SaveFile {
+                command.arg("--save");
+                command.arg("--confirm-overwrite");
+            }
             if let Some(title) = options.title.as_deref().filter(|title| !title.is_empty()) {
                 command.arg(format!("--title={title}"));
             }
-            if let Some(directory) = options
+            if kind == PickKind::SaveFile {
+                let directory = options
+                    .initial_directory
+                    .as_ref()
+                    .filter(|path| path.is_dir())
+                    .map(|path| {
+                        let mut directory = path.to_string_lossy().into_owned();
+                        if !directory.ends_with('/') {
+                            directory.push('/');
+                        }
+                        directory
+                    });
+                if let Some(mut path) = directory {
+                    if let Some(name) = suggested_name {
+                        path.push_str(name);
+                    }
+                    command.arg(format!("--filename={path}"));
+                } else if let Some(name) = suggested_name {
+                    command.arg(format!("--filename={name}"));
+                }
+            } else if let Some(directory) = options
                 .initial_directory
                 .as_ref()
                 .filter(|path| path.is_dir())
@@ -127,6 +156,32 @@ fn run_tool(
                 .unwrap_or_else(|| ".".to_string());
             if kind == PickKind::Folders {
                 command.arg("--getexistingdirectory").arg(directory);
+            } else if kind == PickKind::SaveFile {
+                let target = suggested_name
+                    .map(|name| {
+                        Path::new(&directory)
+                            .join(name)
+                            .to_string_lossy()
+                            .into_owned()
+                    })
+                    .unwrap_or(directory);
+                command.arg("--getsavefilename").arg(target);
+                if !options.filters.is_empty() {
+                    let filter = options
+                        .filters
+                        .iter()
+                        .map(|filter| {
+                            let name = if filter.name.trim().is_empty() {
+                                "Files".to_string()
+                            } else {
+                                filter.name.clone()
+                            };
+                            format!("{}|{}", filter_patterns(filter).join(" "), name)
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                    command.arg(filter);
+                }
             } else {
                 command.arg("--getopenfilename").arg(directory);
                 if !options.filters.is_empty() {

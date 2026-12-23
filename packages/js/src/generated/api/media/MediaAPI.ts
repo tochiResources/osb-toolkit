@@ -34,6 +34,11 @@ import {
     FrameResultToJSON,
 } from '../../models/index';
 import {
+    type MediaGpuAdaptersResult,
+    MediaGpuAdaptersResultFromJSON,
+    MediaGpuAdaptersResultToJSON,
+} from '../../models/index';
+import {
     type MediaInfo,
     MediaInfoFromJSON,
     MediaInfoToJSON,
@@ -252,6 +257,23 @@ export class MediaAPI {
             },
         });
         return ResolvedMediaToolsFromJSON(response.json());
+    }
+
+    /**
+     * List the GPU adapters visible to the toolkit\'s compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     * @summary List the GPU adapters visible to the toolkit\'s compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     */
+    gpuAdapters(
+        
+    ): MediaGpuAdaptersResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.gpuAdapters`,
+            method: 'POST',
+            headers: {
+                
+            },
+        });
+        return MediaGpuAdaptersResultFromJSON(response.json());
     }
 
     /**

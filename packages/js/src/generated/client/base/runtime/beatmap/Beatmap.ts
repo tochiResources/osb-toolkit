@@ -8,10 +8,11 @@ import type { HitObjectsResult } from '../../../../models/api/beatmap/HitObjects
 import type { OptionalControlPointResult } from '../../../../models/api/beatmap/OptionalControlPointResult';
 import type { TimingPointsResult } from '../../../../models/api/beatmap/TimingPointsResult';
 import type { TimingTicksResult } from '../../../../models/api/beatmap/TimingTicksResult';
+import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Beatmap as BeatmapRuntime } from '../../../runtime/beatmap/Beatmap';
 import type { ControlPoint } from '../../../runtime/beatmap/ControlPoint';
-import type { BeatmapConfigureOptions, BeatmapTimeOptions, DifficultyRangeOptions, TimingTickOptions } from '../../../options';
-import { isBeatmapTimeOptions, isDifficultyRangeOptions, isTimingTickOptions } from '../../../options';
+import type { BeatmapConfigureOptions, BeatmapTimeOptions, DifficultyRangeOptions, HitObjectPositionOptions, TimingTickOptions } from '../../../options';
+import { isBeatmapTimeOptions, isDifficultyRangeOptions, isHitObjectPositionOptions, isTimingTickOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Beatmap` base client.
@@ -197,6 +198,42 @@ export abstract class Beatmap implements Disposable {
      */
     hitObjectCount(): number {
         return new BeatmapAPI(this.configuration).hitObjectCount({ beatmap: this.value } as Parameters<BeatmapAPI['hitObjectCount']>[0]).value;
+    }
+
+    /**
+     * Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+     *
+     * @param index The zero-based index in the beatmap's hit-object list.
+     * @param time The query time in milliseconds.
+     *
+     * @returns The hit object's position
+     */
+    hitObjectPositionAt(index: number, time: number): Vector2;
+    /**
+     * Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+     *
+     * @param options A position query against a beatmap's hit objects.
+     *
+     * @returns The hit object's position
+     */
+    hitObjectPositionAt(options: HitObjectPositionOptions): Vector2;
+    /**
+     * Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+     *
+     * @param options A position query against a beatmap's hit objects.
+     *
+     * @returns The hit object's position
+     */
+    hitObjectPositionAt(...args: unknown[]): Vector2 {
+        const options: HitObjectPositionOptions =
+            args.length === 1 && isHitObjectPositionOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ index: args[0], time: args[1] } as HitObjectPositionOptions)
+            : (() => {
+                  throw new TypeError(`hitObjectPositionAt: unsupported arguments`);
+              })();
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).hitObjectPositionAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['hitObjectPositionAt']>[0]));
     }
 
     /**

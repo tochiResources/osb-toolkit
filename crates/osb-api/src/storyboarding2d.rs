@@ -216,9 +216,9 @@ pub struct Node2d {
     pub index: usize,
     /// The id a live runtime gives an object it stores (layer objects, created
     /// values and their children). Operations on a value with an id update and
-    /// read the stored object, so the value never needs refreshing.
+    /// read the stored object, so the value never needs refreshing. Kept
+    /// serializable so stored-object requests keep addressing the runtime value.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[schema(read_only)]
     pub id: Option<u64>,
     /// A label for debugging.
     #[serde(default)]

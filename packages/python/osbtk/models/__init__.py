@@ -18,6 +18,7 @@ from osbtk.models.api.beatmap.control_point_create_request import ControlPointCr
 from osbtk.models.api.beatmap.control_point_value_request import ControlPointValueRequest
 from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
 from osbtk.models.api.beatmap.difficulty_range_request import DifficultyRangeRequest
+from osbtk.models.api.beatmap.hit_object_position_request import HitObjectPositionRequest
 from osbtk.models.api.beatmap.hit_objects_result import HitObjectsResult
 from osbtk.models.api.beatmap.load_beatmap_result import LoadBeatmapResult
 from osbtk.models.api.beatmap.optional_beatmap_result import OptionalBeatmapResult
@@ -618,6 +619,8 @@ from osbtk.models.api.io.io_create_temp_dir_request import IoCreateTempDirReques
 from osbtk.models.api.io.io_list_entries_request import IoListEntriesRequest
 from osbtk.models.api.io.io_list_entries_result import IoListEntriesResult
 from osbtk.models.api.io.io_list_result import IoListResult
+from osbtk.models.api.io.io_pick_result import IoPickResult
+from osbtk.models.api.io.io_picker_request import IoPickerRequest
 from osbtk.models.api.io.io_read_result import IoReadResult
 from osbtk.models.api.io.io_read_stream_chunk_request import IoReadStreamChunkRequest
 from osbtk.models.api.io.io_set_modified_request import IoSetModifiedRequest
@@ -672,6 +675,7 @@ from osbtk.models.api.media.extract_frames_request import ExtractFramesRequest
 from osbtk.models.api.media.frame_index_result import FrameIndexResult
 from osbtk.models.api.media.frame_result import FrameResult
 from osbtk.models.api.media.lod_sample_result import LodSampleResult
+from osbtk.models.api.media.media_gpu_adapters_result import MediaGpuAdaptersResult
 from osbtk.models.api.media.media_info_request import MediaInfoRequest
 from osbtk.models.api.media.media_set_tools_request import MediaSetToolsRequest
 from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
@@ -1168,6 +1172,7 @@ from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.io.io_blob import IoBlob
 from osbtk.models.io.io_buffer import IoBuffer
 from osbtk.models.io.io_entry import IoEntry
+from osbtk.models.io.io_picker_filter import IoPickerFilter
 from osbtk.models.io.io_stat import IoStat
 from osbtk.models.io.io_stream_chunk import IoStreamChunk
 from osbtk.models.io.io_stream_handle import IoStreamHandle
@@ -1191,6 +1196,7 @@ from osbtk.models.media.gameplay_create_options import GameplayCreateOptions
 from osbtk.models.media.gameplay_cursor_create_options import GameplayCursorCreateOptions
 from osbtk.models.media.gameplay_element_toggles import GameplayElementToggles
 from osbtk.models.media.gameplay_options import GameplayOptions
+from osbtk.models.media.media_gpu_adapter import MediaGpuAdapter
 from osbtk.models.media.media_info import MediaInfo
 from osbtk.models.media.media_tools import MediaTools
 from osbtk.models.media.pixel_format import PixelFormat

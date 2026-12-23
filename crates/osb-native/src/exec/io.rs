@@ -1,6 +1,8 @@
 #[allow(unused_imports)]
 use super::*;
 
+use std::path::PathBuf;
+
 pub(super) fn io_path_request(value: &Value) -> Result<PathRequest, String> {
     parse_request(value)
 }
@@ -491,6 +493,79 @@ pub(super) fn io_create_temp_dir_op(value: &Value) -> String {
         }),
         Err(error) => error_json(&error.to_string()),
     }
+}
+
+fn picker_options(request: IoPickerRequest) -> osb_core::io::PickerOptions {
+    osb_core::io::PickerOptions {
+        title: request.title,
+        initial_directory: request
+            .initial_directory
+            .filter(|path| !path.is_empty())
+            .map(PathBuf::from),
+        filters: request
+            .filters
+            .into_iter()
+            .map(|filter| osb_core::io::FileFilter::new(filter.name, filter.extensions))
+            .collect(),
+        suggested_name: request.suggested_name.filter(|name| !name.is_empty()),
+    }
+}
+
+fn picker_result(result: osb_core::io::PickerResult<Vec<PathBuf>>) -> String {
+    match result {
+        Ok(paths) => to_json(&IoPickResult {
+            paths: paths
+                .into_iter()
+                .map(|path| path.to_string_lossy().into_owned())
+                .collect(),
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn picker_request(value: &Value) -> Result<osb_core::io::PickerOptions, String> {
+    let request: IoPickerRequest = parse_request(value)?;
+    Ok(picker_options(request))
+}
+
+pub(super) fn io_pick_file_op(value: &Value) -> String {
+    let options = match picker_request(value) {
+        Ok(options) => options,
+        Err(error) => return error_json(&error),
+    };
+    picker_result(osb_core::io::pick_file(&options).map(|path| path.into_iter().collect()))
+}
+
+pub(super) fn io_pick_files_op(value: &Value) -> String {
+    let options = match picker_request(value) {
+        Ok(options) => options,
+        Err(error) => return error_json(&error),
+    };
+    picker_result(osb_core::io::pick_files(&options))
+}
+
+pub(super) fn io_pick_folder_op(value: &Value) -> String {
+    let options = match picker_request(value) {
+        Ok(options) => options,
+        Err(error) => return error_json(&error),
+    };
+    picker_result(osb_core::io::pick_folder(&options).map(|path| path.into_iter().collect()))
+}
+
+pub(super) fn io_pick_folders_op(value: &Value) -> String {
+    let options = match picker_request(value) {
+        Ok(options) => options,
+        Err(error) => return error_json(&error),
+    };
+    picker_result(osb_core::io::pick_folders(&options))
+}
+
+pub(super) fn io_save_file_op(value: &Value) -> String {
+    let options = match picker_request(value) {
+        Ok(options) => options,
+        Err(error) => return error_json(&error),
+    };
+    picker_result(osb_core::io::save_file(&options).map(|path| path.into_iter().collect()))
 }
 
 fn raw_path(value: &Value) -> Result<&str, String> {

@@ -31,6 +31,7 @@ import moe.tochi.osbtk.model.EncodeVideoRequest;
 import moe.tochi.osbtk.model.ExtractAudioRequest;
 import moe.tochi.osbtk.model.ExtractFramesRequest;
 import moe.tochi.osbtk.model.FrameResult;
+import moe.tochi.osbtk.model.MediaGpuAdaptersResult;
 import moe.tochi.osbtk.model.MediaInfo;
 import moe.tochi.osbtk.model.MediaInfoRequest;
 import moe.tochi.osbtk.model.MediaSetToolsRequest;
@@ -958,6 +959,123 @@ public class MediaAPI {
 
         okhttp3.Call localVarCall = findToolsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ResolvedMediaTools>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for gpuAdapters
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The visible GPU adapters </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call gpuAdaptersCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Media.gpuAdapters";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call gpuAdaptersValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return gpuAdaptersCall(_callback);
+
+    }
+
+    /**
+     * List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     * List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     * @return MediaGpuAdaptersResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The visible GPU adapters </td><td>  -  </td></tr>
+     </table>
+     */
+    public MediaGpuAdaptersResult gpuAdapters() throws ApiException {
+        ApiResponse<MediaGpuAdaptersResult> localVarResp = _gpuAdaptersWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     * List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     * @return ApiResponse&lt;MediaGpuAdaptersResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The visible GPU adapters </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MediaGpuAdaptersResult> _gpuAdaptersWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = gpuAdaptersValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<MediaGpuAdaptersResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable. (asynchronously)
+     * List the GPU adapters visible to the toolkit&#39;s compute compositor (including software adapters), for the &#x60;gpuIndex&#x60; and &#x60;gpuAdapter&#x60; processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The visible GPU adapters </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call gpuAdaptersAsync(final ApiCallback<MediaGpuAdaptersResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = gpuAdaptersValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<MediaGpuAdaptersResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

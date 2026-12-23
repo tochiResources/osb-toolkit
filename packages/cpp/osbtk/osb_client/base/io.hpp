@@ -338,6 +338,78 @@ public:
     /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json open_write_stream_sync(T&& value);
 
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json pick_file(const IoPickerOptions& options);
+
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json pick_file(T&& value);
+
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json pick_file(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+    static Json pick_file_sync(const IoPickerOptions& options);
+
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json pick_file_sync(T&& value);
+
+    /// Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+    static Json pick_file_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json pick_files(const IoPickerOptions& options);
+
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json pick_files(T&& value);
+
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json pick_files(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+    static Json pick_files_sync(const IoPickerOptions& options);
+
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json pick_files_sync(T&& value);
+
+    /// Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+    static Json pick_files_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json pick_folder(const IoPickerOptions& options);
+
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json pick_folder(T&& value);
+
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json pick_folder(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+    static Json pick_folder_sync(const IoPickerOptions& options);
+
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json pick_folder_sync(T&& value);
+
+    /// Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+    static Json pick_folder_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json pick_folders(const IoPickerOptions& options);
+
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json pick_folders(T&& value);
+
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json pick_folders(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+    static Json pick_folders_sync(const IoPickerOptions& options);
+
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json pick_folders_sync(T&& value);
+
+    /// Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+    static Json pick_folders_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
     /// Read a file into a byte array.
     static Json read(const PathOptions& options);
 
@@ -451,6 +523,24 @@ public:
 
     /// Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
     static void rename_sync(std::string from, std::string to);
+
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json save_file(const IoPickerOptions& options);
+
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json save_file(T&& value);
+
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+    static Json save_file(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
+
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+    static Json save_file_sync(const IoPickerOptions& options);
+
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int> = 0> static Json save_file_sync(T&& value);
+
+    /// Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+    static Json save_file_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options);
 
     /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
     static void set_modified_time(const IoSetModifiedOptions& options);

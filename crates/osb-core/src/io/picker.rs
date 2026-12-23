@@ -1,10 +1,10 @@
-//! Native file and folder pickers.
+//! Native file, folder and save pickers.
 //!
 //! These functions open the host's own picker: the modern Windows Explorer
-//! common-item dialog (`IFileOpenDialog`), the standard macOS open panel
-//! (`NSOpenPanel` through Standard Additions) or the desktop's native
-//! GTK/KDE chooser on Linux and other Unix systems. They never use the
-//! legacy Windows tree-view dialog.
+//! common-item dialogs (`IFileOpenDialog` / `IFileSaveDialog`), the standard
+//! macOS panels (`NSOpenPanel` and the save-name panel through Standard
+//! Additions) or the desktop's native GTK/KDE chooser on Linux and other Unix
+//! systems. They never use the legacy Windows tree-view dialog.
 //!
 //! Pickers are modal and blocking, so call them from the thread that owns the
 //! application's UI loop when possible. Cancelling returns `Ok(None)` /
@@ -37,7 +37,7 @@ impl FileFilter {
     }
 }
 
-/// Options shared by the file and folder pickers.
+/// Options shared by the file, folder and save pickers.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct PickerOptions {
     /// Dialog title. The OS default is used when absent.
@@ -47,6 +47,8 @@ pub struct PickerOptions {
     /// File-type filters (ignored by folder pickers). macOS uses the native
     /// panel default and does not apply extension filters.
     pub filters: Vec<FileFilter>,
+    /// Suggested file name shown by save pickers (ignored by open pickers).
+    pub suggested_name: Option<String>,
 }
 
 impl PickerOptions {
@@ -74,6 +76,12 @@ impl PickerOptions {
         S: Into<String>,
     {
         self.filters.push(FileFilter::new(name, extensions));
+        self
+    }
+
+    /// Sets the suggested file name for save pickers.
+    pub fn suggested_name(mut self, name: impl Into<String>) -> Self {
+        self.suggested_name = Some(name.into());
         self
     }
 }
@@ -108,6 +116,7 @@ impl From<PickerError> for std::io::Error {
 pub(super) enum PickKind {
     Files,
     Folders,
+    SaveFile,
 }
 
 #[cfg(windows)]
@@ -137,6 +146,11 @@ pub fn pick_folder(options: &PickerOptions) -> PickerResult<Option<PathBuf>> {
 /// Opens the host's modern picker for one or more folders.
 pub fn pick_folders(options: &PickerOptions) -> PickerResult<Vec<PathBuf>> {
     pick(PickKind::Folders, true, options)
+}
+
+/// Opens the host's modern save picker for one file.
+pub fn save_file(options: &PickerOptions) -> PickerResult<Option<PathBuf>> {
+    Ok(pick(PickKind::SaveFile, false, options)?.into_iter().next())
 }
 
 fn pick(kind: PickKind, multiple: bool, options: &PickerOptions) -> PickerResult<Vec<PathBuf>> {
@@ -182,6 +196,20 @@ fn pick_native(
     Err(PickerError::Unsupported)
 }
 
+/// The first concrete extension from a filter list (`png` for `*.png`).
+#[allow(dead_code)]
+pub(super) fn default_extension(filters: &[FileFilter]) -> Option<String> {
+    for filter in filters {
+        for extension in &filter.extensions {
+            let extension = extension.trim().trim_start_matches('.');
+            if !extension.is_empty() && extension != "*" && !extension.contains('*') {
+                return Some(extension.to_string());
+            }
+        }
+    }
+    None
+}
+
 /// The extension patterns for one filter (`*.png`, `*.jpg` ...).
 #[allow(dead_code)]
 pub(super) fn filter_patterns(filter: &FileFilter) -> Vec<String> {
@@ -213,9 +241,11 @@ mod tests {
         let options = PickerOptions::new()
             .title("Import")
             .initial_directory("/tmp")
-            .filter("Images", ["png", ".jpg", "*"]);
+            .filter("Images", ["png", ".jpg", "*"])
+            .suggested_name("output.png");
         assert_eq!(options.title.as_deref(), Some("Import"));
         assert_eq!(options.initial_directory, Some(PathBuf::from("/tmp")));
+        assert_eq!(options.suggested_name.as_deref(), Some("output.png"));
         assert_eq!(
             filter_patterns(&options.filters[0]),
             vec!["*.png", "*.jpg", "*"]
@@ -228,6 +258,8 @@ mod tests {
         let error = pick_file(&PickerOptions::default()).unwrap_err();
         assert!(matches!(error, PickerError::Unsupported));
         let error = pick_folders(&PickerOptions::default()).unwrap_err();
+        assert!(matches!(error, PickerError::Unsupported));
+        let error = save_file(&PickerOptions::default()).unwrap_err();
         assert!(matches!(error, PickerError::Unsupported));
     }
 }

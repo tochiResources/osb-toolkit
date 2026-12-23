@@ -18,6 +18,9 @@ import moe.tochi.osbtk.model.IoCreateTempDirRequest;
 import moe.tochi.osbtk.model.IoListEntriesRequest;
 import moe.tochi.osbtk.model.IoListEntriesResult;
 import moe.tochi.osbtk.model.IoListResult;
+import moe.tochi.osbtk.model.IoPickResult;
+import moe.tochi.osbtk.model.IoPickerFilter;
+import moe.tochi.osbtk.model.IoPickerRequest;
 import moe.tochi.osbtk.model.IoReadResult;
 import moe.tochi.osbtk.model.IoReadStreamChunkRequest;
 import moe.tochi.osbtk.model.IoSetModifiedRequest;
@@ -46,6 +49,7 @@ import moe.tochi.osbtk.client.ExportStoryboardOptions;
 import moe.tochi.osbtk.client.InjectOsuEventsOptions;
 import moe.tochi.osbtk.client.IoCreateTempDirOptions;
 import moe.tochi.osbtk.client.IoListEntriesOptions;
+import moe.tochi.osbtk.client.IoPickerOptions;
 import moe.tochi.osbtk.client.IoReadStreamChunkOptions;
 import moe.tochi.osbtk.client.IoSetModifiedOptions;
 import moe.tochi.osbtk.client.IoStreamIdOptions;
@@ -1277,6 +1281,382 @@ public abstract class IO {
     }
 
     /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @return The chosen file paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFile() throws ApiException {
+        return pickFile(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen file paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFile(List<IoPickerFilter> filters) throws ApiException {
+        return pickFile(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen file paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFile(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return pickFile(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen file paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFile(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).pickFile(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @return The chosen file paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFileSync() throws ApiException {
+        return pickFileSync(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen file paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFileSync(List<IoPickerFilter> filters) throws ApiException {
+        return pickFileSync(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen file paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFileSync(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return pickFileSync(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen file paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFileSync(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).pickFileSync(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @return The chosen file paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFiles() throws ApiException {
+        return pickFiles(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen file paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFiles(List<IoPickerFilter> filters) throws ApiException {
+        return pickFiles(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen file paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFiles(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return pickFiles(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen file paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFiles(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).pickFiles(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @return The chosen file paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFilesSync() throws ApiException {
+        return pickFilesSync(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen file paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFilesSync(List<IoPickerFilter> filters) throws ApiException {
+        return pickFilesSync(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen file paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFilesSync(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return pickFilesSync(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen file paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFilesSync(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).pickFilesSync(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @return The chosen folder paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolder() throws ApiException {
+        return pickFolder(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen folder paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolder(List<IoPickerFilter> filters) throws ApiException {
+        return pickFolder(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen folder paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolder(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return pickFolder(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen folder paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolder(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).pickFolder(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @return The chosen folder paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolderSync() throws ApiException {
+        return pickFolderSync(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen folder paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolderSync(List<IoPickerFilter> filters) throws ApiException {
+        return pickFolderSync(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen folder paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolderSync(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return pickFolderSync(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen folder paths (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolderSync(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).pickFolderSync(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @return The chosen folder paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolders() throws ApiException {
+        return pickFolders(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen folder paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolders(List<IoPickerFilter> filters) throws ApiException {
+        return pickFolders(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen folder paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolders(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return pickFolders(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen folder paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFolders(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).pickFolders(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @return The chosen folder paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFoldersSync() throws ApiException {
+        return pickFoldersSync(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen folder paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFoldersSync(List<IoPickerFilter> filters) throws ApiException {
+        return pickFoldersSync(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen folder paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFoldersSync(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return pickFoldersSync(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen folder paths
+     */
+    public static moe.tochi.osbtk.model.IoPickResult pickFoldersSync(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).pickFoldersSync(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
      * Read a file into a byte array.
      *
      * @param path The input file path.
@@ -1686,6 +2066,100 @@ public abstract class IO {
         new IOAPI(configuration()).renameSync(new IoTransferRequest()
             .from(options.from)
             .to(options.to));
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @return The chosen save file path (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult saveFile() throws ApiException {
+        return saveFile(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen save file path (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult saveFile(List<IoPickerFilter> filters) throws ApiException {
+        return saveFile(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen save file path (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult saveFile(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return saveFile(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen save file path (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult saveFile(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).saveFile(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @return The chosen save file path (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult saveFileSync() throws ApiException {
+        return saveFileSync(IoPickerOptions.builder().build());
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @return The chosen save file path (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult saveFileSync(List<IoPickerFilter> filters) throws ApiException {
+        return saveFileSync(IoPickerOptions.builder().filters(filters).build());
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The chosen save file path (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult saveFileSync(List<IoPickerFilter> filters, IoPickerOptions.Builder options) throws ApiException {
+        return saveFileSync(options.filters(filters).build());
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @return The chosen save file path (at most one)
+     */
+    public static moe.tochi.osbtk.model.IoPickResult saveFileSync(IoPickerOptions options) throws ApiException {
+        return new IOAPI(configuration()).saveFileSync(new IoPickerRequest()
+            .filters(options.filters)
+            .initialDirectory(options.initialDirectory)
+            .suggestedName(options.suggestedName)
+            .title(options.title));
     }
 
     /**

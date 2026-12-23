@@ -13,6 +13,8 @@ _EXPORTS = {
     "IoListEntriesRequest": "io_list_entries_request",
     "IoListEntriesResult": "io_list_entries_result",
     "IoListResult": "io_list_result",
+    "IoPickerRequest": "io_picker_request",
+    "IoPickResult": "io_pick_result",
     "IoReadResult": "io_read_result",
     "IoReadStreamChunkRequest": "io_read_stream_chunk_request",
     "IoSetModifiedRequest": "io_set_modified_request",

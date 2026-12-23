@@ -11,6 +11,7 @@ from osbtk.models.api.media.extract_frames_request import ExtractFramesRequest
 from osbtk.models.media.frame_image_format import FrameImageFormat
 from osbtk.models.api.media.frame_result import FrameResult
 from osbtk.models.media.gameplay_options import GameplayOptions
+from osbtk.models.api.media.media_gpu_adapters_result import MediaGpuAdaptersResult
 from osbtk.models.media.media_info import MediaInfo
 from osbtk.models.api.media.media_info_request import MediaInfoRequest
 from osbtk.models.api.media.media_set_tools_request import MediaSetToolsRequest
@@ -410,6 +411,15 @@ class Media(ABC):
             The executables found
         """
         return MediaAPI(cls._configuration()).find_tools()
+
+    @classmethod
+    def gpu_adapters(cls) -> MediaGpuAdaptersResult:
+        """List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+
+        Returns:
+            The visible GPU adapters
+        """
+        return MediaAPI(cls._configuration()).gpu_adapters()
 
     @overload
     @classmethod

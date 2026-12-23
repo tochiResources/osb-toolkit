@@ -9,14 +9,16 @@ from osbtk.models.api.beatmap.beatmap_time_request import BeatmapTimeRequest
 from osbtk.models.api.beatmap.beatmap_value_request import BeatmapValueRequest
 from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
 from osbtk.models.api.beatmap.difficulty_range_request import DifficultyRangeRequest
+from osbtk.models.api.beatmap.hit_object_position_request import HitObjectPositionRequest
 from osbtk.models.api.beatmap.hit_objects_result import HitObjectsResult
 from osbtk.models.api.beatmap.optional_control_point_result import OptionalControlPointResult
 from osbtk.models.api.beatmap.timing_points_result import TimingPointsResult
 from osbtk.models.api.beatmap.timing_tick_request import TimingTickRequest
 from osbtk.models.api.beatmap.timing_ticks_result import TimingTicksResult
+from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import BeatmapConfigureOptions, BeatmapTimeOptions, DifficultyRangeOptions, TimingTickOptions, to_kwargs
+from osbtk.client.options import BeatmapConfigureOptions, BeatmapTimeOptions, DifficultyRangeOptions, HitObjectPositionOptions, TimingTickOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -224,6 +226,40 @@ class Beatmap(Disposable, ABC):
             The number of hit objects
         """
         return BeatmapAPI(self._configuration).hit_object_count(BeatmapValueRequest(beatmap=self._bind_value(BeatmapModel, self._value))).value
+
+    @overload
+    def hit_object_position_at(self, index: int, time: float) -> Vector2:
+        """Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+
+        Args:
+            index: The zero-based index in the beatmap's hit-object list.
+            time: The query time in milliseconds.
+
+        Returns:
+            The hit object's position
+        """
+        ...
+
+    @overload
+    def hit_object_position_at(self, options: HitObjectPositionOptions) -> Vector2:
+        """Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+
+        Args:
+            options: A position query against a beatmap's hit objects.
+
+        Returns:
+            The hit object's position
+        """
+        ...
+
+    def hit_object_position_at(self, *args: object, **kwargs: object) -> Vector2:
+        """Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+
+        Returns:
+            The hit object's position
+        """
+        options = args[0] if args and isinstance(args[0], HitObjectPositionOptions) else HitObjectPositionOptions(*args, **kwargs)
+        return BeatmapAPI(self._configuration).hit_object_position_at(HitObjectPositionRequest(**to_kwargs(options), beatmap=self._bind_value(BeatmapModel, self._value)))
 
     def hit_objects(self) -> HitObjectsResult:
         """Return the beatmap's hit objects with their geometry, timing and sample data.

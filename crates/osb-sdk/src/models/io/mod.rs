@@ -6,6 +6,8 @@ mod io_buffer;
 pub use self::io_buffer::IoBuffer;
 mod io_entry;
 pub use self::io_entry::IoEntry;
+mod io_picker_filter;
+pub use self::io_picker_filter::IoPickerFilter;
 mod io_stat;
 pub use self::io_stat::IoStat;
 mod io_stream_chunk;

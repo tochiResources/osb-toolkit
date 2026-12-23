@@ -8,6 +8,7 @@ _EXPORTS = {
     "IoBlob": "io_blob",
     "IoBuffer": "io_buffer",
     "IoEntry": "io_entry",
+    "IoPickerFilter": "io_picker_filter",
     "IoStat": "io_stat",
     "IoStreamChunk": "io_stream_chunk",
     "IoStreamHandle": "io_stream_handle",

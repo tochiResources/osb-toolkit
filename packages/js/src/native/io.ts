@@ -4,6 +4,7 @@ import type {
   IOBufferSource,
   IODataSource,
   IOEntry,
+  IOPickerOptions,
   IOStat,
   IOStreamChunk,
   IOStreamSource,
@@ -15,6 +16,34 @@ import { syncIOExec, syncIORaw } from '../generated/bridge';
 
 function exec<T>(op: string, request: Record<string, unknown> = {}): T {
   return syncIOExec({ ...request, op }) as T;
+}
+
+function pickerRequest(options: IOPickerOptions | undefined): Record<string, unknown> {
+  const request: Record<string, unknown> = {};
+  if (!options) return request;
+  if (options.title !== undefined) request.title = options.title;
+  if (options.initialDirectory !== undefined) request.initialDirectory = options.initialDirectory;
+  if (options.filters !== undefined && options.filters !== null) {
+    request.filters = options.filters.map(filter => ({
+      name: filter.name,
+      extensions: filter.extensions ?? [],
+    }));
+  }
+  if (options.suggestedName !== undefined) request.suggestedName = options.suggestedName;
+  return request;
+}
+
+function pickerPaths(result: unknown): string[] {
+  if (typeof result === 'object' && result !== null && 'error' in result) {
+    throw new Error(String((result as { error: unknown }).error));
+  }
+  const paths =
+    typeof result === 'object' && result !== null
+      ? (result as { paths?: unknown }).paths
+      : undefined;
+  return Array.isArray(paths)
+    ? paths.filter((path): path is string => typeof path === 'string')
+    : [];
 }
 
 function isArrayBuffer(value: unknown): value is ArrayBuffer {
@@ -586,6 +615,46 @@ export class NativeIO implements IO {
   createTempDirSync(prefix?: string): string {
     return exec<{ value: string }>('IO.createTempDirSync', prefix === undefined ? {} : { prefix })
       .value;
+  }
+
+  async pickFile(options?: IOPickerOptions): Promise<string[]> {
+    return this.pickFileSync(options);
+  }
+
+  pickFileSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(exec('IO.pickFileSync', pickerRequest(options)));
+  }
+
+  async pickFiles(options?: IOPickerOptions): Promise<string[]> {
+    return this.pickFilesSync(options);
+  }
+
+  pickFilesSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(exec('IO.pickFilesSync', pickerRequest(options)));
+  }
+
+  async pickFolder(options?: IOPickerOptions): Promise<string[]> {
+    return this.pickFolderSync(options);
+  }
+
+  pickFolderSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(exec('IO.pickFolderSync', pickerRequest(options)));
+  }
+
+  async pickFolders(options?: IOPickerOptions): Promise<string[]> {
+    return this.pickFoldersSync(options);
+  }
+
+  pickFoldersSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(exec('IO.pickFoldersSync', pickerRequest(options)));
+  }
+
+  async saveFile(options?: IOPickerOptions): Promise<string[]> {
+    return this.saveFileSync(options);
+  }
+
+  saveFileSync(options?: IOPickerOptions): string[] {
+    return pickerPaths(exec('IO.saveFileSync', pickerRequest(options)));
   }
 }
 

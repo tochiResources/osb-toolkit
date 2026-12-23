@@ -10605,6 +10605,19 @@ func NewHelperOptions(name string) HelperOptions {
 	return HelperOptions{Name: name}
 }
 
+// A position query against a beatmap's hit objects.
+type HitObjectPositionOptions struct {
+	// The zero-based index in the beatmap's hit-object list.
+	Index int32
+	// The query time in milliseconds.
+	Time float64
+}
+
+// NewHitObjectPositionOptions creates HitObjectPositionOptions with its required fields populated.
+func NewHitObjectPositionOptions(index int32, time float64) HitObjectPositionOptions {
+	return HitObjectPositionOptions{Index: index, Time: time}
+}
+
 // A request to apply one scalar adjustment to an image.
 type ImageAdjustOptions struct {
 	// The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size).
@@ -10992,6 +11005,19 @@ type IoListEntriesOptions struct {
 // NewIoListEntriesOptions creates IoListEntriesOptions with its required fields populated.
 func NewIoListEntriesOptions(path string) IoListEntriesOptions {
 	return IoListEntriesOptions{Path: path}
+}
+
+// A request for a native file, folder or save picker dialog.
+type IoPickerOptions struct {
+	// File-type filters (ignored by folder pickers); macOS uses its native
+	// panel default and does not apply extension filters.
+	Filters []osb.IoPickerFilter
+	// The directory shown initially when it exists.
+	InitialDirectory *string
+	// Suggested file name shown by save pickers (ignored by open pickers).
+	SuggestedName *string
+	// The dialog title (the host default when omitted).
+	Title *string
 }
 
 // A request to read the next chunk of an open read stream.

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { IO, createClient } from '../../src/index';
+import { resolveIO } from '../../src/generated/bridge';
 
 const client = createClient();
 
@@ -94,6 +95,33 @@ describe('typed async and Sync IO', () => {
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
+  });
+
+  it('exposes native picker operations and reports unsupported contexts', async () => {
+    const io = resolveIO();
+    const options = {
+      title: 'Import',
+      initialDirectory: tmpdir(),
+      filters: [{ name: 'Images', extensions: ['png', '.jpg'] }],
+      suggestedName: 'export.osb',
+    };
+    expect(() => io.pickFileSync(options)).toThrow(/not available in this environment/);
+    await expect(io.pickFile(options)).rejects.toThrow(/not available in this environment/);
+    expect(() => io.pickFilesSync(options)).toThrow(/not available in this environment/);
+    expect(() => io.pickFolderSync(options)).toThrow(/not available in this environment/);
+    expect(() => io.pickFoldersSync(options)).toThrow(/not available in this environment/);
+    expect(() => io.saveFileSync(options)).toThrow(/not available in this environment/);
+    await expect(io.saveFile(options)).rejects.toThrow(/not available in this environment/);
+    expect(typeof IO.pickFile).toBe('function');
+    expect(typeof IO.pickFileSync).toBe('function');
+    expect(typeof IO.pickFiles).toBe('function');
+    expect(typeof IO.pickFilesSync).toBe('function');
+    expect(typeof IO.pickFolder).toBe('function');
+    expect(typeof IO.pickFolderSync).toBe('function');
+    expect(typeof IO.pickFolders).toBe('function');
+    expect(typeof IO.pickFoldersSync).toBe('function');
+    expect(typeof IO.saveFile).toBe('function');
+    expect(typeof IO.saveFileSync).toBe('function');
   });
 
   it('exposes temp-dir operations asynchronously and synchronously', async () => {

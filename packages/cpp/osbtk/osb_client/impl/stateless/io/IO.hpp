@@ -550,6 +550,126 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, 
     return IOBase::open_write_stream_sync(positional_options);
 }
 
+inline Json IOBase::pick_file(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.pickFile", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::pick_file(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::pick_file(positional_options);
+}
+
+inline Json IOBase::pick_file(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::pick_file(positional_options);
+}
+
+inline Json IOBase::pick_file_sync(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.pickFileSync", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::pick_file_sync(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::pick_file_sync(positional_options);
+}
+
+inline Json IOBase::pick_file_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::pick_file_sync(positional_options);
+}
+
+inline Json IOBase::pick_files(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.pickFiles", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::pick_files(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::pick_files(positional_options);
+}
+
+inline Json IOBase::pick_files(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::pick_files(positional_options);
+}
+
+inline Json IOBase::pick_files_sync(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.pickFilesSync", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::pick_files_sync(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::pick_files_sync(positional_options);
+}
+
+inline Json IOBase::pick_files_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::pick_files_sync(positional_options);
+}
+
+inline Json IOBase::pick_folder(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.pickFolder", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::pick_folder(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::pick_folder(positional_options);
+}
+
+inline Json IOBase::pick_folder(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::pick_folder(positional_options);
+}
+
+inline Json IOBase::pick_folder_sync(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.pickFolderSync", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::pick_folder_sync(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::pick_folder_sync(positional_options);
+}
+
+inline Json IOBase::pick_folder_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::pick_folder_sync(positional_options);
+}
+
+inline Json IOBase::pick_folders(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.pickFolders", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::pick_folders(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::pick_folders(positional_options);
+}
+
+inline Json IOBase::pick_folders(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::pick_folders(positional_options);
+}
+
+inline Json IOBase::pick_folders_sync(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.pickFoldersSync", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::pick_folders_sync(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::pick_folders_sync(positional_options);
+}
+
+inline Json IOBase::pick_folders_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::pick_folders_sync(positional_options);
+}
+
 inline Json IOBase::read(const PathOptions& options) {
     return detail::call(configuration(), "IO.read", request_json(options));
 }
@@ -740,6 +860,36 @@ inline void IOBase::rename_sync(std::string from, std::string to) {
     positional_options.from = from;
     positional_options.to = to;
     IOBase::rename_sync(positional_options);
+}
+
+inline Json IOBase::save_file(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.saveFile", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::save_file(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::save_file(positional_options);
+}
+
+inline Json IOBase::save_file(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::save_file(positional_options);
+}
+
+inline Json IOBase::save_file_sync(const IoPickerOptions& options) {
+    return detail::call(configuration(), "IO.saveFileSync", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<IoPickerFilter>>, T>, int>> inline Json IOBase::save_file_sync(T&& value) {
+    IoPickerOptions positional_options;
+    positional_options.filters = std::forward<T>(value);
+    return IOBase::save_file_sync(positional_options);
+}
+
+inline Json IOBase::save_file_sync(std::optional<std::vector<IoPickerFilter>> filters, IoPickerOptions positional_options) {
+    positional_options.filters = filters;
+    return IOBase::save_file_sync(positional_options);
 }
 
 inline void IOBase::set_modified_time(const IoSetModifiedOptions& options) {

@@ -100,6 +100,11 @@ function writeSineWav(path: string, seconds: number): void {
 }
 
 describe('media video export (Node ffmpeg)', () => {
+  it('lists the GPU adapters visible to processing options', async () => {
+    const result = await client.media.gpuAdapters();
+    expect(Array.isArray(result.adapters)).toBe(true);
+  });
+
   it.skipIf(!hasFfmpeg())('exports a storyboard to .mp4 and probes it', async () => {
     const root = mkdtempSync(join(tmpdir(), 'osbtk-media-export-')).replaceAll('\\', '/');
     try {

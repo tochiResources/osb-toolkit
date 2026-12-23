@@ -372,6 +372,62 @@ export class IO {
   }
 
   /**
+   * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+   */
+  static pickFile(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.pickFile' });
+  }
+
+  /**
+   * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+   */
+  static pickFileSync(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.pickFileSync' });
+  }
+
+  /**
+   * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+   */
+  static pickFiles(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.pickFiles' });
+  }
+
+  /**
+   * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+   */
+  static pickFilesSync(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.pickFilesSync' });
+  }
+
+  /**
+   * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+   */
+  static pickFolder(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.pickFolder' });
+  }
+
+  /**
+   * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+   */
+  static pickFolderSync(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.pickFolderSync' });
+  }
+
+  /**
+   * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+   */
+  static pickFolders(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.pickFolders' });
+  }
+
+  /**
+   * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+   */
+  static pickFoldersSync(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.pickFoldersSync' });
+  }
+
+  /**
    * Read a file into a byte array.
    */
   static read(request: StatelessRequest = {}): Json {
@@ -495,6 +551,20 @@ export class IO {
    */
   static renameSync(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'IO.renameSync' });
+  }
+
+  /**
+   * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+   */
+  static saveFile(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.saveFile' });
+  }
+
+  /**
+   * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+   */
+  static saveFileSync(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.saveFileSync' });
   }
 
   /**

@@ -242,3 +242,15 @@ pub(crate) fn beatmap_timing_points() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn beatmap_timing_ticks() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.hitObjectPositionAt",
+    tag = "Beatmap",
+    operation_id = "Beatmap.hitObjectPositionAt",
+    description = "Return the position of a beatmap's hit object at a time, following slider paths and repeats.",
+    request_body = crate::runtime_classes::HitObjectPositionRequest,
+    responses((status = 200, description = "The hit object's position", body = Vector2))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_hit_object_position_at() {}

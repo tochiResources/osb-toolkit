@@ -76,6 +76,7 @@ from osbtk.models.interop.import_plan import ImportPlan
 from osbtk.models.interop.import_plan_options import ImportPlanOptions
 from osbtk.models.io.io_blob import IoBlob
 from osbtk.models.io.io_buffer import IoBuffer
+from osbtk.models.io.io_picker_filter import IoPickerFilter
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
@@ -9981,6 +9982,14 @@ class HelperOptions:
     input: Optional[Any] = None
 
 @dataclass
+class HitObjectPositionOptions:
+    """A position query against a beatmap's hit objects."""
+    # The zero-based index in the beatmap's hit-object list.
+    index: int
+    # The query time in milliseconds.
+    time: float
+
+@dataclass
 class ImageAdjustOptions:
     """A request to apply one scalar adjustment to an image."""
     # The input image path.
@@ -10248,6 +10257,19 @@ class IoListEntriesOptions:
     path: str
     # Whether to include everything below the directory (default `false`).
     recursive: Optional[bool] = None
+
+@dataclass
+class IoPickerOptions:
+    """A request for a native file, folder or save picker dialog."""
+    # File-type filters (ignored by folder pickers); macOS uses its native
+    # panel default and does not apply extension filters.
+    filters: Optional[List[IoPickerFilter]] = None
+    # The directory shown initially when it exists.
+    initialDirectory: Optional[str] = None
+    # Suggested file name shown by save pickers (ignored by open pickers).
+    suggestedName: Optional[str] = None
+    # The dialog title (the host default when omitted).
+    title: Optional[str] = None
 
 @dataclass
 class IoReadStreamChunkOptions:

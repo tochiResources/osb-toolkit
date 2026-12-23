@@ -526,6 +526,26 @@ Transpose a 4x4 matrix.
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The matrix to transpose. |
 
+## MediaGpuAdapter {#MediaGpuAdapter}
+
+One GPU adapter visible to the toolkit's compute compositor.
+
+| Name                                                                                                     | Type      | Required | Description                                                                    |
+| -------------------------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------------------------------------------ |
+| `backend` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Backend` (C#, Go)                        | `string`  | yes      | The graphics backend (for example `Vulkan`, `Dx12` or `Metal`).                |
+| `deviceType` (TypeScript, WebAssembly, Java, Python) · `DeviceType` (C#, Go) · `device_type` (Rust, C++) | `string`  | yes      | The adapter device type (for example `DiscreteGpu`, `IntegratedGpu` or `Cpu`). |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)                            | `integer` | yes      | The adapter index accepted by the `gpuIndex` processing option.                |
+| `isSoftware` (TypeScript, WebAssembly, Java, Python) · `IsSoftware` (C#, Go) · `is_software` (Rust, C++) | `boolean` | yes      | Whether this is a software/CPU adapter.                                        |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                              | `string`  | yes      | The adapter name.                                                              |
+
+## MediaGpuAdaptersResult {#MediaGpuAdaptersResult}
+
+The GPU adapters visible to the toolkit's compute compositor.
+
+| Name                                                                                | Type                                                         | Required | Description                                |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------ |
+| `adapters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Adapters` (C#, Go) | [MediaGpuAdapter](/reference/sdk/models/m#MediaGpuAdapter)[] | yes      | The visible adapters in enumeration order. |
+
 ## MediaInfo {#MediaInfo}
 
 Media metadata.

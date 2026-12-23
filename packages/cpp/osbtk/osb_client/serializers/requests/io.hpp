@@ -91,6 +91,22 @@ inline std::string request_json(const IoListEntriesOptions& value) {
     return body;
 }
 
+inline std::string request_json(const IoPickerOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.filters) add("filters", json(*value.filters));
+    if (value.initial_directory) add("initialDirectory", sdk::detail::quote(*value.initial_directory));
+    if (value.suggested_name) add("suggestedName", sdk::detail::quote(*value.suggested_name));
+    if (value.title) add("title", sdk::detail::quote(*value.title));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const IoReadStreamChunkOptions& value) {
     std::string body = "{";
     bool first = true;

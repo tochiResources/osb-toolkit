@@ -34,12 +34,14 @@ import moe.tochi.osbtk.model.BeatmapValueRequest;
 import moe.tochi.osbtk.model.ControlPoint;
 import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.DifficultyRangeRequest;
+import moe.tochi.osbtk.model.HitObjectPositionRequest;
 import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.OptionalControlPointResult;
 import moe.tochi.osbtk.model.ScalarResult;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
+import moe.tochi.osbtk.model.Vector2;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -970,6 +972,133 @@ public class BeatmapAPI {
 
         okhttp3.Call localVarCall = hitObjectCountValidateBeforeCall(beatmapValueRequest, _callback);
         Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for hitObjectPositionAt
+     * @param hitObjectPositionRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The hit object&#39;s position </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call hitObjectPositionAtCall(@javax.annotation.Nonnull HitObjectPositionRequest hitObjectPositionRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = hitObjectPositionRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Beatmap.hitObjectPositionAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call hitObjectPositionAtValidateBeforeCall(@javax.annotation.Nonnull HitObjectPositionRequest hitObjectPositionRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'hitObjectPositionRequest' is set
+        if (hitObjectPositionRequest == null) {
+            throw new ApiException("Missing the required parameter 'hitObjectPositionRequest' when calling hitObjectPositionAt(Async)");
+        }
+
+        return hitObjectPositionAtCall(hitObjectPositionRequest, _callback);
+
+    }
+
+    /**
+     * Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
+     * Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
+     * @param hitObjectPositionRequest  (required)
+     * @return Vector2
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The hit object&#39;s position </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2 hitObjectPositionAt(@javax.annotation.Nonnull HitObjectPositionRequest hitObjectPositionRequest) throws ApiException {
+        ApiResponse<Vector2> localVarResp = _hitObjectPositionAtWithHttpInfo(hitObjectPositionRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
+     * Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
+     * @param hitObjectPositionRequest  (required)
+     * @return ApiResponse&lt;Vector2&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The hit object&#39;s position </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2> _hitObjectPositionAtWithHttpInfo(@javax.annotation.Nonnull HitObjectPositionRequest hitObjectPositionRequest) throws ApiException {
+        okhttp3.Call localVarCall = hitObjectPositionAtValidateBeforeCall(hitObjectPositionRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats. (asynchronously)
+     * Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
+     * @param hitObjectPositionRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The hit object&#39;s position </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call hitObjectPositionAtAsync(@javax.annotation.Nonnull HitObjectPositionRequest hitObjectPositionRequest, final ApiCallback<Vector2> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = hitObjectPositionAtValidateBeforeCall(hitObjectPositionRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

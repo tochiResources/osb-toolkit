@@ -16,6 +16,9 @@ from osbtk.models.api.io.io_create_temp_dir_request import IoCreateTempDirReques
 from osbtk.models.api.io.io_list_entries_request import IoListEntriesRequest
 from osbtk.models.api.io.io_list_entries_result import IoListEntriesResult
 from osbtk.models.api.io.io_list_result import IoListResult
+from osbtk.models.api.io.io_pick_result import IoPickResult
+from osbtk.models.io.io_picker_filter import IoPickerFilter
+from osbtk.models.api.io.io_picker_request import IoPickerRequest
 from osbtk.models.api.io.io_read_result import IoReadResult
 from osbtk.models.api.io.io_read_stream_chunk_request import IoReadStreamChunkRequest
 from osbtk.models.api.io.io_set_modified_request import IoSetModifiedRequest
@@ -38,7 +41,7 @@ from osbtk.models.api.io.osz_import_request import OszImportRequest
 from osbtk.models.beatmap.osz_manifest import OszManifest
 from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.client.options import ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoReadStreamChunkOptions, IoSetModifiedOptions, IoStreamIdOptions, IoTempPathOptions, IoTransferOptions, IoWriteBlobOptions, IoWriteBufferOptions, IoWriteOptions, IoWriteStreamChunkOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions, to_kwargs
+from osbtk.client.options import ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoPickerOptions, IoReadStreamChunkOptions, IoSetModifiedOptions, IoStreamIdOptions, IoTempPathOptions, IoTransferOptions, IoWriteBlobOptions, IoWriteBufferOptions, IoWriteOptions, IoWriteStreamChunkOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -1938,6 +1941,478 @@ class IO(ABC):
 
     @overload
     @classmethod
+    def pick_file(cls) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_file(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_file(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_file(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        ...
+
+    @classmethod
+    def pick_file(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).pick_file(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def pick_file_sync(cls) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_file_sync(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_file_sync(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_file_sync(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        ...
+
+    @classmethod
+    def pick_file_sync(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+
+        Returns:
+            The chosen file paths (at most one)
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).pick_file_sync(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def pick_files(cls) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen file paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_files(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen file paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_files(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen file paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_files(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen file paths
+        """
+        ...
+
+    @classmethod
+    def pick_files(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen file paths
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).pick_files(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def pick_files_sync(cls) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+
+        Returns:
+            The chosen file paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_files_sync(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen file paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_files_sync(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen file paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_files_sync(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen file paths
+        """
+        ...
+
+    @classmethod
+    def pick_files_sync(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+
+        Returns:
+            The chosen file paths
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).pick_files_sync(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def pick_folder(cls) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folder(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folder(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folder(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        ...
+
+    @classmethod
+    def pick_folder(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).pick_folder(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def pick_folder_sync(cls) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folder_sync(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folder_sync(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folder_sync(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        ...
+
+    @classmethod
+    def pick_folder_sync(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+
+        Returns:
+            The chosen folder paths (at most one)
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).pick_folder_sync(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def pick_folders(cls) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen folder paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folders(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen folder paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folders(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen folder paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folders(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen folder paths
+        """
+        ...
+
+    @classmethod
+    def pick_folders(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen folder paths
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).pick_folders(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def pick_folders_sync(cls) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+
+        Returns:
+            The chosen folder paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folders_sync(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen folder paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folders_sync(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen folder paths
+        """
+        ...
+
+    @overload
+    @classmethod
+    def pick_folders_sync(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen folder paths
+        """
+        ...
+
+    @classmethod
+    def pick_folders_sync(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+
+        Returns:
+            The chosen folder paths
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).pick_folders_sync(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
     def read(cls, path: str) -> IoReadResult:
         """Read a file into a byte array.
 
@@ -2611,6 +3086,124 @@ class IO(ABC):
         """
         options = args[0] if args and isinstance(args[0], IoTransferOptions) else IoTransferOptions(*args, **kwargs)
         IOAPI(cls._configuration()).rename_sync(IoTransferRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def save_file(cls) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def save_file(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def save_file(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def save_file(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        ...
+
+    @classmethod
+    def save_file(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).save_file(IoPickerRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def save_file_sync(cls) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def save_file_sync(cls, filters: Optional[List[IoPickerFilter]]) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def save_file_sync(cls, filters: Optional[List[IoPickerFilter]], *, initialDirectory: Optional[str] = None, suggestedName: Optional[str] = None, title: Optional[str] = None) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+
+        Args:
+            filters: File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        ...
+
+    @overload
+    @classmethod
+    def save_file_sync(cls, options: IoPickerOptions) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+
+        Args:
+            options: A request for a native file, folder or save picker dialog.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        ...
+
+    @classmethod
+    def save_file_sync(cls, *args: object, **kwargs: object) -> IoPickResult:
+        """Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+
+        Returns:
+            The chosen save file path (at most one)
+        """
+        options = args[0] if args and isinstance(args[0], IoPickerOptions) else IoPickerOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).save_file_sync(IoPickerRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

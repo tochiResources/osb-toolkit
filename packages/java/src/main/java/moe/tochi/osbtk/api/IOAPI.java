@@ -40,6 +40,8 @@ import moe.tochi.osbtk.model.IoCreateTempDirRequest;
 import moe.tochi.osbtk.model.IoListEntriesRequest;
 import moe.tochi.osbtk.model.IoListEntriesResult;
 import moe.tochi.osbtk.model.IoListResult;
+import moe.tochi.osbtk.model.IoPickResult;
+import moe.tochi.osbtk.model.IoPickerRequest;
 import moe.tochi.osbtk.model.IoReadResult;
 import moe.tochi.osbtk.model.IoReadStreamChunkRequest;
 import moe.tochi.osbtk.model.IoSetModifiedRequest;
@@ -6673,6 +6675,1022 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for pickFile
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFileCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.pickFile";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pickFileValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling pickFile(Async)");
+        }
+
+        return pickFileCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult pickFile(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _pickFileWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _pickFileWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = pickFileValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. (asynchronously)
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFileAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pickFileValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pickFileSync
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFileSyncCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.pickFileSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pickFileSyncValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling pickFileSync(Async)");
+        }
+
+        return pickFileSyncCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult pickFileSync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _pickFileSyncWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _pickFileSyncWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = pickFileSyncValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;. (asynchronously)
+     * Open the host&#39;s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFile&#x60;.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFileSyncAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pickFileSyncValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pickFiles
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFilesCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.pickFiles";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pickFilesValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling pickFiles(Async)");
+        }
+
+        return pickFilesCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult pickFiles(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _pickFilesWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _pickFilesWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = pickFilesValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. (asynchronously)
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFilesAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pickFilesValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pickFilesSync
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFilesSyncCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.pickFilesSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pickFilesSyncValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling pickFilesSync(Async)");
+        }
+
+        return pickFilesSyncCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult pickFilesSync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _pickFilesSyncWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _pickFilesSyncWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = pickFilesSyncValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;. (asynchronously)
+     * Open the host&#39;s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFiles&#x60;.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen file paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFilesSyncAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pickFilesSyncValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pickFolder
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFolderCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.pickFolder";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pickFolderValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling pickFolder(Async)");
+        }
+
+        return pickFolderCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult pickFolder(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _pickFolderWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _pickFolderWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = pickFolderValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. (asynchronously)
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFolderAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pickFolderValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pickFolderSync
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFolderSyncCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.pickFolderSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pickFolderSyncValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling pickFolderSync(Async)");
+        }
+
+        return pickFolderSyncCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult pickFolderSync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _pickFolderSyncWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _pickFolderSyncWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = pickFolderSyncValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;. (asynchronously)
+     * Open the host&#39;s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolder&#x60;.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFolderSyncAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pickFolderSyncValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pickFolders
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFoldersCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.pickFolders";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pickFoldersValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling pickFolders(Async)");
+        }
+
+        return pickFoldersCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult pickFolders(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _pickFoldersWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _pickFoldersWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = pickFoldersValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. (asynchronously)
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFoldersAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pickFoldersValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pickFoldersSync
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFoldersSyncCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.pickFoldersSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pickFoldersSyncValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling pickFoldersSync(Async)");
+        }
+
+        return pickFoldersSyncCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult pickFoldersSync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _pickFoldersSyncWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _pickFoldersSyncWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = pickFoldersSyncValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;. (asynchronously)
+     * Open the host&#39;s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of &#x60;IO.pickFolders&#x60;.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen folder paths </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pickFoldersSyncAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pickFoldersSyncValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for read
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -8955,6 +9973,260 @@ public class IOAPI {
 
         okhttp3.Call localVarCall = renameSyncValidateBeforeCall(ioTransferRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for saveFile
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen save file path (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call saveFileCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.saveFile";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call saveFileValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling saveFile(Async)");
+        }
+
+        return saveFileCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen save file path (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult saveFile(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _saveFileWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen save file path (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _saveFileWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = saveFileValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts. (asynchronously)
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen save file path (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call saveFileAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = saveFileValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for saveFileSync
+     * @param ioPickerRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen save file path (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call saveFileSyncCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioPickerRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.saveFileSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call saveFileSyncValidateBeforeCall(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioPickerRequest' is set
+        if (ioPickerRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioPickerRequest' when calling saveFileSync(Async)");
+        }
+
+        return saveFileSyncCall(ioPickerRequest, _callback);
+
+    }
+
+    /**
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return IoPickResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen save file path (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoPickResult saveFileSync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        ApiResponse<IoPickResult> localVarResp = _saveFileSyncWithHttpInfo(ioPickerRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+     * @param ioPickerRequest  (required)
+     * @return ApiResponse&lt;IoPickResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen save file path (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoPickResult> _saveFileSyncWithHttpInfo(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest) throws ApiException {
+        okhttp3.Call localVarCall = saveFileSyncValidateBeforeCall(ioPickerRequest, null);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;. (asynchronously)
+     * Open the host&#39;s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of &#x60;IO.saveFile&#x60;.
+     * @param ioPickerRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chosen save file path (at most one) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call saveFileSyncAsync(@javax.annotation.Nonnull IoPickerRequest ioPickerRequest, final ApiCallback<IoPickResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = saveFileSyncValidateBeforeCall(ioPickerRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoPickResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

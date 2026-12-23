@@ -454,7 +454,11 @@ fn every_openapi_operation_is_dispatched() {
         openapi_ops.insert(op.to_string());
         // Cache clear operations are covered by dedicated tests; running them
         // here would clear the shared cache of tests running in parallel.
-        if matches!(op, "Generator.clearCache" | "AfterEffects.clearCache") {
+        // File/folder pickers would open an interactive native dialog.
+        if matches!(op, "Generator.clearCache" | "AfterEffects.clearCache")
+            || op.starts_with("IO.pick")
+            || op.starts_with("IO.save")
+        {
             continue;
         }
         // An empty `Sqlite.open` is valid and would create the default database
@@ -1313,4 +1317,96 @@ fn standalone_reduce_ops_bake_selected_easings() {
             .all(|key| key.get("easing").and_then(Value::as_str).is_none()),
         "{keys:?}"
     );
+}
+
+#[test]
+fn queries_beatmap_hit_object_positions() {
+    let osu = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n[Difficulty]\nSliderMultiplier: 1\n[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n100,100,1000,1,0\n";
+    let mut beatmap: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "Parsing.parseOsu", "text": osu }).to_string(),
+    ))
+    .unwrap();
+    beatmap["hitObjects"][0]["kind"] = serde_json::json!("Slider");
+    beatmap["hitObjects"][0]["endTime"] = serde_json::json!(1500.0);
+    beatmap["hitObjects"][0]["slider"] = serde_json::json!({
+        "curveType": "linear",
+        "controlPoints": [{ "x": 100.0, "y": 100.0 }, { "x": 200.0, "y": 100.0 }],
+        "pixelLength": 100.0,
+        "repeats": 1,
+        "repeatCount": 0,
+        "travelCount": 1,
+        "travelDuration": 500.0,
+        "tipPosition": { "x": 200.0, "y": 100.0 }
+    });
+    let position: Value = serde_json::from_str(&exec(
+        &serde_json::json!({
+            "op": "Beatmap.hitObjectPositionAt",
+            "beatmap": beatmap,
+            "index": 0,
+            "time": 1250.0
+        })
+        .to_string(),
+    ))
+    .unwrap();
+    assert!(
+        (position["x"].as_f64().unwrap() - 150.0).abs() < 1e-6,
+        "{position}"
+    );
+    assert!(
+        (position["y"].as_f64().unwrap() - 100.0).abs() < 1e-6,
+        "{position}"
+    );
+    let error = exec(
+        &serde_json::json!({
+            "op": "Beatmap.hitObjectPositionAt",
+            "beatmap": beatmap,
+            "index": 1,
+            "time": 0.0
+        })
+        .to_string(),
+    );
+    assert!(error.contains("index is out of range"), "{error}");
+}
+
+#[test]
+fn picker_operations_parse_requests_and_report_unsupported_without_a_native_desktop() {
+    let request = |op: &str, filesystem: &str| {
+        serde_json::json!({
+            "op": op,
+            "filesystem": filesystem,
+            "title": "Import",
+            "initialDirectory": "/tmp",
+            "suggestedName": "export.osb",
+            "filters": [
+                { "name": "Images", "extensions": ["png", ".jpg"] },
+                { "name": "All files", "extensions": [] }
+            ]
+        })
+        .to_string()
+    };
+    for op in [
+        "IO.pickFile",
+        "IO.pickFiles",
+        "IO.pickFolder",
+        "IO.pickFolders",
+        "IO.pickFileSync",
+        "IO.pickFilesSync",
+        "IO.pickFolderSync",
+        "IO.pickFoldersSync",
+        "IO.saveFile",
+        "IO.saveFileSync",
+    ] {
+        let value: Value = serde_json::from_str(&exec(&request(op, "memory"))).unwrap();
+        let error = value["error"].as_str().unwrap_or_default();
+        assert!(
+            error.contains("native file picker is not available in this environment"),
+            "{op}: {value}"
+        );
+    }
+}
+
+#[test]
+fn lists_gpu_adapters_for_processing_options() {
+    let value: Value = serde_json::from_str(&exec(r#"{"op":"Media.gpuAdapters"}"#)).unwrap();
+    assert!(value["adapters"].is_array(), "{value}");
 }

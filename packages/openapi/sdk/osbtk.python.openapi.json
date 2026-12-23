@@ -49575,6 +49575,31 @@
         ],
         "type": "string"
       },
+      "HitObjectPositionRequest": {
+        "description": "A position query against a beatmap's hit objects.",
+        "properties": {
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The beatmap whose hit object is queried."
+          },
+          "index": {
+            "description": "The zero-based index in the beatmap's hit-object list.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "time": {
+            "description": "The query time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "beatmap",
+          "index",
+          "time"
+        ],
+        "type": "object"
+      },
       "HitObjectsResult": {
         "description": "A list of hit objects.",
         "properties": {
@@ -51125,6 +51150,76 @@
         "required": [
           "entries"
         ],
+        "type": "object"
+      },
+      "IoPickResult": {
+        "description": "The paths chosen in a native file or folder picker dialog.",
+        "properties": {
+          "paths": {
+            "description": "The chosen paths in dialog order. Single pickers contain at most one\npath, and cancelling returns an empty list.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "paths"
+        ],
+        "type": "object"
+      },
+      "IoPickerFilter": {
+        "description": "A file-type filter offered by a native file picker.",
+        "properties": {
+          "extensions": {
+            "description": "Extensions matched by the filter (for example `png`, `.jpg` or `*`);\nan empty list matches all files.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "The label shown in the picker's file-type menu.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "IoPickerRequest": {
+        "description": "A request for a native file, folder or save picker dialog.",
+        "properties": {
+          "filters": {
+            "description": "File-type filters (ignored by folder pickers); macOS uses its native\npanel default and does not apply extension filters.",
+            "items": {
+              "$ref": "#/components/schemas/IoPickerFilter"
+            },
+            "type": "array"
+          },
+          "initialDirectory": {
+            "description": "The directory shown initially when it exists.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suggestedName": {
+            "description": "Suggested file name shown by save pickers (ignored by open pickers).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "description": "The dialog title (the host default when omitted).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
         "type": "object"
       },
       "IoReadResult": {
@@ -55483,6 +55578,57 @@
         ],
         "type": "object"
       },
+      "MediaGpuAdapter": {
+        "description": "One GPU adapter visible to the toolkit's compute compositor.",
+        "properties": {
+          "backend": {
+            "description": "The graphics backend (for example `Vulkan`, `Dx12` or `Metal`).",
+            "type": "string"
+          },
+          "deviceType": {
+            "description": "The adapter device type (for example `DiscreteGpu`, `IntegratedGpu` or `Cpu`).",
+            "type": "string"
+          },
+          "index": {
+            "description": "The adapter index accepted by the `gpuIndex` processing option.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "isSoftware": {
+            "description": "Whether this is a software/CPU adapter.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "The adapter name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "name",
+          "backend",
+          "deviceType",
+          "isSoftware"
+        ],
+        "type": "object"
+      },
+      "MediaGpuAdaptersResult": {
+        "description": "The GPU adapters visible to the toolkit's compute compositor.",
+        "properties": {
+          "adapters": {
+            "description": "The visible adapters in enumeration order.",
+            "items": {
+              "$ref": "#/components/schemas/MediaGpuAdapter"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "adapters"
+        ],
+        "type": "object"
+      },
       "MediaInfo": {
         "description": "Media metadata.",
         "properties": {
@@ -56575,10 +56721,9 @@
             "type": "array"
           },
           "id": {
-            "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing.",
+            "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing. Kept\nserializable so stored-object requests keep addressing the runtime value.",
             "format": "int64",
             "minimum": 0,
-            "readOnly": true,
             "type": [
               "integer",
               "null"
@@ -57629,10 +57774,9 @@
             ]
           },
           "id": {
-            "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing.",
+            "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing. Kept\nserializable so stored-object requests keep addressing the runtime value.",
             "format": "int64",
             "minimum": 0,
-            "readOnly": true,
             "type": [
               "integer",
               "null"
@@ -74281,6 +74425,64 @@
           "method": "hit_object_count",
           "static": false,
           "runtime": true
+        }
+      }
+    },
+    "/bridge/Beatmap.hitObjectPositionAt": {
+      "post": {
+        "description": "Return the position of a beatmap's hit object at a time, following slider paths and repeats.",
+        "operationId": "Beatmap.hitObjectPositionAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HitObjectPositionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The hit object's position"
+          }
+        },
+        "tags": [
+          "Beatmap"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Return the position of a beatmap's hit object at a time, following slider paths and repeats.",
+        "x-osbtk-sdk-method": {
+          "class": "Beatmap",
+          "method": "hit_object_position_at",
+          "static": false,
+          "runtime": true,
+          "options": "HitObjectPositionOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "index",
+                  "fields": [
+                    "index"
+                  ]
+                },
+                {
+                  "name": "time",
+                  "fields": [
+                    "time"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       }
     },
@@ -99843,6 +100045,590 @@
         }
       }
     },
+    "/bridge/IO.pickFile": {
+      "post": {
+        "description": "Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "operationId": "IO.pickFile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen file paths (at most one)"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "pick_file",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.pickFileSync": {
+      "post": {
+        "description": "Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.",
+        "operationId": "IO.pickFileSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen file paths (at most one)"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "pick_file_sync",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.pickFiles": {
+      "post": {
+        "description": "Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "operationId": "IO.pickFiles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen file paths"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "pick_files",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.pickFilesSync": {
+      "post": {
+        "description": "Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.",
+        "operationId": "IO.pickFilesSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen file paths"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "pick_files_sync",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.pickFolder": {
+      "post": {
+        "description": "Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "operationId": "IO.pickFolder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen folder paths (at most one)"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "pick_folder",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.pickFolderSync": {
+      "post": {
+        "description": "Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.",
+        "operationId": "IO.pickFolderSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen folder paths (at most one)"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "pick_folder_sync",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.pickFolders": {
+      "post": {
+        "description": "Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "operationId": "IO.pickFolders",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen folder paths"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "pick_folders",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.pickFoldersSync": {
+      "post": {
+        "description": "Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.",
+        "operationId": "IO.pickFoldersSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen folder paths"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "pick_folders_sync",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
     "/bridge/IO.read": {
       "post": {
         "description": "Read a file into a byte array.",
@@ -100802,6 +101588,152 @@
                   ]
                 }
               ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.saveFile": {
+      "post": {
+        "description": "Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "operationId": "IO.saveFile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen save file path (at most one)"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "save_file",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.saveFileSync": {
+      "post": {
+        "description": "Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.",
+        "operationId": "IO.saveFileSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoPickerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoPickResult"
+                }
+              }
+            },
+            "description": "The chosen save file path (at most one)"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "save_file_sync",
+          "static": true,
+          "runtime": false,
+          "options": "IoPickerOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "filters",
+                  "fields": [
+                    "filters"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "initialDirectory",
+                  "suggestedName",
+                  "title"
+                ]
+              }
             }
           ]
         }
@@ -113188,6 +114120,34 @@
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "find_tools",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
+    "/bridge/Media.gpuAdapters": {
+      "post": {
+        "description": "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.",
+        "operationId": "Media.gpuAdapters",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaGpuAdaptersResult"
+                }
+              }
+            },
+            "description": "The visible GPU adapters"
+          }
+        },
+        "tags": [
+          "Media"
+        ],
+        "summary": "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.",
+        "x-osbtk-sdk-method": {
+          "class": "Media",
+          "method": "gpu_adapters",
           "static": true,
           "runtime": false
         }

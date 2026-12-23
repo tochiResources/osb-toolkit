@@ -158,6 +158,22 @@ public abstract class Beatmap : IDisposable
     public double HitObjectCount() => (new BeatmapAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).HitObjectCount(new Model.BeatmapValueRequest(beatmap: BindModel<Model.Beatmap>(this.RawValue))).Value;
 
     /// <summary>
+    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+    /// </summary>
+    /// <param name="index">The zero-based index in the beatmap's hit-object list.</param>
+    /// <param name="time">The query time in milliseconds.</param>
+    /// <returns>The hit object's position</returns>
+    public Model.Vector2 HitObjectPositionAt(int index, double time) =>
+        this.HitObjectPositionAt(new HitObjectPositionOptions { Index = index, Time = time });
+
+    /// <summary>
+    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+    /// </summary>
+    /// <param name="options">A position query against a beatmap's hit objects.</param>
+    /// <returns>The hit object's position</returns>
+    public Model.Vector2 HitObjectPositionAt(HitObjectPositionOptions options) => (new BeatmapAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).HitObjectPositionAt(new Model.HitObjectPositionRequest(beatmap: BindModel<Model.Beatmap>(this.RawValue), index: options.Index, time: options.Time));
+
+    /// <summary>
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
     /// </summary>
     /// <returns>The beatmap's hit objects</returns>

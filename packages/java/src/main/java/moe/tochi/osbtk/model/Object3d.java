@@ -924,8 +924,13 @@ public class Object3d {
   }
 
 
+  public Object3d id(@javax.annotation.Nullable Long id) {
+    this.id = id;
+    return this;
+  }
+
   /**
-   * The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+   * The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value.
    * minimum: 0
    * @return id
    */
@@ -934,6 +939,9 @@ public class Object3d {
     return id;
   }
 
+  public void setId(@javax.annotation.Nullable Long id) {
+    this.id = id;
+  }
 
 
   /**

@@ -231,3 +231,41 @@ pub struct IoListEntriesResult {
     /// The entries, sorted by path.
     pub entries: Vec<IoEntry>,
 }
+
+/// A file-type filter offered by a native file picker.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoPickerFilter {
+    /// The label shown in the picker's file-type menu.
+    pub name: String,
+    /// Extensions matched by the filter (for example `png`, `.jpg` or `*`);
+    /// an empty list matches all files.
+    #[serde(default)]
+    pub extensions: Vec<String>,
+}
+
+/// A request for a native file, folder or save picker dialog.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct IoPickerRequest {
+    /// The dialog title (the host default when omitted).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// The directory shown initially when it exists.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub initial_directory: Option<String>,
+    /// File-type filters (ignored by folder pickers); macOS uses its native
+    /// panel default and does not apply extension filters.
+    #[serde(default)]
+    pub filters: Vec<IoPickerFilter>,
+    /// Suggested file name shown by save pickers (ignored by open pickers).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub suggested_name: Option<String>,
+}
+
+/// The paths chosen in a native file or folder picker dialog.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoPickResult {
+    /// The chosen paths in dialog order. Single pickers contain at most one
+    /// path, and cancelling returns an empty list.
+    pub paths: Vec<String>,
+}

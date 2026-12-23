@@ -153,6 +153,10 @@ inline Json MediaBase::find_tools() {
     return detail::call(configuration(), "Media.findTools", "{}");
 }
 
+inline Json MediaBase::gpu_adapters() {
+    return detail::call(configuration(), "Media.gpuAdapters", "{}");
+}
+
 inline Json MediaBase::info(const MediaInfoOptions& options) {
     return detail::call(configuration(), "Media.info", request_json(options));
 }

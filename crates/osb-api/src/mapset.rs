@@ -191,6 +191,75 @@ impl From<&osb_runtime::mapset::HitObject> for HitObject {
     }
 }
 
+impl HitObject {
+    /// Converts the wire model back to the runtime model for position queries.
+    pub fn to_runtime(&self) -> osb_runtime::mapset::HitObject {
+        let kind = match &self.kind {
+            HitObjectKind::Circle => osb_runtime::mapset::HitObjectKind::Circle,
+            HitObjectKind::Spinner => osb_runtime::mapset::HitObjectKind::Spinner,
+            HitObjectKind::Hold => osb_runtime::mapset::HitObjectKind::Hold,
+            HitObjectKind::Slider => match &self.slider {
+                Some(slider) => {
+                    let curve_type = match slider.curve_type {
+                        SliderCurveType::Bezier => osb_runtime::mapset::CurveType::Bezier,
+                        SliderCurveType::Catmull => osb_runtime::mapset::CurveType::Catmull,
+                        SliderCurveType::Perfect => osb_runtime::mapset::CurveType::Perfect,
+                        SliderCurveType::Linear => osb_runtime::mapset::CurveType::Linear,
+                    };
+                    osb_runtime::mapset::HitObjectKind::Slider(
+                        osb_runtime::mapset::SliderPath::new(
+                            slider
+                                .control_points
+                                .iter()
+                                .map(|point| osb_runtime::math::Vec2::new(point.x, point.y))
+                                .collect(),
+                            curve_type,
+                            slider.pixel_length,
+                        ),
+                    )
+                }
+                None => osb_runtime::mapset::HitObjectKind::Circle,
+            },
+        };
+        let mut hit_object = osb_runtime::mapset::HitObject::new(
+            self.start_time,
+            self.end_time,
+            osb_runtime::math::Vec2::new(self.x, self.y),
+            kind,
+        );
+        hit_object.flags = self.flags;
+        hit_object.additions = self.additions;
+        hit_object.sample_set = self.sample_set;
+        hit_object.additions_sample_set = self.additions_sample_set;
+        hit_object.custom_sample_set = self.custom_sample_set;
+        hit_object.volume = self.volume;
+        hit_object.sample_path = self.sample_path.clone();
+        hit_object.new_combo = self.new_combo;
+        hit_object.combo_offset = self.combo_offset;
+        hit_object.combo_index = self.combo_index.max(0) as usize;
+        hit_object.combo_color_index = self.color_index.max(0) as usize;
+        hit_object.stack_height = self.stack_height;
+        hit_object.stack_offset =
+            osb_runtime::math::Vec2::new(self.stack_offset.x, self.stack_offset.y);
+        hit_object.color = self.color;
+        hit_object.repeats = self
+            .slider
+            .as_ref()
+            .map(|slider| slider.repeats.max(1))
+            .unwrap_or(1);
+        hit_object
+    }
+
+    /// Position of the hit object at `time`, following slider paths and repeats.
+    pub fn position_at_time(&self, time: f64) -> Vector2 {
+        let position = self.to_runtime().position_at_time(time);
+        Vector2 {
+            x: position.x,
+            y: position.y,
+        }
+    }
+}
+
 /// A break interval from the `.osu` `[Events]` section.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -374,76 +443,7 @@ impl Beatmap {
                     effect_flags: point.effect_flags,
                 })
                 .collect(),
-            hit_objects: self
-                .hit_objects
-                .iter()
-                .map(|object| {
-                    let kind = match &object.kind {
-                        HitObjectKind::Circle => osb_runtime::mapset::HitObjectKind::Circle,
-                        HitObjectKind::Spinner => osb_runtime::mapset::HitObjectKind::Spinner,
-                        HitObjectKind::Hold => osb_runtime::mapset::HitObjectKind::Hold,
-                        HitObjectKind::Slider => match &object.slider {
-                            Some(slider) => {
-                                let curve_type = match slider.curve_type {
-                                    SliderCurveType::Bezier => {
-                                        osb_runtime::mapset::CurveType::Bezier
-                                    }
-                                    SliderCurveType::Catmull => {
-                                        osb_runtime::mapset::CurveType::Catmull
-                                    }
-                                    SliderCurveType::Perfect => {
-                                        osb_runtime::mapset::CurveType::Perfect
-                                    }
-                                    SliderCurveType::Linear => {
-                                        osb_runtime::mapset::CurveType::Linear
-                                    }
-                                };
-                                osb_runtime::mapset::HitObjectKind::Slider(
-                                    osb_runtime::mapset::SliderPath::new(
-                                        slider
-                                            .control_points
-                                            .iter()
-                                            .map(|point| {
-                                                osb_runtime::math::Vec2::new(point.x, point.y)
-                                            })
-                                            .collect(),
-                                        curve_type,
-                                        slider.pixel_length,
-                                    ),
-                                )
-                            }
-                            None => osb_runtime::mapset::HitObjectKind::Circle,
-                        },
-                    };
-                    let mut hit_object = osb_runtime::mapset::HitObject::new(
-                        object.start_time,
-                        object.end_time,
-                        osb_runtime::math::Vec2::new(object.x, object.y),
-                        kind,
-                    );
-                    hit_object.flags = object.flags;
-                    hit_object.additions = object.additions;
-                    hit_object.sample_set = object.sample_set;
-                    hit_object.additions_sample_set = object.additions_sample_set;
-                    hit_object.custom_sample_set = object.custom_sample_set;
-                    hit_object.volume = object.volume;
-                    hit_object.sample_path = object.sample_path.clone();
-                    hit_object.new_combo = object.new_combo;
-                    hit_object.combo_offset = object.combo_offset;
-                    hit_object.combo_index = object.combo_index.max(0) as usize;
-                    hit_object.combo_color_index = object.color_index.max(0) as usize;
-                    hit_object.stack_height = object.stack_height;
-                    hit_object.stack_offset =
-                        osb_runtime::math::Vec2::new(object.stack_offset.x, object.stack_offset.y);
-                    hit_object.color = object.color;
-                    hit_object.repeats = object
-                        .slider
-                        .as_ref()
-                        .map(|slider| slider.repeats.max(1))
-                        .unwrap_or(1);
-                    hit_object
-                })
-                .collect(),
+            hit_objects: self.hit_objects.iter().map(HitObject::to_runtime).collect(),
         }
     }
 }

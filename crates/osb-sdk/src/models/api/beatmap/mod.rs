@@ -20,6 +20,8 @@ mod control_points_result;
 pub use self::control_points_result::ControlPointsResult;
 mod difficulty_range_request;
 pub use self::difficulty_range_request::DifficultyRangeRequest;
+mod hit_object_position_request;
+pub use self::hit_object_position_request::HitObjectPositionRequest;
 mod hit_objects_result;
 pub use self::hit_objects_result::HitObjectsResult;
 mod load_beatmap_result;

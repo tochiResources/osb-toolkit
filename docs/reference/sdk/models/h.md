@@ -74,6 +74,16 @@ A beatmap hit object kind.
 
 One of `"Circle"`, `"Slider"`, `"Spinner"`, `"Hold"`.
 
+## HitObjectPositionRequest {#HitObjectPositionRequest}
+
+A position query against a beatmap's hit objects.
+
+| Name                                                                              | Type                                       | Required | Description                                            |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap whose hit object is queried.               |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer`                                  | yes      | The zero-based index in the beatmap's hit-object list. |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.                        |
+
 ## HitObjectsResult {#HitObjectsResult}
 
 A list of hit objects.

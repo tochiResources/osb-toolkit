@@ -79,6 +79,16 @@ import {
     IoListResultToJSON,
 } from '../../models/index';
 import {
+    type IoPickResult,
+    IoPickResultFromJSON,
+    IoPickResultToJSON,
+} from '../../models/index';
+import {
+    type IoPickerRequest,
+    IoPickerRequestFromJSON,
+    IoPickerRequestToJSON,
+} from '../../models/index';
+import {
     type IoReadResult,
     IoReadResultFromJSON,
     IoReadResultToJSON,
@@ -1570,6 +1580,222 @@ export class IOAPI {
     }
 
     /**
+     * Open the host\'s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @summary Open the host\'s native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest 
+     */
+    pickFile(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling pickFile().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.pickFile`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     * @summary Open the host\'s native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     * @param ioPickerRequest 
+     */
+    pickFileSync(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling pickFileSync().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.pickFileSync`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @summary Open the host\'s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest 
+     */
+    pickFiles(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling pickFiles().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.pickFiles`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     * @summary Open the host\'s native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     * @param ioPickerRequest 
+     */
+    pickFilesSync(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling pickFilesSync().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.pickFilesSync`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @summary Open the host\'s native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest 
+     */
+    pickFolder(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling pickFolder().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.pickFolder`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     * @summary Open the host\'s native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     * @param ioPickerRequest 
+     */
+    pickFolderSync(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling pickFolderSync().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.pickFolderSync`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @summary Open the host\'s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest 
+     */
+    pickFolders(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling pickFolders().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.pickFolders`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     * @summary Open the host\'s native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     * @param ioPickerRequest 
+     */
+    pickFoldersSync(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling pickFoldersSync().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.pickFoldersSync`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
      * Read a file into a byte array.
      * @summary Read a file into a byte array.
      * @param pathRequest 
@@ -2053,6 +2279,60 @@ export class IOAPI {
             body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
         });
         return OkResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @summary Open the host\'s native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     * @param ioPickerRequest 
+     */
+    saveFile(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling saveFile().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.saveFile`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
+    }
+
+    /**
+     * Open the host\'s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     * @summary Open the host\'s native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     * @param ioPickerRequest 
+     */
+    saveFileSync(
+        ioPickerRequest: IoPickerRequest
+    ): IoPickResult {
+        if (ioPickerRequest == null) {
+            throw new runtime.RequiredError(
+                'ioPickerRequest',
+                'Required parameter "ioPickerRequest" was null or undefined when calling saveFileSync().'
+            );
+        }
+
+        const requestParameters = { ioPickerRequest: ioPickerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.saveFileSync`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+        });
+        return IoPickResultFromJSON(response.json());
     }
 
     /**

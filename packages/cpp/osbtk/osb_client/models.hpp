@@ -3120,6 +3120,14 @@ struct AeProject {
     std::vector<AeItem> items = {};
 };
 
+/// A file-type filter offered by a native file picker.
+struct IoPickerFilter {
+    /// Extensions matched by the filter (for example `png`, `.jpg` or `*`); an empty list matches all files.
+    std::optional<std::vector<std::string>> extensions;
+    /// The label shown in the picker's file-type menu.
+    std::string name = "";
+};
+
 /// A binary payload with its media type, as `IO.readBlob` / `IO.writeBlob` use it.
 struct IoBlob {
     /// The blob's bytes.
@@ -3668,7 +3676,7 @@ struct Node2dModel {
     std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// The effects applied to this node and its descendants (inherited from an effect layer or configured directly).
     std::optional<std::vector<Effect>> effects;
-    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value.
     std::optional<int> id;
     /// The node's zero-based index among its parent's children (`0` for a root node).
     int index = 0;
@@ -3808,7 +3816,7 @@ struct Node3dModel {
     std::optional<std::vector<std::string>> frames;
     /// Whether this node carries 3D content.
     std::optional<bool> has3d;
-    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value.
     std::optional<int> id;
     /// The node's zero-based index among its parent's children (`0` for a root node).
     int index = 0;

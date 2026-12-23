@@ -61,6 +61,14 @@ A library class: its methods are called on the class itself.
 | [openReadStreamSync](#openReadStreamSync)       | Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.                                                                                                                                   |
 | [openWriteStream](#openWriteStream)             | Open a chunked write stream targeting a file and return its session handle.                                                                                                                                                                         |
 | [openWriteStreamSync](#openWriteStreamSync)     | Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.                                                                                                                            |
+| [pickFile](#pickFile)                           | Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.                                                             |
+| [pickFiles](#pickFiles)                         | Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.                                                   |
+| [pickFilesSync](#pickFilesSync)                 | Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.                                                                                       |
+| [pickFileSync](#pickFileSync)                   | Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.                                                                                                  |
+| [pickFolder](#pickFolder)                       | Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.                                                         |
+| [pickFolders](#pickFolders)                     | Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.                                               |
+| [pickFoldersSync](#pickFoldersSync)             | Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.                                                                                 |
+| [pickFolderSync](#pickFolderSync)               | Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.                                                                                            |
 | [read](#read)                                   | Read a file into a byte array.                                                                                                                                                                                                                      |
 | [readBlob](#readBlob)                           | Read a file as a binary payload with a media type inferred from its extension.                                                                                                                                                                      |
 | [readBlobSync](#readBlobSync)                   | Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.                                                                                                                                |
@@ -79,6 +87,8 @@ A library class: its methods are called on the class itself.
 | [removeFileSync](#removeFileSync)               | Remove a file. Synchronous variant of `IO.removeFile`.                                                                                                                                                                                              |
 | [rename](#rename)                               | Rename or move a file from one path to another.                                                                                                                                                                                                     |
 | [renameSync](#renameSync)                       | Rename or move a file from one path to another. Synchronous variant of `IO.rename`.                                                                                                                                                                 |
+| [saveFile](#saveFile)                           | Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.                                                             |
+| [saveFileSync](#saveFileSync)                   | Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.                                                                                                  |
 | [setModifiedTime](#setModifiedTime)             | Set when a file was last modified, in milliseconds since the Unix epoch (default: now).                                                                                                                                                             |
 | [setModifiedTimeSync](#setModifiedTimeSync)     | Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.                                                                                                                |
 | [stat](#stat)                                   | Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.                                   |
@@ -2631,6 +2641,494 @@ auto result = IO::open_write_stream_sync(path);
 
 **Returns** [IoStreamHandle](/reference/sdk/models/i#IoStreamHandle): The opened stream session handle
 
+## pickFile {#pickFile}
+
+Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.pickFile();
+const result = await IO.pickFile(filters);
+const result = await IO.pickFile(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.pickFile(options);
+```
+
+```csharp [C#]
+var result = IO.PickFile();
+var result = IO.PickFile(filters);
+var result = IO.PickFile(filters, options);
+```
+
+```java [Java]
+var result = IO.pickFile();
+var result = IO.pickFile(filters);
+var result = IO.pickFile(filters, options);
+```
+
+```python [Python]
+result = IO.pick_file()
+result = IO.pick_file(filters)
+result = IO.pick_file(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.PickFile(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::pick_file(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::pick_file();
+auto result = IO::pick_file(filters);
+auto result = IO::pick_file(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen file paths (at most one)
+
+## pickFiles {#pickFiles}
+
+Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.pickFiles();
+const result = await IO.pickFiles(filters);
+const result = await IO.pickFiles(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.pickFiles(options);
+```
+
+```csharp [C#]
+var result = IO.PickFiles();
+var result = IO.PickFiles(filters);
+var result = IO.PickFiles(filters, options);
+```
+
+```java [Java]
+var result = IO.pickFiles();
+var result = IO.pickFiles(filters);
+var result = IO.pickFiles(filters, options);
+```
+
+```python [Python]
+result = IO.pick_files()
+result = IO.pick_files(filters)
+result = IO.pick_files(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.PickFiles(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::pick_files(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::pick_files();
+auto result = IO::pick_files(filters);
+auto result = IO::pick_files(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen file paths
+
+## pickFilesSync {#pickFilesSync}
+
+Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+
+::: code-group
+
+```ts [TypeScript]
+const result = IO.pickFilesSync();
+const result = IO.pickFilesSync(filters);
+const result = IO.pickFilesSync(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.pickFilesSync(options);
+```
+
+```csharp [C#]
+var result = IO.PickFilesSync();
+var result = IO.PickFilesSync(filters);
+var result = IO.PickFilesSync(filters, options);
+```
+
+```java [Java]
+var result = IO.pickFilesSync();
+var result = IO.pickFilesSync(filters);
+var result = IO.pickFilesSync(filters, options);
+```
+
+```python [Python]
+result = IO.pick_files_sync()
+result = IO.pick_files_sync(filters)
+result = IO.pick_files_sync(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.PickFilesSync(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::pick_files_sync(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::pick_files_sync();
+auto result = IO::pick_files_sync(filters);
+auto result = IO::pick_files_sync(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen file paths
+
+## pickFileSync {#pickFileSync}
+
+Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+
+::: code-group
+
+```ts [TypeScript]
+const result = IO.pickFileSync();
+const result = IO.pickFileSync(filters);
+const result = IO.pickFileSync(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.pickFileSync(options);
+```
+
+```csharp [C#]
+var result = IO.PickFileSync();
+var result = IO.PickFileSync(filters);
+var result = IO.PickFileSync(filters, options);
+```
+
+```java [Java]
+var result = IO.pickFileSync();
+var result = IO.pickFileSync(filters);
+var result = IO.pickFileSync(filters, options);
+```
+
+```python [Python]
+result = IO.pick_file_sync()
+result = IO.pick_file_sync(filters)
+result = IO.pick_file_sync(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.PickFileSync(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::pick_file_sync(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::pick_file_sync();
+auto result = IO::pick_file_sync(filters);
+auto result = IO::pick_file_sync(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen file paths (at most one)
+
+## pickFolder {#pickFolder}
+
+Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.pickFolder();
+const result = await IO.pickFolder(filters);
+const result = await IO.pickFolder(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.pickFolder(options);
+```
+
+```csharp [C#]
+var result = IO.PickFolder();
+var result = IO.PickFolder(filters);
+var result = IO.PickFolder(filters, options);
+```
+
+```java [Java]
+var result = IO.pickFolder();
+var result = IO.pickFolder(filters);
+var result = IO.pickFolder(filters, options);
+```
+
+```python [Python]
+result = IO.pick_folder()
+result = IO.pick_folder(filters)
+result = IO.pick_folder(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.PickFolder(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::pick_folder(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::pick_folder();
+auto result = IO::pick_folder(filters);
+auto result = IO::pick_folder(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen folder paths (at most one)
+
+## pickFolders {#pickFolders}
+
+Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.pickFolders();
+const result = await IO.pickFolders(filters);
+const result = await IO.pickFolders(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.pickFolders(options);
+```
+
+```csharp [C#]
+var result = IO.PickFolders();
+var result = IO.PickFolders(filters);
+var result = IO.PickFolders(filters, options);
+```
+
+```java [Java]
+var result = IO.pickFolders();
+var result = IO.pickFolders(filters);
+var result = IO.pickFolders(filters, options);
+```
+
+```python [Python]
+result = IO.pick_folders()
+result = IO.pick_folders(filters)
+result = IO.pick_folders(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.PickFolders(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::pick_folders(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::pick_folders();
+auto result = IO::pick_folders(filters);
+auto result = IO::pick_folders(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen folder paths
+
+## pickFoldersSync {#pickFoldersSync}
+
+Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+
+::: code-group
+
+```ts [TypeScript]
+const result = IO.pickFoldersSync();
+const result = IO.pickFoldersSync(filters);
+const result = IO.pickFoldersSync(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.pickFoldersSync(options);
+```
+
+```csharp [C#]
+var result = IO.PickFoldersSync();
+var result = IO.PickFoldersSync(filters);
+var result = IO.PickFoldersSync(filters, options);
+```
+
+```java [Java]
+var result = IO.pickFoldersSync();
+var result = IO.pickFoldersSync(filters);
+var result = IO.pickFoldersSync(filters, options);
+```
+
+```python [Python]
+result = IO.pick_folders_sync()
+result = IO.pick_folders_sync(filters)
+result = IO.pick_folders_sync(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.PickFoldersSync(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::pick_folders_sync(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::pick_folders_sync();
+auto result = IO::pick_folders_sync(filters);
+auto result = IO::pick_folders_sync(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen folder paths
+
+## pickFolderSync {#pickFolderSync}
+
+Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+
+::: code-group
+
+```ts [TypeScript]
+const result = IO.pickFolderSync();
+const result = IO.pickFolderSync(filters);
+const result = IO.pickFolderSync(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.pickFolderSync(options);
+```
+
+```csharp [C#]
+var result = IO.PickFolderSync();
+var result = IO.PickFolderSync(filters);
+var result = IO.PickFolderSync(filters, options);
+```
+
+```java [Java]
+var result = IO.pickFolderSync();
+var result = IO.pickFolderSync(filters);
+var result = IO.pickFolderSync(filters, options);
+```
+
+```python [Python]
+result = IO.pick_folder_sync()
+result = IO.pick_folder_sync(filters)
+result = IO.pick_folder_sync(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.PickFolderSync(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::pick_folder_sync(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::pick_folder_sync();
+auto result = IO::pick_folder_sync(filters);
+auto result = IO::pick_folder_sync(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen folder paths (at most one)
+
 ## read {#read}
 
 Read a file into a byte array.
@@ -3508,6 +4006,128 @@ auto result = IO::rename_sync(from, to);
 | `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was renamed
+
+## saveFile {#saveFile}
+
+Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.saveFile();
+const result = await IO.saveFile(filters);
+const result = await IO.saveFile(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.saveFile(options);
+```
+
+```csharp [C#]
+var result = IO.SaveFile();
+var result = IO.SaveFile(filters);
+var result = IO.SaveFile(filters, options);
+```
+
+```java [Java]
+var result = IO.saveFile();
+var result = IO.saveFile(filters);
+var result = IO.saveFile(filters, options);
+```
+
+```python [Python]
+result = IO.save_file()
+result = IO.save_file(filters)
+result = IO.save_file(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.SaveFile(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::save_file(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::save_file();
+auto result = IO::save_file(filters);
+auto result = IO::save_file(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen save file path (at most one)
+
+## saveFileSync {#saveFileSync}
+
+Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+
+::: code-group
+
+```ts [TypeScript]
+const result = IO.saveFileSync();
+const result = IO.saveFileSync(filters);
+const result = IO.saveFileSync(filters, options);
+```
+
+```ts [WebAssembly]
+const result = IO.saveFileSync(options);
+```
+
+```csharp [C#]
+var result = IO.SaveFileSync();
+var result = IO.SaveFileSync(filters);
+var result = IO.SaveFileSync(filters, options);
+```
+
+```java [Java]
+var result = IO.saveFileSync();
+var result = IO.saveFileSync(filters);
+var result = IO.saveFileSync(filters, options);
+```
+
+```python [Python]
+result = IO.save_file_sync()
+result = IO.save_file_sync(filters)
+result = IO.save_file_sync(filters, options)
+```
+
+```go [Go]
+result, _, err := client.IO.SaveFileSync(ctx, options.IoPickerOptions{})
+```
+
+```rust [Rust]
+let result = IO::save_file_sync(IoPickerOptions::default())?;
+```
+
+```cpp [C++]
+auto result = IO::save_file_sync();
+auto result = IO::save_file_sync(filters);
+auto result = IO::save_file_sync(filters, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoPickerOptions`)
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+**Returns** [IoPickResult](/reference/sdk/models/i#IoPickResult): The chosen save file path (at most one)
 
 ## setModifiedTime {#setModifiedTime}
 

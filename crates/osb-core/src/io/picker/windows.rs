@@ -10,12 +10,15 @@ use windows::Win32::System::Com::{
 };
 use windows::Win32::UI::Shell::Common::COMDLG_FILTERSPEC;
 use windows::Win32::UI::Shell::{
-    FileOpenDialog, IFileOpenDialog, IShellItem, SHCreateItemFromParsingName, FOS_ALLOWMULTISELECT,
-    FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM, FOS_NOCHANGEDIR, FOS_PATHMUSTEXIST, FOS_PICKFOLDERS,
+    FileOpenDialog, FileSaveDialog, IFileDialog, IFileOpenDialog, IShellItem,
+    SHCreateItemFromParsingName, FOS_ALLOWMULTISELECT, FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM,
+    FOS_NOCHANGEDIR, FOS_NOREADONLYRETURN, FOS_OVERWRITEPROMPT, FOS_PATHMUSTEXIST, FOS_PICKFOLDERS,
     SIGDN_FILESYSPATH,
 };
 
-use super::{filter_patterns, PickKind, PickerError, PickerOptions, PickerResult};
+use super::{
+    default_extension, filter_patterns, PickKind, PickerError, PickerOptions, PickerResult,
+};
 
 const ERROR_CANCELLED: u32 = 1223;
 
@@ -76,7 +79,11 @@ pub(super) fn run(
     let _guard = ComGuard {
         should_uninitialize: true,
     };
-    run_dialog(kind, multiple, options)
+    if kind == PickKind::SaveFile {
+        run_save_dialog(options)
+    } else {
+        run_dialog(kind, multiple, options)
+    }
 }
 
 fn run_with_com(
@@ -85,11 +92,68 @@ fn run_with_com(
     options: &PickerOptions,
 ) -> PickerResult<Vec<PathBuf>> {
     let _guard = init_com()?;
-    run_dialog(kind, multiple, options)
+    if kind == PickKind::SaveFile {
+        run_save_dialog(options)
+    } else {
+        run_dialog(kind, multiple, options)
+    }
 }
 
 fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain(std::iter::once(0)).collect()
+}
+
+unsafe fn set_title(dialog: &IFileDialog, options: &PickerOptions) -> PickerResult<()> {
+    if let Some(title) = options.title.as_deref().filter(|title| !title.is_empty()) {
+        let title = wide(title);
+        dialog
+            .SetTitle(PCWSTR(title.as_ptr()))
+            .map_err(|error| PickerError::Backend(error.to_string()))?;
+    }
+    Ok(())
+}
+
+unsafe fn set_initial_directory(dialog: &IFileDialog, options: &PickerOptions) {
+    if let Some(directory) = options
+        .initial_directory
+        .as_ref()
+        .filter(|path| path.is_dir())
+    {
+        let directory = wide(&directory.to_string_lossy());
+        if let Ok(folder) =
+            SHCreateItemFromParsingName::<_, _, IShellItem>(PCWSTR(directory.as_ptr()), None)
+        {
+            let _ = dialog.SetFolder(&folder);
+        }
+    }
+}
+
+unsafe fn set_file_types(dialog: &IFileDialog, options: &PickerOptions) -> PickerResult<()> {
+    if options.filters.is_empty() {
+        return Ok(());
+    }
+    let mut names: Vec<Vec<u16>> = Vec::with_capacity(options.filters.len());
+    let mut specs: Vec<Vec<u16>> = Vec::with_capacity(options.filters.len());
+    for filter in &options.filters {
+        let name = if filter.name.trim().is_empty() {
+            "Files".to_string()
+        } else {
+            filter.name.clone()
+        };
+        names.push(wide(&name));
+        specs.push(wide(&filter_patterns(filter).join(";")));
+    }
+    let filter_specs: Vec<COMDLG_FILTERSPEC> = names
+        .iter()
+        .zip(specs.iter())
+        .map(|(name, spec)| COMDLG_FILTERSPEC {
+            pszName: PCWSTR(name.as_ptr()),
+            pszSpec: PCWSTR(spec.as_ptr()),
+        })
+        .collect();
+    dialog
+        .SetFileTypes(&filter_specs)
+        .map_err(|error| PickerError::Backend(error.to_string()))
 }
 
 fn run_dialog(
@@ -103,7 +167,8 @@ fn run_dialog(
         )?;
 
     unsafe {
-        let mut dialog_options = dialog
+        let base: &IFileDialog = &dialog;
+        let mut dialog_options = base
             .GetOptions()
             .map_err(|error| PickerError::Backend(error.to_string()))?;
         dialog_options |= FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST | FOS_NOCHANGEDIR;
@@ -115,56 +180,15 @@ fn run_dialog(
         } else {
             dialog_options |= FOS_FILEMUSTEXIST;
         }
-        dialog
-            .SetOptions(dialog_options)
+        base.SetOptions(dialog_options)
             .map_err(|error| PickerError::Backend(error.to_string()))?;
-
-        if let Some(title) = options.title.as_deref().filter(|title| !title.is_empty()) {
-            let title = wide(title);
-            dialog
-                .SetTitle(PCWSTR(title.as_ptr()))
-                .map_err(|error| PickerError::Backend(error.to_string()))?;
+        set_title(base, options)?;
+        set_initial_directory(base, options);
+        if kind == PickKind::Files {
+            set_file_types(base, options)?;
         }
 
-        if let Some(directory) = options
-            .initial_directory
-            .as_ref()
-            .filter(|path| path.is_dir())
-        {
-            let directory = wide(&directory.to_string_lossy());
-            if let Ok(folder) =
-                SHCreateItemFromParsingName::<_, _, IShellItem>(PCWSTR(directory.as_ptr()), None)
-            {
-                let _ = dialog.SetFolder(&folder);
-            }
-        }
-
-        if kind == PickKind::Files && !options.filters.is_empty() {
-            let mut names: Vec<Vec<u16>> = Vec::with_capacity(options.filters.len());
-            let mut specs: Vec<Vec<u16>> = Vec::with_capacity(options.filters.len());
-            for filter in &options.filters {
-                let name = if filter.name.trim().is_empty() {
-                    "Files".to_string()
-                } else {
-                    filter.name.clone()
-                };
-                names.push(wide(&name));
-                specs.push(wide(&filter_patterns(filter).join(";")));
-            }
-            let filter_specs: Vec<COMDLG_FILTERSPEC> = names
-                .iter()
-                .zip(specs.iter())
-                .map(|(name, spec)| COMDLG_FILTERSPEC {
-                    pszName: PCWSTR(name.as_ptr()),
-                    pszSpec: PCWSTR(spec.as_ptr()),
-                })
-                .collect();
-            dialog
-                .SetFileTypes(&filter_specs)
-                .map_err(|error| PickerError::Backend(error.to_string()))?;
-        }
-
-        if let Err(error) = dialog.Show(None) {
+        if let Err(error) = base.Show(None) {
             if error.code() == HRESULT::from_win32(ERROR_CANCELLED) {
                 return Ok(Vec::new());
             }
@@ -189,18 +213,67 @@ fn run_dialog(
                     Ok(paths)
                 }
                 Err(_) => {
-                    let item = dialog
+                    let item = base
                         .GetResult()
                         .map_err(|error| PickerError::Backend(error.to_string()))?;
                     Ok(vec![shell_item_path(&item)?])
                 }
             }
         } else {
-            let item = dialog
+            let item = base
                 .GetResult()
                 .map_err(|error| PickerError::Backend(error.to_string()))?;
             Ok(vec![shell_item_path(&item)?])
         }
+    }
+}
+
+fn run_save_dialog(options: &PickerOptions) -> PickerResult<Vec<PathBuf>> {
+    let dialog: IFileDialog =
+        unsafe { CoCreateInstance(&FileSaveDialog, None, CLSCTX_INPROC_SERVER) }.map_err(
+            |error| PickerError::Backend(format!("could not create the Save picker: {error}")),
+        )?;
+
+    unsafe {
+        let mut dialog_options = dialog
+            .GetOptions()
+            .map_err(|error| PickerError::Backend(error.to_string()))?;
+        dialog_options |= FOS_FORCEFILESYSTEM
+            | FOS_PATHMUSTEXIST
+            | FOS_NOCHANGEDIR
+            | FOS_OVERWRITEPROMPT
+            | FOS_NOREADONLYRETURN;
+        dialog
+            .SetOptions(dialog_options)
+            .map_err(|error| PickerError::Backend(error.to_string()))?;
+        set_title(&dialog, options)?;
+        set_initial_directory(&dialog, options);
+        set_file_types(&dialog, options)?;
+        if let Some(name) = options
+            .suggested_name
+            .as_deref()
+            .filter(|name| !name.trim().is_empty())
+        {
+            let name = wide(name);
+            dialog
+                .SetFileName(PCWSTR(name.as_ptr()))
+                .map_err(|error| PickerError::Backend(error.to_string()))?;
+        }
+        if let Some(extension) = default_extension(&options.filters) {
+            let extension = wide(&extension);
+            let _ = dialog.SetDefaultExtension(PCWSTR(extension.as_ptr()));
+        }
+
+        if let Err(error) = dialog.Show(None) {
+            if error.code() == HRESULT::from_win32(ERROR_CANCELLED) {
+                return Ok(Vec::new());
+            }
+            return Err(PickerError::Backend(format!("Save picker failed: {error}")));
+        }
+        let item = dialog
+            .GetResult()
+            .map_err(|error| PickerError::Backend(error.to_string()))?;
+        Ok(vec![shell_item_path(&item)?])
     }
 }
 

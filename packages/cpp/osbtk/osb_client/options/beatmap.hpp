@@ -52,6 +52,14 @@ struct DifficultyRangeOptions {
     double min = 0.0;
 };
 
+/// A position query against a beatmap's hit objects.
+struct HitObjectPositionOptions {
+    /// The zero-based index in the beatmap's hit-object list.
+    int index = 0;
+    /// The query time in milliseconds.
+    double time = 0.0;
+};
+
 /// A stateless `Beatmap.timingTicks` request.
 struct TimingTickOptions {
     /// The range end time in milliseconds.

@@ -5,13 +5,15 @@ import type { Beatmap } from '../../../../models/beatmap/Beatmap';
 import type { ExportOsuResult } from '../../../../models/api/io/ExportOsuResult';
 import type { IoListEntriesResult } from '../../../../models/api/io/IoListEntriesResult';
 import type { IoListResult } from '../../../../models/api/io/IoListResult';
+import type { IoPickResult } from '../../../../models/api/io/IoPickResult';
+import type { IoPickerFilter } from '../../../../models/io/IoPickerFilter';
 import type { IoStat } from '../../../../models/io/IoStat';
 import type { IoWriteTextResult } from '../../../../models/api/io/IoWriteTextResult';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OszManifest } from '../../../../models/beatmap/OszManifest';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
-import type { ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoSetModifiedOptions, IoTempPathOptions, IoTransferOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions } from '../../../options';
-import { isExportOsbOptions, isExportOsuOptions, isExportStoryboardOptions, isInjectOsuEventsOptions, isIoCreateTempDirOptions, isIoListEntriesOptions, isIoSetModifiedOptions, isIoTempPathOptions, isIoTransferOptions, isIoWriteTextOptions, isOszExportOptions, isOszImportOptions, isPathOptions } from '../../../options';
+import type { ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoPickerOptions, IoSetModifiedOptions, IoTempPathOptions, IoTransferOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions } from '../../../options';
+import { isExportOsbOptions, isExportOsuOptions, isExportStoryboardOptions, isInjectOsuEventsOptions, isIoCreateTempDirOptions, isIoListEntriesOptions, isIoPickerOptions, isIoSetModifiedOptions, isIoTempPathOptions, isIoTransferOptions, isIoWriteTextOptions, isOszExportOptions, isOszImportOptions, isPathOptions } from '../../../options';
 import { syncIOExec } from '../../../../bridge';
 import { ioAppend, ioAppendBlob, ioAppendBlobSync, ioAppendBuffer, ioAppendBufferSync, ioAppendStream, ioAppendStreamSync, ioAppendSync, ioCancelStream, ioCancelStreamSync, ioCloseReadStream, ioCloseReadStreamSync, ioCloseWriteStream, ioCloseWriteStreamSync, ioOpenReadStream, ioOpenReadStreamSync, ioOpenWriteStream, ioOpenWriteStreamSync, ioRead, ioReadBlob, ioReadBlobSync, ioReadBuffer, ioReadBufferSync, ioReadStream, ioReadStreamChunk, ioReadStreamChunkSync, ioReadStreamSync, ioReadSync, ioWrite, ioWriteBlob, ioWriteBlobSync, ioWriteBuffer, ioWriteBufferSync, ioWriteStream, ioWriteStreamChunk, ioWriteStreamChunkSync, ioWriteStreamSync, ioWriteSync } from '../../../../../client/io';
 import type { BytesWriteResult, IOBufferSource, IODataSource, IOStreamChunk, IOStreamSource, IOSyncDataSource } from '@tochii/osb-sdk-wasm/types';
@@ -2269,6 +2271,438 @@ export abstract class IO {
     }
 
     /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static async pickFile(): Promise<IoPickResult>;
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static async pickFile(filters: IoPickerFilter[]): Promise<IoPickResult>;
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static async pickFile(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): Promise<IoPickResult>;
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static async pickFile(options: IoPickerOptions): Promise<IoPickResult>;
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static async pickFile(...args: unknown[]): Promise<IoPickResult> {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`pickFile: unsupported arguments`);
+              })();
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).pickFile(options));
+    }
+
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static pickFileSync(): IoPickResult;
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static pickFileSync(filters: IoPickerFilter[]): IoPickResult;
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static pickFileSync(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): IoPickResult;
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static pickFileSync(options: IoPickerOptions): IoPickResult;
+    /**
+     * Open the host's native file picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFile`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen file paths (at most one)
+     */
+    static pickFileSync(...args: unknown[]): IoPickResult {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`pickFileSync: unsupported arguments`);
+              })();
+        return syncIOExec({ ...options, op: 'IO.pickFileSync' }) as IoPickResult;
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @returns The chosen file paths
+     */
+    static async pickFiles(): Promise<IoPickResult>;
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen file paths
+     */
+    static async pickFiles(filters: IoPickerFilter[]): Promise<IoPickResult>;
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen file paths
+     */
+    static async pickFiles(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): Promise<IoPickResult>;
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen file paths
+     */
+    static async pickFiles(options: IoPickerOptions): Promise<IoPickResult>;
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen file paths
+     */
+    static async pickFiles(...args: unknown[]): Promise<IoPickResult> {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`pickFiles: unsupported arguments`);
+              })();
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).pickFiles(options));
+    }
+
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @returns The chosen file paths
+     */
+    static pickFilesSync(): IoPickResult;
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen file paths
+     */
+    static pickFilesSync(filters: IoPickerFilter[]): IoPickResult;
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen file paths
+     */
+    static pickFilesSync(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): IoPickResult;
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen file paths
+     */
+    static pickFilesSync(options: IoPickerOptions): IoPickResult;
+    /**
+     * Open the host's native file picker for one or more files and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFiles`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen file paths
+     */
+    static pickFilesSync(...args: unknown[]): IoPickResult {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`pickFilesSync: unsupported arguments`);
+              })();
+        return syncIOExec({ ...options, op: 'IO.pickFilesSync' }) as IoPickResult;
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static async pickFolder(): Promise<IoPickResult>;
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static async pickFolder(filters: IoPickerFilter[]): Promise<IoPickResult>;
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static async pickFolder(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): Promise<IoPickResult>;
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static async pickFolder(options: IoPickerOptions): Promise<IoPickResult>;
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static async pickFolder(...args: unknown[]): Promise<IoPickResult> {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`pickFolder: unsupported arguments`);
+              })();
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).pickFolder(options));
+    }
+
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static pickFolderSync(): IoPickResult;
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static pickFolderSync(filters: IoPickerFilter[]): IoPickResult;
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static pickFolderSync(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): IoPickResult;
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static pickFolderSync(options: IoPickerOptions): IoPickResult;
+    /**
+     * Open the host's native folder picker for one folder and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.pickFolder`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen folder paths (at most one)
+     */
+    static pickFolderSync(...args: unknown[]): IoPickResult {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`pickFolderSync: unsupported arguments`);
+              })();
+        return syncIOExec({ ...options, op: 'IO.pickFolderSync' }) as IoPickResult;
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @returns The chosen folder paths
+     */
+    static async pickFolders(): Promise<IoPickResult>;
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen folder paths
+     */
+    static async pickFolders(filters: IoPickerFilter[]): Promise<IoPickResult>;
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen folder paths
+     */
+    static async pickFolders(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): Promise<IoPickResult>;
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen folder paths
+     */
+    static async pickFolders(options: IoPickerOptions): Promise<IoPickResult>;
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen folder paths
+     */
+    static async pickFolders(...args: unknown[]): Promise<IoPickResult> {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`pickFolders: unsupported arguments`);
+              })();
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).pickFolders(options));
+    }
+
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @returns The chosen folder paths
+     */
+    static pickFoldersSync(): IoPickResult;
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen folder paths
+     */
+    static pickFoldersSync(filters: IoPickerFilter[]): IoPickResult;
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen folder paths
+     */
+    static pickFoldersSync(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): IoPickResult;
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen folder paths
+     */
+    static pickFoldersSync(options: IoPickerOptions): IoPickResult;
+    /**
+     * Open the host's native folder picker for one or more folders and return the chosen paths, or an empty list when cancelled. Synchronous variant of `IO.pickFolders`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen folder paths
+     */
+    static pickFoldersSync(...args: unknown[]): IoPickResult {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`pickFoldersSync: unsupported arguments`);
+              })();
+        return syncIOExec({ ...options, op: 'IO.pickFoldersSync' }) as IoPickResult;
+    }
+
+    /**
      * Read a file into a UTF-8 string.
      *
      * @param path The input file path.
@@ -2618,6 +3052,114 @@ export abstract class IO {
                   throw new TypeError(`renameSync: unsupported arguments`);
               })();
         syncIOExec({ ...options, op: 'IO.renameSync' });
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static async saveFile(): Promise<IoPickResult>;
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static async saveFile(filters: IoPickerFilter[]): Promise<IoPickResult>;
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static async saveFile(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): Promise<IoPickResult>;
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static async saveFile(options: IoPickerOptions): Promise<IoPickResult>;
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. The picker is unavailable in browser, WASM and memory filesystem contexts.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static async saveFile(...args: unknown[]): Promise<IoPickResult> {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`saveFile: unsupported arguments`);
+              })();
+        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new IOAPI(this.configuration).saveFile(options));
+    }
+
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static saveFileSync(): IoPickResult;
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static saveFileSync(filters: IoPickerFilter[]): IoPickResult;
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @param filters File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters.
+     * @param options The remaining options (`initialDirectory`, `suggestedName`, `title`).
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static saveFileSync(filters: IoPickerFilter[], options?: Omit<IoPickerOptions, 'filters'>): IoPickResult;
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static saveFileSync(options: IoPickerOptions): IoPickResult;
+    /**
+     * Open the host's native save picker for one file and return the chosen path, or an empty list when cancelled. Synchronous variant of `IO.saveFile`.
+     *
+     * @param options A request for a native file, folder or save picker dialog.
+     *
+     * @returns The chosen save file path (at most one)
+     */
+    static saveFileSync(...args: unknown[]): IoPickResult {
+        const options: IoPickerOptions =
+            args.length === 1 && isIoPickerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as IoPickerOptions)
+            : args.length === 1
+            ? ({ filters: args[0] } as IoPickerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), filters: args[0] } as IoPickerOptions)
+            : (() => {
+                  throw new TypeError(`saveFileSync: unsupported arguments`);
+              })();
+        return syncIOExec({ ...options, op: 'IO.saveFileSync' }) as IoPickResult;
     }
 
     /**

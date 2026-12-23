@@ -123,6 +123,17 @@ func (c *beatmapBase) HitObjectCount(ctx context.Context) (float64, *http.Respon
 	return value.Value, resp, nil
 }
 
+// HitObjectPositionAt: Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+//
+// ctx: The request context.
+// options: A position query against a beatmap's hit objects.
+//
+// returns: The hit object's position
+func (c *beatmapBase) HitObjectPositionAt(ctx context.Context, options osbClient.HitObjectPositionOptions) (*osb.Vector2, *http.Response, error) {
+	body := osb.NewHitObjectPositionRequest(runtimeBindingValue[osb.Beatmap](c.value), options.Index, options.Time)
+	return c.api.HitObjectPositionAt(ctx).HitObjectPositionRequest(*body).Execute()
+}
+
 // HitObjects: Return the beatmap's hit objects with their geometry, timing and sample data.
 //
 // ctx: The request context.

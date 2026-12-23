@@ -4,11 +4,42 @@ import type {
   IODataSource,
   IOStreamSource,
   IOSyncDataSource,
+  IOPickerOptions,
   TextWriteResult,
 } from '../types/index.js';
 
 export function stringValue(value: unknown): string {
   return (value as { value: string }).value;
+}
+
+/** Builds the wire request for a picker dialog, dropping unset options. */
+export function pickerRequest(options: IOPickerOptions | undefined): Record<string, unknown> {
+  const request: Record<string, unknown> = {};
+  if (!options) return request;
+  if (options.title !== undefined) request.title = options.title;
+  if (options.initialDirectory !== undefined) request.initialDirectory = options.initialDirectory;
+  if (options.filters !== undefined && options.filters !== null) {
+    request.filters = options.filters.map(filter => ({
+      name: filter.name,
+      extensions: filter.extensions ?? [],
+    }));
+  }
+  if (options.suggestedName !== undefined) request.suggestedName = options.suggestedName;
+  return request;
+}
+
+/** Converts a bridge picker result into its chosen paths, raising bridge errors. */
+export function pickerPaths(value: unknown): string[] {
+  if (typeof value === 'object' && value !== null && 'error' in value) {
+    throw new Error(String((value as { error: unknown }).error));
+  }
+  const paths =
+    typeof value === 'object' && value !== null
+      ? (value as { paths?: unknown }).paths
+      : undefined;
+  return Array.isArray(paths)
+    ? paths.filter((path): path is string => typeof path === 'string')
+    : [];
 }
 
 export function isArrayBuffer(value: unknown): value is ArrayBuffer {

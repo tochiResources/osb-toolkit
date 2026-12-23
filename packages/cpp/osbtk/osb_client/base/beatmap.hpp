@@ -54,6 +54,12 @@ public:
     /// Return the number of hit objects in the beatmap.
     double hit_object_count();
 
+    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+    sdk::Vector2 hit_object_position_at(const HitObjectPositionOptions& options);
+
+    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
+    sdk::Vector2 hit_object_position_at(int index, double time);
+
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
     Json hit_objects();
 

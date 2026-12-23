@@ -16,14 +16,18 @@ fn run_osascript(
     command.arg("-e").arg(script);
     command.env(
         "OSBTK_PICKER_MODE",
-        if kind == PickKind::Folders {
-            "folders"
-        } else {
-            "files"
+        match kind {
+            PickKind::Folders => "folders",
+            PickKind::SaveFile => "save",
+            PickKind::Files => "files",
         },
     );
     command.env("OSBTK_PICKER_MULTIPLE", if multiple { "1" } else { "0" });
     command.env("OSBTK_PICKER_TITLE", options.title.as_deref().unwrap_or(""));
+    command.env(
+        "OSBTK_PICKER_SUGGESTED",
+        options.suggested_name.as_deref().unwrap_or(""),
+    );
     command.env(
         "OSBTK_PICKER_DIR",
         options
@@ -72,6 +76,7 @@ set modeValue to system attribute "OSBTK_PICKER_MODE"
 set multipleValue to (system attribute "OSBTK_PICKER_MULTIPLE") is "1"
 set titleValue to system attribute "OSBTK_PICKER_TITLE"
 set dirValue to system attribute "OSBTK_PICKER_DIR"
+set suggestedValue to system attribute "OSBTK_PICKER_SUGGESTED"
 
 if titleValue is "" then
     set promptText to "Choose"
@@ -85,7 +90,13 @@ else
     set startLocation to (POSIX file dirValue)
 end if
 
-if modeValue is "folders" then
+if modeValue is "save" then
+    if suggestedValue is "" then
+        return POSIX path of (choose file name with prompt promptText default location startLocation)
+    else
+        return POSIX path of (choose file name with prompt promptText default name suggestedValue default location startLocation)
+    end if
+else if modeValue is "folders" then
     if multipleValue then
         set picks to choose folder with prompt promptText default location startLocation with multiple selections allowed
         set outputText to ""

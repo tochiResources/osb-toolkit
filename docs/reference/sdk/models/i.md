@@ -502,6 +502,34 @@ The sorted entry names of a directory.
 | --------------------------------------------------------------------------------- | ---------- | -------- | --------------------------------- |
 | `entries` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Entries` (C#, Go) | `string`[] | yes      | The sorted directory entry names. |
 
+## IoPickerFilter {#IoPickerFilter}
+
+A file-type filter offered by a native file picker.
+
+| Name                                                                                    | Type       | Required | Description                                                                                           |
+| --------------------------------------------------------------------------------------- | ---------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `extensions` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Extensions` (C#, Go) | `string`[] |          | Extensions matched by the filter (for example `png`, `.jpg` or `*`); an empty list matches all files. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)             | `string`   | yes      | The label shown in the picker's file-type menu.                                                       |
+
+## IoPickerRequest {#IoPickerRequest}
+
+A request for a native file, folder or save picker dialog.
+
+| Name                                                                                                                       | Type                                                       | Required | Description                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `filters` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filters` (C#, Go)                                          | [IoPickerFilter](/reference/sdk/models/i#IoPickerFilter)[] |          | File-type filters (ignored by folder pickers); macOS uses its native panel default and does not apply extension filters. |
+| `initialDirectory` (TypeScript, WebAssembly, Java, Python) · `InitialDirectory` (C#, Go) · `initial_directory` (Rust, C++) | `string` \| `null`                                         |          | The directory shown initially when it exists.                                                                            |
+| `suggestedName` (TypeScript, WebAssembly, Java, Python) · `SuggestedName` (C#, Go) · `suggested_name` (Rust, C++)          | `string` \| `null`                                         |          | Suggested file name shown by save pickers (ignored by open pickers).                                                     |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                              | `string` \| `null`                                         |          | The dialog title (the host default when omitted).                                                                        |
+
+## IoPickResult {#IoPickResult}
+
+The paths chosen in a native file or folder picker dialog.
+
+| Name                                                                          | Type       | Required | Description                                                                                                      |
+| ----------------------------------------------------------------------------- | ---------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `paths` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Paths` (C#, Go) | `string`[] | yes      | The chosen paths in dialog order. Single pickers contain at most one path, and cancelling returns an empty list. |
+
 ## IoReadResult {#IoReadResult}
 
 The bytes read from a file.

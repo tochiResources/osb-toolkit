@@ -83,6 +83,21 @@ pub(super) fn media_reset_tools_op() -> String {
     to_json(&osb_media::tools::tools())
 }
 
+pub(super) fn media_gpu_adapters_op() -> String {
+    to_json(&MediaGpuAdaptersResult {
+        adapters: osb_runtime::processing::gpu_adapters()
+            .into_iter()
+            .map(|adapter| MediaGpuAdapter {
+                index: adapter.index,
+                name: adapter.name,
+                backend: adapter.backend,
+                device_type: adapter.device_type,
+                is_software: adapter.is_software,
+            })
+            .collect(),
+    })
+}
+
 pub(super) fn extract_frames_op(value: &Value) -> String {
     let request: ExtractFramesRequest = match parse_request(value) {
         Ok(request) => request,

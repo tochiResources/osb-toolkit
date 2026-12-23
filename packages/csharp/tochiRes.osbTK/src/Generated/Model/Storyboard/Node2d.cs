@@ -55,6 +55,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="dofLevel">The active depth-of-field level used to select fallbacks..</param>
         /// <param name="dofSprites">Depth-of-field fallback textures..</param>
         /// <param name="effects">The effects applied to this node and its descendants (inherited from an effect layer or configured directly)..</param>
+        /// <param name="id">The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value..</param>
         /// <param name="inheritsColor">Whether children inherit this node&#39;s tint..</param>
         /// <param name="inheritsOpacity">Whether children inherit this node&#39;s opacity..</param>
         /// <param name="inheritsTransform">Whether children inherit this node&#39;s transform..</param>
@@ -69,7 +70,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="timeline">The node&#39;s per-field transform timeline..</param>
         /// <param name="transform">The node&#39;s static transform channels..</param>
         /// <param name="triangle">A triangle leaf; absent for other node kinds..</param>
-        public Node2d(List<ActiveSpan> activeSpans = default, List<Node2d> children = default, bool dofDisabled = default, int dofLevel = default, List<DOFSpriteInfo> dofSprites = default, List<Effect> effects = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2d line = default, bool lodDisabled = default, int lodLevel = default, List<LODSpriteInfo> lodSprites = default, Mesh2d mesh = default, string name = default, Sprite2d sprite = default, TransformTimeline2d timeline = default, Transform2d transform = default, Triangle2d triangle = default)
+        public Node2d(List<ActiveSpan> activeSpans = default, List<Node2d> children = default, bool dofDisabled = default, int dofLevel = default, List<DOFSpriteInfo> dofSprites = default, List<Effect> effects = default, long? id = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2d line = default, bool lodDisabled = default, int lodLevel = default, List<LODSpriteInfo> lodSprites = default, Mesh2d mesh = default, string name = default, Sprite2d sprite = default, TransformTimeline2d timeline = default, Transform2d transform = default, Triangle2d triangle = default)
         {
             this.ActiveSpans = activeSpans;
             this.Children = children;
@@ -77,6 +78,7 @@ namespace tochiRes.osbTK.Model
             this.DofLevel = dofLevel;
             this.DofSprites = dofSprites;
             this.Effects = effects;
+            this.Id = id;
             this.InheritsColor = inheritsColor;
             this.InheritsOpacity = inheritsOpacity;
             this.InheritsTransform = inheritsTransform;
@@ -136,20 +138,12 @@ namespace tochiRes.osbTK.Model
         public List<Effect> Effects { get; set; }
 
         /// <summary>
-        /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+        /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value.
         /// </summary>
-        /// <value>The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.</value>
+        /// <value>The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing. Kept serializable so stored-object requests keep addressing the runtime value.</value>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public long? Id { get; private set; }
+        public long? Id { get; set; }
 
-        /// <summary>
-        /// Returns false as Id should not be serialized given that it's read-only.
-        /// </summary>
-        /// <returns>false (boolean)</returns>
-        public bool ShouldSerializeId()
-        {
-            return false;
-        }
         /// <summary>
         /// The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node).
         /// </summary>

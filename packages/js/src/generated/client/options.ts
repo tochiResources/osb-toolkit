@@ -68,6 +68,7 @@ import type { ImportPlan } from '../models/interop/ImportPlan';
 import type { ImportPlanOptions } from '../models/interop/ImportPlanOptions';
 import type { IoBlob } from '../models/io/IoBlob';
 import type { IoBuffer } from '../models/io/IoBuffer';
+import type { IoPickerFilter } from '../models/io/IoPickerFilter';
 import type { Keyframe1 } from '../models/keyframe/Keyframe1';
 import type { Keyframe3 } from '../models/keyframe/Keyframe3';
 import type { Keyframe4 } from '../models/keyframe/Keyframe4';
@@ -22213,6 +22214,27 @@ export function isHelperOptions(value: unknown): value is HelperOptions {
 }
 
 /**
+ * A position query against a beatmap's hit objects.
+ */
+export interface HitObjectPositionOptions {
+    /**
+     * The zero-based index in the beatmap's hit-object list.
+     */
+    index: number;
+    /**
+     * The query time in milliseconds.
+     */
+    time: number;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link HitObjectPositionOptions}. */
+export function isHitObjectPositionOptions(value: unknown): value is HitObjectPositionOptions {
+    return typeof value === 'object' && value !== null && ('index' in value && 'time' in value);
+}
+
+/**
  * A request to apply one scalar adjustment to an image.
  */
 export interface ImageAdjustOptions {
@@ -22870,6 +22892,36 @@ export interface IoListEntriesOptions {
 /** Type guard for {@link IoListEntriesOptions}. */
 export function isIoListEntriesOptions(value: unknown): value is IoListEntriesOptions {
     return typeof value === 'object' && value !== null && ('path' in value);
+}
+
+/**
+ * A request for a native file, folder or save picker dialog.
+ */
+export interface IoPickerOptions {
+    /**
+     * File-type filters (ignored by folder pickers); macOS uses its native
+     * panel default and does not apply extension filters.
+     */
+    filters?: IoPickerFilter[];
+    /**
+     * The directory shown initially when it exists.
+     */
+    initialDirectory?: string | null;
+    /**
+     * Suggested file name shown by save pickers (ignored by open pickers).
+     */
+    suggestedName?: string | null;
+    /**
+     * The dialog title (the host default when omitted).
+     */
+    title?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link IoPickerOptions}. */
+export function isIoPickerOptions(value: unknown): value is IoPickerOptions {
+    return typeof value === 'object' && value !== null && ('filters' in value || 'initialDirectory' in value || 'suggestedName' in value || 'title' in value);
 }
 
 /**

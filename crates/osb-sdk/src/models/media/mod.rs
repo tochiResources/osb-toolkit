@@ -10,6 +10,8 @@ mod gameplay_element_toggles;
 pub use self::gameplay_element_toggles::GameplayElementToggles;
 mod gameplay_options;
 pub use self::gameplay_options::GameplayOptions;
+mod media_gpu_adapter;
+pub use self::media_gpu_adapter::MediaGpuAdapter;
 mod media_info;
 pub use self::media_info::MediaInfo;
 mod media_tools;

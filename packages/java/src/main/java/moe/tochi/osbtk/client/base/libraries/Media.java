@@ -13,6 +13,7 @@ import moe.tochi.osbtk.model.ExtractFramesRequest;
 import moe.tochi.osbtk.model.FrameImageFormat;
 import moe.tochi.osbtk.model.FrameResult;
 import moe.tochi.osbtk.model.GameplayOptions;
+import moe.tochi.osbtk.model.MediaGpuAdaptersResult;
 import moe.tochi.osbtk.model.MediaInfo;
 import moe.tochi.osbtk.model.MediaInfoRequest;
 import moe.tochi.osbtk.model.MediaSetToolsRequest;
@@ -476,6 +477,15 @@ public abstract class Media {
      */
     public static moe.tochi.osbtk.model.ResolvedMediaTools findTools() throws ApiException {
         return new MediaAPI(configuration()).findTools();
+    }
+
+    /**
+     * List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     *
+     * @return The visible GPU adapters
+     */
+    public static moe.tochi.osbtk.model.MediaGpuAdaptersResult gpuAdapters() throws ApiException {
+        return new MediaAPI(configuration()).gpuAdapters();
     }
 
     /**

@@ -646,6 +646,29 @@ pub struct ResolvedMediaTools {
     pub ffprobe: Option<String>,
 }
 
+/// One GPU adapter visible to the toolkit's compute compositor.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct MediaGpuAdapter {
+    /// The adapter index accepted by the `gpuIndex` processing option.
+    pub index: u32,
+    /// The adapter name.
+    pub name: String,
+    /// The graphics backend (for example `Vulkan`, `Dx12` or `Metal`).
+    pub backend: String,
+    /// The adapter device type (for example `DiscreteGpu`, `IntegratedGpu` or `Cpu`).
+    pub device_type: String,
+    /// Whether this is a software/CPU adapter.
+    pub is_software: bool,
+}
+
+/// The GPU adapters visible to the toolkit's compute compositor.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct MediaGpuAdaptersResult {
+    /// The visible adapters in enumeration order.
+    pub adapters: Vec<MediaGpuAdapter>,
+}
+
 /// A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later
 /// media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
 #[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]

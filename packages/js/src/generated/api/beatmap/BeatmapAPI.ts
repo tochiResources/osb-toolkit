@@ -49,6 +49,11 @@ import {
     DifficultyRangeRequestToJSON,
 } from '../../models/index';
 import {
+    type HitObjectPositionRequest,
+    HitObjectPositionRequestFromJSON,
+    HitObjectPositionRequestToJSON,
+} from '../../models/index';
+import {
     type HitObjectsResult,
     HitObjectsResultFromJSON,
     HitObjectsResultToJSON,
@@ -77,6 +82,11 @@ import {
     type TimingTicksResult,
     TimingTicksResultFromJSON,
     TimingTicksResultToJSON,
+} from '../../models/index';
+import {
+    type Vector2,
+    Vector2FromJSON,
+    Vector2ToJSON,
 } from '../../models/index';
 
 /**
@@ -272,6 +282,33 @@ export class BeatmapAPI {
             body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
         });
         return ScalarResultFromJSON(response.json());
+    }
+
+    /**
+     * Return the position of a beatmap\'s hit object at a time, following slider paths and repeats.
+     * @summary Return the position of a beatmap\'s hit object at a time, following slider paths and repeats.
+     * @param hitObjectPositionRequest 
+     */
+    hitObjectPositionAt(
+        hitObjectPositionRequest: HitObjectPositionRequest
+    ): Vector2 {
+        if (hitObjectPositionRequest == null) {
+            throw new runtime.RequiredError(
+                'hitObjectPositionRequest',
+                'Required parameter "hitObjectPositionRequest" was null or undefined when calling hitObjectPositionAt().'
+            );
+        }
+
+        const requestParameters = { hitObjectPositionRequest: hitObjectPositionRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Beatmap.hitObjectPositionAt`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: HitObjectPositionRequestToJSON(requestParameters['hitObjectPositionRequest']),
+        });
+        return Vector2FromJSON(response.json());
     }
 
     /**

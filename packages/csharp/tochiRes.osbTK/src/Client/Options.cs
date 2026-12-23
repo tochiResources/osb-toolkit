@@ -100984,6 +100984,36 @@ public sealed class HelperOptions
 }
 
 /// <summary>
+/// A position query against a beatmap's hit objects.
+/// </summary>
+public sealed class HitObjectPositionOptions
+{
+    /// <summary>
+    /// The zero-based index in the beatmap's hit-object list.
+    /// </summary>
+    public int Index { get; set; }
+
+    /// <summary>
+    /// The query time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of HitObjectPositionOptions.
+    /// </summary>
+    public HitObjectPositionOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of HitObjectPositionOptions with positional values.
+    /// </summary>
+    public HitObjectPositionOptions(int Index, double Time)
+    {
+        this.Index = Index;
+        this.Time = Time;
+    }
+}
+
+/// <summary>
 /// A request to apply one scalar adjustment to an image.
 /// </summary>
 public sealed class ImageAdjustOptions
@@ -102027,6 +102057,76 @@ public sealed class IoListEntriesOptions
     {
         this.Path = Path;
         this.Recursive = Recursive;
+    }
+}
+
+/// <summary>
+/// A request for a native file, folder or save picker dialog.
+/// </summary>
+public sealed class IoPickerOptions
+{
+    /// <summary>
+    /// File-type filters (ignored by folder pickers); macOS uses its native
+    /// panel default and does not apply extension filters.
+    /// </summary>
+    public List<IoPickerFilter> Filters { get; set; }
+
+    /// <summary>
+    /// The directory shown initially when it exists.
+    /// </summary>
+    public string InitialDirectory { get; set; }
+
+    /// <summary>
+    /// Suggested file name shown by save pickers (ignored by open pickers).
+    /// </summary>
+    public string SuggestedName { get; set; }
+
+    /// <summary>
+    /// The dialog title (the host default when omitted).
+    /// </summary>
+    public string Title { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoPickerOptions.
+    /// </summary>
+    public IoPickerOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoPickerOptions with positional values.
+    /// </summary>
+    public IoPickerOptions(List<IoPickerFilter> Filters)
+    {
+        this.Filters = Filters;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of IoPickerOptions with positional values.
+    /// </summary>
+    public IoPickerOptions(List<IoPickerFilter> Filters, string InitialDirectory)
+    {
+        this.Filters = Filters;
+        this.InitialDirectory = InitialDirectory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of IoPickerOptions with positional values.
+    /// </summary>
+    public IoPickerOptions(List<IoPickerFilter> Filters, string InitialDirectory, string SuggestedName)
+    {
+        this.Filters = Filters;
+        this.InitialDirectory = InitialDirectory;
+        this.SuggestedName = SuggestedName;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of IoPickerOptions with positional values.
+    /// </summary>
+    public IoPickerOptions(List<IoPickerFilter> Filters, string InitialDirectory, string SuggestedName, string Title)
+    {
+        this.Filters = Filters;
+        this.InitialDirectory = InitialDirectory;
+        this.SuggestedName = SuggestedName;
+        this.Title = Title;
     }
 }
 

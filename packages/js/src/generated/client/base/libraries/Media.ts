@@ -2,6 +2,7 @@ import type { Configuration } from '../../../runtime';
 import { withProgress, type ProgressCallback } from '../../../../progress';
 import { MediaAPI } from '../../../api/media/MediaAPI';
 import type { FrameResult } from '../../../models/api/media/FrameResult';
+import type { MediaGpuAdaptersResult } from '../../../models/api/media/MediaGpuAdaptersResult';
 import type { MediaInfo } from '../../../models/media/MediaInfo';
 import type { MediaTools } from '../../../models/media/MediaTools';
 import type { ResolvedMediaTools } from '../../../models/media/ResolvedMediaTools';
@@ -367,6 +368,15 @@ export abstract class Media {
      */
     static findTools(): ResolvedMediaTools {
         return new MediaAPI(this.configuration).findTools();
+    }
+
+    /**
+     * List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+     *
+     * @returns The visible GPU adapters
+     */
+    static gpuAdapters(): MediaGpuAdaptersResult {
+        return new MediaAPI(this.configuration).gpuAdapters();
     }
 
     /**

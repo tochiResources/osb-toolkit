@@ -264,6 +264,12 @@ public abstract class Media
     public static Model.ResolvedMediaTools FindTools() => Api.FindTools();
 
     /// <summary>
+    /// List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+    /// </summary>
+    /// <returns>The visible GPU adapters</returns>
+    public static Model.MediaGpuAdaptersResult GpuAdapters() => Api.GpuAdapters();
+
+    /// <summary>
     /// Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
     /// </summary>
     /// <param name="path">The media file to read.</param>
