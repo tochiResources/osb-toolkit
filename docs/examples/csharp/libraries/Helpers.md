@@ -20,7 +20,7 @@ using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Libraries;
 
@@ -28,8 +28,31 @@ public static class Helpers
 {
     public static void Main()
     {
-        Channel2d channel = ExampleHelpers.Channel();
-        List<StoryboardCommand> commands = ExampleHelpers.FadeCommands();
+        Channel2d channel = new(
+            [
+                new ChannelKeyframe(time: 0, value: [0, 0]),
+                new ChannelKeyframe(time: 1000, value: [100, 50]),
+            ]
+        );
+        List<StoryboardCommand> commands =
+        [
+            new StoryboardCommand(
+                easing: OsbEasing.None,
+                start: 0,
+                end: 1,
+                startTime: 0,
+                endTime: 100,
+                kind: StoryboardCommandKind.Fade
+            ),
+            new StoryboardCommand(
+                easing: OsbEasing.None,
+                start: 1,
+                end: 0,
+                startTime: 200,
+                endTime: 300,
+                kind: StoryboardCommandKind.Fade
+            ),
+        ];
         TimelineTree timeline = new();
 
         var helperResults = new

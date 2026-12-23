@@ -25,10 +25,10 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -83,7 +83,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"camera2d": map[string]any{
 			"created": camera2dValue.Value() != nil,
 			"state":   camera2dState,

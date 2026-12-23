@@ -10,6 +10,25 @@ optimizer's lossless exporter, exposed as `Optimize.optimizeOsb`; with all
 optimization options off it re-serializes the parsed storyboard unchanged. The
 built live model is read back with `Generator.storyboard()`.
 
+**Contents**
+
+- [TypeScript authoring](#typescript-authoring)
+- [Generated package and category layout](#generated-package-and-category-layout)
+- [osu! storyboard and playfield conventions](#osu-storyboard-and-playfield-conventions)
+- [Model collection indexes and sorter keys](#model-collection-indexes-and-sorter-keys)
+- [`.osb` parsing and export](#osb-parsing-and-export)
+- [Rust](#rust)
+- [C# / Java / Python / Go / C++](#c-java-python-go-c)
+- [Scene values](#scene-values)
+  - [Scene-object client inheritance](#scene-object-client-inheritance)
+  - [Generic storyboard sprites and sprite groups as children](#generic-storyboard-sprites-and-sprite-groups-as-children)
+  - [Effect layers and effect factories](#effect-layers-and-effect-factories)
+- [Worlds, scenes, cameras and timelines](#worlds-scenes-cameras-and-timelines)
+- [Layer objects, command sampling and generate options](#layer-objects-command-sampling-and-generate-options)
+- [Media export and hardware acceleration](#media-export-and-hardware-acceleration)
+- [After Effects baking and native storyboard features](#after-effects-baking-and-native-storyboard-features)
+- [Progress callbacks](#progress-callbacks)
+
 ## TypeScript authoring
 
 The safe authoring path is `createStoryboard(callback)`,
@@ -34,25 +53,25 @@ required fields positionally (for example
 ```ts
 import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
-const storyboard = await createStoryboard(async generator => {
-  const layer = await generator.getLayer('Foreground');
-  const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
+const storyboard = createStoryboard(generator => {
+  const layer = generator.getLayer('Foreground');
+  const sprite = layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
     x: 320,
     y: 240,
   });
-  await sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
-  await sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
-  await sprite.endGroup();
+  sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
+  sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
+  sprite.endGroup();
   return generator.storyboard();
 });
 
 console.log(`layers: ${storyboard.layers.length}`);
 
 // Resolution can be passed positionally or through the options object:
-const custom = await createStoryboard(800, 600, async generator => {
+const custom = createStoryboard(800, 600, generator => {
   return generator.storyboard();
 });
-const same = await createStoryboard({ width: 800, height: 600 }, async generator => {
+const same = createStoryboard({ width: 800, height: 600 }, generator => {
   return generator.storyboard();
 });
 ```
@@ -264,10 +283,10 @@ const client = createClient();
 const text = await client.io.readString({ path: 'storyboard.osb' });
 
 // Parse into the typed model (summary/validation path).
-const parsed = await client.parsing.parseOsb(text);
+const parsed = client.parsing.parseOsb(text);
 
 // Losslessly re-serialize, or optimize with the same pass.
-const { osb: exported, stats } = await client.optimize.optimizeOsb(text, {
+const { osb: exported, stats } = client.optimize.optimizeOsb(text, {
   options: {
     removeRedundant: false,
     deduplicate: false,
@@ -283,8 +302,8 @@ To export the **live authored model** (the object returned by
 `Optimize.optimizeStoryboard`:
 
 ```ts
-const model = await sb.storyboard();
-const { osb: text, stats } = await client.optimize.optimizeStoryboard({}, model);
+const model = sb.storyboard();
+const { osb: text, stats } = client.optimize.optimizeStoryboard({}, model);
 ```
 
 With all options off it serializes the model to `.osb`; the same options as
@@ -307,10 +326,10 @@ generation uses are also `Optimize` operations:
   generate defaults.
 
 ```ts
-const { keyframes } = await client.optimize.reduceKeyframes(tracked, {
+const { keyframes } = client.optimize.reduceKeyframes(tracked, {
   sampling: { algorithm: SamplingAlgorithm.Optimal, tolerance: 0.5, smoothing: {} },
 });
-const reduced = await client.optimize.reduceCommands(model);
+const reduced = client.optimize.reduceCommands(model);
 ```
 
 Generation needs no sampling setup either. Every sampled kind defaults to
@@ -463,13 +482,13 @@ sprites, animations and samples; and the 2D/3D scene value clients create their
 node leaves.
 
 ```ts
-const root = await client.scene2d.createNode({ name: 'root' });
-const sprite = await client.scene2d.createSprite({
+const root = client.scene2d.createNode({ name: 'root' });
+const sprite = client.scene2d.createSprite({
   texturePath: 'sb/dot.png',
   origin: OsbOrigin.Centre,
 });
-const scene = await client.scene2d.addChild(sprite, { root });
-const storyboard = await client.scene2d.generate(scene); // Storyboard model
+const scene = client.scene2d.addChild(sprite, { root });
+const storyboard = client.scene2d.generate(scene); // Storyboard model
 ```
 
 `Scene2d` also accepts `Line2d`, `Triangle2d` and `Mesh2d` leaves. `Line2d`
@@ -483,11 +502,11 @@ material names). Their factories are `Line2d.create`, `Triangle2d.create` and
 belong to worlds, not scenes:
 
 ```ts
-const sprite = await client.scene3d.createSprite({ texturePath: 'sb/dot.png', origin: 4 });
-const node = await client.scene3d.createNode({ name: 'root' });
-const scene3d = await client.scene3d.addChild(sprite, { nodes: [node] });
-const values = await createStoryboard(async generator => {
-  const scene = await generator.generateScene({
+const sprite = client.scene3d.createSprite({ texturePath: 'sb/dot.png', origin: 4 });
+const node = client.scene3d.createNode({ name: 'root' });
+const scene3d = client.scene3d.addChild(sprite, { nodes: [node] });
+const values = createStoryboard(generator => {
+  const scene = generator.generateScene({
     scene: { scene3d: { nodes: scene3d.nodes, options: { endTime: 0 } } },
   });
   return { sprite, node, scene };
@@ -552,8 +571,8 @@ The runtime traits also provide bulk `add_children` helpers mirroring the
 reference toolkit's `Add(children)` node API.
 
 ```ts
-const scene = await client.scene2d.addChildren([sprite, storyboardLayer], { root });
-const scene3d = await client.scene3d.addChildren([sprite, storyboardLayer], { nodes: [] });
+const scene = client.scene2d.addChildren([sprite, storyboardLayer], { root });
+const scene3d = client.scene3d.addChildren([sprite, storyboardLayer], { nodes: [] });
 ```
 
 `Parsing.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
@@ -573,10 +592,10 @@ an optional `osbLayer` assignment) or an `index` (searching layers in draw order
 optionally filtered by `osbLayer`):
 
 ```ts
-const lyrics = await sb.getLayer('Lyrics', OsbLayer.Overlay); // resolves or creates
-const hud = await sb.getLayer('Hud', OsbLayer.Pass); // resolves or creates
-const background = await sb.getLayer(0);
-const foreground = await sb.getLayer(0, OsbLayer.Foreground);
+const lyrics = sb.getLayer('Lyrics', OsbLayer.Overlay); // resolves or creates
+const hud = sb.getLayer('Hud', OsbLayer.Pass); // resolves or creates
+const background = sb.getLayer(0);
+const foreground = sb.getLayer(0, OsbLayer.Foreground);
 ```
 
 Layers and groups can host nested groups. A `Group` exposes the layer container
@@ -585,10 +604,10 @@ sprite-style transform commands that resolve with vector math into every
 descendant sprite:
 
 ```ts
-const group = await foreground.createGroup();
-await group.rotate(Easing.OutSine, 0, 1000, 0, 0.35);
-await group.fade(OsbEasing.OutQuad, 0, 1000, 1, 0.8);
-const child = await group.createSprite('sb/child.png', OsbOrigin.Centre);
+const group = foreground.createGroup();
+group.rotate(Easing.OutSine, 0, 1000, 0, 0.35);
+group.fade(OsbEasing.OutQuad, 0, 1000, 1, 0.8);
+const child = group.createSprite('sb/child.png', OsbOrigin.Centre);
 ```
 
 Group handles are shared with layer handles, so `layer.createGroup()` and
@@ -614,7 +633,7 @@ operation per effect. A factory takes the effect's visible parameters and
 merges EffectCraft's defaults, returning the unified `Effect` model:
 
 ```ts
-await createStoryboard(async generator => {
+createStoryboard(generator => {
   const world = generator.createWorld();
   const blur = BlurSharpenEffects.createGaussianBlur({ blurriness: 12 });
   const adjustment = world.createEffectLayer2d({
@@ -649,14 +668,14 @@ added to worlds and timelines. The active camera and active scene are the
 active-command entries with the largest index:
 
 ```ts
-const world = await sb.createWorld({ name: 'main' });
-const scene = await sb.createScene2d();
-const timeline = await sb.createTimeline({ name: 'context' });
+const world = sb.createWorld({ name: 'main' });
+const scene = sb.createScene2d();
+const timeline = sb.createTimeline({ name: 'context' });
 
-const camA = await client.camera2d.create();
-const camB = { ...(await client.camera2d.create()), index: 10 };
-const withCamera = await client.world.addCamera({ world, camera: { camera2d: camB } });
-const active = await client.world.activeCamera({ world: withCamera, time: 0 });
+const camA = client.camera2d.create();
+const camB = { ...(client.camera2d.create()), index: 10 };
+const withCamera = client.world.addCamera({ world, camera: { camera2d: camB } });
+const active = client.world.activeCamera({ world: withCamera, time: 0 });
 ```
 
 Worlds also inherit node transform fields (`position`, `scale`, `rotation`,
@@ -678,12 +697,12 @@ A timeline context can host scenes and owns switchable mapsets and
 difficulty first:
 
 ```ts
-await sb.assignMapset({
+sb.assignMapset({
   mapset: { name: 'mapset', beatmaps: [easy, hard] },
 });
-await sb.selectDifficulty({ difficulty: 'Hard' });
-const bpm = await sb.bpmAt({ time: 0 });
-const context = await sb.activeContext({ time: 0 });
+sb.selectDifficulty({ difficulty: 'Hard' });
+const bpm = sb.bpmAt({ time: 0 });
+const context = sb.activeContext({ time: 0 });
 ```
 
 The stateless `World.*` and `TimelineContext.*` clients provide the same value
@@ -778,16 +797,16 @@ command reduction concurrently when `multithreaded` is enabled; it defaults to
 `true` and produces the same sorted result as the single-threaded path.
 
 ```ts
-const storyboard = await createStoryboard(async generator => {
-  const layer = await generator.getLayer2d('Foreground');
-  const text = await layer.createText('hello', { x: 320, y: 240 }, TextUnit.Letter, { size: 24 });
-  await text.move(OsbEasing.OutCubic, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 120 });
-  await text.configure({ activeSpans: [{ inPoint: 250 }] });
+const storyboard = createStoryboard(generator => {
+  const layer = generator.getLayer2d('Foreground');
+  const text = layer.createText('hello', { x: 320, y: 240 }, TextUnit.Letter, { size: 24 });
+  text.move(OsbEasing.OutCubic, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 120 });
+  text.configure({ activeSpans: [{ inPoint: 250 }] });
 
-  const options = await generator.createGenerateOptions({
-    sampling: { move: await generator.createSamplingMove(SamplingAlgorithm.EasingFit, 0.5) },
-    offsets: [await generator.createCommandOffset(1000)],
-    loops: [await generator.createCommandLoop(4, null, ['fade'])],
+  const options = generator.createGenerateOptions({
+    sampling: { move: generator.createSamplingMove(SamplingAlgorithm.EasingFit, 0.5) },
+    offsets: [generator.createCommandOffset(1000)],
+    loops: [generator.createCommandLoop(4, null, ['fade'])],
   });
   return generator.generate(options);
 });

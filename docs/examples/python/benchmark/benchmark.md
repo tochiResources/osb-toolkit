@@ -21,6 +21,10 @@ Run from the repository root:
 python examples/python/benchmark/benchmark.py
 ```
 
+**Contents**
+
+- [Results](#results)
+
 ## Results
 
 <BenchmarkResults sdk="python" />
@@ -60,14 +64,14 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
+import helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import client
 from osbtk.bridge import set_filesystem_context
 from osbtk.client.options import StoryboardVideoOptions, TextRequestOptions
 from osbtk.models import OptimizeOptions, VideoPreset
 
-from shared.angelic import build_angelic_layer
+from storyboard.angelic import build_angelic_layer
 
 
 def setting(name: str, fallback: int) -> int:
@@ -311,14 +315,14 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
+import helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import client
 from osbtk.bridge import set_filesystem_context
 from osbtk.client.options import StoryboardVideoOptions, TextRequestOptions
 from osbtk.models import OptimizeOptions, VideoPreset
 
-from shared.angelic import build_angelic_layer
+from storyboard.angelic import build_angelic_layer
 
 
 def setting(name: str, fallback: int) -> int:

@@ -14,7 +14,7 @@ Constructors, channel transforms and generic call.
 Source: [`examples/cpp/libraries/keyframe.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/keyframe.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

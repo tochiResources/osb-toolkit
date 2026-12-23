@@ -14,7 +14,7 @@ Runtime and generator transaction rollback/commit behavior.
 Source: [`examples/cpp/runtime/transactions.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/transactions.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

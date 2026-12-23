@@ -19,7 +19,7 @@ using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 using Generator = tochiRes.osbTK.Client.Runtime.Generator;
 using Node2dModel = tochiRes.osbTK.Model.Node2d;

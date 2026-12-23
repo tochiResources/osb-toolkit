@@ -36,7 +36,7 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -52,8 +52,8 @@ func must[T any](value T, _ any, err error) T {
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("libraries-text")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("libraries-text")
+	defer helpers.RemoveDirAll(root)
 	client, err := clientkit.New()
 	if err != nil {
 		panic(err)
@@ -65,9 +65,9 @@ func main() {
 	effects := osb.NewImageOptions()
 	effects.SetOutline(*outline)
 	style := osb.TextStyle{
-		Size:          shared.Ptr(32.0),
+		Size:          helpers.Ptr(32.0),
 		Color:         &osb.Color4{R: 1, G: 1, B: 1, A: 1},
-		LetterSpacing: shared.Ptr(2.0),
+		LetterSpacing: helpers.Ptr(2.0),
 	}
 	style.SetEffects(*effects)
 
@@ -81,23 +81,23 @@ func main() {
 
 	// One PNG per word; Cleanup removes stale unit images from the folder.
 	units := options.NewTextUnitsOptions("Hello wide world", filepath.Join(root, "words"))
-	units.Unit = shared.Ptr(osb.TEXTUNIT_WORD)
+	units.Unit = helpers.Ptr(osb.TEXTUNIT_WORD)
 	units.Style = &style
-	units.Cleanup = shared.Ptr(true)
+	units.Cleanup = helpers.Ptr(true)
 	words := must(client.Text.RenderUnits(ctx, units))
 
 	// CreateText returns a new group holding one sprite per letter, in reading order.
 	placed := map[string]any{}
 	err = clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
-		if _, _, err := sb.ConfigureContext(ctx, options.GeneratorContextOptions{MapsetPath: shared.Ptr(root)}); err != nil {
+		if _, _, err := sb.ConfigureContext(ctx, options.GeneratorContextOptions{MapsetPath: helpers.Ptr(root)}); err != nil {
 			return err
 		}
-		layer := must(sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")}))
+		layer := must(sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")}))
 		create := options.NewLayerTextCreateOptions("HELLO")
 		create.Position = &osb.Vector2{X: 320, Y: 240}
-		create.Unit = shared.Ptr(osb.TEXTUNIT_LETTER)
+		create.Unit = helpers.Ptr(osb.TEXTUNIT_LETTER)
 		create.Style = &style
-		create.Anchor = shared.Ptr(osb.OSBORIGIN_CENTRE)
+		create.Anchor = helpers.Ptr(osb.OSBORIGIN_CENTRE)
 		text := must(layer.CreateText(ctx, create))
 		defer text.Close()
 
@@ -109,8 +109,8 @@ func main() {
 			if _, err := letter.Command(ctx, options.CommandOptions{
 				Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: start, EndTime: start + 300,
 				Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
-				Start:  shared.Ptr(shared.ScalarCommandValue(0)),
-				End:    shared.Ptr(shared.ScalarCommandValue(1)),
+				Start:  &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+				End:    &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
 			}); err != nil {
 				return err
 			}
@@ -126,10 +126,10 @@ func main() {
 
 	// A prepared glyph atlas lays out one sprite per glyph.
 	atlas := osb.GlyphAtlas{
-		LineHeight: shared.Ptr(16.0),
+		LineHeight: helpers.Ptr(16.0),
 		Glyphs: map[string]osb.Glyph{
-			"A": {Sprite: "sb/a.png", Advance: shared.Ptr(12.0), Width: shared.Ptr(10.0), Height: shared.Ptr(12.0)},
-			"B": {Sprite: "sb/b.png", Advance: shared.Ptr(11.0), Width: shared.Ptr(10.0), Height: shared.Ptr(12.0)},
+			"A": {Sprite: "sb/a.png", Advance: helpers.Ptr(12.0), Width: helpers.Ptr(10.0), Height: helpers.Ptr(12.0)},
+			"B": {Sprite: "sb/b.png", Advance: helpers.Ptr(11.0), Width: helpers.Ptr(10.0), Height: helpers.Ptr(12.0)},
 		},
 	}
 	layout := must(client.Text.Layout(ctx, options.NewTextLayoutOptions("AB", atlas)))
@@ -138,7 +138,7 @@ func main() {
 	for _, unit := range words.Units {
 		wordTexts = append(wordTexts, unit.Text)
 	}
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"size":    []float64{metrics.Width, metrics.Height},
 		"image":   []int32{image.Width, image.Height},
 		"words":   wordTexts,
@@ -158,7 +158,7 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -174,8 +174,8 @@ func must[T any](value T, _ any, err error) T {
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("libraries-text")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("libraries-text")
+	defer helpers.RemoveDirAll(root)
 	client, err := clientkit.New()
 	if err != nil {
 		panic(err)
@@ -190,9 +190,9 @@ outline := must(client.Image.CreateOutline(ctx, options.NewImageOutlineCreateOpt
 effects := osb.NewImageOptions()
 effects.SetOutline(*outline)
 style := osb.TextStyle{
-	Size:          shared.Ptr(32.0),
+	Size:          helpers.Ptr(32.0),
 	Color:         &osb.Color4{R: 1, G: 1, B: 1, A: 1},
-	LetterSpacing: shared.Ptr(2.0),
+	LetterSpacing: helpers.Ptr(2.0),
 }
 style.SetEffects(*effects)
 
@@ -209,9 +209,9 @@ One PNG per word; Cleanup removes stale unit images from the folder.
 
 ```go
 units := options.NewTextUnitsOptions("Hello wide world", filepath.Join(root, "words"))
-units.Unit = shared.Ptr(osb.TEXTUNIT_WORD)
+units.Unit = helpers.Ptr(osb.TEXTUNIT_WORD)
 units.Style = &style
-units.Cleanup = shared.Ptr(true)
+units.Cleanup = helpers.Ptr(true)
 words := must(client.Text.RenderUnits(ctx, units))
 ```
 
@@ -220,15 +220,15 @@ CreateText returns a new group holding one sprite per letter, in reading order.
 ```go
 placed := map[string]any{}
 err = clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
-	if _, _, err := sb.ConfigureContext(ctx, options.GeneratorContextOptions{MapsetPath: shared.Ptr(root)}); err != nil {
+	if _, _, err := sb.ConfigureContext(ctx, options.GeneratorContextOptions{MapsetPath: helpers.Ptr(root)}); err != nil {
 		return err
 	}
-	layer := must(sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")}))
+	layer := must(sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")}))
 	create := options.NewLayerTextCreateOptions("HELLO")
 	create.Position = &osb.Vector2{X: 320, Y: 240}
-	create.Unit = shared.Ptr(osb.TEXTUNIT_LETTER)
+	create.Unit = helpers.Ptr(osb.TEXTUNIT_LETTER)
 	create.Style = &style
-	create.Anchor = shared.Ptr(osb.OSBORIGIN_CENTRE)
+	create.Anchor = helpers.Ptr(osb.OSBORIGIN_CENTRE)
 	text := must(layer.CreateText(ctx, create))
 	defer text.Close()
 ```
@@ -243,8 +243,8 @@ Each letter is a sprite of the text's group; animate them one after another.
 		if _, err := letter.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: start, EndTime: start + 300,
 			Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
-			Start:  shared.Ptr(shared.ScalarCommandValue(0)),
-			End:    shared.Ptr(shared.ScalarCommandValue(1)),
+			Start:  &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+			End:    &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
 		}); err != nil {
 			return err
 		}
@@ -263,10 +263,10 @@ A prepared glyph atlas lays out one sprite per glyph.
 
 ```go
 atlas := osb.GlyphAtlas{
-	LineHeight: shared.Ptr(16.0),
+	LineHeight: helpers.Ptr(16.0),
 	Glyphs: map[string]osb.Glyph{
-		"A": {Sprite: "sb/a.png", Advance: shared.Ptr(12.0), Width: shared.Ptr(10.0), Height: shared.Ptr(12.0)},
-		"B": {Sprite: "sb/b.png", Advance: shared.Ptr(11.0), Width: shared.Ptr(10.0), Height: shared.Ptr(12.0)},
+		"A": {Sprite: "sb/a.png", Advance: helpers.Ptr(12.0), Width: helpers.Ptr(10.0), Height: helpers.Ptr(12.0)},
+		"B": {Sprite: "sb/b.png", Advance: helpers.Ptr(11.0), Width: helpers.Ptr(10.0), Height: helpers.Ptr(12.0)},
 	},
 }
 layout := must(client.Text.Layout(ctx, options.NewTextLayoutOptions("AB", atlas)))
@@ -275,7 +275,7 @@ wordTexts := make([]string, 0, len(words.Units))
 for _, unit := range words.Units {
 	wordTexts = append(wordTexts, unit.Text)
 }
-shared.Print(map[string]any{
+helpers.Print(map[string]any{
 	"size":    []float64{metrics.Width, metrics.Height},
 	"image":   []int32{image.Width, image.Height},
 	"words":   wordTexts,

@@ -14,7 +14,7 @@ Nodes, sprites, lines, triangles, meshes and baking.
 Source: [`examples/cpp/libraries/scene3d.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/scene3d.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

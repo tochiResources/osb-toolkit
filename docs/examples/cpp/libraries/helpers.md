@@ -14,7 +14,7 @@ Typed motion-graphics helper namespaces and the generated Helpers client.
 Source: [`examples/cpp/libraries/helpers.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/helpers.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

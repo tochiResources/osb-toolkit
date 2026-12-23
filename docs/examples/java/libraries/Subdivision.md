@@ -22,7 +22,7 @@ import moe.tochi.osbtk.api.SubdivisionAPI;
 import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.SpriteProjectionGrid;
 import moe.tochi.osbtk.model.Vector2;
-import shared.Examples;
+import examples.Examples;
 
 /** Subdivision library: tessellating a quad sprite against a projected grid. */
 public final class Subdivision {

@@ -26,16 +26,16 @@ import (
 	"context"
 	"path/filepath"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("libraries-procedural")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("libraries-procedural")
+	defer helpers.RemoveDirAll(root)
 	shapeOutput := filepath.Join(root, "shape.png")
 
 	client, err := clientkit.New()
@@ -43,7 +43,7 @@ func main() {
 		panic(err)
 	}
 
-	procedural := shared.Attempt("Procedural.generate", func() (map[string]any, error) {
+	procedural := helpers.Attempt("Procedural.generate", func() (map[string]any, error) {
 		var shape osb.Shape
 		shape.SetKind(osb.SHAPEKIND_RECT)
 		shape.SetCenter(osb.Vector2{X: 16, Y: 16})
@@ -54,16 +54,16 @@ func main() {
 		}
 		projection := osb.SpriteProjectionGridAsSpriteProjection(&osb.SpriteProjectionGrid{
 			Mode:    "grid",
-			SlicesX: shared.Ptr(int32(2)),
-			SlicesY: shared.Ptr(int32(2)),
+			SlicesX: helpers.Ptr(int32(2)),
+			SlicesY: helpers.Ptr(int32(2)),
 		})
-		result, _, err := client.Procedural.Generate(ctx, options.SpriteGenerateOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osb.Vector2{X: 100, Y: 100}, Context: shared.CameraContext(), Projection: projection, SourcePath: shapeOutput, OutDir: filepath.Join(root, "procedural")})
+		result, _, err := client.Procedural.Generate(ctx, options.SpriteGenerateOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osb.Vector2{X: 100, Y: 100}, Context: helpers.CameraContext(), Projection: projection, SourcePath: shapeOutput, OutDir: filepath.Join(root, "procedural")})
 		if err != nil {
 			return nil, err
 		}
 		return map[string]any{"cells": len(result.Cells)}, nil
 	})
 
-	shared.Print(map[string]any{"procedural": procedural})
+	helpers.Print(map[string]any{"procedural": procedural})
 }
 ```

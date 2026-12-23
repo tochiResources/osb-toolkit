@@ -20,7 +20,7 @@ import moe.tochi.osbtk.StoryboardOptions;
 import moe.tochi.osbtk.osb;
 import moe.tochi.osbtk.client.runtime.Layer;
 import moe.tochi.osbtk.model.OsbOrigin;
-import shared.Examples;
+import examples.Examples;
 
 /** Runtime and generator transaction rollback/commit behavior. */
 public final class Transactions {

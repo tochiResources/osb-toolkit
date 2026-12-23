@@ -14,7 +14,7 @@ Helpers, metadata and class guards.
 Source: [`examples/cpp/runtime/animations_and_samples.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/animations_and_samples.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

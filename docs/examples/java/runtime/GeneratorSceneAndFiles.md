@@ -25,7 +25,7 @@ import moe.tochi.osbtk.model.BeatmapsResult;
 import moe.tochi.osbtk.model.BitmapInfo;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Storyboard;
-import shared.Examples;
+import examples.Examples;
 
 /** Live generator scene operations and file-backed mapset/project queries. */
 public final class GeneratorSceneAndFiles {

@@ -18,7 +18,7 @@ Source: [`examples/cpp/libraries/text.cpp`](https://github.com/tochiResources/os
 ```cpp
 // Text: styled text rendered to PNGs, split into letters, words or lines, and
 // placed as storyboard sprites. Glyph atlases cover prepared bitmap fonts.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -103,7 +103,7 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

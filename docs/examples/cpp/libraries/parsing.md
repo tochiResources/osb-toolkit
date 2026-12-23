@@ -17,7 +17,7 @@ Source: [`examples/cpp/libraries/parsing.cpp`](https://github.com/tochiResources
 
 ```cpp
 // Parsing library: inline/file parsing, simplification, `.osu` export and `.osz` archives.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -77,7 +77,7 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

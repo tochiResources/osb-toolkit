@@ -27,7 +27,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -35,8 +35,8 @@ import (
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("libraries-media")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("libraries-media")
+	defer helpers.RemoveDirAll(root)
 	shapeOutput := filepath.Join(root, "shape.png")
 
 	client, err := clientkit.New()
@@ -44,7 +44,7 @@ func main() {
 		panic(err)
 	}
 
-	results := shared.Attempt("Media", func() (map[string]any, error) {
+	results := helpers.Attempt("Media", func() (map[string]any, error) {
 		var shape osb.Shape
 		shape.SetKind(osb.SHAPEKIND_RECT)
 		shape.SetCenter(osb.Vector2{X: 16, Y: 16})
@@ -72,11 +72,11 @@ func main() {
 			return nil, err
 		}
 		audioPath := filepath.Join(root, "extracted.wav")
-		audio := shared.Attempt("Media.extractAudio", func() (string, error) {
+		audio := helpers.Attempt("Media.extractAudio", func() (string, error) {
 			_, err := client.Media.ExtractAudio(ctx, options.ExtractAudioOptions{Input: clipPath, Output: audioPath})
 			return "ok", err
 		})
-		storyboard, _, err := client.Media.ExportStoryboardVideo(ctx, options.StoryboardVideoOptions{Text: shared.OSB, ResourceDir: root, Output: filepath.Join(root, "storyboard.mp4"), Width: 320, Height: 180, End: shared.Ptr(0.1), Fps: shared.Ptr(2.0)})
+		storyboard, _, err := client.Media.ExportStoryboardVideo(ctx, options.StoryboardVideoOptions{Text: helpers.OSB, ResourceDir: root, Output: filepath.Join(root, "storyboard.mp4"), Width: 320, Height: 180, End: helpers.Ptr(0.1), Fps: helpers.Ptr(2.0)})
 		if err != nil {
 			return nil, err
 		}
@@ -89,6 +89,6 @@ func main() {
 		}, nil
 	})
 
-	shared.Print(results)
+	helpers.Print(results)
 }
 ```

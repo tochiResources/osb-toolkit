@@ -25,10 +25,10 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -87,11 +87,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	arc, _, err := client.Curve.Arc(ctx, options.ArcOptions{Center: osb.Vector2{X: 0, Y: 0}, Radius: 20, StartAngle: 0, SweepAngle: 180, Count: shared.Ptr(int32(9))})
+	arc, _, err := client.Curve.Arc(ctx, options.ArcOptions{Center: osb.Vector2{X: 0, Y: 0}, Radius: 20, StartAngle: 0, SweepAngle: 180, Count: helpers.Ptr(int32(9))})
 	if err != nil {
 		panic(err)
 	}
-	ellipse, _, err := client.Curve.Ellipse(ctx, options.EllipseOptions{Center: osb.Vector2{X: 0, Y: 0}, RadiusX: 20, RadiusY: 10, Count: shared.Ptr(int32(12))})
+	ellipse, _, err := client.Curve.Ellipse(ctx, options.EllipseOptions{Center: osb.Vector2{X: 0, Y: 0}, RadiusX: 20, RadiusY: 10, Count: helpers.Ptr(int32(12))})
 	if err != nil {
 		panic(err)
 	}
@@ -107,7 +107,7 @@ func main() {
 		{X: 0, Y: 0},
 		{X: 10, Y: 0},
 		{X: 10, Y: 10},
-	}, Width: 2, Closed: shared.Ptr(false)})
+	}, Width: 2, Closed: helpers.Ptr(false)})
 	if err != nil {
 		panic(err)
 	}
@@ -124,7 +124,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"bounds":       bounds,
 		"length":       length,
 		"point":        point,

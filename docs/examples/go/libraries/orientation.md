@@ -25,10 +25,10 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -43,11 +43,11 @@ func main() {
 		Mode: "legacy",
 		Axis: &axis,
 	})
-	resolved, _, err := client.Orientation.Resolve(ctx, options.OrientationResolveOptions{Orientation: orientation, Context: shared.CameraContext()})
+	resolved, _, err := client.Orientation.Resolve(ctx, options.OrientationResolveOptions{Orientation: orientation, Context: helpers.CameraContext()})
 	if err != nil {
 		panic(err)
 	}
 
-	shared.Print(resolved)
+	helpers.Print(resolved)
 }
 ```

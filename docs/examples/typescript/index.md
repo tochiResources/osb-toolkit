@@ -11,9 +11,20 @@ editLink: false
 These examples use the public `@tochii/osb-sdk-js` entry point and the osbClient
 generated clients. Examples are grouped by category folder, with each example in
 its own runnable file. Shared fixtures and host helpers live in
-[`shared/helpers.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/shared/helpers.ts).
+[`helpers.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/helpers.ts).
+
+**Contents**
+
+- [Storyboard](#storyboard)
+- [Runtime](#runtime)
+- [Libraries](#libraries)
+- [Operations](#operations)
+- [Benchmark](#benchmark)
+- [Running](#running)
 
 ## Storyboard
+
+The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK storyboard sources in [`storyboard/angelic/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/storyboard/angelic) using the runtime generator, 2D/3D layer and scene APIs. The docs page for the full pipeline includes those sources, split per Storybrew effect, with the layer setup and world-bake walkthrough.
 
 | File                                                        | What it shows                                                                                                                                                                                                       |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

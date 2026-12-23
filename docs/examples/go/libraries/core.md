@@ -25,7 +25,7 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -78,7 +78,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"version":      version,
 		"eased":        eased,
 		"customEased":  customEased,

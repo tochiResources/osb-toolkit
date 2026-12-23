@@ -28,18 +28,18 @@ import (
 	goruntime "runtime"
 	"sort"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 )
 
 func main() {
-	root := shared.CreateTempRoot("libraries-io")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("libraries-io")
+	defer helpers.RemoveDirAll(root)
 	ioDir := filepath.Join(root, "io")
 	if err := os.MkdirAll(ioDir, 0o755); err != nil {
 		panic(err)
 	}
 	ioPath := filepath.Join(ioDir, "a.txt")
-	if err := shared.WriteText(ioPath, "hello"); err != nil {
+	if err := helpers.WriteText(ioPath, "hello"); err != nil {
 		panic(err)
 	}
 	copied := filepath.Join(ioDir, "b.txt")
@@ -77,7 +77,7 @@ func main() {
 	}
 	sort.Strings(names)
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"environment": map[string]string{
 			"goos":   goruntime.GOOS,
 			"goarch": goruntime.GOARCH,

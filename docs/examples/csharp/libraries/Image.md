@@ -22,7 +22,7 @@ using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 using ImageGen = tochiRes.osbTK.Client.Libraries.ImageGen;
 using ImageLib = tochiRes.osbTK.Client.Libraries.Image;
 
@@ -110,7 +110,7 @@ using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 using ImageGen = tochiRes.osbTK.Client.Libraries.ImageGen;
 using ImageLib = tochiRes.osbTK.Client.Libraries.Image;
 

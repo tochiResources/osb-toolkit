@@ -14,7 +14,7 @@ Bounding boxes, sampling, tangents, distances, fit/stroke and booleans.
 Source: [`examples/cpp/libraries/curve.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/curve.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

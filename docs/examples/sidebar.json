@@ -16,6 +16,58 @@
         "collapsed": true,
         "items": [
           {
+            "text": "Abstract 3D",
+            "link": "/examples/typescript/storyboard/angelic/abstract3d"
+          },
+          {
+            "text": "Beatmap",
+            "link": "/examples/typescript/storyboard/angelic/beatmap"
+          },
+          {
+            "text": "Hitobject follow",
+            "link": "/examples/typescript/storyboard/angelic/effects/hitobject-follow"
+          },
+          {
+            "text": "Hitobject highlight",
+            "link": "/examples/typescript/storyboard/angelic/effects/hitobject-highlight"
+          },
+          {
+            "text": "Effects",
+            "link": "/examples/typescript/storyboard/angelic/effects/index"
+          },
+          {
+            "text": "Lyrics",
+            "link": "/examples/typescript/storyboard/angelic/effects/lyrics"
+          },
+          {
+            "text": "Main",
+            "link": "/examples/typescript/storyboard/angelic/effects/main"
+          },
+          {
+            "text": "Particles",
+            "link": "/examples/typescript/storyboard/angelic/effects/particles"
+          },
+          {
+            "text": "Phyllotaxis",
+            "link": "/examples/typescript/storyboard/angelic/effects/phyllotaxis"
+          },
+          {
+            "text": "Pulses",
+            "link": "/examples/typescript/storyboard/angelic/effects/pulses"
+          },
+          {
+            "text": "Trademark",
+            "link": "/examples/typescript/storyboard/angelic/effects/trademark"
+          },
+          {
+            "text": "Pipeline",
+            "link": "/examples/typescript/storyboard/angelic/index"
+          },
+          {
+            "text": "Particles 3D",
+            "link": "/examples/typescript/storyboard/angelic/particles3d"
+          },
+          {
             "text": "Full storyboard pipeline",
             "link": "/examples/typescript/storyboard/full-pipeline"
           },
@@ -216,6 +268,58 @@
         "collapsed": true,
         "items": [
           {
+            "text": "Pipeline",
+            "link": "/examples/python/storyboard/angelic/__init__"
+          },
+          {
+            "text": "Abstract 3D",
+            "link": "/examples/python/storyboard/angelic/abstract3d"
+          },
+          {
+            "text": "Beatmap",
+            "link": "/examples/python/storyboard/angelic/beatmap"
+          },
+          {
+            "text": "Effects",
+            "link": "/examples/python/storyboard/angelic/effects/__init__"
+          },
+          {
+            "text": "Hitobject follow",
+            "link": "/examples/python/storyboard/angelic/effects/hitobject_follow"
+          },
+          {
+            "text": "Hitobject highlight",
+            "link": "/examples/python/storyboard/angelic/effects/hitobject_highlight"
+          },
+          {
+            "text": "Lyrics",
+            "link": "/examples/python/storyboard/angelic/effects/lyrics"
+          },
+          {
+            "text": "Main",
+            "link": "/examples/python/storyboard/angelic/effects/main"
+          },
+          {
+            "text": "Particles",
+            "link": "/examples/python/storyboard/angelic/effects/particles"
+          },
+          {
+            "text": "Phyllotaxis",
+            "link": "/examples/python/storyboard/angelic/effects/phyllotaxis"
+          },
+          {
+            "text": "Pulses",
+            "link": "/examples/python/storyboard/angelic/effects/pulses"
+          },
+          {
+            "text": "Trademark",
+            "link": "/examples/python/storyboard/angelic/effects/trademark"
+          },
+          {
+            "text": "Particles 3D",
+            "link": "/examples/python/storyboard/angelic/particles3d"
+          },
+          {
             "text": "Full storyboard pipeline",
             "link": "/examples/python/storyboard/full_pipeline"
           },
@@ -414,6 +518,54 @@
           {
             "text": "Simple storyboard",
             "link": "/examples/csharp/storyboard/SimpleStoryboard"
+          },
+          {
+            "text": "Abstract 3D",
+            "link": "/examples/csharp/storyboard/angelic/AngelicAbstract3d"
+          },
+          {
+            "text": "Beatmap",
+            "link": "/examples/csharp/storyboard/angelic/AngelicBeatmap"
+          },
+          {
+            "text": "Hitobject follow",
+            "link": "/examples/csharp/storyboard/angelic/AngelicHitobjectFollow"
+          },
+          {
+            "text": "Hitobject highlight",
+            "link": "/examples/csharp/storyboard/angelic/AngelicHitobjectHighlight"
+          },
+          {
+            "text": "Pipeline",
+            "link": "/examples/csharp/storyboard/angelic/AngelicLayer"
+          },
+          {
+            "text": "Lyrics",
+            "link": "/examples/csharp/storyboard/angelic/AngelicLyrics"
+          },
+          {
+            "text": "Main",
+            "link": "/examples/csharp/storyboard/angelic/AngelicMain"
+          },
+          {
+            "text": "Particles",
+            "link": "/examples/csharp/storyboard/angelic/AngelicParticles"
+          },
+          {
+            "text": "Particles 3D",
+            "link": "/examples/csharp/storyboard/angelic/AngelicParticles3d"
+          },
+          {
+            "text": "Phyllotaxis",
+            "link": "/examples/csharp/storyboard/angelic/AngelicPhyllotaxis"
+          },
+          {
+            "text": "Pulses",
+            "link": "/examples/csharp/storyboard/angelic/AngelicPulses"
+          },
+          {
+            "text": "Trademark",
+            "link": "/examples/csharp/storyboard/angelic/AngelicTrademark"
           }
         ]
       },
@@ -610,6 +762,54 @@
           {
             "text": "Simple storyboard",
             "link": "/examples/java/storyboard/SimpleStoryboard"
+          },
+          {
+            "text": "Abstract 3D",
+            "link": "/examples/java/storyboard/angelic/AngelicAbstract3d"
+          },
+          {
+            "text": "Beatmap",
+            "link": "/examples/java/storyboard/angelic/AngelicBeatmap"
+          },
+          {
+            "text": "Hitobject follow",
+            "link": "/examples/java/storyboard/angelic/AngelicHitobjectFollow"
+          },
+          {
+            "text": "Hitobject highlight",
+            "link": "/examples/java/storyboard/angelic/AngelicHitobjectHighlight"
+          },
+          {
+            "text": "Lyrics",
+            "link": "/examples/java/storyboard/angelic/AngelicLyrics"
+          },
+          {
+            "text": "Main",
+            "link": "/examples/java/storyboard/angelic/AngelicMain"
+          },
+          {
+            "text": "Particle effect",
+            "link": "/examples/java/storyboard/angelic/AngelicParticleEffect"
+          },
+          {
+            "text": "Particles 3D",
+            "link": "/examples/java/storyboard/angelic/AngelicParticles3d"
+          },
+          {
+            "text": "Phyllotaxis",
+            "link": "/examples/java/storyboard/angelic/AngelicPhyllotaxis"
+          },
+          {
+            "text": "Pipeline",
+            "link": "/examples/java/storyboard/angelic/AngelicPipeline"
+          },
+          {
+            "text": "Pulses",
+            "link": "/examples/java/storyboard/angelic/AngelicPulses"
+          },
+          {
+            "text": "Trademark",
+            "link": "/examples/java/storyboard/angelic/AngelicTrademark"
           }
         ]
       },
@@ -795,6 +995,46 @@
         "text": "Storyboard",
         "collapsed": true,
         "items": [
+          {
+            "text": "Hitobject effects",
+            "link": "/examples/go/storyboard/angelic_effects_beatmap"
+          },
+          {
+            "text": "Lyrics",
+            "link": "/examples/go/storyboard/angelic_effects_lyrics"
+          },
+          {
+            "text": "Main",
+            "link": "/examples/go/storyboard/angelic_effects_main"
+          },
+          {
+            "text": "Particles",
+            "link": "/examples/go/storyboard/angelic_effects_particles"
+          },
+          {
+            "text": "Phyllotaxis",
+            "link": "/examples/go/storyboard/angelic_effects_phyllotaxis"
+          },
+          {
+            "text": "Pulses",
+            "link": "/examples/go/storyboard/angelic_effects_pulses"
+          },
+          {
+            "text": "Trademark",
+            "link": "/examples/go/storyboard/angelic_effects_trademark"
+          },
+          {
+            "text": "Pipeline",
+            "link": "/examples/go/storyboard/angelic_layer"
+          },
+          {
+            "text": "Abstract 3D",
+            "link": "/examples/go/storyboard/angelic_scene3d"
+          },
+          {
+            "text": "Particles 3D",
+            "link": "/examples/go/storyboard/angelic_scene3d_particles"
+          },
           {
             "text": "Full storyboard pipeline",
             "link": "/examples/go/storyboard/full_pipeline"
@@ -992,6 +1232,58 @@
         "collapsed": true,
         "items": [
           {
+            "text": "Abstract 3D",
+            "link": "/examples/rust/storyboard/angelic/abstract3d"
+          },
+          {
+            "text": "Beatmap",
+            "link": "/examples/rust/storyboard/angelic/beatmap"
+          },
+          {
+            "text": "Hitobject follow",
+            "link": "/examples/rust/storyboard/angelic/effects/hitobject_follow"
+          },
+          {
+            "text": "Hitobject highlight",
+            "link": "/examples/rust/storyboard/angelic/effects/hitobject_highlight"
+          },
+          {
+            "text": "Lyrics",
+            "link": "/examples/rust/storyboard/angelic/effects/lyrics"
+          },
+          {
+            "text": "Main",
+            "link": "/examples/rust/storyboard/angelic/effects/main"
+          },
+          {
+            "text": "Effects",
+            "link": "/examples/rust/storyboard/angelic/effects/mod"
+          },
+          {
+            "text": "Particles",
+            "link": "/examples/rust/storyboard/angelic/effects/particles"
+          },
+          {
+            "text": "Phyllotaxis",
+            "link": "/examples/rust/storyboard/angelic/effects/phyllotaxis"
+          },
+          {
+            "text": "Pulses",
+            "link": "/examples/rust/storyboard/angelic/effects/pulses"
+          },
+          {
+            "text": "Trademark",
+            "link": "/examples/rust/storyboard/angelic/effects/trademark"
+          },
+          {
+            "text": "Pipeline",
+            "link": "/examples/rust/storyboard/angelic/mod"
+          },
+          {
+            "text": "Particles 3D",
+            "link": "/examples/rust/storyboard/angelic/particles3d"
+          },
+          {
             "text": "Full storyboard pipeline",
             "link": "/examples/rust/storyboard/full_pipeline"
           },
@@ -1167,6 +1459,38 @@
         "text": "Storyboard",
         "collapsed": true,
         "items": [
+          {
+            "text": "Abstract 3D",
+            "link": "/examples/cpp/storyboard/angelic/abstract3d"
+          },
+          {
+            "text": "Pipeline",
+            "link": "/examples/cpp/storyboard/angelic/angelic"
+          },
+          {
+            "text": "Beatmap",
+            "link": "/examples/cpp/storyboard/angelic/beatmap"
+          },
+          {
+            "text": "Hitobject effects",
+            "link": "/examples/cpp/storyboard/angelic/effects_beatmap"
+          },
+          {
+            "text": "Lyrics",
+            "link": "/examples/cpp/storyboard/angelic/effects_lyrics"
+          },
+          {
+            "text": "Main",
+            "link": "/examples/cpp/storyboard/angelic/effects_main"
+          },
+          {
+            "text": "Particles",
+            "link": "/examples/cpp/storyboard/angelic/effects_particles"
+          },
+          {
+            "text": "Particles 3D",
+            "link": "/examples/cpp/storyboard/angelic/particles3d"
+          },
           {
             "text": "Full storyboard pipeline",
             "link": "/examples/cpp/storyboard/full_pipeline"

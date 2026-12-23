@@ -27,7 +27,7 @@ import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.osb;
-import shared.Examples;
+import examples.Examples;
 
 /** Parsing library: inline/file parsing, simplification, `.osu` export and `.osz` archives. */
 public final class Parsing {

@@ -23,7 +23,7 @@ using Animation = tochiRes.osbTK.Client.Runtime.Animation;
 using Sample = tochiRes.osbTK.Client.Runtime.Sample;
 using Sprite = tochiRes.osbTK.Client.Runtime.Sprite;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

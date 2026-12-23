@@ -14,7 +14,7 @@ Generator scene-value factories and scene baking.
 Source: [`examples/cpp/runtime/scene_values.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/scene_values.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

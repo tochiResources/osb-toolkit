@@ -28,7 +28,7 @@ import moe.tochi.osbtk.model.FitResult;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.osb;
-import shared.Examples;
+import examples.Examples;
 
 /** Curve library: bounding boxes, sampling, tangents, distances, fit/stroke and booleans. */
 public final class Curve {

@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import attempt, create_temp_root, remove_tree, write_text, write_wav
+from helpers import attempt, create_temp_root, remove_tree, write_text, write_wav
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client.options import (
@@ -49,7 +49,7 @@ def main() -> None:
     project_file = root / "project.txt"
     write_text(project_file, "project metadata")
 
-    def author(sb: Generator) -> None:
+    def run_example(sb: Generator) -> None:
         generator = sb
         context = generator.configure_context(
             GeneratorContextOptions(
@@ -109,7 +109,7 @@ def main() -> None:
 
     try:
         create_storyboard(
-            StoryboardOptions(width=640, height=480), author
+            StoryboardOptions(width=640, height=480), run_example
         )
     finally:
         remove_tree(root)

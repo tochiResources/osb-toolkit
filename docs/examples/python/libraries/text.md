@@ -36,7 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import create_temp_root, remove_tree
+from helpers import create_temp_root, remove_tree
 
 from osbtk import Generator, create_storyboard, client
 from osbtk.models import (
@@ -136,7 +136,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import create_temp_root, remove_tree
+from helpers import create_temp_root, remove_tree
 
 from osbtk import Generator, create_storyboard, client
 from osbtk.models import (

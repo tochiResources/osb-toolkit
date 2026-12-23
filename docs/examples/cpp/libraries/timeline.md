@@ -14,7 +14,7 @@ Composition, slicing, transforms and generic call.
 Source: [`examples/cpp/libraries/timeline.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/timeline.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

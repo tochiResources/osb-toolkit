@@ -20,12 +20,12 @@ cargo run --manifest-path examples/rust/Cargo.toml --example image
 ```
 
 ```rust
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
-use helpers::{attempt, create_temp_root, v2};
+use helpers::{attempt, create_temp_root};
 use osb_sdk::io;
-use osb_sdk::models::{ImageOptions, RgbaColor, Shape, ShapeKind};
+use osb_sdk::models::{ImageOptions, RgbaColor, Shape, ShapeKind, Vector2};
 use osb_sdk::osb_client::{
     AtlasOptions, Client, ImageProcessOptions, PathOptions, RenderShapesOptions,
 };
@@ -42,7 +42,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
 
     let results = attempt("Image/ImageGen", || -> Result<serde_json::Value, String> {
-        let mut shape = Shape::new(v2(16.0, 16.0), ShapeKind::Rect, v2(16.0, 16.0));
+        let mut shape = Shape::new(
+            Vector2::new(16.0, 16.0),
+            ShapeKind::Rect,
+            Vector2::new(16.0, 16.0),
+        );
         shape.fill = Some(Some(Box::new(RgbaColor {
             r: 255,
             g: 80,
@@ -50,39 +54,39 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             a: 255,
         })));
         let rendered = osb_sdk::osb_client::ImageGen::render_shapes(RenderShapesOptions {
-                width: 32,
-                height: 32,
-                output: shape_output_text.clone(),
-                shapes: vec![shape],
-                background: Some(RgbaColor {
-                    r: 0,
-                    g: 0,
-                    b: 0,
-                    a: 0,
-                }),
-                supersample: Some(2),
-            })
-            .map_err(|error| error.to_string())?;
+            width: 32,
+            height: 32,
+            output: shape_output_text.clone(),
+            shapes: vec![shape],
+            background: Some(RgbaColor {
+                r: 0,
+                g: 0,
+                b: 0,
+                a: 0,
+            }),
+            supersample: Some(2),
+        })
+        .map_err(|error| error.to_string())?;
         let processed = osb_sdk::osb_client::Image::process(ImageProcessOptions {
-                path: shape_output_text.clone(),
-                output: processed_text.clone(),
-                options: ImageOptions {
-                    grayscale: Some(Some(true)),
-                    ..Default::default()
-                },
-            })
-            .map_err(|error| error.to_string())?;
+            path: shape_output_text.clone(),
+            output: processed_text.clone(),
+            options: ImageOptions {
+                grayscale: Some(Some(true)),
+                ..Default::default()
+            },
+        })
+        .map_err(|error| error.to_string())?;
         let info = osb_sdk::osb_client::Image::info(PathOptions {
-                path: processed_text.clone(),
-            })
-            .map_err(|error| error.to_string())?;
+            path: processed_text.clone(),
+        })
+        .map_err(|error| error.to_string())?;
         let atlas = osb_sdk::osb_client::ImageGen::pack_atlas(AtlasOptions {
-                max_width: 64,
-                output: atlas_text.clone(),
-                paths: vec![shape_output_text.clone(), processed_text.clone()],
-                padding: Some(1),
-            })
-            .map_err(|error| error.to_string())?;
+            max_width: 64,
+            output: atlas_text.clone(),
+            paths: vec![shape_output_text.clone(), processed_text.clone()],
+            padding: Some(1),
+        })
+        .map_err(|error| error.to_string())?;
         Ok(json!({
             "rendered": rendered.width,
             "processed": processed.format,

@@ -21,7 +21,7 @@ import moe.tochi.osbtk.model.LegacyAxis;
 import moe.tochi.osbtk.model.ResolvedSpriteOutput;
 import moe.tochi.osbtk.model.SpriteOrientation;
 import moe.tochi.osbtk.model.SpriteOrientationLegacy;
-import shared.Examples;
+import examples.Examples;
 
 /** Orientation library: resolving sprite orientation against a 3D camera context. */
 public final class Orientation {

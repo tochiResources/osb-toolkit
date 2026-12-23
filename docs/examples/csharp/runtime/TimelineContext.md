@@ -19,7 +19,7 @@ using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
 using Parsing = tochiRes.osbTK.Client.Core.Parsing;
-using OsbExamples.Shared;
+using OsbExamples;
 
 using Object2dModel = tochiRes.osbTK.Model.Object2d;
 using Object2dRuntime = tochiRes.osbTK.Client.Runtime.Object2d;

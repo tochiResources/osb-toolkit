@@ -42,7 +42,7 @@ import moe.tochi.osbtk.model.SpriteState;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.TimeRangeResult;
 import moe.tochi.osbtk.model.Vector2;
-import shared.Examples;
+import examples.Examples;
 
 /** Sprite commands, loop/trigger groups, state queries and command editing. */
 public final class Sprites {

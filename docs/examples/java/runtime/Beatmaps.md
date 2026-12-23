@@ -33,7 +33,7 @@ import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.OptionalControlPointResult;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTicksResult;
-import shared.Examples;
+import examples.Examples;
 
 /** Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients. */
 public final class Beatmaps {

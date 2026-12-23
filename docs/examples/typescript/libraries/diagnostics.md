@@ -20,25 +20,25 @@ yarn tsx examples/typescript/libraries/diagnostics.ts
 ```
 
 ```ts
-import { Parsing, createClient } from '@tochii/osb-sdk-js';
+import { Parsing, createClient } from "@tochii/osb-sdk-js";
 
-import { OSB, OSU } from '../shared/helpers';
+import { OSB, OSU } from "../helpers";
 
 const client = createClient();
 
-async function main(): Promise<void> {
-  const beatmap = await Parsing.parseOsu(OSU);
-  const results = {
-    osu: await client.diagnostics.diagnoseOsu(OSU),
-    osb: await client.diagnostics.diagnoseOsb(OSB),
-    beatmap: await client.diagnostics.diagnoseBeatmap({ beatmap }),
-    storyboard: await client.diagnostics.diagnoseStoryboard({
-      storyboard: { layers: [] },
-    }),
-  };
+function main(): void {
+    const beatmap = Parsing.parseOsu(OSU);
+    const results = {
+        osu: client.diagnostics.diagnoseOsu(OSU),
+        osb: client.diagnostics.diagnoseOsb(OSB),
+        beatmap: client.diagnostics.diagnoseBeatmap({ beatmap }),
+        storyboard: client.diagnostics.diagnoseStoryboard({
+            storyboard: { layers: [] },
+        }),
+    };
 
-  console.log(results);
+    console.log(results);
 }
 
-await main();
+main();
 ```

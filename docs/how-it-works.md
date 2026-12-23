@@ -3,6 +3,13 @@
 The Rust workspace is the source of truth: `crates/osb-api` declares the wire
 contract, the runtime crates implement it, and every SDK is generated or thin.
 
+**Contents**
+
+- [1. Contract](#_1-contract)
+- [2. Engine](#_2-engine)
+- [3. Native bridge](#_3-native-bridge)
+- [4. SDK layer](#_4-sdk-layer)
+
 ## 1. Contract
 
 `crates/osb-api` declares the wire contract (one tag per class, one

@@ -17,7 +17,7 @@ Source: [`examples/cpp/runtime/generator_scene_and_files.cpp`](https://github.co
 
 ```cpp
 // Live generator scene operations and file-backed mapset/project queries.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -137,7 +137,7 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

@@ -26,7 +26,7 @@ import moe.tochi.osbtk.client.OriginGetOriginVectorOptions;
 import moe.tochi.osbtk.client.OriginInScreenBoundsOptions;
 import moe.tochi.osbtk.client.OriginResolveAnchor3dOptions;
 import moe.tochi.osbtk.client.OriginResolveAnchorOptions;
-import shared.Examples;
+import examples.Examples;
 
 /** Origin helper client: vectors, bounds, anchor resolution and 3D anchors. */
 public final class Origin {

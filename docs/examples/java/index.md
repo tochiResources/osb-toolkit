@@ -11,9 +11,21 @@ editLink: false
 These examples use the Java binding under [`packages/java/`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/java/)
 (`moe.tochi.osbtk`). Examples are grouped by category folder, with each example
 in its own class and runnable `main` method. Shared fixtures and host helpers
-live in [`shared/Examples.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/shared/Examples.java).
+live in [`Examples.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/Examples.java).
+
+**Contents**
+
+- [Storyboard](#storyboard)
+- [Runtime](#runtime)
+- [Libraries](#libraries)
+- [Scaffolding](#scaffolding)
+- [Operations](#operations)
+- [Benchmark](#benchmark)
+- [Running](#running)
 
 ## Storyboard
+
+The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK storyboard sources in [`storyboard/angelic/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic) split by effect classes (beatmap presets, live 2D effects, lyrics, beatmap-driven spotlights and 3D world bakes). The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
 
 | File                                                          | What it shows                                                                                                                                                                                                                |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -128,9 +140,6 @@ The file-backed and host-dependent examples use the shared `Examples.attempt`
 helper so unsupported or missing file operations report `unavailable` instead
 of aborting the example. On the current native/FFI build:
 
-- `Audio.getFftFrequency` is exposed by the generated client but reports an
-  unknown operation from the bridge; the example captures it and still shows
-  `Audio.fft`.
 - `Color.apply` / `Color.applyChannel` hit the flattened `op` key collision and
   are captured with `attempt`; the equivalent working path is
   `osb.Helpers.lighten(...)` (shown in `Helpers.java`).

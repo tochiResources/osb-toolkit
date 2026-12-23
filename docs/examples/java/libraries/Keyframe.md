@@ -40,7 +40,7 @@ import moe.tochi.osbtk.client.KeyframeScatterOptions;
 import moe.tochi.osbtk.client.KeyframeSimplifyKeyframesOptions;
 import moe.tochi.osbtk.client.KeyframeSmoothKeyframesOptions;
 import moe.tochi.osbtk.client.KeyframeStaggerOptions;
-import shared.Examples;
+import examples.Examples;
 
 /** Keyframe helper client: constructors, channel transforms and generic call. */
 public final class Keyframe {

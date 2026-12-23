@@ -17,18 +17,22 @@ Source: [`examples/cpp/libraries/orientation.cpp`](https://github.com/tochiResou
 
 ```cpp
 // Orientation library: resolving sprite orientation against a 3D camera context.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
         examples::Library lib(examples::find_library());
         // The generated C++ option struct stores `orientation` as a string;
-        // use the raw bridge request so the tagged JSON object is preserved.
-        const std::string fields =
-            "{\"orientation\":{\"mode\":\"legacy\",\"axis\":\"unitX\"},\"context\":" +
+        // send the tagged orientation object directly through the public bridge.
+        const std::string request =
+            "{\"op\":\"Orientation.resolve\",\"orientation\":{\"mode\":\"legacy\",\"axis\":\"unitX\"},"
+            "\"context\":" +
             osbtk::osb_client::json(examples::camera_context()) + "}";
-        examples::print_field("orientation",
-                              examples::raw_call(lib, "Orientation.resolve", fields));
+        const osbtk::sdk::Json result = osbtk::sdk::detail::parse_json(lib.exec(request));
+        if (const osbtk::sdk::Json* error = result.find("error"); error != nullptr) {
+            throw std::runtime_error("osbtk: " + error->string());
+        }
+        examples::print_field("orientation", result);
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
@@ -40,21 +44,25 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
         examples::Library lib(examples::find_library());
 ```
 
-The generated C++ option struct stores `orientation` as a string; use the raw bridge request so the tagged JSON object is preserved.
+The generated C++ option struct stores `orientation` as a string; send the tagged orientation object directly through the public bridge.
 
 ```cpp
-    const std::string fields =
-        "{\"orientation\":{\"mode\":\"legacy\",\"axis\":\"unitX\"},\"context\":" +
+    const std::string request =
+        "{\"op\":\"Orientation.resolve\",\"orientation\":{\"mode\":\"legacy\",\"axis\":\"unitX\"},"
+        "\"context\":" +
         osbtk::osb_client::json(examples::camera_context()) + "}";
-    examples::print_field("orientation",
-                          examples::raw_call(lib, "Orientation.resolve", fields));
+    const osbtk::sdk::Json result = osbtk::sdk::detail::parse_json(lib.exec(request));
+    if (const osbtk::sdk::Json* error = result.find("error"); error != nullptr) {
+        throw std::runtime_error("osbtk: " + error->string());
+    }
+    examples::print_field("orientation", result);
 } catch (const std::exception& error) {
     std::cerr << "FAIL: " << error.what() << "\n";
     return 1;

@@ -21,6 +21,10 @@ Run from the repository root:
 cargo run --release --manifest-path examples/rust/Cargo.toml --example benchmark
 ```
 
+**Contents**
+
+- [Results](#results)
+
 ## Results
 
 <BenchmarkResults sdk="rust" />
@@ -48,7 +52,7 @@ cargo run --release --manifest-path examples/rust/Cargo.toml --example benchmark
 // Run from the repository root:
 //   cargo run --release --manifest-path examples/rust/Cargo.toml --example benchmark
 
-#[path = "../shared/angelic/mod.rs"]
+#[path = "../storyboard/angelic/mod.rs"]
 mod angelic;
 
 use std::fmt::Write as _;
@@ -284,7 +288,9 @@ fn measure_io_context(
     Ok(IoContextBench { write_ms, read_ms })
 }
 
-fn io_benchmarks(osb: &str) -> Result<(IoContextBench, IoContextBench), Box<dyn std::error::Error>> {
+fn io_benchmarks(
+    osb: &str,
+) -> Result<(IoContextBench, IoContextBench), Box<dyn std::error::Error>> {
     let native_path = std::env::temp_dir()
         .join(format!("osbtk-bench-io-{}.osb", std::process::id()))
         .to_string_lossy()
@@ -354,8 +360,12 @@ fn main() {
         .and_then(|path| std::path::Path::new(path).parent())
         .map(|dir| dir.to_string_lossy().into_owned())
         .unwrap_or_else(|| ".".to_string());
-    let video_width = positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0).round().max(1.0) as i32;
-    let video_height = positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0).round().max(1.0) as i32;
+    let video_width = positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0)
+        .round()
+        .max(1.0) as i32;
+    let video_height = positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0)
+        .round()
+        .max(1.0) as i32;
     let video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
     let video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
     let video_output =
@@ -408,7 +418,7 @@ fn main() {
 :::
 
 ```rust
-#[path = "../shared/angelic/mod.rs"]
+#[path = "../storyboard/angelic/mod.rs"]
 mod angelic;
 
 use std::fmt::Write as _;
@@ -644,7 +654,9 @@ fn measure_io_context(
     Ok(IoContextBench { write_ms, read_ms })
 }
 
-fn io_benchmarks(osb: &str) -> Result<(IoContextBench, IoContextBench), Box<dyn std::error::Error>> {
+fn io_benchmarks(
+    osb: &str,
+) -> Result<(IoContextBench, IoContextBench), Box<dyn std::error::Error>> {
     let native_path = std::env::temp_dir()
         .join(format!("osbtk-bench-io-{}.osb", std::process::id()))
         .to_string_lossy()
@@ -714,8 +726,12 @@ let resource_dir = source
     .and_then(|path| std::path::Path::new(path).parent())
     .map(|dir| dir.to_string_lossy().into_owned())
     .unwrap_or_else(|| ".".to_string());
-let video_width = positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0).round().max(1.0) as i32;
-let video_height = positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0).round().max(1.0) as i32;
+let video_width = positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0)
+    .round()
+    .max(1.0) as i32;
+let video_height = positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0)
+    .round()
+    .max(1.0) as i32;
 let video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
 let video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
 let video_output =

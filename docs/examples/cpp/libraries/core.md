@@ -17,7 +17,7 @@ Source: [`examples/cpp/libraries/core.cpp`](https://github.com/tochiResources/os
 
 ```cpp
 // Core concepts: version, easing, origin vectors, bounds and typed math.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -78,7 +78,7 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

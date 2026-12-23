@@ -14,7 +14,7 @@ Amplification, blending, remapping, sampling and generic call.
 Source: [`examples/cpp/libraries/easing.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/easing.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

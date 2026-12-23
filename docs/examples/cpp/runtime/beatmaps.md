@@ -14,7 +14,7 @@ Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint cli
 Source: [`examples/cpp/runtime/beatmaps.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/beatmaps.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

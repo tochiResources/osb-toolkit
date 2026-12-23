@@ -64,12 +64,13 @@ describe('generated SDK package and category layout', { timeout: SOURCE_SCAN_TIM
       expect(manifest.devDependencies['@deltabox/toolchain'], name).toBe('catalog:');
 
       const readme = readFileSync(join(directory, 'README.md'), 'utf8');
-      expect(readme).toContain(`# ${packageName}`);
+      expect(readme).toContain(`# \`${packageName}\``);
       expect(readme).toContain(
-        'docs: [osbtk.tochi.moe](https://osbtk.tochi.moe)'
+        'Full documentation, guides, examples and the API reference live at'
       );
+      expect(readme).toContain('[osbtk.tochi.moe](https://osbtk.tochi.moe)');
       expect(readme).toContain(
-        'github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolkit)'
+        'https://github.com/tochiResources/osb-toolkit/releases/latest'
       );
     }
   });

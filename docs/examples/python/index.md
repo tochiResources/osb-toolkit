@@ -12,15 +12,27 @@ These examples use the public `osbtk` entry point, its generated models and
 clients, and the handle-bound runtime clients. Examples are grouped by category
 folder, with each example in its own runnable file. Shared fixtures, temporary
 file staging and host helpers live in
-[`shared/helpers.py`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/python/shared/helpers.py); it also adds `packages/python` to
+[`helpers.py`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/python/helpers.py); it also adds `packages/python` to
 `sys.path`, so no install step is required in a checkout.
 
+**Contents**
+
+- [Storyboard](#storyboard)
+- [Runtime](#runtime)
+- [Libraries](#libraries)
+- [Operations](#operations)
+- [Benchmark](#benchmark)
+- [Running](#running)
+- [Notes and SDK limitations](#notes-and-sdk-limitations)
+
 ## Storyboard
+
+The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the storyboard sources in [`storyboard/angelic/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/python/storyboard/angelic), split by beatmap presets and 2D/3D effect modules. The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
 
 | File                                                        | What it shows                                                                                                                                                                                                                                                                                                                       |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`simple_storyboard.py`](./storyboard/simple_storyboard) | A runnable minimal storyboard: `create_storyboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and parsing.                                                                                                                                    |
-| [`full_pipeline.py`](./storyboard/full_pipeline)         | End-to-end pipeline recreating the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://osu.ppy.sh/users/3664366) ([mapset](https://osu.ppy.sh/beatmapsets/2301567)) with live 2D effects, synthetic beatmap parsing and 3D world bakes, then diagnostics, optimized `.osb` export, parser round-trip and file output. |
+| [`full_pipeline.py`](./storyboard/full_pipeline)         | End-to-end pipeline recreating the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://osu.ppy.sh/users/3664366) ([mapset](https://osu.ppy.sh/beatmapsets/2301567)) with live 2D effects, fixture mapset beatmap data, runtime layer text and 3D world bakes, then diagnostics, optimized `.osb` export, parser round-trip and file output. |
 
 ## Runtime
 
@@ -120,7 +132,7 @@ python -m compileall -q examples/python
 
 - The Python SDK does not expose a filesystem IO library (`client.io`), so there is
   no `libraries/io.py` mirror. Examples stage and remove temporary files through
-  standard-library `pathlib`/`tempfile` helpers in `shared/helpers.py`.
+  standard-library `pathlib`/`tempfile` helpers in `helpers.py`.
 - Some generated clients are not attached to the `client` singleton on the Python
   SDK (`Generator`, `Loop`, `Orientation`, `Subdivision`, `Procedural`, `Text`,
   camera and 3D value clients). Those examples build the generated client with

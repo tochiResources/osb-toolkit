@@ -1,25 +1,56 @@
 # tochiRes.osbTK
 
-docs: [osbtk.tochi.moe](https://osbtk.tochi.moe)
-github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolkit)
+[![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../../../LICENSE)
+[![docs](https://img.shields.io/badge/docs-osbtk.tochi.moe-blue)](https://osbtk.tochi.moe)
 
-## Frameworks
+Typed C# SDK for osu! storyboarding, powered by the shared Rust engine through
+the native `osb_native` library.
 
-The package targets `netstandard2.0` and `net8.0`, so it runs on:
+Full documentation, guides, examples and the API reference live at
+[osbtk.tochi.moe](https://osbtk.tochi.moe).
 
-- .NET 8 and newer (the `net8.0` build);
-- .NET Framework 4.6.1+, .NET Core 2.0 to .NET 7, Mono and Unity (the
-  `netstandard2.0` build).
+<details>
+<summary><strong>Table of contents</strong></summary>
 
-## Native library
+- [tochiRes.osbTK](#tochiresosbtk)
+  - [Features](#features)
+  - [Install](#install)
+  - [Documentation](#documentation)
+  - [License](#license)
 
-Calls run in the native `osb_native` library, which the package ships under
-`runtimes/<rid>/native/` for `win-x64`, `win-x86`, `win-arm64`, `linux-x64`,
-`linux-x86`, `linux-arm64`, `linux-arm`, `osx-x64` and `osx-arm64`. The SDK
-loads the one matching the process, so a 32-bit (x86) app gets the 32-bit
-library. .NET Framework projects get each Windows library copied to
-`osbtk-native/<arch>/` in their output. Set `OSBTK_NATIVE_LIB` to load a library
-from another path.
+</details>
 
-.NET has no official `linux-x86` runtime; that library is for runtimes such as
-Mono.
+<details>
+<summary><strong>Features</strong></summary>
+
+- 2D/3D storyboard runtime, layers, sprites, text, scenes, worlds and commands
+- Beatmap loading, timing queries, hit objects and slider positions
+- `.osb` parsing, diagnostics, optimization and export
+- Image processing, SQLite, After Effects interop and video export
+- Scoped `Storyboarding.CreateStoryboard` runtime helper and typed models/clients
+- Targets `netstandard2.0` and `net8.0` with bundled native libraries
+
+</details>
+
+## Install
+
+```sh
+dotnet add package tochiRes.osbTK
+```
+
+The package ships native libraries for Windows, Linux and macOS targets; see
+the [documentation](https://osbtk.tochi.moe/getting-started) for framework and
+native loader details.
+
+## Documentation
+
+- **Website:** [osbtk.tochi.moe](https://osbtk.tochi.moe)
+- **Getting started:** [osbtk.tochi.moe/getting-started](https://osbtk.tochi.moe/getting-started)
+- **Examples:** [osbtk.tochi.moe/examples](https://osbtk.tochi.moe/examples/)
+- **SDK reference:** [osbtk.tochi.moe/reference/sdk](https://osbtk.tochi.moe/reference/sdk/)
+- **Downloads:** [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest)
+
+## License
+
+MIT. See [LICENSE](../../../LICENSE).

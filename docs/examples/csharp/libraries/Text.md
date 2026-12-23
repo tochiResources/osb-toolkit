@@ -25,7 +25,7 @@ using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 using ImageLib = tochiRes.osbTK.Client.Libraries.Image;
 using TextLib = tochiRes.osbTK.Client.Libraries.Text;
@@ -122,7 +122,7 @@ using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 using ImageLib = tochiRes.osbTK.Client.Libraries.Image;
 using TextLib = tochiRes.osbTK.Client.Libraries.Text;

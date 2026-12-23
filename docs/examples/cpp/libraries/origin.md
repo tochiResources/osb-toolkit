@@ -14,7 +14,7 @@ Vectors, bounds, anchor resolution and 3D anchors.
 Source: [`examples/cpp/libraries/origin.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/origin.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

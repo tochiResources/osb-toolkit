@@ -35,7 +35,7 @@ import moe.tochi.osbtk.client.EasingSampleBezierOptions;
 import moe.tochi.osbtk.client.EasingSampleEasingOptions;
 import moe.tochi.osbtk.client.EasingStaggerEasingOptions;
 import moe.tochi.osbtk.client.EasingStretchEasingOptions;
-import shared.Examples;
+import examples.Examples;
 
 /** Easing helper client: amplification, blending, remapping, sampling and generic call. */
 public final class Easing {

@@ -57,7 +57,7 @@ import moe.tochi.osbtk.model.ColorApplyOp;
 import moe.tochi.osbtk.model.ColorSpace;
 import moe.tochi.osbtk.model.Vector4;
 import moe.tochi.osbtk.model.ColorStop;
-import shared.Examples;
+import examples.Examples;
 
 /** Color helper client: adjustments, mixing, gradients, spaces and channels. */
 public final class Color {

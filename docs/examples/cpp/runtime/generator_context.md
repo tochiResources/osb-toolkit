@@ -14,7 +14,7 @@ Generator context, logging, dependencies, deterministic RNG and audio metadata.
 Source: [`examples/cpp/runtime/generator_context.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/generator_context.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

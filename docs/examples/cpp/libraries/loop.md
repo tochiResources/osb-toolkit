@@ -14,7 +14,7 @@ Detecting periodic signals in sampled values.
 Source: [`examples/cpp/libraries/loop.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/loop.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

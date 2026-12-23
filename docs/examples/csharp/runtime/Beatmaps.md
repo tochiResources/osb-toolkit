@@ -25,7 +25,7 @@ using BeatmapModel = tochiRes.osbTK.Model.Beatmap;
 using ControlPointRuntime = tochiRes.osbTK.Client.Runtime.ControlPoint;
 using ControlPointModel = tochiRes.osbTK.Model.ControlPoint;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

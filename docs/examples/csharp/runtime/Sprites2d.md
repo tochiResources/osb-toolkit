@@ -26,7 +26,7 @@ using Object2dRuntime = tochiRes.osbTK.Client.Runtime.Object2d;
 using Node2dModel = tochiRes.osbTK.Model.Node2d;
 using Scene2dRuntime = tochiRes.osbTK.Client.Runtime.Scene2d;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

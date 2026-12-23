@@ -20,12 +20,14 @@ cargo run --manifest-path examples/rust/Cargo.toml --example optimize
 ```
 
 ```rust
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
 use helpers::{OSB, OSU};
 use osb_sdk::models::{OptimizeOptions, Storyboard};
-use osb_sdk::osb_client::{Client, OptimizeOsuOptions, OptimizeRequestOptions, OptimizeStoryboardOptions};
+use osb_sdk::osb_client::{
+    Client, OptimizeOsuOptions, OptimizeRequestOptions, OptimizeStoryboardOptions,
+};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -48,7 +50,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         options: OptimizeOptions::default(),
         export_settings: None,
     })?;
-    let optimized_storyboard = osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {
+    let optimized_storyboard =
+        osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {
             storyboard: Storyboard { layers: Vec::new() },
             options: optimize_options,
             export_settings: None,

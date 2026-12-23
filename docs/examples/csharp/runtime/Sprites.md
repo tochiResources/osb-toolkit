@@ -21,7 +21,7 @@ using static tochiRes.osbTK.osb;
 
 using Sprite = tochiRes.osbTK.Client.Runtime.Sprite;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

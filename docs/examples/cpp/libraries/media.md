@@ -14,7 +14,7 @@ Probing, frame extraction, encoding, audio extraction and video export.
 Source: [`examples/cpp/libraries/media.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/media.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

@@ -32,7 +32,7 @@ import moe.tochi.osbtk.model.GeneratorContextInfo;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.RandomResult;
 import moe.tochi.osbtk.model.SeedResult;
-import shared.Examples;
+import examples.Examples;
 
 /** Generator context, logging, dependencies, deterministic RNG and audio metadata. */
 public final class GeneratorContext {

@@ -32,7 +32,7 @@ import moe.tochi.osbtk.model.GroupIndexesResult;
 import moe.tochi.osbtk.model.SpritesResult;
 import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.Vector2;
-import shared.Examples;
+import examples.Examples;
 
 /** Layer listings, depth/index controls, flush/discard and nested groups. */
 public final class LayersAndGroups {

@@ -25,18 +25,18 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
@@ -82,7 +82,7 @@ func main() {
 			panic(err)
 		}
 
-		shared.Print(map[string]any{
+		helpers.Print(map[string]any{
 			"rolledBack":          rolledBack,
 			"committed":           committed,
 			"generatorRolledBack": generatorRolledBack,

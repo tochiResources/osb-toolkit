@@ -17,7 +17,7 @@ Source: [`examples/csharp/libraries/Diagnostics.cs`](https://github.com/tochiRes
 using tochiRes.osbTK;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 using StoryboardModel = tochiRes.osbTK.Model.Storyboard;
 

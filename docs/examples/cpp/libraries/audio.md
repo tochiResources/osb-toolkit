@@ -14,7 +14,7 @@ FFT magnitudes and frequency queries.
 Source: [`examples/cpp/libraries/audio.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/audio.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

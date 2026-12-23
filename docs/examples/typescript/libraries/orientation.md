@@ -20,20 +20,20 @@ yarn tsx examples/typescript/libraries/orientation.ts
 ```
 
 ```ts
-import { createClient } from '@tochii/osb-sdk-js';
+import { createClient } from "@tochii/osb-sdk-js";
 
-import { cameraContext } from '../shared/helpers';
+import { cameraContext } from "../helpers";
 
 const client = createClient();
 
-async function main(): Promise<void> {
-  const orientation = await client.orientation.resolve({
-    orientation: { mode: 'legacy', axis: 'unitX' },
-    context: cameraContext,
-  });
+function main(): void {
+    const orientation = client.orientation.resolve({
+        orientation: { mode: "legacy", axis: "unitX" },
+        context: cameraContext,
+    });
 
-  console.log(orientation);
+    console.log(orientation);
 }
 
-await main();
+main();
 ```

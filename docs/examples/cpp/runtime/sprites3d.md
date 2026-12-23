@@ -14,7 +14,7 @@ Sprite, triangle, line, mesh, node and object.
 Source: [`examples/cpp/runtime/sprites3d.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/sprites3d.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -84,8 +84,22 @@ int main() {
                 osbtk::osb_client::Object3dStateOptions state_options;
                 state_options.time = 0.0;
                 const osbtk::sdk::Json object3d_state_json = root_object.state_at(state_options);
-                const osbtk::osb_client::Object3dState object3d_state =
-                    examples::parse_object3d_state(object3d_state_json);
+                osbtk::osb_client::Object3dState object3d_state;
+                object3d_state.color = osbtk::sdk::Color4::White;
+                object3d_state.determinant = 1.0;
+                object3d_state.dof_disabled = false;
+                object3d_state.dof_level = 0;
+                object3d_state.lod_disabled = false;
+                object3d_state.lod_level = 0;
+                object3d_state.opacity = 1.0;
+                object3d_state.position = osbtk::sdk::Vector3::Zero;
+                object3d_state.rotation = osbtk::sdk::Vector3::Zero;
+                object3d_state.rotation_before = osbtk::sdk::Vector3::Zero;
+                object3d_state.rotation_xyz = osbtk::sdk::Vector3::Zero;
+                object3d_state.scale = osbtk::sdk::Vector3::One;
+                object3d_state.time = 0.0;
+                object3d_state.world_transform = osbtk::osb_client::Matrix4::identity();
+                object3d_state.z_depth = 0.0;
                 osbtk::osb_client::Mesh3d mesh_client;
                 osbtk::osb_client::Mesh3dRotationFlipOptions flip_options;
                 flip_options.state = object3d_state;

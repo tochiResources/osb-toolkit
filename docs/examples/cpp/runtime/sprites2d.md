@@ -14,7 +14,7 @@ Sprite, triangle, line, mesh, node and object.
 Source: [`examples/cpp/runtime/sprites2d.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/sprites2d.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

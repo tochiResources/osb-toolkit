@@ -21,6 +21,10 @@ Run from the repository root (Release, so the SDK is optimized too):
 dotnet run -c Release --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Benchmark.Benchmark
 ```
 
+**Contents**
+
+- [Results](#results)
+
 ## Results
 
 <BenchmarkResults sdk="csharp" />
@@ -54,7 +58,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-using OsbExamples.Shared.Angelic;
+using OsbExamples.Storyboard.Angelic;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
@@ -346,7 +350,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-using OsbExamples.Shared.Angelic;
+using OsbExamples.Storyboard.Angelic;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 

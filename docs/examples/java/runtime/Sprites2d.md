@@ -25,7 +25,7 @@ import moe.tochi.osbtk.model.Object2dState;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.TimeRangeResult;
-import shared.Examples;
+import examples.Examples;
 
 /** 2D scene value clients: sprite, triangle, line, mesh, node and object. */
 public final class Sprites2d {

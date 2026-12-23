@@ -25,7 +25,7 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -44,7 +44,7 @@ func main() {
 	defer scene2d.Close()
 
 	centre := osb.OSBORIGIN_CENTRE
-	layer2d, _, err := scene2d.GetLayer2d(ctx, options.LayerHandleOptions{Name: shared.Ptr("main")})
+	layer2d, _, err := scene2d.GetLayer2d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("main")})
 	if err != nil {
 		panic(err)
 	}
@@ -93,12 +93,12 @@ func main() {
 		panic(err)
 	}
 
-	spriteModel := shared.AsModel[osb.Node2d](sprite2d.Value())
-	triangleModel := shared.AsModel[osb.Node2d](triangle2d.Value())
-	lineModel := shared.AsModel[osb.Node2d](line2d.Value())
-	meshModel := shared.AsModel[osb.Node2d](mesh2d.Value())
+	spriteModel := helpers.AsModel[osb.Node2d](sprite2d.Value())
+	triangleModel := helpers.AsModel[osb.Node2d](triangle2d.Value())
+	lineModel := helpers.AsModel[osb.Node2d](line2d.Value())
+	meshModel := helpers.AsModel[osb.Node2d](mesh2d.Value())
 
-	root := osbClientRuntime.NewObject2dWithValue(shared.AsModel[osb.Object2d](node2d.Value()))
+	root := osbClientRuntime.NewObject2dWithValue(helpers.AsModel[osb.Object2d](node2d.Value()))
 	defer root.Close()
 	withChild, _, err := root.AddChild(ctx, options.Object2dAddChildOptions{
 		Child: osb.Node2dAsNode2dChild(&spriteModel),
@@ -115,7 +115,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"created": map[string]any{
 			"sprite":   spriteModel.Sprite.IsSet(),
 			"triangle": triangleModel.Triangle.IsSet(),

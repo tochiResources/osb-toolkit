@@ -22,7 +22,7 @@ using Group = tochiRes.osbTK.Client.Runtime.Group;
 using Layer = tochiRes.osbTK.Client.Runtime.Layer;
 using Sprite = tochiRes.osbTK.Client.Runtime.Sprite;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

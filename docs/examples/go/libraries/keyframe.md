@@ -25,10 +25,10 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -38,84 +38,84 @@ func main() {
 		panic(err)
 	}
 
-	channel := shared.Channel()
+	channel := helpers.Channel()
 	outQuad := osb.OSBEASING_OUT_QUAD
 
 	results := map[string]any{
-		"align": shared.Call(func(o options.KeyframeAlignKeyframesOptions) (any, error) {
+		"align": helpers.Call(func(o options.KeyframeAlignKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.AlignKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeAlignKeyframesOptions{Channel: shared.Ptr(channel), Beat: shared.Ptr(250.0)}),
-		"ease": shared.Call(func(o options.KeyframeEaseKeyframesOptions) (any, error) {
+		}, options.KeyframeAlignKeyframesOptions{Channel: helpers.Ptr(channel), Beat: helpers.Ptr(250.0)}),
+		"ease": helpers.Call(func(o options.KeyframeEaseKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.EaseKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeEaseKeyframesOptions{Channel: shared.Ptr(channel), Easing: *osb.OsbEasingValue(outQuad)}),
-		"flatten": shared.Call(func(o options.KeyframeFlattenOptions) (any, error) {
+		}, options.KeyframeEaseKeyframesOptions{Channel: helpers.Ptr(channel), Easing: *osb.OsbEasingValue(outQuad)}),
+		"flatten": helpers.Call(func(o options.KeyframeFlattenOptions) (any, error) {
 			v, _, e := client.Keyframe.Flatten(ctx, o)
 			return v, e
-		}, options.KeyframeFlattenOptions{Channel: shared.Ptr(channel), Mode: shared.Ptr(osb.FLATTENMODE_MEAN)}),
-		"loop": shared.Call(func(o options.KeyframeLoopKeyframesOptions) (any, error) {
+		}, options.KeyframeFlattenOptions{Channel: helpers.Ptr(channel), Mode: helpers.Ptr(osb.FLATTENMODE_MEAN)}),
+		"loop": helpers.Call(func(o options.KeyframeLoopKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.LoopKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeLoopKeyframesOptions{Channel: shared.Ptr(channel), Count: shared.Ptr(int32(2))}),
-		"merge": shared.Call(func(o options.KeyframeMergeKeyframesOptions) (any, error) {
+		}, options.KeyframeLoopKeyframesOptions{Channel: helpers.Ptr(channel), Count: helpers.Ptr(int32(2))}),
+		"merge": helpers.Call(func(o options.KeyframeMergeKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.MergeKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeMergeKeyframesOptions{Channel: shared.Ptr(channel), Other: channel}),
-		"mirror": shared.Call(func(o options.KeyframeMirrorOptions) (any, error) {
+		}, options.KeyframeMergeKeyframesOptions{Channel: helpers.Ptr(channel), Other: channel}),
+		"mirror": helpers.Call(func(o options.KeyframeMirrorOptions) (any, error) {
 			v, _, e := client.Keyframe.Mirror(ctx, o)
 			return v, e
-		}, options.KeyframeMirrorOptions{Channel: shared.Ptr(channel), Pivot: shared.Ptr(100.0)}),
-		"offset": shared.Call(func(o options.KeyframeOffsetKeyframesOptions) (any, error) {
+		}, options.KeyframeMirrorOptions{Channel: helpers.Ptr(channel), Pivot: helpers.Ptr(100.0)}),
+		"offset": helpers.Call(func(o options.KeyframeOffsetKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.OffsetKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeOffsetKeyframesOptions{Channel: shared.Ptr(channel), Delta: shared.Ptr(10.0)}),
-		"pulse": shared.Call(func(o options.KeyframePulseOptions) (any, error) {
+		}, options.KeyframeOffsetKeyframesOptions{Channel: helpers.Ptr(channel), Delta: helpers.Ptr(10.0)}),
+		"pulse": helpers.Call(func(o options.KeyframePulseOptions) (any, error) {
 			v, _, e := client.Keyframe.Pulse(ctx, o)
 			return v, e
-		}, options.KeyframePulseOptions{Amplitude: shared.Ptr(10.0), Frequency: shared.Ptr(2.0)}),
-		"randomize": shared.Call(func(o options.KeyframeRandomizeOptions) (any, error) {
+		}, options.KeyframePulseOptions{Amplitude: helpers.Ptr(10.0), Frequency: helpers.Ptr(2.0)}),
+		"randomize": helpers.Call(func(o options.KeyframeRandomizeOptions) (any, error) {
 			v, _, e := client.Keyframe.Randomize(ctx, o)
 			return v, e
-		}, options.KeyframeRandomizeOptions{Channel: shared.Ptr(channel), Seed: shared.Ptr(int64(1)), Min: shared.Ptr(0.0), Max: shared.Ptr(10.0)}),
-		"repeat": shared.Call(func(o options.KeyframeRepeatKeyframesOptions) (any, error) {
+		}, options.KeyframeRandomizeOptions{Channel: helpers.Ptr(channel), Seed: helpers.Ptr(int64(1)), Min: helpers.Ptr(0.0), Max: helpers.Ptr(10.0)}),
+		"repeat": helpers.Call(func(o options.KeyframeRepeatKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.RepeatKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeRepeatKeyframesOptions{Channel: shared.Ptr(channel), Count: shared.Ptr(int32(2))}),
-		"resample": shared.Call(func(o options.KeyframeResampleKeyframesOptions) (any, error) {
+		}, options.KeyframeRepeatKeyframesOptions{Channel: helpers.Ptr(channel), Count: helpers.Ptr(int32(2))}),
+		"resample": helpers.Call(func(o options.KeyframeResampleKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.ResampleKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeResampleKeyframesOptions{Channel: shared.Ptr(channel), Count: shared.Ptr(int32(5))}),
-		"reverse": shared.Call(func(o options.KeyframeReverseKeyframesOptions) (any, error) {
+		}, options.KeyframeResampleKeyframesOptions{Channel: helpers.Ptr(channel), Count: helpers.Ptr(int32(5))}),
+		"reverse": helpers.Call(func(o options.KeyframeReverseKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.ReverseKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeReverseKeyframesOptions{Channel: shared.Ptr(channel)}),
-		"scale": shared.Call(func(o options.KeyframeScaleKeyframesOptions) (any, error) {
+		}, options.KeyframeReverseKeyframesOptions{Channel: helpers.Ptr(channel)}),
+		"scale": helpers.Call(func(o options.KeyframeScaleKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.ScaleKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeScaleKeyframesOptions{Channel: shared.Ptr(channel), Factor: 2.0}),
-		"scatter": shared.Call(func(o options.KeyframeScatterOptions) (any, error) {
+		}, options.KeyframeScaleKeyframesOptions{Channel: helpers.Ptr(channel), Factor: 2.0}),
+		"scatter": helpers.Call(func(o options.KeyframeScatterOptions) (any, error) {
 			v, _, e := client.Keyframe.Scatter(ctx, o)
 			return v, e
-		}, options.KeyframeScatterOptions{Seed: shared.Ptr(int64(1)), Count: shared.Ptr(int32(5))}),
-		"simplify": shared.Call(func(o options.KeyframeSimplifyKeyframesOptions) (any, error) {
+		}, options.KeyframeScatterOptions{Seed: helpers.Ptr(int64(1)), Count: helpers.Ptr(int32(5))}),
+		"simplify": helpers.Call(func(o options.KeyframeSimplifyKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.SimplifyKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeSimplifyKeyframesOptions{Channel: shared.Ptr(channel), Tolerance: shared.Ptr(0.5)}),
-		"smooth": shared.Call(func(o options.KeyframeSmoothKeyframesOptions) (any, error) {
+		}, options.KeyframeSimplifyKeyframesOptions{Channel: helpers.Ptr(channel), Tolerance: helpers.Ptr(0.5)}),
+		"smooth": helpers.Call(func(o options.KeyframeSmoothKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.SmoothKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeSmoothKeyframesOptions{Channel: shared.Ptr(channel), Window: shared.Ptr(int32(3))}),
-		"stagger": shared.Call(func(o options.KeyframeStaggerOptions) (any, error) {
+		}, options.KeyframeSmoothKeyframesOptions{Channel: helpers.Ptr(channel), Window: helpers.Ptr(int32(3))}),
+		"stagger": helpers.Call(func(o options.KeyframeStaggerOptions) (any, error) {
 			v, _, e := client.Keyframe.Stagger(ctx, o)
 			return v, e
 		}, options.KeyframeStaggerOptions{Index: int32(3), Step: 100.0}),
-		"call": shared.Call(func(o options.HelperOptions) (any, error) {
+		"call": helpers.Call(func(o options.HelperOptions) (any, error) {
 			v, _, e := client.Keyframe.Call(ctx, options.HelperOptions{Name: "keyframe.scaleKeyframes", Input: map[string]any{"channel": channel, "factor": 2.0}})
 			return v, e
 		}, options.HelperOptions{}),
 	}
 
-	shared.Print(results)
+	helpers.Print(results)
 }
 ```

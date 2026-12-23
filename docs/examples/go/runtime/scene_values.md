@@ -25,7 +25,7 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -41,7 +41,7 @@ func main() {
 	defer sb.Close()
 
 	centre := osb.OSBORIGIN_CENTRE
-	layer2d, _, err := sb.GetLayer2d(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+	layer2d, _, err := sb.GetLayer2d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 	if err != nil {
 		panic(err)
 	}
@@ -85,13 +85,13 @@ func main() {
 		panic(err)
 	}
 
-	spriteModel := shared.AsModel[osb.Node2d](sprite.Value())
-	lineModel := shared.AsModel[osb.Node2d](line.Value())
-	triangleModel := shared.AsModel[osb.Node2d](triangle.Value())
-	meshModel := shared.AsModel[osb.Node2d](mesh.Value())
-	nodeModel := shared.AsModel[osb.Node3d](node.Value())
-	scene2dModel := shared.AsModel[osb.Scene2d](scene2d.Value())
-	worldModel := shared.AsModel[osb.World](world.Value())
+	spriteModel := helpers.AsModel[osb.Node2d](sprite.Value())
+	lineModel := helpers.AsModel[osb.Node2d](line.Value())
+	triangleModel := helpers.AsModel[osb.Node2d](triangle.Value())
+	meshModel := helpers.AsModel[osb.Node2d](mesh.Value())
+	nodeModel := helpers.AsModel[osb.Node3d](node.Value())
+	scene2dModel := helpers.AsModel[osb.Scene2d](scene2d.Value())
+	worldModel := helpers.AsModel[osb.World](world.Value())
 
 	var scene osb.Scene
 	var scene2dInput osb.Scene2d
@@ -112,7 +112,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"sprite":         spriteModel.Sprite.IsSet(),
 		"line":           lineModel.Line.IsSet(),
 		"triangle":       triangleModel.Triangle.IsSet(),

@@ -17,7 +17,7 @@ Source: [`examples/cpp/libraries/command.cpp`](https://github.com/tochiResources
 
 ```cpp
 // Command helper client: selection, transforms, easing, quantization and generic call.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -71,7 +71,7 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

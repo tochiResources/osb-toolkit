@@ -67,6 +67,21 @@ The scenarios:
 Each figure is the median of the timed runs after a warm-up: 7 runs on the
 generated storyboards, 3 on the real ones.
 
+**Contents**
+
+- [Results](#results)
+  - [Per-call transport](#per-call-transport)
+  - [Generated `small`: 1,000 sprites × 10 commands](#generated-small-1-000-sprites-×-10-commands)
+  - [Generated `medium`: 4,000 sprites × 24 commands](#generated-medium-4-000-sprites-×-24-commands)
+  - [Generated `large`: 20,000 sprites × 50 commands](#generated-large-20-000-sprites-×-50-commands)
+  - [SHIKI - Angelic layer (Kurubukko Remix)](#shiki-angelic-layer-kurubukko-remix)
+  - [compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1](#compllege-diverse-system-wavforme-taishi-app-team-songs-compilation-1)
+  - [Endorfin. & Feryquitous - Sincuvate](#endorfin-feryquitous-sincuvate)
+  - [Camellia vs Akira Complex - Reality Distortion](#camellia-vs-akira-complex-reality-distortion)
+  - [Optimization features](#optimization-features)
+  - [Overall comparison](#overall-comparison)
+- [Running them](#running-them)
+
 ## Results
 
 <!-- bench:start -->

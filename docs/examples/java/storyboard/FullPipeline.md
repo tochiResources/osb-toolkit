@@ -13,6 +13,24 @@ Full Angelic Layer storyboard pipeline (storyboard by [tochiii](https://osu.ppy.
 
 Source: [`examples/java/storyboard/FullPipeline.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/FullPipeline.java)
 
+**Contents**
+
+- [Storyboard sources](#storyboard-sources)
+  - [`java/storyboard/angelic/AngelicAbstract3d.java`](#java-storyboard-angelic-angelicabstract3d-java)
+  - [`java/storyboard/angelic/AngelicBeatmap.java`](#java-storyboard-angelic-angelicbeatmap-java)
+  - [`java/storyboard/angelic/AngelicHitobjectFollow.java`](#java-storyboard-angelic-angelichitobjectfollow-java)
+  - [`java/storyboard/angelic/AngelicHitobjectHighlight.java`](#java-storyboard-angelic-angelichitobjecthighlight-java)
+  - [`java/storyboard/angelic/AngelicLyrics.java`](#java-storyboard-angelic-angeliclyrics-java)
+  - [`java/storyboard/angelic/AngelicMain.java`](#java-storyboard-angelic-angelicmain-java)
+  - [`java/storyboard/angelic/AngelicParticleEffect.java`](#java-storyboard-angelic-angelicparticleeffect-java)
+  - [`java/storyboard/angelic/AngelicParticles3d.java`](#java-storyboard-angelic-angelicparticles3d-java)
+  - [`java/storyboard/angelic/AngelicPhyllotaxis.java`](#java-storyboard-angelic-angelicphyllotaxis-java)
+  - [`java/storyboard/angelic/AngelicPipeline.java`](#java-storyboard-angelic-angelicpipeline-java)
+  - [`java/storyboard/angelic/AngelicPulses.java`](#java-storyboard-angelic-angelicpulses-java)
+  - [`java/storyboard/angelic/AngelicTrademark.java`](#java-storyboard-angelic-angelictrademark-java)
+
+> The entry point below is orchestration only: the storyboard is built by the SDK storyboard sources linked under [Storyboard sources](#storyboard-sources), not by importing or parsing a finished `.osb`.
+
 ```java
 package storyboard;
 
@@ -29,8 +47,8 @@ import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.OptimizeResult;
 import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.Storyboard;
-import shared.AngelicPipeline;
-import shared.Examples;
+import storyboard.angelic.AngelicPipeline;
+import examples.Examples;
 
 /**
  * Full storyboard pipeline: recreates the "Angelic Layer (Kurubukko Remix)"
@@ -79,6 +97,2560 @@ public final class FullPipeline {
                             "bytes", bytes));
         } finally {
             Examples.removeDir(rootDir);
+        }
+    }
+}
+```
+
+## Storyboard sources
+
+These files live in the SDK storyboard folder and are called directly by the entry point above. Each one authors live 2D sprites, text or 3D scene nodes through the SDK runtime, then bakes and exports the resulting model.
+
+### [`java/storyboard/angelic/AngelicAbstract3d.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicAbstract3d.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Math.floor;
+import static moe.tochi.osbtk.client.core.Math.lerp;
+import static moe.tochi.osbtk.client.core.Math.radians;
+import static moe.tochi.osbtk.client.core.Math.trunc;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+import examples.Examples;
+import moe.tochi.osbtk.StoryboardOptions;
+import moe.tochi.osbtk.client.GeneratorCamera3dCreateOptions;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Layer3dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Node3dCreateOptions;
+import moe.tochi.osbtk.client.WorldCreateOptions;
+import moe.tochi.osbtk.client.core.StoryboardField;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Layer3d;
+import moe.tochi.osbtk.client.runtime.Object3d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.client.runtime.Sprite3d;
+import moe.tochi.osbtk.client.runtime.World;
+import moe.tochi.osbtk.client.runtime.World3d;
+import moe.tochi.osbtk.model.BakeOptions;
+import moe.tochi.osbtk.model.Camera3d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.Keyframe1;
+import moe.tochi.osbtk.model.Keyframe2;
+import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.Keyframe4;
+import moe.tochi.osbtk.model.LegacyAxis;
+import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.Node3dChild;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Scene;
+import moe.tochi.osbtk.model.Scene3d;
+import moe.tochi.osbtk.model.SceneCameraValue;
+import moe.tochi.osbtk.model.Storyboard;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.model.Vector3;
+import moe.tochi.osbtk.osb;
+
+/**
+ * 3D abstract feather tunnel for the Angelic Layer pipeline.
+ *
+ * <p>Recreates Storybrew's Abstract3D effect: a rotating depth-sorted tunnel of
+ * feather sprites whose scales and colors pulse on the beat. The sprite tree is
+ * authored on the SDK's 3D layer and node APIs, then baked through a world with
+ * a 3D camera.
+ */
+final class AngelicAbstract3d {
+    private AngelicAbstract3d() {}
+
+    static Storyboard addAbstract3D(Generator generator, World world) throws Exception {
+        // ## Backdrop
+
+        generator.seed(1L);
+        Layer2d backgroundLayer = generator.getLayer2d("abstract feathers", OsbLayer.BACKGROUND);
+        Sprite2d bg =
+                backgroundLayer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/pixel.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        bg.move(0.0, new Vector2(320.0, 240.0));
+        bg.scaleVec(
+                59067.0,
+                new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height));
+        bg.color(59067.0, new Color4(0.9137547, 0.9137547, 0.9137547, 1.0));
+        bg.fade(117249.0, 117249.0 + 1500.0, 1.0, 0.0);
+        Sprite2d depthOverlay =
+                backgroundLayer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/highlight.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        depthOverlay.move(0.0, new Vector2(320.0, 240.0));
+        depthOverlay.scale(59067.0, 0.6);
+        depthOverlay.color(59067.0, Color4.WHITE);
+        depthOverlay.fade(59067.0, 59067.0 + 1500.0, 0.0, 1.0);
+        depthOverlay.fade(117249.0, 117249.0 + 50.0, 1.0, 0.0);
+
+        generator.seed(1L);
+
+
+        // ## World transforms
+
+        double beatDuration = generator.beatDurationAt(59067.0);
+        double intBeat = trunc(beatDuration);
+        double startTime = 59067.0;
+        double endTime = 117249.0;
+        double fadeTime = 100.0;
+        int baseLength = 50;
+        int depth = 5000;
+        int feathersCount = 30;
+        double duration = endTime - startTime;
+
+        double parentZAtPulse =
+                lerp(
+                        -(double) depth,
+                        (double) depth,
+                        (103158.0 - startTime) / duration);
+        List<Keyframe3> parentPosition =
+                List.of(
+                        new Keyframe3(startTime, List.of(0.0, 0.0, -(double) depth)),
+                        new Keyframe3(endTime, List.of(0.0, 0.0, (double) depth)),
+                        new Keyframe3(103158.0, List.of(0.0, 0.0, parentZAtPulse)),
+                        new Keyframe3(103316.0, List.of(0.0, 0.0, -1000.0)),
+                        new Keyframe3(117022.0, List.of(0.0, 0.0, -1000.0)));
+        List<Keyframe3> parentRotation =
+                List.of(
+                        new Keyframe3(
+                                startTime,
+                                List.of(radians(-5.0), radians(-5.0), 0.0)),
+                        new Keyframe3(
+                                73613.0,
+                                List.of(radians(-5.0), radians(-5.0), 0.0)),
+                        new Keyframe3(
+                                73771.0,
+                                List.of(radians(10.0), radians(5.0), 0.0)),
+                        new Keyframe3(88158.0, List.of(radians(10.0), 0.0, 0.0)),
+                        new Keyframe3(95438.0, List.of(radians(10.0), 0.0, 0.0)),
+                        new Keyframe3(103158.0, List.of(0.0, radians(5.0), 0.0)),
+                        new Keyframe3(103316.0, List.of(0.0, radians(5.0), 0.0)),
+                        new Keyframe3(117022.0, List.of(0.0, 0.0, 0.0)),
+                        new Keyframe3(117040.0, List.of(0.0, 0.0, 0.0)),
+                        new Keyframe3(
+                                endTime,
+                                List.of(radians(-5.0), radians(-5.0), 0.0)),
+                        new Keyframe3(
+                                endTime + 18.0,
+                                List.of(radians(5.0), radians(5.0), 0.0)));
+
+        moe.tochi.osbtk.client.runtime.Node3d parent =
+                generator.createNode3d(
+                        Node3dCreateOptions.builder()
+                                .name("parent")
+                                .layer(OsbLayer.BACKGROUND)
+                                .build());
+        for (int index = 0; index < parentPosition.size() - 1; index++) {
+            Keyframe3 a = parentPosition.get(index);
+            Keyframe3 b = parentPosition.get(index + 1);
+            parent.move(
+                    a.getTime(),
+                    b.getTime(),
+                    new Vector3(a.getValue().get(0), a.getValue().get(1), a.getValue().get(2)),
+                    new Vector3(b.getValue().get(0), b.getValue().get(1), b.getValue().get(2)));
+        }
+        for (int index = 0; index < parentRotation.size() - 1; index++) {
+            Keyframe3 a = parentRotation.get(index);
+            Keyframe3 b = parentRotation.get(index + 1);
+            parent.rotateX(a.getTime(), b.getTime(), a.getValue().get(0), b.getValue().get(0));
+            parent.rotateY(a.getTime(), b.getTime(), a.getValue().get(1), b.getValue().get(1));
+            parent.rotateZ(a.getTime(), b.getTime(), a.getValue().get(2), b.getValue().get(2));
+        }
+
+        // ## Feather tunnel objects
+
+        Layer3d objects = generator.getLayer3d("abstract feathers", OsbLayer.BACKGROUND);
+        List<Node3dChild> children = new ArrayList<>();
+        for (int object = 0; object < 30; object++) {
+            double delay =
+                    generator
+                            .randomInt(0L, (long) floor(duration / 2.0))
+                            .getValue();
+            int rand1x = generator.randomInt(-100L, 0L).getValue().intValue();
+            int rand1y = generator.randomInt(-200L, 200L).getValue().intValue();
+            int rand2x = generator.randomInt(0L, 200L).getValue().intValue();
+            int rand2y = generator.randomInt(-200L, 200L).getValue().intValue();
+            int rand3x = generator.randomInt(-200L, -100L).getValue().intValue();
+            int rand3y = generator.randomInt(-200L, 200L).getValue().intValue();
+            generator.randomInt(1L, 3L);
+            int length = generator.randomInt(baseLength - 200L, baseLength + 200L).getValue().intValue();
+            int startPosX = generator.randomInt(-300L, 300L).getValue().intValue();
+            int startPosY = generator.randomInt(-300L, 300L).getValue().intValue();
+            int startPositionZ = generator.randomInt((long) -depth, (long) depth).getValue().intValue();
+            int finalFeatherCount =
+                    feathersCount
+                            + generator
+                                    .randomInt(
+                                            -(feathersCount / 2L),
+                                            feathersCount / 2L)
+                                    .getValue()
+                                    .intValue();
+            for (int index = 0; index < finalFeatherCount; index++) {
+                String path =
+                        "sb/feather/feather"
+                                + generator.randomInt(2L, 4L).getValue()
+                                + ".png";
+                double sTime = delay + startTime + fadeTime * index;
+                long colorNum = generator.randomInt(0L, 2L).getValue();
+                Color4 featherColor =
+                        colorNum > 0
+                                ? new Color4(0.21321559, 0.2646741, 0.28693986, 1.0)
+                                : Color4.BLACK;
+                double delta = index / (double) (feathersCount - 1);
+                List<Keyframe3> position =
+                        List.of(
+                                new Keyframe3(
+                                        sTime,
+                                        List.of(
+                                                startPosX
+                                                        + (delta < 0.5
+                                                                ? lerp(
+                                                                        (double) rand1x,
+                                                                        (double) rand2x,
+                                                                        delta * 2.0)
+                                                                : lerp(
+                                                                        (double) rand2x,
+                                                                        (double) rand3x,
+                                                                        delta * 2.0 - 1.0)),
+                                                startPosY
+                                                        + (delta < 0.5
+                                                                ? lerp(
+                                                                        (double) rand1y,
+                                                                        (double) rand2y,
+                                                                        delta * 2.0)
+                                                                : lerp(
+                                                                        (double) rand2y,
+                                                                        (double) rand3y,
+                                                                        delta * 2.0 - 1.0)),
+                                                startPositionZ
+                                                        + index * (double) length)));
+                List<Keyframe1> opacity =
+                        List.of(
+                                new Keyframe1(sTime, 0.0),
+                                new Keyframe1(sTime + fadeTime, 1.0));
+                List<Keyframe1> rotation =
+                        List.of(
+                                new Keyframe1(
+                                        startTime,
+                                        generator
+                                                .randomInt(-1L, 1L)
+                                                .getValue()
+                                                .doubleValue()),
+                                new Keyframe1(
+                                        endTime,
+                                        generator
+                                                .randomInt(-1L, 1L)
+                                                .getValue()
+                                                .doubleValue()));
+                double startScale =
+                        index % 2 == 0
+                                ? -(double)
+                                        (float)
+                                                generator.random(0.05, 0.5)
+                                : (double)
+                                        (float)
+                                                generator.random(0.05, 0.5);
+                double endScale =
+                        index % 2 == 0
+                                ? -(double)
+                                        (float)
+                                                generator.random(0.05, 0.5)
+                                : (double)
+                                        (float)
+                                                generator.random(0.05, 0.5);
+                double pulseBase =
+                        lerp(
+                                startScale,
+                                endScale,
+                                (73158.0 - startTime) / duration);
+                double resetDuration = 50.0 + 20.0 * index;
+                List<Keyframe2> scale = new ArrayList<>();
+                scale.add(
+                        new Keyframe2(
+                                startTime, List.of(startScale, startScale)));
+                scale.add(
+                        new Keyframe2(endTime, List.of(endScale, endScale)));
+                scale.add(
+                        new Keyframe2(
+                                73158.0, List.of(pulseBase, pulseBase)));
+                scale.add(
+                        new Keyframe2(
+                                73176.0,
+                                List.of(
+                                        (double) (float) generator.random(0.5, 2.0),
+                                        (double) (float) generator.random(0.5, 2.0))));
+                scale.add(
+                        new Keyframe2(
+                                73176.0 + resetDuration,
+                                List.of(pulseBase, pulseBase)));
+                List<Keyframe4> color =
+                        List.of(
+                                new Keyframe4(
+                                        0.0,
+                                        List.of(
+                                                featherColor.getR(),
+                                                featherColor.getG(),
+                                                featherColor.getB(),
+                                                featherColor.getA())),
+                                new Keyframe4(
+                                        73158.0,
+                                        List.of(
+                                                featherColor.getR(),
+                                                featherColor.getG(),
+                                                featherColor.getB(),
+                                                featherColor.getA())),
+                                new Keyframe4(
+                                        73176.0,
+                                        List.of(0.2549, 0.4118, 0.8824, 1.0)),
+                                new Keyframe4(
+                                        73176.0 + resetDuration,
+                                        List.of(
+                                                featherColor.getR(),
+                                                featherColor.getG(),
+                                                featherColor.getB(),
+                                                featherColor.getA())));
+                if (index >= generator.randomInt(0L, (long) finalFeatherCount).getValue()) {
+                    double pulseReset = trunc(beatDuration / 8.0);
+                    for (double time = startTime; time < endTime; time += intBeat) {
+                        if (time >= 88158.0) {
+                            continue;
+                        }
+                        if (time >= 73045.0 && time < 73499.0) {
+                            continue;
+                        }
+                        double base =
+                                lerp(
+                                        startScale,
+                                        endScale,
+                                        (time - startTime) / duration);
+                        scale.add(
+                                new Keyframe2(
+                                        time, List.of(base, base)));
+                        scale.add(
+                                new Keyframe2(
+                                        time + 18.0,
+                                        List.of(base + 0.03, base + 0.03)));
+                        scale.add(
+                                new Keyframe2(
+                                        time + 18.0 + pulseReset,
+                                        List.of(base, base)));
+                    }
+                }
+                scale.sort(Comparator.comparingDouble(Keyframe2::getTime));
+
+                Sprite3d child =
+                        objects.createSprite(
+                                Layer3dSpriteCreateOptions.builder()
+                                        .texturePath(path)
+                                        .origin(OsbOrigin.CENTRE.ordinal())
+                                        .build());
+                Node3d childNode = Examples.asModel(child.value(), Node3d.class);
+                childNode
+                        .additive(false)
+                        .rotationMode(LegacyAxis.UNIT_X)
+                        .useDistanceFade(true)
+                        .position(position)
+                        .spriteScale(scale)
+                        .spriteRotation(rotation)
+                        .color(color)
+                        .opacity(opacity);
+                children.add(new Node3dChild(childNode));
+            }
+        }
+
+        Object3d root = parent.addChildren(children);
+        Node3d rootNode = Examples.asModel(root.value(), Node3d.class);
+        rootNode.childrenInheritLayer(true);
+        World sceneWorld =
+                world.addScene(
+                        new Scene()
+                                .scene3d(new Scene3d(List.of(rootNode))));
+        moe.tochi.osbtk.client.runtime.Camera3d camera =
+                generator.createCamera3d(
+                        GeneratorCamera3dCreateOptions.builder()
+                                .name("abstract feathers camera")
+                                .build());
+        Camera3d cameraModel = (Camera3d) camera.value();
+        cameraModel.position(
+                List.of(
+                        new Keyframe3(
+                                startTime, List.of(0.0, 0.0, 4000.0)),
+                        new Keyframe3(
+                                endTime, List.of(0.0, 0.0, 4000.0))));
+        cameraModel.nearClip(List.of(new Keyframe1(startTime, 1000.0)));
+        cameraModel.nearFade(List.of(new Keyframe1(startTime, 3000.0)));
+        cameraModel.farFade(List.of(new Keyframe1(startTime, 700000.0)));
+        cameraModel.farClip(List.of(new Keyframe1(startTime, 800000.0)));
+        cameraModel.resolution(List.of(1366.0, 768.0));
+        World withCamera =
+                sceneWorld.addCamera(
+                        new SceneCameraValue().camera3d(cameraModel));
+        return withCamera.generate(
+                        new BakeOptions()
+                                .startTime(startTime)
+                                .endTime(endTime)
+                                .timeStep(500.0)
+                                .adaptiveSampling(false)
+                                .tolerance2d(5.0)
+                                .tolerance1d(0.001)
+                                .decimals(4)
+                                .multithreaded(true)
+                                .depthSort(false));
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicBeatmap.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicBeatmap.java)
+
+```java
+package storyboard.angelic;
+
+import java.nio.file.Path;
+
+/** Fixture mapset location for the Angelic Layer pipeline. */
+final class AngelicBeatmap {
+    private AngelicBeatmap() {}
+
+    static final String MAPSET_DIRECTORY =
+            Path.of("fixtures", "storyboards", "2301567").toAbsolutePath().normalize().toString();
+}
+```
+
+### [`java/storyboard/angelic/AngelicHitobjectFollow.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicHitobjectFollow.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Math.radians;
+
+import java.util.List;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.runtime.Beatmap;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.HitObject;
+import moe.tochi.osbtk.model.HitObjectKind;
+import moe.tochi.osbtk.model.OsbEasing;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Vector2;
+
+/**
+ * Beatmap-driven spotlight sprites that follow hit objects and sliders.
+ *
+ * <p>Mirrors the Storybrew HitobjectFollow effect: each time window turns the
+ * active hit objects into spotlight sprites that fade in/out, optionally
+ * rotate, and slide along slider paths sampled by the runtime generator.
+ */
+final class AngelicHitobjectFollow {
+    private AngelicHitobjectFollow() {}
+
+    static void addHitobjectFollow(Generator generator, List<HitObject> hitObjects)
+            throws ApiException {
+        generator.seed(0L);
+        Beatmap beatmap = generator.getBeatmap("Astral Voyager");
+        Layer2d layer = generator.getLayer2d("spotlights follow", OsbLayer.BACKGROUND);
+
+        // ## Follow windows
+```
+
+Short intro/break flashes.
+
+```java
+follow(generator, layer, beatmap, hitObjects, 75431.0, 77022.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 79976.0, 80772.0, 150.0, 0.8, 0.1, false, null, 0.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 82704.0, 84181.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 86795.0, 88045.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+```
+
+First highlight phrase and its shifted repeat.
+
+```java
+List<String> spotlight = List.of("sb/spotlight.png");
+follow(generator, layer, beatmap, hitObjects, 91795.0, 92590.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 92704.0, 93499.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 93613.0, 94408.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 94522.0, 95317.0, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 95431.0, 96795.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+
+double offset = 14545.0;
+follow(generator, layer, beatmap, hitObjects, 91795.0 + offset, 92590.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 92704.0 + offset, 93499.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 93613.0 + offset, 94408.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 94522.0 + offset, 95317.0 + offset, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
+follow(generator, layer, beatmap, hitObjects, 95431.0 + offset, 96795.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+```
+
+Post-kiai passage and outro.
+
+```java
+    follow(generator, layer, beatmap, hitObjects, 262704.0, 284522.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
+    follow(generator, layer, beatmap, hitObjects, 284522.0, 285885.0, 200.0, 0.8, 0.02, false, List.of("sb/spotlight1.png", "sb/spotlight2.png"), 0.0, 0.0);
+    follow(generator, layer, beatmap, hitObjects, 285885.0, 291795.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
+}
+
+private static void follow(
+        Generator generator,
+        Layer2d layer,
+        Beatmap beatmap,
+        List<HitObject> hitObjects,
+        double startTime,
+        double endTime,
+        double fadeOutThreshold,
+        double opacity,
+        double flicker,
+        boolean useColor,
+        List<String> paths,
+        double fixedScale,
+        double fadeTime)
+        throws ApiException {
+    for (int index = 0; index < hitObjects.size(); index++) {
+        HitObject hit = hitObjects.get(index);
+        if (hit.getStartTime() < startTime - 5.0 || endTime - 5.0 <= hit.getStartTime()) {
+            continue;
+        }
+        boolean fadeOutDisabled = hit.getEndTime() < endTime - fadeOutThreshold;
+        HitObject next =
+                !fadeOutDisabled || index == hitObjects.size() - 1
+                        ? null
+                        : hitObjects.get(index + 1);
+        double realEnd =
+                next != null
+                        ? next.getStartTime()
+                        : hit.getEndTime() + (fadeTime > 0.0 ? fadeTime : 500.0);
+        String path;
+        if (paths != null) {
+            path = paths.get(generator.randomInt(0L, (long) paths.size()).getValue().intValue());
+        } else {
+            path =
+                    ("sb/spotlight" + generator.randomInt(0L, 3L).getValue() + ".png")
+                            .replace("0", "");
+        }
+        Sprite2d sprite =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath(path)
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        sprite.move(0.0, new Vector2(hit.getX(), hit.getY()));
+        sprite.scale(
+                hit.getStartTime(),
+                fixedScale > 0.0
+                        ? fixedScale
+                        : (path.endsWith("spotlight.png") ? 4.0 : 2.0));
+        sprite.fade(
+                OsbEasing.IN_SINE,
+                hit.getStartTime(),
+                realEnd,
+                opacity,
+                fadeOutDisabled ? opacity + flicker : 0.0);
+        if (useColor) {
+            sprite.additive(hit.getStartTime(), realEnd);
+            sprite.color(hit.getStartTime(), hit.getColor());
+        } else {
+            sprite.color(hit.getStartTime(), Color4.BLACK);
+        }
+        sprite.rotate(
+                hit.getStartTime(),
+                radians(generator.random(-70.0, 70.0)));
+        if (hit.getKind() == HitObjectKind.SLIDER) {
+            double timestep = generator.beatDurationAt(hit.getStartTime()) / 8.0;
+            double time = hit.getStartTime();
+            while (true) {
+                double segmentEnd = time + timestep;
+                boolean complete = hit.getEndTime() - segmentEnd < 5.0;
+                if (complete) {
+                    segmentEnd = hit.getEndTime();
+                }
+                sprite.move(
+                        time,
+                        segmentEnd,
+                        beatmap.hitObjectPositionAt(index, time),
+                        beatmap.hitObjectPositionAt(index, segmentEnd));
+                if (complete) {
+                    break;
+                }
+                time += timestep;
+            }
+        }
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicHitobjectHighlight.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicHitobjectHighlight.java)
+
+```java
+package storyboard.angelic;
+
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.runtime.Beatmap;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.HitObject;
+import moe.tochi.osbtk.model.HitObjectKind;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Vector2;
+
+/**
+ * Beatmap-driven section highlight sliders.
+ *
+ * <p>Mirrors the Storybrew HitObjectHighlight effect: one spotlight sprite per
+ * section is animated through the positions of the hit objects inside that
+ * section, with stack offsets and slider segments sampled at beat divisor 16.
+ */
+final class AngelicHitobjectHighlight {
+    private AngelicHitobjectHighlight() {}
+
+    static void addHitobjectHighlight(Generator generator, List<HitObject> hitObjects)
+            throws ApiException {
+        generator.seed(0L);
+        Beatmap beatmap = generator.getBeatmap("Astral Voyager");
+        Layer2d layer = generator.getLayer2d("spotlights highlight", OsbLayer.FOREGROUND);
+
+        // ## Highlight sections
+
+        double[][] sections = {
+            {233613.0, 236795.0},
+            {237249.0, 240431.0},
+            {240886.0, 244067.0},
+            {244522.0, 247931.0},
+            {248158.0, 251340.0},
+            {251795.0, 254976.0},
+            {255431.0, 258613.0},
+            {259067.0, 262476.0},
+        };
+
+        for (double[] section : sections) {
+            double startTime = section[0];
+            double endTime = section[1];
+            Sprite2d sprite =
+                    layer.createSprite(
+                            Layer2dSpriteCreateOptions.builder()
+                                    .texturePath("sb/spotlight.png")
+                                    .origin(OsbOrigin.CENTRE)
+                                    .build());
+            sprite.move(0.0, new Vector2(0.0, 0.0));
+            sprite.scale(startTime, 3.0);
+            sprite.fade(startTime, startTime + 200.0, 0.0, 0.9);
+            sprite.fade(endTime, endTime + 200.0, 0.9, 0.0);
+            sprite.color(startTime, Color4.BLACK);
+
+            TreeMap<Double, Vector2> positions = new TreeMap<>();
+            for (int hitIndex = 0; hitIndex < hitObjects.size(); hitIndex++) {
+                HitObject hit = hitObjects.get(hitIndex);
+                if (startTime != 0.0 || endTime != 0.0) {
+                    if (hit.getStartTime() < startTime - 5.0
+                            || endTime - 5.0 <= hit.getStartTime()) {
+                        continue;
+                    }
+                }
+                Vector2 stack = hit.getStackOffset();
+                double offsetX = stack == null ? 0.0 : stack.getX();
+                double offsetY = stack == null ? 0.0 : stack.getY();
+                if (hit.getKind() == HitObjectKind.SLIDER) {
+                    double timestep = generator.beatDurationAt(hit.getStartTime()) / 16.0;
+                    double time = hit.getStartTime();
+                    while (true) {
+                        boolean complete = hit.getEndTime() - (time + timestep) < 5.0;
+                        double sampleTime = complete ? hit.getEndTime() : time + timestep;
+                        Vector2 position = beatmap.hitObjectPositionAt(hitIndex, sampleTime);
+                        positions.put(
+                                time,
+                                new Vector2(position.getX() + offsetX, position.getY() + offsetY));
+                        if (complete) {
+                            break;
+                        }
+                        time += timestep;
+                    }
+                } else {
+                    Vector2 position =
+                            beatmap.hitObjectPositionAt(hitIndex, hit.getStartTime());
+                    positions.put(
+                            hit.getStartTime(),
+                            new Vector2(position.getX() + offsetX, position.getY() + offsetY));
+                }
+            }
+
+            List<Map.Entry<Double, Vector2>> keys =
+                    List.copyOf(positions.entrySet());
+            for (int index = 0; index < keys.size() - 1; index++) {
+                Map.Entry<Double, Vector2> a = keys.get(index);
+                Map.Entry<Double, Vector2> b = keys.get(index + 1);
+                sprite.move(
+                        a.getKey(),
+                        b.getKey(),
+                        a.getValue(),
+                        b.getValue());
+            }
+        }
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicLyrics.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicLyrics.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Math.trunc;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.client.Layer2dTextCreateOptions;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Node2d;
+import moe.tochi.osbtk.model.OsbEasing;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.TextStyle;
+import moe.tochi.osbtk.model.TextUnit;
+import moe.tochi.osbtk.model.Vector2;
+
+/**
+ * Floating credit lines rendered through the runtime generator layer text API.
+ *
+ * <p>Each line is a text node whose letters are animated independently on the
+ * beat, replacing the source effect's manual glyph lookup and sprites.
+ */
+final class AngelicLyrics {
+    private AngelicLyrics() {}
+
+    private record Line(String text, double y) {}
+
+    static void addLyrics(Generator generator) throws ApiException {
+        // ## Text lines
+
+        Layer2d layer = generator.getLayer2d("lyrics", OsbLayer.BACKGROUND);
+        double sectionStart = 117249.0;
+        double sectionEnd = 204522.0;
+        double lyricsBeat = trunc(generator.beatDurationAt(168158.0));
+        List<Line> lines =
+                List.of(
+                        new Line("beatmap : lince cosmico", 200.0),
+                        new Line("storyboard : tochiii", 260.0),
+                        new Line("hitsounds : ttmnzk", 320.0));
+
+        List<Double> pulseTimes =
+                new ArrayList<>(
+                        List.of(
+                                160886.0,
+                                162022.0,
+                                162476.0,
+                                162704.0,
+                                164522.0,
+                                166340.0,
+                                167476.0));
+        for (double time = 168158.0; time < 174295.0; time += lyricsBeat) {
+            pulseTimes.add(time);
+        }
+
+        for (Line line : lines) {
+            Node2d text =
+                    layer.createText(
+                            Layer2dTextCreateOptions.builder()
+                                    .text(line.text())
+                                    .position(new Vector2(320.0, line.y()))
+                                    .unit(TextUnit.LETTER)
+                                    .style(new TextStyle().size(20.0))
+                                    .anchor(OsbOrigin.CENTRE)
+                                    .directory("sb/lyrics")
+                                    .build());
+            text.fade(sectionStart, sectionStart + 100.0, 0.0, 1.0);
+            text.fade(sectionEnd - 100.0, sectionEnd, 1.0, 0.0);
+            text.move(
+                    OsbEasing.OUT_SINE,
+                    sectionStart,
+                    sectionStart + 600.0,
+                    new Vector2(340.0, line.y() + 20.0),
+                    new Vector2(320.0, line.y()));
+
+            moe.tochi.osbtk.model.Node2d model =
+                    (moe.tochi.osbtk.model.Node2d) text.value();
+            int letterCount = model.getChildren() == null ? 0 : model.getChildren().size();
+            for (int index = 0; index < letterCount; index++) {
+                Node2d letter = text.getChild(index);
+                for (double base : pulseTimes) {
+                    letter.scale(OsbEasing.OUT_EXPO, base + 13.0, base + 143.0, 2.5, 1.0);
+                }
+            }
+        }
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicMain.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicMain.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Math.PI;
+import static moe.tochi.osbtk.client.core.Math.abs;
+import static moe.tochi.osbtk.client.core.Math.floor;
+import static moe.tochi.osbtk.client.core.Math.max;
+import static moe.tochi.osbtk.client.core.Math.radians;
+import static moe.tochi.osbtk.client.core.Math.trunc;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Node2dLoopOptions;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.OsbEasing;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.client.core.StoryboardField;
+
+/**
+ * Live 2D main effect for the Angelic Layer pipeline: background swaps, flares,
+ * god rays, smoke and the vignette.
+ */
+final class AngelicMain {
+    private AngelicMain() {}
+
+    static void addMain(Generator generator) throws ApiException {
+        // ## Setup
+
+        generator.seed(0L);
+        Layer2d mainLayer = generator.getLayer2d("main", OsbLayer.BACKGROUND);
+        Sprite2d centered =
+                mainLayer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("centered.jpg")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        centered.move(0.0, new Vector2(320.0, 240.0));
+        centered.fade(0.0, 0.0);
+
+        double introStart = 885.0;
+        double introStart2 = 26340.0;
+        double introEnd = 59067.0;
+        double outroStart = 291795.0;
+        double outroEnd = 320885.0;
+        double kiaiStart = 204522.0;
+        double kiaiEnd = 233613.0;
+        double kiaiEnd2 = 262704.0;
+        double fadeTime = 200.0;
+        int smokeCount = 100;
+        double smokeSize = 0.5;
+        int godraysWidth = 640;
+        int godraysAngle = 10;
+        double vignetteOpacity = 0.5;
+
+        // ## Builders
+
+        background(generator, introStart, introEnd, 0.1, false, fadeTime);
+        background(generator, kiaiStart, kiaiEnd2, 1.0, true, fadeTime);
+        background(generator, outroStart, outroEnd, 0.1, true, fadeTime);
+        girl(generator, introStart, introEnd, 0.3, 3000.0, "girl intro", false, fadeTime);
+        girl(generator, kiaiStart, kiaiEnd2, 1.0, 0.0, "girl", true, fadeTime);
+        girl(generator, outroStart, outroEnd, 0.3, 0.0, "girl", true, fadeTime);
+        lightFlareCenter(
+                generator, introStart, introEnd, 0.8, 3000.0, 0.5, false, 1.5, false, fadeTime);
+        lightFlareCenter(
+                generator, kiaiStart, kiaiEnd2, 0.3, 0.0, 1.0, false, 1.5, true, fadeTime);
+        lightFlareCenter(
+                generator, outroStart, outroEnd, 0.8, 0.0, 0.5, true, 1.5, true, fadeTime);
+        lightFlareHighlight(generator, kiaiStart, kiaiEnd);
+        smoke(generator, introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, "smoke top");
+        smoke(generator, kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize * 2.0, 1.0, "smoke bottom");
+        smoke(generator, kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize, 1.0, "smoke top");
+        godRays(generator, kiaiStart, kiaiEnd2, "godrays", godraysWidth, godraysAngle, fadeTime);
+        double beatDuration = trunc(generator.beatDurationAt(204522.0));
+        vignette(generator, kiaiStart, kiaiEnd2, beatDuration * 3.0, fadeTime, vignetteOpacity);
+        vignette(generator, outroStart, outroEnd, beatDuration * 2.0, fadeTime, vignetteOpacity);
+    }
+
+    private static void background(
+            Generator generator,
+            double start,
+            double end,
+            double opacity,
+            boolean fadeOut,
+            double fadeTime)
+            throws ApiException {
+        Layer2d layer = generator.getLayer2d("bg", OsbLayer.BACKGROUND);
+        Sprite2d sprite =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/bg.jpg")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        sprite.move(0.0, new Vector2(320.0, 240.0));
+        double scale = StoryboardField.Height / 1080.0;
+        double realFadeTime = fadeOut ? fadeTime : 0.0;
+        sprite.fade(start, opacity);
+        sprite.fade(end, end + realFadeTime, opacity, 0.0);
+        sprite.scale(start, scale);
+    }
+
+    private static void girl(
+            Generator generator,
+            double start,
+            double end,
+            double opacity,
+            double fadeIn,
+            String layerName,
+            boolean fadeOut,
+            double fadeTime)
+            throws ApiException {
+        Layer2d layer =
+                generator.getLayer2d(
+                        layerName,
+                        layerName.equals("girl") ? OsbLayer.FOREGROUND : OsbLayer.BACKGROUND);
+        Sprite2d sprite =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/girl_faded.png")
+                                .origin(OsbOrigin.BOTTOM_CENTRE)
+                                .build());
+        sprite.move(0.0, new Vector2(0.0, 0.0));
+        double scale = (StoryboardField.Height / 901.0) * 0.88;
+        double realFadeTime = fadeOut ? fadeTime : 0.0;
+        sprite.fade(start, start + fadeIn, 0.0, opacity);
+        sprite.fade(end, end + realFadeTime, opacity, 0.0);
+        sprite.scale(start, scale);
+        sprite.move(start, new Vector2(350.0, 480.0));
+    }
+
+    private static void lightFlareCenter(
+            Generator generator,
+            double start,
+            double end,
+            double opacity,
+            double fadeIn,
+            double scale,
+            boolean flicker,
+            double flickerIntensity,
+            boolean fadeOut,
+            double fadeTime)
+            throws ApiException {
+        Layer2d layer = generator.getLayer2d("flare center", OsbLayer.FOREGROUND);
+        Sprite2d sprite =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/flare1.jpg")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        sprite.move(0.0, new Vector2(0.0, 0.0));
+        double realFadeTime = fadeOut ? fadeTime : 0.0;
+        sprite.additive(start, end + realFadeTime);
+        sprite.rotate(start, end, 0.0, 2.0 * PI);
+        if (flicker) {
+            double timeStep = trunc(generator.beatDurationAt(start));
+            double flickerEnd = end - fadeTime > 319295.0 ? 319295.0 : end - fadeTime;
+            for (double time = start; time < flickerEnd; time += timeStep) {
+                sprite.fade(time, time + timeStep, opacity, opacity / flickerIntensity);
+            }
+            sprite.fade(end - fadeTime, end, opacity, 0.0);
+        } else {
+            sprite.fade(start, start + fadeIn, 0.0, opacity);
+            sprite.fade(end, end + realFadeTime, opacity, 0.0);
+        }
+        sprite.scale(start, scale);
+        sprite.move(start, new Vector2(320.0, 200.0));
+    }
+
+    private static void lightFlareHighlight(Generator generator, double start, double end)
+            throws ApiException {
+        double opacity = 0.8;
+        double length = end - start;
+        double beatDuration = generator.beatDurationAt(start);
+        double loopCount = max(1.0, floor(length / beatDuration));
+        Layer2d layer = generator.getLayer2d("flare highlight", OsbLayer.OVERLAY);
+        Sprite2d sprite =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/flare2.jpg")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        sprite.move(0.0, new Vector2(0.0, 0.0));
+        sprite.additive(start, end);
+        sprite.startLoopGroup(
+                Node2dLoopOptions.builder().count(loopCount).startTime(start).build());
+        sprite.fade(0.0, beatDuration, opacity, opacity * 0.4);
+        sprite.endGroup();
+        sprite.scale(start, 1.5);
+        sprite.move(start, new Vector2(320.0, 450.0));
+    }
+
+    private static void smoke(
+            Generator generator,
+            double start,
+            double end,
+            int cloudCount,
+            int divider,
+            double scale,
+            double opacity,
+            String layerName)
+            throws ApiException {
+        double duration = end - start;
+        Layer2d target =
+                generator.getLayer2d(
+                        layerName,
+                        layerName.equals("smoke top") ? OsbLayer.OVERLAY : OsbLayer.BACKGROUND);
+        for (int index = 0; index < cloudCount; index++) {
+            double randomFade = generator.random(0.05, 0.2) * opacity;
+            double randomizeScale = generator.random(0.8, 1.5);
+            long randomStartTime =
+                    generator
+                            .randomInt((long) start, (long) (start + floor(duration / 2.0)))
+                            .getValue();
+            long randomEndTime =
+                    generator
+                            .randomInt(
+                                    randomStartTime + 10000L,
+                                    randomStartTime
+                                            + 10000L
+                                            + (long) floor(duration / divider))
+                            .getValue();
+            Sprite2d sprite =
+                    target.createSprite(
+                            Layer2dSpriteCreateOptions.builder()
+                                    .texturePath(
+                                            "sb/smoke/s"
+                                                    + generator.randomInt(0L, 8L).getValue()
+                                                    + ".png")
+                                    .origin(OsbOrigin.CENTRE)
+                                    .build());
+            sprite.move(0.0, new Vector2(0.0, 0.0));
+            sprite.additive((double) randomStartTime, (double) randomEndTime);
+            sprite.color(
+                    (double) randomStartTime,
+                    new Color4(0.5266665, 0.8390663, 1.0, 1.0));
+            sprite.scale((double) randomStartTime, scale * randomizeScale);
+            sprite.fade(
+                    (double) randomStartTime,
+                    randomStartTime + 2000.0,
+                    0.0,
+                    randomFade);
+            if (randomEndTime < end) {
+                sprite.fade(
+                        randomEndTime - 2000.0,
+                        (double) randomEndTime,
+                        randomFade,
+                        0.0);
+            } else {
+                sprite.fade(end, end + 1000.0, randomFade, 0.0);
+            }
+            double y = generator.randomInt(300L, 500L).getValue();
+            double x1 = generator.randomInt(-107L, 747L).getValue();
+            double x2 = generator.randomInt(-107L, 747L).getValue();
+            sprite.move(
+                    (double) randomStartTime,
+                    (double) randomEndTime,
+                    new Vector2(x1, y),
+                    new Vector2(x2, y));
+        }
+    }
+
+    private static void vignette(
+            Generator generator,
+            double start,
+            double end,
+            double fadeInTime,
+            double fadeOutTime,
+            double opacity)
+            throws ApiException {
+        Layer2d layer = generator.getLayer2d("vignette", OsbLayer.OVERLAY);
+        Sprite2d sprite =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/vignette.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        sprite.move(0.0, new Vector2(320.0, 240.0));
+        sprite.fade(start, start + fadeInTime, 0.0, opacity);
+        sprite.fade(end - fadeOutTime, end, opacity, 0.0);
+        sprite.scaleVec(
+                start,
+                new Vector2(
+                        StoryboardField.WidthWidescreen / 1920.0,
+                        StoryboardField.Height / 1080.0));
+    }
+
+    private static void godRays(
+            Generator generator,
+            double start,
+            double end,
+            String layerName,
+            int godraysWidth,
+            int godraysAngle,
+            double fadeTime)
+            throws ApiException {
+        int lightCount = 4;
+        double length = end - start;
+        double duration = generator.randomInt(8000L, 16000L).getValue();
+        for (int index = 0; index < lightCount; index++) {
+            int posX = godraysWidth / lightCount;
+            double posXOffset = abs(854.0 - godraysWidth) / 2.0;
+            double rotationStart =
+                    radians(
+                            90.0
+                                    + generator
+                                            .randomInt(
+                                                    (long) -godraysAngle, (long) godraysAngle)
+                                            .getValue());
+            double rotationEnd =
+                    radians(
+                            90.0
+                                    + generator
+                                            .randomInt(
+                                                    (long) (-godraysAngle * 2),
+                                                    (long) godraysAngle)
+                                            .getValue());
+            Layer2d layer = generator.getLayer2d(layerName, OsbLayer.FOREGROUND);
+            Sprite2d sprite =
+                    layer.createSprite(
+                            Layer2dSpriteCreateOptions.builder()
+                                    .texturePath("sb/godray.png")
+                                    .origin(OsbOrigin.CENTRE_LEFT)
+                                    .build());
+            sprite.move(0.0, new Vector2(posXOffset + posX * index, -50.0));
+            sprite.scaleVec(start, new Vector2(0.5 * 1.5, 1.0 * 1.5));
+            sprite.additive(start, end);
+            sprite.fade(start, start + fadeTime, 0.0, 0.35);
+            sprite.fade(end - fadeTime, end, 0.35, 0.0);
+            sprite.color(start, Color4.WHITE);
+            sprite.startLoopGroup(
+                    Node2dLoopOptions.builder()
+                            .count(trunc(length / duration))
+                            .startTime(start)
+                            .build());
+            sprite.rotate(OsbEasing.IN_OUT_SINE, 0.0, duration / 2.0, rotationStart, rotationEnd);
+            sprite.rotate(OsbEasing.IN_OUT_SINE, duration / 2.0, duration, rotationEnd, rotationStart);
+            sprite.endGroup();
+        }
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicParticleEffect.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicParticleEffect.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Color.fromHsl;
+import static moe.tochi.osbtk.client.core.Color.toHsl;
+import static moe.tochi.osbtk.client.core.Math.PI;
+import static moe.tochi.osbtk.client.core.Math.clamp;
+import static moe.tochi.osbtk.client.core.Math.cos;
+import static moe.tochi.osbtk.client.core.Math.floor;
+import static moe.tochi.osbtk.client.core.Math.lerp;
+import static moe.tochi.osbtk.client.core.Math.max;
+import static moe.tochi.osbtk.client.core.Math.min;
+import static moe.tochi.osbtk.client.core.Math.radians;
+import static moe.tochi.osbtk.client.core.Math.sin;
+import static moe.tochi.osbtk.client.core.Math.sqrt;
+import static moe.tochi.osbtk.client.core.Origin.getOriginVector;
+import static moe.tochi.osbtk.client.core.Origin.inScreenBounds;
+
+import java.nio.file.Path;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Node2dLoopOptions;
+import moe.tochi.osbtk.client.libraries.Image;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ImageInfo;
+import moe.tochi.osbtk.model.OsbEasing;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.model.Vector4;
+
+/**
+ * Reusable 2D particle effect (slow particles and feather bursts) for the
+ * Angelic Layer pipeline.
+ */
+final class AngelicParticleEffect {
+    private AngelicParticleEffect() {}
+
+    static final class ParticleOptions {
+        private final String path;
+        private final OsbOrigin origin;
+        private final Vector2 scale;
+        private final double rotation;
+        private final Color4 color;
+        private final double colorVariance;
+        private final boolean additive;
+        private final int particleCount;
+        private final double lifetime;
+        private final Vector2 spawnOrigin;
+        private final double spawnSpread;
+        private final double angle;
+        private final double cutoffAtY;
+        private final double angleSpread;
+        private final double speed;
+        private final OsbEasing easing;
+        private final String layerName;
+        private final OsbLayer osbLayer;
+        private final boolean varyingSpeed;
+        private final boolean feather;
+
+        private ParticleOptions(
+                String path,
+                OsbOrigin origin,
+                Vector2 scale,
+                double rotation,
+                Color4 color,
+                double colorVariance,
+                boolean additive,
+                int particleCount,
+                double lifetime,
+                Vector2 spawnOrigin,
+                double spawnSpread,
+                double angle,
+                double cutoffAtY,
+                double angleSpread,
+                double speed,
+                OsbEasing easing,
+                String layerName,
+                OsbLayer osbLayer,
+                boolean varyingSpeed,
+                boolean feather) {
+            this.path = path;
+            this.origin = origin;
+            this.scale = scale;
+            this.rotation = rotation;
+            this.color = color;
+            this.colorVariance = colorVariance;
+            this.additive = additive;
+            this.particleCount = particleCount;
+            this.lifetime = lifetime;
+            this.spawnOrigin = spawnOrigin;
+            this.spawnSpread = spawnSpread;
+            this.angle = angle;
+            this.cutoffAtY = cutoffAtY;
+            this.angleSpread = angleSpread;
+            this.speed = speed;
+            this.easing = easing;
+            this.layerName = layerName;
+            this.osbLayer = osbLayer;
+            this.varyingSpeed = varyingSpeed;
+            this.feather = feather;
+        }
+
+        private ParticleOptions with(
+                Color4 color, double colorVariance, double angle) {
+            return new ParticleOptions(
+                    path,
+                    origin,
+                    scale,
+                    rotation,
+                    color,
+                    colorVariance,
+                    additive,
+                    particleCount,
+                    lifetime,
+                    spawnOrigin,
+                    spawnSpread,
+                    angle,
+                    cutoffAtY,
+                    angleSpread,
+                    speed,
+                    easing,
+                    layerName,
+                    osbLayer,
+                    varyingSpeed,
+                    feather);
+        }
+
+        private ParticleOptions withParticleBottom() {
+            return new ParticleOptions(
+                    "sb/p.png",
+                    origin,
+                    new Vector2(0.005, 0.005),
+                    rotation,
+                    color,
+                    colorVariance,
+                    additive,
+                    200,
+                    lifetime,
+                    spawnOrigin,
+                    spawnSpread,
+                    angle,
+                    cutoffAtY,
+                    angleSpread,
+                    50.0,
+                    easing,
+                    "particles bottom",
+                    OsbLayer.BACKGROUND,
+                    varyingSpeed,
+                    feather);
+        }
+
+        private ParticleOptions withParticleTop() {
+            return new ParticleOptions(
+                    "sb/p.png",
+                    origin,
+                    new Vector2(0.01, 0.01),
+                    rotation,
+                    color,
+                    colorVariance,
+                    additive,
+                    100,
+                    lifetime,
+                    spawnOrigin,
+                    spawnSpread,
+                    angle,
+                    cutoffAtY,
+                    angleSpread,
+                    50.0,
+                    easing,
+                    "particles top",
+                    OsbLayer.OVERLAY,
+                    varyingSpeed,
+                    feather);
+        }
+
+        String path() {
+            return path;
+        }
+
+        OsbOrigin origin() {
+            return origin;
+        }
+
+        Vector2 scale() {
+            return scale;
+        }
+
+        double rotation() {
+            return rotation;
+        }
+
+        Color4 color() {
+            return color;
+        }
+
+        double colorVariance() {
+            return colorVariance;
+        }
+
+        boolean additive() {
+            return additive;
+        }
+
+        int particleCount() {
+            return particleCount;
+        }
+
+        double lifetime() {
+            return lifetime;
+        }
+
+        Vector2 spawnOrigin() {
+            return spawnOrigin;
+        }
+
+        double spawnSpread() {
+            return spawnSpread;
+        }
+
+        double angle() {
+            return angle;
+        }
+
+        double cutoffAtY() {
+            return cutoffAtY;
+        }
+
+        double angleSpread() {
+            return angleSpread;
+        }
+
+        double speed() {
+            return speed;
+        }
+
+        OsbEasing easing() {
+            return easing;
+        }
+
+        String layerName() {
+            return layerName;
+        }
+
+        OsbLayer osbLayer() {
+            return osbLayer;
+        }
+
+        boolean varyingSpeed() {
+            return varyingSpeed;
+        }
+
+        boolean feather() {
+            return feather;
+        }
+    }
+
+    // ## Particle presets
+
+    static final ParticleOptions FEATHER_A =
+            new ParticleOptions(
+                    "sb/feather/feather1.png",
+                    OsbOrigin.CENTRE,
+                    new Vector2(0.05, 0.05),
+                    360.0,
+                    new Color4(0.7372549, 0.9333334, 1.0, 0.1),
+                    0.2,
+                    true,
+                    200,
+                    5000.0,
+                    new Vector2(320.0, 200.0),
+                    100.0,
+                    -20.0,
+                    0.0,
+                    20.0,
+                    50.0,
+                    OsbEasing.NONE,
+                    "feathers",
+                    OsbLayer.FOREGROUND,
+                    true,
+                    true);
+
+    static final ParticleOptions FEATHER_B =
+            FEATHER_A.with(
+                    new Color4(0.7399999, 0.93500006, 1.0, 0.10333328),
+                    0.6,
+                    -160.0);
+
+    static final ParticleOptions SLOW_OPTIONS =
+            new ParticleOptions(
+                    "sb/p.png",
+                    OsbOrigin.CENTRE,
+                    new Vector2(0.01, 0.01),
+                    0.0,
+                    Color4.WHITE,
+                    0.0,
+                    true,
+                    150,
+                    10000.0,
+                    new Vector2(320.0, 480.0),
+                    360.0,
+                    -90.0,
+                    300.0,
+                    60.0,
+                    10.0,
+                    OsbEasing.NONE,
+                    "",
+                    OsbLayer.BACKGROUND,
+                    false,
+                    false);
+
+    static final ParticleOptions PARTICLE_BOTTOM =
+            SLOW_OPTIONS.withParticleBottom();
+
+    static final ParticleOptions PARTICLE_TOP =
+            PARTICLE_BOTTOM.withParticleTop();
+
+    static void addParticleEffect(
+            Generator generator,
+            Integer seed,
+            double start,
+            double end,
+            ParticleOptions options)
+            throws ApiException {
+        if (seed != null) {
+            generator.seed(seed.longValue());
+        }
+        double audioDuration = generator.audioDuration();
+        if (audioDuration > 0) {
+            end = min(end, audioDuration);
+        }
+        start = min(start, end);
+        double duration = end - start;
+        double loopCount = max(1.0, floor(duration / options.lifetime()));
+        String layerName =
+                options.layerName().isEmpty()
+                        ? options.osbLayer().getValue()
+                        : options.layerName();
+        Layer2d layer = generator.getLayer2d(layerName, options.osbLayer());
+        for (int index = 0; index < options.particleCount(); index++) {
+            double spawnAngle = generator.random(0.0, PI * 2.0);
+            double spawnDistance = sqrt(generator.random(0.0, 1.0)) * options.spawnSpread();
+            double speed =
+                    options.varyingSpeed()
+                            ? options.speed() * generator.random(0.5, 1.5)
+                            : options.speed();
+            double moveAngle =
+                    radians(
+                            options.angle()
+                                    + generator.random(
+                                                    -options.angleSpread(),
+                                                    options.angleSpread())
+                                            * 0.5);
+            double moveDistance = speed * options.lifetime() * 0.001;
+            double spriteRotation = moveAngle + radians(options.rotation());
+            double startX =
+                    options.spawnOrigin().getX() + cos(spawnAngle) * spawnDistance;
+            double startY =
+                    options.spawnOrigin().getY() + sin(spawnAngle) * spawnDistance;
+            double endPositionRealX = startX + cos(moveAngle) * moveDistance;
+            double endPositionRealY = startY + sin(moveAngle) * moveDistance;
+            double endX = endPositionRealX;
+            double endY = clamp(endPositionRealY, options.cutoffAtY(), 1000.0);
+            double loopDuration = duration / loopCount;
+            double startTime = start + (index * loopDuration) / options.particleCount();
+            double endTime = startTime + loopDuration * loopCount;
+            double scaleX;
+            double scaleY;
+            if (options.feather()) {
+                scaleX = options.scale().getX() * generator.random(0.5, 1.5);
+                scaleY = options.scale().getY() * generator.random(0.5, 1.5);
+            } else {
+                double shift = generator.random(0.5, 1.2);
+                scaleX = options.scale().getX() * shift;
+                scaleY = options.scale().getY() * shift;
+            }
+            long featherIndex =
+                    options.feather() ? generator.randomInt(1L, 4L).getValue() : 0L;
+            long flipH = options.feather() ? generator.randomInt(0L, 20L).getValue() : 0L;
+            String path =
+                    options.feather()
+                            ? "sb/feather/feather" + featherIndex + ".png"
+                            : options.path();
+            ImageInfo bitmap =
+                    Image.info(Path.of(AngelicBeatmap.MAPSET_DIRECTORY).resolve(path).toString());
+            double bitmapWidth = bitmap.getWidth();
+            double bitmapHeight = bitmap.getHeight();
+            Vector2 originVector =
+                    getOriginVector(options.origin(), bitmapWidth, bitmapHeight);
+            Vector2 size = new Vector2(bitmapWidth * scaleX, bitmapHeight * scaleY);
+            boolean visible = false;
+            for (double time = 0.0; time < loopDuration; time += 200.0) {
+                double progress = loopDuration == 0.0 ? 0.0 : time / loopDuration;
+                Vector2 position = new Vector2(lerp(startX, endX, progress), lerp(startY, endY, progress));
+                if (inScreenBounds(position, size, spriteRotation, originVector)) {
+                    visible = true;
+                    break;
+                }
+            }
+            if (!visible) {
+                continue;
+            }
+            Color4 color = options.color();
+            if (options.colorVariance() > 0.0) {
+                double variance = clamp(options.colorVariance(), 0.0, 1.0);
+                Vector4 hsl = toHsl(color);
+                double sMin = max(0.0, hsl.getY() - variance * 0.5);
+                double sMax = min(sMin + variance, 1.0);
+                double vMin = max(0.0, hsl.getZ() - variance * 0.5);
+                double vMax = min(vMin + variance, 1.0);
+                color =
+                        fromHsl(
+                                new Vector4(
+                                        hsl.getX(),
+                                        generator.random(sMin, sMax),
+                                        generator.random(vMin, vMax),
+                                        color.getA()));
+            }
+            Sprite2d sprite =
+                    layer.createSprite(
+                            Layer2dSpriteCreateOptions.builder()
+                                    .texturePath(path)
+                                    .origin(options.origin())
+                                    .build());
+            sprite.move(0.0, new Vector2(0.0, 0.0));
+            if (options.feather()) {
+                if (spriteRotation != 0.0) {
+                    double rotationStart = generator.random(-spriteRotation, spriteRotation);
+                    double rotationEnd = generator.random(-spriteRotation, spriteRotation);
+                    sprite.rotate(startTime, endTime, rotationStart, rotationEnd);
+                }
+            } else if (spriteRotation != 0.0) {
+                sprite.rotate(startTime, spriteRotation);
+            }
+            if (color.getR() != 1.0 || color.getG() != 1.0 || color.getB() != 1.0) {
+                sprite.color(startTime, color);
+            }
+            if (scaleX != 1.0 || scaleY != 1.0) {
+                if (scaleX != scaleY) {
+                    sprite.scaleVec(startTime, new Vector2(scaleX, scaleY));
+                } else {
+                    sprite.scale(startTime, scaleX);
+                }
+            }
+            if (options.additive()) {
+                sprite.additive(startTime, endTime);
+            }
+            if (options.feather() && flipH > 10) {
+                sprite.flipH(startTime, endTime);
+            }
+            sprite.startLoopGroup(
+                    Node2dLoopOptions.builder().count(loopCount).startTime(startTime).build());
+            sprite.fade(OsbEasing.OUT, 0.0, loopDuration * 0.2, 0.0, color.getA());
+            sprite.fade(OsbEasing.IN, loopDuration * 0.8, loopDuration, color.getA(), 0.0);
+            sprite.move(
+                    options.easing(),
+                    0.0,
+                    loopDuration,
+                    new Vector2(startX, startY),
+                    new Vector2(endX, endY));
+            sprite.endGroup();
+        }
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicParticles3d.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicParticles3d.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Math.floor;
+import static moe.tochi.osbtk.client.core.Math.lerp;
+import static moe.tochi.osbtk.client.core.Math.radians;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import examples.Examples;
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.StoryboardOptions;
+import moe.tochi.osbtk.client.GeneratorCamera3dCreateOptions;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Layer3dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Node3dCreateOptions;
+import moe.tochi.osbtk.client.WorldCreateOptions;
+import moe.tochi.osbtk.client.core.StoryboardField;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Layer3d;
+import moe.tochi.osbtk.client.runtime.Object3d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.client.runtime.Sprite3d;
+import moe.tochi.osbtk.client.runtime.World;
+import moe.tochi.osbtk.client.runtime.World3d;
+import moe.tochi.osbtk.model.BakeOptions;
+import moe.tochi.osbtk.model.Camera3d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.Keyframe1;
+import moe.tochi.osbtk.model.Keyframe2;
+import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.LegacyAxis;
+import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Scene;
+import moe.tochi.osbtk.model.Scene3d;
+import moe.tochi.osbtk.model.SceneCameraValue;
+import moe.tochi.osbtk.model.Storyboard;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.model.Vector3;
+import moe.tochi.osbtk.osb;
+
+/**
+ * 3D particle field for the Angelic Layer pipeline.
+ *
+ * <p>Recreates Storybrew's 3D particle tunnel: additive particles moving through
+ * depth around a rotating parent group. The sprite tree is authored on the
+ * SDK's 3D layer and node APIs, then baked through a world with a 3D camera.
+ */
+final class AngelicParticles3d {
+    private AngelicParticles3d() {}
+
+    static Storyboard addParticles3D(Generator generator, World world) throws Exception {
+        // ## Backdrop
+
+        generator.seed(5L);
+        double startTime = 117249.0;
+        double endTime = 204522.0;
+        int depth = 50000;
+        int count = 700;
+        Layer2d layer = generator.getLayer2d("particles 3d", OsbLayer.BACKGROUND);
+        Sprite2d bg =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/pixel.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        bg.move(0.0, new Vector2(320.0, 240.0));
+        bg.scaleVec(
+                startTime,
+                new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height));
+        bg.color(startTime, Color4.BLACK);
+        bg.fade(startTime, startTime + 150.0, 0.0, 1.0);
+        bg.fade(startTime + 150.0, endTime, 1.0, 1.0);
+        Sprite2d overlay =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/highlight.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        overlay.move(0.0, new Vector2(320.0, 240.0));
+        overlay.scale(startTime, 1.2);
+        overlay.color(
+                startTime,
+                new Color4(0.06653965, 0.07356328, 0.07689026, 1.0));
+        overlay.fade(startTime, startTime + 1500.0, 0.0, 0.6);
+        overlay.fade(endTime, endTime + 500.0, 0.6, 0.0);
+
+        generator.seed(5L);
+
+
+        // ## World transforms
+
+        double duration = endTime - startTime;
+        List<Keyframe3> parentPosition =
+                List.of(
+                        new Keyframe3(
+                                startTime,
+                                List.of(
+                                        0.0,
+                                        lerp(
+                                                500.0,
+                                                -500.0,
+                                                (startTime - startTime) / duration),
+                                        -(double) depth)),
+                        new Keyframe3(
+                                startTime + 10000.0,
+                                List.of(
+                                        0.0,
+                                        lerp(
+                                                500.0,
+                                                -500.0,
+                                                (startTime + 10000.0 - startTime)
+                                                        / duration),
+                                        -(double) depth + 50000.0)),
+                        new Keyframe3(
+                                146340.0 - 500.0,
+                                List.of(
+                                        0.0,
+                                        lerp(
+                                                500.0,
+                                                -500.0,
+                                                (146340.0 - 500.0 - startTime)
+                                                        / duration),
+                                        -(double) depth + 50000.0)),
+                        new Keyframe3(
+                                146340.0,
+                                List.of(
+                                        0.0,
+                                        lerp(
+                                                500.0,
+                                                -500.0,
+                                                (146340.0 - startTime) / duration),
+                                        -(double) depth + 10000.0)),
+                        new Keyframe3(
+                                175431.0,
+                                List.of(
+                                        0.0,
+                                        lerp(
+                                                500.0,
+                                                -500.0,
+                                                (175431.0 - startTime) / duration),
+                                        -(double) depth + 20000.0)),
+                        new Keyframe3(
+                                179067.0,
+                                List.of(
+                                        0.0,
+                                        lerp(
+                                                500.0,
+                                                -500.0,
+                                                (179067.0 - startTime) / duration),
+                                        -(depth * 2.0))),
+                        new Keyframe3(
+                                endTime,
+                                List.of(
+                                        0.0,
+                                        lerp(500.0, -500.0, 1.0),
+                                        depth * 10.0)));
+        List<Keyframe3> parentRotation =
+                List.of(
+                        new Keyframe3(
+                                startTime,
+                                List.of(0.0, 0.0, radians(70.0))),
+                        new Keyframe3(202704.0, List.of(0.0, 0.0, 0.0)),
+                        new Keyframe3(
+                                endTime,
+                                List.of(0.0, 0.0, radians(-170.0))));
+
+        moe.tochi.osbtk.client.runtime.Node3d parent =
+                generator.createNode3d(
+                        Node3dCreateOptions.builder()
+                                .name("particle group")
+                                .layer(OsbLayer.BACKGROUND)
+                                .build());
+        for (int index = 0; index < parentPosition.size() - 1; index++) {
+            Keyframe3 a = parentPosition.get(index);
+            Keyframe3 b = parentPosition.get(index + 1);
+            parent.move(
+                    a.getTime(),
+                    b.getTime(),
+                    new Vector3(
+                            a.getValue().get(0),
+                            a.getValue().get(1),
+                            a.getValue().get(2)),
+                    new Vector3(
+                            b.getValue().get(0),
+                            b.getValue().get(1),
+                            b.getValue().get(2)));
+        }
+        for (int index = 0; index < parentRotation.size() - 1; index++) {
+            Keyframe3 a = parentRotation.get(index);
+            Keyframe3 b = parentRotation.get(index + 1);
+            parent.rotateX(
+                    a.getTime(), b.getTime(), a.getValue().get(0), b.getValue().get(0));
+            parent.rotateY(
+                    a.getTime(), b.getTime(), a.getValue().get(1), b.getValue().get(1));
+            parent.rotateZ(
+                    a.getTime(), b.getTime(), a.getValue().get(2), b.getValue().get(2));
+        }
+
+        // ## Particle batches
+
+        Layer3d particleLayer =
+                generator.getLayer3d("particles 3d", OsbLayer.BACKGROUND);
+        List<moe.tochi.osbtk.model.Node3dChild> particleChildren = new ArrayList<>();
+        addParticles(
+                generator, particleLayer, particleChildren, startTime, endTime, -depth, depth, 1000, count);
+        addParticles(
+                generator, particleLayer, particleChildren, 174976.0, endTime, depth, depth * 2, 200, count);
+        addParticles(
+                generator, particleLayer, particleChildren, 175431.0, endTime, -(depth * 2), depth, 2000, count / 2);
+        addParticles(
+                generator, particleLayer, particleChildren, 184522.0, endTime, -(depth * 3), -(depth * 2), 2000, count / 2);
+        addParticles(
+                generator, particleLayer, particleChildren, 189976.0, endTime, -(depth * 4), -(depth * 3), 2000, count / 2);
+        addParticles(
+                generator, particleLayer, particleChildren, 186340.0, endTime, -(depth * 5), -(depth * 4), 2000, count / 2);
+        addParticles(
+                generator, particleLayer, particleChildren, 188158.0, endTime, -(depth * 6), -(depth * 5), 1000, count / 3);
+        addParticles(
+                generator, particleLayer, particleChildren, 189976.0, endTime, -(depth * 7), -(depth * 6), 500, count / 3);
+        addParticles(
+                generator, particleLayer, particleChildren, 191795.0, endTime, -(depth * 8), -(depth * 7), 200, count / 4);
+        addParticles(
+                generator, particleLayer, particleChildren, 193613.0, endTime, -(depth * 9), -(depth * 8), 100, count / 4);
+        addParticles(
+                generator, particleLayer, particleChildren, 195431.0, endTime, -(depth * 10), -(depth * 9), 50, count / 4);
+        Object3d root = parent.addChildren(particleChildren);
+        Node3d rootNode = Examples.asModel(root.value(), Node3d.class);
+        rootNode.childrenInheritLayer(true);
+        World sceneWorld =
+                world.addScene(
+                        new Scene()
+                                .scene3d(new Scene3d(List.of(rootNode))));
+        moe.tochi.osbtk.client.runtime.Camera3d camera =
+                generator.createCamera3d(
+                        GeneratorCamera3dCreateOptions.builder()
+                                .name("particles camera")
+                                .build());
+        Camera3d cameraModel = (Camera3d) camera.value();
+        cameraModel.position(
+                List.of(
+                        new Keyframe3(
+                                startTime, List.of(0.0, 0.0, 4000.0)),
+                        new Keyframe3(
+                                endTime, List.of(0.0, 0.0, 4000.0))));
+        cameraModel.nearClip(List.of(new Keyframe1(startTime, 500.0)));
+        cameraModel.nearFade(List.of(new Keyframe1(startTime, 1000.0)));
+        cameraModel.farFade(List.of(new Keyframe1(startTime, 249500.0)));
+        cameraModel.farClip(List.of(new Keyframe1(startTime, 250000.0)));
+        cameraModel.resolution(List.of(1366.0, 768.0));
+        World withCamera =
+                sceneWorld.addCamera(
+                        new SceneCameraValue().camera3d(cameraModel));
+        return withCamera.generate(
+                        new BakeOptions()
+                                .startTime(startTime)
+                                .endTime(endTime)
+                                .timeStep(2000.0)
+                                .adaptiveSampling(false)
+                                .tolerance2d(5.0)
+                                .tolerance1d(0.001)
+                                .decimals(4)
+                                .multithreaded(true)
+                                .depthSort(false));
+    }
+
+    private static void addParticles(
+            Generator generator,
+            Layer3d particleLayer,
+            List<moe.tochi.osbtk.model.Node3dChild> particleChildren,
+            double startTime,
+            double endTime,
+            int initialDepthMin,
+            int initialDepthMax,
+            int particlesFadeIn,
+            int particleCount)
+            throws ApiException {
+        for (int index = 0; index < particleCount; index++) {
+            double scaleValue = generator.random(0.1, 0.6);
+            double endFactor = generator.randomInt(2L, 5L).getValue().doubleValue();
+            List<Keyframe2> scale =
+                    List.of(
+                            new Keyframe2(189976.0, List.of(scaleValue, scaleValue)),
+                            new Keyframe2(
+                                    endTime,
+                                    List.of(
+                                            scaleValue * endFactor,
+                                            scaleValue * endFactor)));
+            double fadeEnd =
+                    startTime
+                            + particlesFadeIn
+                            + generator
+                                    .randomInt(
+                                            (long) floor(particlesFadeIn / 2.0),
+                                            particlesFadeIn * 4L)
+                                    .getValue()
+                                    .doubleValue();
+            double fadeValue = generator.random(0.7, 1.0);
+            List<Keyframe1> opacity =
+                    List.of(
+                            new Keyframe1(startTime, 0.0),
+                            new Keyframe1(fadeEnd, fadeValue));
+            List<Keyframe3> position =
+                    List.of(
+                            new Keyframe3(
+                                    startTime,
+                                    List.of(
+                                            generator
+                                                    .randomInt(-3000L, 3000L)
+                                                    .getValue()
+                                                    .doubleValue(),
+                                            generator
+                                                    .randomInt(-3000L, 3000L)
+                                                    .getValue()
+                                                    .doubleValue(),
+                                            generator
+                                                    .randomInt(
+                                                            (long) initialDepthMin,
+                                                            (long) initialDepthMax)
+                                                    .getValue()
+                                                    .doubleValue())));
+            Sprite3d child =
+                    particleLayer.createSprite(
+                            Layer3dSpriteCreateOptions.builder()
+                                    .texturePath("sb/p2.png")
+                                    .origin(OsbOrigin.CENTRE.ordinal())
+                                    .additive(true)
+                                    .build());
+            Node3d childNode = Examples.asModel(child.value(), Node3d.class);
+            childNode
+                    .additive(true)
+                    .rotationMode(LegacyAxis.FIXED)
+                    .useDistanceFade(true)
+                    .position(position)
+                    .spriteScale(scale)
+                    .opacity(opacity);
+            particleChildren.add(new moe.tochi.osbtk.model.Node3dChild(childNode));
+        }
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicPhyllotaxis.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicPhyllotaxis.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Math.cos;
+import static moe.tochi.osbtk.client.core.Math.floor;
+import static moe.tochi.osbtk.client.core.Math.radians;
+import static moe.tochi.osbtk.client.core.Math.sin;
+import static moe.tochi.osbtk.client.core.Math.sqrt;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.client.core.StoryboardField;
+
+/** 2D phyllotaxis (golden-spiral) feather swirls for the Angelic Layer pipeline. */
+final class AngelicPhyllotaxis {
+    private AngelicPhyllotaxis() {}
+
+    private record Frame(double time, double x, double y) {}
+
+    static void addPhyllotaxis(Generator generator) throws ApiException {
+        // ## Backdrop
+
+        generator.seed(2L);
+        Layer2d layer = generator.getLayer2d("phyllotaxis", OsbLayer.BACKGROUND);
+        double startTime = 262704.0;
+        double endTime = 291795.0;
+        Sprite2d bg =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/pixel.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        bg.move(0.0, new Vector2(320.0, 240.0));
+        bg.scaleVec(
+                startTime,
+                new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height));
+        bg.fade(startTime, startTime + 150.0, 0.0, 1.0);
+        bg.fade(endTime, endTime + 1500.0, 1.0, 0.0);
+        Sprite2d overlay =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/highlight.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        overlay.move(0.0, new Vector2(320.0, 240.0));
+        overlay.scale(startTime, 0.6);
+        overlay.color(startTime, Color4.fromRgba8(233, 233, 233, 255));
+        overlay.fade(startTime, startTime + 1500.0, 0.0, 1.0);
+        overlay.fade(endTime, endTime + 50.0, 1.0, 0.0);
+
+        // ## Feather spirals
+
+        double duration = endTime - startTime;
+        double smoothness = 5000.0;
+        for (int amount = 0; amount < 15; amount++) {
+            double start =
+                    startTime
+                            + generator
+                                    .randomInt(0L, (long) floor(duration / 6.0))
+                                    .getValue();
+            double end =
+                    endTime
+                            - generator
+                                    .randomInt(0L, (long) floor(duration / 6.0))
+                                    .getValue();
+            int count = generator.randomInt(40L, 70L).getValue().intValue();
+            double angle = generator.random(-5.0, 6.0);
+            double angleRadians = radians(angle);
+            int spacing = generator.randomInt(5L, 20L).getValue().intValue();
+            double centerX = generator.randomInt(100L, 600L).getValue();
+            double centerY = generator.randomInt(50L, 430L).getValue();
+            List<List<Frame>> points = new ArrayList<>(count);
+            for (int index = 0; index < count; index++) {
+                points.add(new ArrayList<>());
+            }
+            boolean oppositeAngle = angle <= 0.0;
+            double angleStep = 0.000001;
+            for (int index = 0; index < count; index++) {
+                double radius = spacing * sqrt((double) index);
+                for (double t = start; t < end; t += smoothness) {
+                    double theta = index * (angleRadians + angleStep * (start - t));
+                    double actual = oppositeAngle ? -theta : theta;
+                    points.get(index)
+                            .add(
+                                    new Frame(
+                                            t,
+                                            radius * cos(actual) + centerX,
+                                            radius * sin(actual) + centerY));
+                }
+            }
+            for (int index = 0; index < count; index++) {
+                Sprite2d sprite =
+                        layer.createSprite(
+                                Layer2dSpriteCreateOptions.builder()
+                                        .texturePath(
+                                                "sb/feather/feather"
+                                                        + generator.randomInt(2L, 4L).getValue()
+                                                        + ".png")
+                                        .origin(OsbOrigin.CENTRE)
+                                        .build());
+                sprite.move(0.0, new Vector2(0.0, 0.0));
+                double timePerSprite = 10.0;
+                sprite.fade(
+                        start + timePerSprite * index - 200.0,
+                        start + timePerSprite * index,
+                        0.0,
+                        1.0);
+                sprite.fade(
+                        end - timePerSprite * index - 200.0,
+                        end - timePerSprite * index,
+                        1.0,
+                        0.0);
+                List<Frame> frames = points.get(index);
+                for (int frame = 0; frame < frames.size() - 1; frame++) {
+                    Frame a = frames.get(frame);
+                    Frame b = frames.get(frame + 1);
+                    sprite.move(
+                            a.time(),
+                            b.time(),
+                            new Vector2(a.x(), a.y()),
+                            new Vector2(b.x(), b.y()));
+                }
+                double scaleMultiplier = generator.random(0.1, 1.0);
+                double realScaling = generator.random(0.03, 0.3);
+                sprite.scale(
+                        start + timePerSprite * index,
+                        start + timePerSprite * index + 200.0,
+                        0.03 * scaleMultiplier,
+                        realScaling * scaleMultiplier);
+                double rotationAngle = generator.random(0.0, 360.0);
+                double rotationRadians = radians(rotationAngle);
+                sprite.rotate(start, end, rotationRadians, rotationRadians);
+                double black = generator.random(0.0, 0.25);
+                sprite.color((double) index, new Color4(black, black, black, 1.0));
+            }
+        }
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicPipeline.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicPipeline.java)
+
+```java
+package storyboard.angelic;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+import examples.Examples;
+import moe.tochi.osbtk.StoryboardOptions;
+import moe.tochi.osbtk.client.GeneratorContextOptions;
+import moe.tochi.osbtk.client.core.StoryboardField;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.World;
+import moe.tochi.osbtk.model.HitObject;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.Storyboard;
+import moe.tochi.osbtk.model.StoryboardLayer;
+import moe.tochi.osbtk.model.StoryboardSample;
+import moe.tochi.osbtk.model.StoryboardSprite;
+import moe.tochi.osbtk.osb;
+
+/**
+ * Angelic Layer storyboard pipeline entry point.
+ *
+ * <p>Recreates the "Angelic layer (Kurubukko Remix)" storyboard by tochiii
+ * (https://osu.ppy.sh/users/3664366) for
+ * https://osu.ppy.sh/beatmapsets/2301567 using only the Java SDK.
+ *
+ * <p>The scoped {@code createStoryboard} runtime loads the showcase beatmap from
+ * the repository fixtures, authors each 2D/3D effect, bakes the keyframed
+ * sources and merges every result into one storyboard.
+ */
+public final class AngelicPipeline {
+    private AngelicPipeline() {}
+
+    public static Storyboard buildAngelicLayer() throws Exception {
+        Path generatedMapsetDirectory =
+                Path.of(System.getProperty("java.io.tmpdir"), "osbtk-java-angelic-layer");
+        Files.createDirectories(generatedMapsetDirectory);
+        Storyboard[] result = new Storyboard[1];
+        osb.Storyboarding.createStoryboard(
+                StoryboardOptions.builder()
+                        .width(StoryboardField.WidthWidescreen)
+                        .height(StoryboardField.Height)
+                        .randomSeed(0L)
+                        .mapsetPath(generatedMapsetDirectory.toString())
+                        .build(),
+                generator -> {
+```
+
+Load beatmap data from the fixture, but write generated text textures (sb/lyrics/*.png) into the temporary mapset directory.
+
+```java
+                generator.configureContext(
+                        GeneratorContextOptions.builder()
+                                .mapsetPath(generatedMapsetDirectory.toString())
+                                .randomSeed(0L)
+                                .build());
+                generator.loadMapset(AngelicBeatmap.MAPSET_DIRECTORY);
+                List<HitObject> hitObjects = generator.hitObjects().getHitObjects();
+                World world = generator.createWorld();
+
+                // ## Live 2D layers
+
+                AngelicMain.addMain(generator);
+                AngelicTrademark.addTrademark(generator);
+                AngelicPulses.addPulses(generator);
+                AngelicLyrics.addLyrics(generator);
+
+                // ## Particle presets
+
+                Storyboard particle3d = AngelicParticles3d.addParticles3D(generator, world);
+
+                AngelicParticleEffect.addParticleEffect(
+                        generator,
+                        0,
+                        204522.0,
+                        262704.0,
+                        AngelicParticleEffect.PARTICLE_BOTTOM);
+                AngelicParticleEffect.addParticleEffect(
+                        generator,
+                        10,
+                        204522.0,
+                        262704.0,
+                        AngelicParticleEffect.PARTICLE_TOP);
+
+                generator.seed(10L);
+                AngelicParticleEffect.addParticleEffect(
+                        generator, null, 44522.0, 51795.0, AngelicParticleEffect.SLOW_OPTIONS);
+                AngelicParticleEffect.addParticleEffect(
+                        generator, null, 291795.0, 306340.0, AngelicParticleEffect.SLOW_OPTIONS);
+                AngelicParticleEffect.addParticleEffect(
+                        generator, 0, 204522.0, 233613.0, AngelicParticleEffect.FEATHER_A);
+                AngelicParticleEffect.addParticleEffect(
+                        generator, 0, 204522.0, 233613.0, AngelicParticleEffect.FEATHER_B);
+
+                // ## Remaining 2D effects
+
+                AngelicPhyllotaxis.addPhyllotaxis(generator);
+                Storyboard abstract3d = AngelicAbstract3d.addAbstract3D(generator, world);
+                AngelicHitobjectFollow.addHitobjectFollow(generator, hitObjects);
+                AngelicHitobjectHighlight.addHitobjectHighlight(generator, hitObjects);
+
+                // Merge the live storyboard with the baked 3D scenes in osu! layer order.
+
+                Storyboard live = generator.storyboard();
+                List<Storyboard> parts = new ArrayList<>();
+                parts.add(live);
+                parts.add(particle3d);
+                parts.add(abstract3d);
+                result[0] = mergeStoryboards(parts);
+            });
+    return result[0];
+}
+
+private static Storyboard mergeStoryboards(List<Storyboard> parts) {
+    OsbLayer[] order = {
+        OsbLayer.BACKGROUND,
+        OsbLayer.FAIL,
+        OsbLayer.PASS,
+        OsbLayer.FOREGROUND,
+        OsbLayer.OVERLAY,
+    };
+    List<List<StoryboardSprite>> sprites = new ArrayList<>();
+    List<List<StoryboardSample>> samples = new ArrayList<>();
+    for (int index = 0; index < order.length; index++) {
+        sprites.add(new ArrayList<>());
+        samples.add(new ArrayList<>());
+    }
+    for (Storyboard part : parts) {
+        for (StoryboardLayer layer : part.getLayers()) {
+            int targetIndex = indexOfLayer(order, layer.getOsbLayer());
+            if (targetIndex < 0) {
+                continue;
+            }
+            sprites.get(targetIndex).addAll(layer.getSprites());
+            samples.get(targetIndex).addAll(layer.getSamples());
+        }
+    }
+    List<StoryboardLayer> layers = new ArrayList<>();
+    for (int index = 0; index < order.length; index++) {
+        OsbLayer osbLayer = order[index];
+        layers.add(
+                new StoryboardLayer(
+                        osbLayer.getValue(),
+                        osbLayer,
+                        false,
+                        samples.get(index),
+                        sprites.get(index)));
+    }
+    return new Storyboard(layers);
+}
+
+private static int indexOfLayer(OsbLayer[] order, OsbLayer target) {
+    for (int index = 0; index < order.length; index++) {
+        if (order[index] == target) {
+            return index;
+        }
+    }
+    return -1;
+}
+```
+
+### [`java/storyboard/angelic/AngelicPulses.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicPulses.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Math.trunc;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.client.core.StoryboardField;
+
+/** Full-screen additive pixel pulses for the Angelic Layer pipeline. */
+final class AngelicPulses {
+    private AngelicPulses() {}
+
+    static void addPulses(Generator generator) throws ApiException {
+        // ## Pulse builders
+
+        generator.seed(0L);
+        Color4 antiqueWhite = Color4.fromRgba8(250, 235, 215, 255);
+        Layer2d pulsesLayer = generator.getLayer2d("pulses", OsbLayer.OVERLAY);
+        Layer2d foreground = generator.getLayer2d("pulses foreground", OsbLayer.FOREGROUND);
+        Vector2 scale =
+                new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height);
+        double beatDuration = trunc(generator.beatDurationAt(204522.0));
+
+        // ## Pulse schedule
+
+        pulseOut(
+                pulsesLayer,
+                new int[] {73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795},
+                1000.0,
+                0.35,
+                antiqueWhite,
+                true,
+                scale);
+        pulseIn(pulsesLayer, new int[] {117249}, 500.0, 0.35, antiqueWhite, true, scale);
+        pulseOut(pulsesLayer, new int[] {117249}, 3000.0, 0.35, antiqueWhite, true, scale);
+        pulseOut(pulsesLayer, new int[] {175431}, 5000.0, 0.15, antiqueWhite, true, scale);
+        pulseOut(pulsesLayer, new int[] {189976}, 5000.0, 0.05, antiqueWhite, true, scale);
+        pulseIn(foreground, new int[] {59067}, beatDuration * 4.0, 1.0, Color4.WHITE, false, scale);
+        pulseOut(foreground, new int[] {59067}, beatDuration * 4.0, 0.35, antiqueWhite, true, scale);
+        pulseIn(foreground, new int[] {204522}, beatDuration * 4.0, 1.0, Color4.WHITE, false, scale);
+        pulseOut(foreground, new int[] {204522}, beatDuration * 3.0, 1.0, Color4.WHITE, false, scale);
+        pulseOut(pulsesLayer, new int[] {204522}, beatDuration * 3.0, 0.35, antiqueWhite, true, scale);
+    }
+
+    private static void pulseOut(
+            Layer2d layer,
+            int[] hits,
+            double fadeTime,
+            double fade,
+            Color4 color,
+            boolean additive,
+            Vector2 scale)
+            throws ApiException {
+        for (int hit : hits) {
+            Sprite2d sprite =
+                    layer.createSprite(
+                            Layer2dSpriteCreateOptions.builder()
+                                    .texturePath("sb/pixel.png")
+                                    .origin(OsbOrigin.CENTRE)
+                                    .build());
+            sprite.move(0.0, new Vector2(320.0, 240.0));
+            if (color.getR() != 1.0 || color.getG() != 1.0 || color.getB() != 1.0) {
+                sprite.color((double) hit, color);
+            }
+            if (additive) {
+                sprite.additive((double) hit, hit + fadeTime);
+            }
+            sprite.fade((double) hit, hit + fadeTime, fade, 0.0);
+            sprite.scaleVec((double) hit, scale);
+        }
+    }
+
+    private static void pulseIn(
+            Layer2d layer,
+            int[] hits,
+            double fadeTime,
+            double fade,
+            Color4 color,
+            boolean additive,
+            Vector2 scale)
+            throws ApiException {
+        for (int hit : hits) {
+            Sprite2d sprite =
+                    layer.createSprite(
+                            Layer2dSpriteCreateOptions.builder()
+                                    .texturePath("sb/pixel.png")
+                                    .origin(OsbOrigin.CENTRE)
+                                    .build());
+            sprite.move(0.0, new Vector2(320.0, 240.0));
+            if (color.getR() != 1.0 || color.getG() != 1.0 || color.getB() != 1.0) {
+                sprite.color((double) hit, color);
+            }
+            if (additive) {
+                sprite.additive(hit - fadeTime, (double) hit);
+            }
+            sprite.fade(hit - fadeTime, (double) hit, 0.0, fade);
+            sprite.scaleVec((double) hit, scale);
+        }
+    }
+}
+```
+
+### [`java/storyboard/angelic/AngelicTrademark.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/storyboard/angelic/AngelicTrademark.java)
+
+```java
+package storyboard.angelic;
+
+import static moe.tochi.osbtk.client.core.Math.PI;
+import static moe.tochi.osbtk.client.core.Math.cos;
+import static moe.tochi.osbtk.client.core.Math.radians;
+import static moe.tochi.osbtk.client.core.Math.sin;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.runtime.Generator;
+import moe.tochi.osbtk.client.runtime.Layer2d;
+import moe.tochi.osbtk.client.runtime.Sprite2d;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.OsbEasing;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.client.core.StoryboardField;
+
+/** Intro trademark card and its orbiting particles for the Angelic Layer pipeline. */
+final class AngelicTrademark {
+    private AngelicTrademark() {}
+
+    static void addTrademark(Generator generator) throws ApiException {
+        // ## Trademark card
+
+        generator.seed(0L);
+        Layer2d layer = generator.getLayer2d("trademark", OsbLayer.BACKGROUND);
+        double startTime = 0.0;
+        double logoWidth = 258.0;
+        double logoHeight = 120.0;
+        Sprite2d bg =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/trademark/p.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        bg.move(0.0, new Vector2(320.0, 240.0));
+        Sprite2d logo =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/trademark/tochi.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        logo.move(0.0, new Vector2(0.0, 0.0));
+        Sprite2d logo2 =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/trademark/tochi2.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        logo2.move(0.0, new Vector2(0.0, 0.0));
+        Sprite2d mask =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/trademark/p.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        mask.move(0.0, new Vector2(0.0, 0.0));
+        Sprite2d mask2 =
+                layer.createSprite(
+                        Layer2dSpriteCreateOptions.builder()
+                                .texturePath("sb/trademark/p.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
+        mask2.move(0.0, new Vector2(0.0, 0.0));
+        generator
+                .getLayer("trademark", OsbLayer.BACKGROUND)
+                .createSample("sb/trademark/voicetag2.ogg", startTime - 10000.0, 90.0);
+
+        bg.scaleVec(
+                startTime - 10000.0,
+                new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height));
+        bg.fade(startTime - 10000.0, startTime - 9000.0, 0.0, 1.0);
+        bg.fade(startTime - 800.0, startTime, 1.0, 0.0);
+        Vector2 position = new Vector2(320.0, 240.0);
+        logo2.move(startTime - 7200.0, position);
+        logo2.color(startTime - 7200.0, Color4.BLACK);
+        logo2.scale(OsbEasing.OUT_SINE, startTime - 7200.0, startTime - 6300.0, 0.4, 0.5);
+        logo2.fade(startTime - 7200.0, startTime - 6800.0, 0.0, 0.4);
+        logo2.fade(startTime - 7200.0, startTime - 6300.0, 0.4, 0.0);
+        logo.move(startTime - 7200.0, position);
+        logo.scale(OsbEasing.OUT_BACK, startTime - 7200.0, startTime - 6300.0, 0.6, 0.5);
+        logo.fade(startTime - 7200.0, startTime - 6300.0, 0.0, 1.0);
+        logo.fade(startTime - 1300.0, startTime - 800.0, 1.0, 0.0);
+
+        // ## Orbiting particles
+
+        double sTime = startTime - 9000.0;
+        double stop = startTime - 7200.0;
+        Layer2d particleLayer = generator.getLayer2d("trademark particles", OsbLayer.BACKGROUND);
+        for (int index = 0; index < 50; index++) {
+            Sprite2d sprite =
+                    particleLayer.createSprite(
+                            Layer2dSpriteCreateOptions.builder()
+                                    .texturePath("sb/trademark/c.png")
+                                    .origin(OsbOrigin.CENTRE)
+                                    .build());
+            sprite.move(0.0, new Vector2(0.0, 0.0));
+            double radiusStart = generator.randomInt(600L, 854L).getValue();
+            double radiusEnd = generator.randomInt(200L, 400L).getValue();
+            double angle = generator.random(0.0, 2.0 * PI);
+            Vector2 startPos =
+                    new Vector2(
+                            320.0 + cos(angle) * radiusStart,
+                            240.0 + sin(angle) * radiusStart);
+            Vector2 center = new Vector2(320.0 + cos(angle), 240.0 + sin(angle));
+            Vector2 endPos =
+                    new Vector2(
+                            320.0 + cos(angle) * radiusEnd,
+                            240.0 + sin(angle) * radiusEnd);
+            double fade = generator.random(0.2, 1.0);
+            double scale = generator.random(0.1, 0.5);
+            long delay = generator.randomInt(0L, 2000L).getValue();
+            sprite.scale(sTime - 1000.0, scale);
+            sprite.scale(
+                    sTime + delay,
+                    stop,
+                    scale,
+                    scale * generator.random(1.5, 4.0));
+            sprite.scale(stop, scale);
+            sprite.color(sTime - 1000.0, Color4.BLACK);
+            sprite.move(OsbEasing.OUT_SINE, sTime - 1000.0, sTime + delay, startPos, center);
+            sprite.move(OsbEasing.OUT_ELASTIC, stop, stop + 2000.0, center, endPos);
+            double fadeStart = sTime - generator.randomInt(500L, 1000L).getValue();
+            sprite.fade(fadeStart, sTime, 0.0, fade);
+            sprite.fade(startTime - 1300.0, startTime - 800.0, fade, 0.0);
+            mask.rotate(stop + 1400.0, radians(20.0));
+            mask.scaleVec(stop + 1400.0, new Vector2(30.0, logoHeight * 0.5 + 30.0));
+            mask.move(
+                    OsbEasing.IN_OUT_EXPO,
+                    stop + 1400.0,
+                    stop + 2900.0,
+                    new Vector2(320.0 + logoWidth / 2.7, 235.0),
+                    new Vector2(320.0 - logoWidth / 2.7, 235.0));
+            mask2.rotate(stop + 2500.0, radians(100.0));
+            mask2.scaleVec(stop + 2500.0, new Vector2(30.0, logoWidth * 0.5 + 30.0));
+            mask2.move(
+                    OsbEasing.IN_OUT_EXPO,
+                    stop + 2500.0,
+                    stop + 4000.0,
+                    new Vector2(320.0, 235.0 - logoHeight * 0.5),
+                    new Vector2(320.0, 235.0 + logoHeight * 0.5));
         }
     }
 }

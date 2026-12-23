@@ -27,7 +27,7 @@ import moe.tochi.osbtk.model.OptimizeOsuResult;
 import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.OptimizeResult;
 import moe.tochi.osbtk.model.Storyboard;
-import shared.Examples;
+import examples.Examples;
 
 /** Optimize library: storyboard/beatmap optimization, export and live-model export. */
 public final class Optimize {

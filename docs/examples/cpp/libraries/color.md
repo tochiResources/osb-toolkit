@@ -17,7 +17,7 @@ Source: [`examples/cpp/libraries/color.cpp`](https://github.com/tochiResources/o
 
 ```cpp
 // Color helper client: adjustments, mixing, gradients, spaces and channels.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -206,7 +206,7 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

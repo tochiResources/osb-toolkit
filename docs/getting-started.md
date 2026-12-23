@@ -3,6 +3,14 @@
 osbTK is the shared Rust engine and SDK family behind the osu! storyboard
 toolkit.
 
+**Contents**
+
+- [Install](#install)
+- [Verify](#verify)
+- [Build](#build)
+- [Use an SDK](#use-an-sdk)
+- [Next](#next)
+
 ## Install
 
 ```bash
@@ -36,8 +44,8 @@ you need optimized artifacts: pass `--release` (for example
 import { createClient } from '@tochii/osb-sdk-js';
 
 const client = createClient();
-const beatmap = await client.parsing.parseOsu({ text });
-const report = await client.diagnostics.diagnoseOsu({ text });
+const beatmap = client.parsing.parseOsu({ text });
+const report = client.diagnostics.diagnoseOsu({ text });
 ```
 
 The package does not export a default client singleton; call `createClient()` when

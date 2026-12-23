@@ -13,6 +13,10 @@ Benchmark
 
 Source: [`examples/java/benchmark/Benchmark.java`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/java/benchmark/Benchmark.java)
 
+**Contents**
+
+- [Results](#results)
+
 ## Results
 
 <BenchmarkResults sdk="java" />
@@ -253,7 +257,7 @@ public final class Benchmark {
         // fixture text.
         moe.tochi.osbtk.model.Storyboard model =
                 "1".equals(System.getenv("OSBTK_BENCH_PIPELINE"))
-                        ? shared.AngelicPipeline.buildAngelicLayer()
+                        ? storyboard.angelic.AngelicPipeline.buildAngelicLayer()
                         : moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
         Path exportPath =
                 Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
@@ -611,7 +615,7 @@ The export starts from the storyboard model, the way a script that builds or edi
 ```java
     moe.tochi.osbtk.model.Storyboard model =
             "1".equals(System.getenv("OSBTK_BENCH_PIPELINE"))
-                    ? shared.AngelicPipeline.buildAngelicLayer()
+                    ? storyboard.angelic.AngelicPipeline.buildAngelicLayer()
                     : moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
     Path exportPath =
             Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");

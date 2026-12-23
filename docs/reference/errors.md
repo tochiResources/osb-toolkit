@@ -5,6 +5,11 @@ contract: every error carries a stable code, a coarse category, optional
 structured context and an optional cause chain. The C# binding uses the matching
 `TochiRes.Errors` NuGet package, so codes cross the language boundary unchanged.
 
+**Contents**
+
+- [TypeScript](#typescript)
+- [C#](#c)
+
 ## TypeScript
 
 | Class           | Default code                              | Category     |
@@ -22,9 +27,9 @@ import { ErrorCode, TochiResError } from '@tochii/errors';
 import { ResponseError, createStoryboard } from '@tochii/osb-sdk-js';
 
 try {
-  await createStoryboard(async generator => {
-    const audio = await generator.createAudio();
-    await audio.fft({ path: 'missing.wav' });
+  createStoryboard(generator => {
+    const audio = generator.createAudio();
+    audio.fft({ path: 'missing.wav' });
   });
 } catch (error) {
   if (error instanceof TochiResError) {

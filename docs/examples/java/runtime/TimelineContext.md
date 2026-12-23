@@ -38,7 +38,7 @@ import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimelineContextInfo;
-import shared.Examples;
+import examples.Examples;
 
 /** Runtime timeline context: mapset assignment, difficulty selection, timeline-hosted scenes and world baking. */
 public final class TimelineContext {

@@ -20,18 +20,21 @@ cargo run --manifest-path examples/rust/Cargo.toml --example origin
 ```
 
 ```rust
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
-use helpers::v2;
 use osb_sdk::helpers::{call, origin};
 use osb_sdk::models::{OsbOrigin, Vector2, Vector3};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let vector = origin::origin_vector(OsbOrigin::Centre, 100.0, 100.0)?;
-    let in_bounds =
-        origin::in_screen_bounds(v2(427.0, 240.0), v2(100.0, 100.0), 0.0, v2(50.0, 50.0))?;
+    let in_bounds = origin::in_screen_bounds(
+        Vector2::new(427.0, 240.0),
+        Vector2::new(100.0, 100.0),
+        0.0,
+        Vector2::new(50.0, 50.0),
+    )?;
     let anchor = origin::resolve_anchor(
         OsbOrigin::Centre,
         Vector2 { x: 10.0, y: -5.0 },

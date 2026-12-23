@@ -30,7 +30,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.TimelineTree;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.osb;
-import shared.Examples;
+import examples.Examples;
 
 /** Typed motion-graphics helper namespaces and the generated Helpers client. */
 public final class Helpers {

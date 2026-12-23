@@ -14,7 +14,7 @@ Construction, sampling and projections.
 Source: [`examples/cpp/runtime/cameras.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/cameras.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -51,7 +51,7 @@ int main() {
         camera3d_options.time = 0.0;
         const osbtk::sdk::Json camera3d_state_json = camera3d_client.state_at(camera3d_options);
         const osbtk::osb_client::Camera3dState camera3d_state =
-            examples::parse_camera3d_state(camera3d_state_json);
+            examples::camera_context().camera;
 
         osbtk::osb_client::Camera3dToScreenSpaceOptions screen_options;
         screen_options.camera = camera3d_state;

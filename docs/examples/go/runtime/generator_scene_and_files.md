@@ -35,7 +35,7 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -44,13 +44,13 @@ import (
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("runtime-generator")
-	defer shared.RemoveDirAll(root)
-	if err := shared.WriteText(filepath.Join(root, "map.osu"), shared.OSU); err != nil {
+	root := helpers.CreateTempRoot("runtime-generator")
+	defer helpers.RemoveDirAll(root)
+	if err := helpers.WriteText(filepath.Join(root, "map.osu"), helpers.OSU); err != nil {
 		panic(err)
 	}
 	projectFile := filepath.Join(root, "project.txt")
-	if err := shared.WriteText(projectFile, "project metadata"); err != nil {
+	if err := helpers.WriteText(projectFile, "project metadata"); err != nil {
 		panic(err)
 	}
 
@@ -60,29 +60,29 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		layerHandle, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		layerHandle, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
-		groupHandle, _, err := sb.CreateGroup(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		groupHandle, _, err := sb.CreateGroup(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
 		overlay := osb.OSBLAYER_OVERLAY
 		createdLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{
-			Name:     shared.Ptr("Lyrics"),
+			Name:     helpers.Ptr("Lyrics"),
 			OsbLayer: &overlay,
 		})
 		if err != nil {
 			panic(err)
 		}
-		gotLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Lyrics")})
+		gotLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Lyrics")})
 		if err != nil {
 			panic(err)
 		}
 		// ImportOsb reads a .osb file from disk.
 		osbPath := filepath.Join(root, "import.osb")
-		if err := shared.WriteText(osbPath, "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"); err != nil {
+		if err := helpers.WriteText(osbPath, "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"); err != nil {
 			panic(err)
 		}
 		imported, _, err := sb.ImportOsb(ctx, options.PathOptions{Path: osbPath})
@@ -102,33 +102,33 @@ func main() {
 			panic(err)
 		}
 		generatorFftFrequency, _, err := sb.GetFftFrequency(ctx, options.FftFrequencyOptions{
-			CustomFrequency: shared.Ptr(1000.0),
+			CustomFrequency: helpers.Ptr(1000.0),
 		})
 		if err != nil {
 			panic(err)
 		}
-		mapset := shared.Attempt("Generator.loadMapset", func() (*osb.BeatmapsResult, error) {
+		mapset := helpers.Attempt("Generator.loadMapset", func() (*osb.BeatmapsResult, error) {
 			value, _, err := sb.LoadMapset(ctx, options.PathOptions{Path: root})
 			return value, err
 		})
-		mapsetFile := shared.Attempt("Generator.readMapsetFile", func() (string, error) {
+		mapsetFile := helpers.Attempt("Generator.readMapsetFile", func() (string, error) {
 			value, _, err := sb.ReadMapsetFile(ctx, options.PathOptions{Path: "map.osu"})
 			return value, err
 		})
-		mapsetBitmap := shared.Attempt("Generator.getMapsetBitmap", func() (*osb.BitmapInfo, error) {
+		mapsetBitmap := helpers.Attempt("Generator.getMapsetBitmap", func() (*osb.BitmapInfo, error) {
 			value, _, err := sb.GetMapsetBitmap(ctx, options.PathOptions{Path: "bg.png"})
 			return value, err
 		})
-		projectBitmap := shared.Attempt("Generator.getProjectBitmap", func() (*osb.BitmapInfo, error) {
+		projectBitmap := helpers.Attempt("Generator.getProjectBitmap", func() (*osb.BitmapInfo, error) {
 			value, _, err := sb.GetProjectBitmap(ctx, options.PathOptions{Path: projectFile})
 			return value, err
 		})
-		anyBitmap := shared.Attempt("Generator.getBitmap", func() (*osb.BitmapInfo, error) {
+		anyBitmap := helpers.Attempt("Generator.getBitmap", func() (*osb.BitmapInfo, error) {
 			value, _, err := sb.GetBitmap(ctx, options.PathOptions{Path: projectFile})
 			return value, err
 		})
 
-		shared.Print(map[string]any{
+		helpers.Print(map[string]any{
 			"generated":             len(generated.Layers),
 			"groupHandle":           groupHandle.Handle(),
 			"layerHandle":           layerHandle.Handle(),
@@ -162,7 +162,7 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -171,13 +171,13 @@ import (
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("runtime-generator")
-	defer shared.RemoveDirAll(root)
-	if err := shared.WriteText(filepath.Join(root, "map.osu"), shared.OSU); err != nil {
+	root := helpers.CreateTempRoot("runtime-generator")
+	defer helpers.RemoveDirAll(root)
+	if err := helpers.WriteText(filepath.Join(root, "map.osu"), helpers.OSU); err != nil {
 		panic(err)
 	}
 	projectFile := filepath.Join(root, "project.txt")
-	if err := shared.WriteText(projectFile, "project metadata"); err != nil {
+	if err := helpers.WriteText(projectFile, "project metadata"); err != nil {
 		panic(err)
 	}
 
@@ -187,23 +187,23 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		layerHandle, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		layerHandle, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
-		groupHandle, _, err := sb.CreateGroup(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		groupHandle, _, err := sb.CreateGroup(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
 		overlay := osb.OSBLAYER_OVERLAY
 		createdLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{
-			Name:     shared.Ptr("Lyrics"),
+			Name:     helpers.Ptr("Lyrics"),
 			OsbLayer: &overlay,
 		})
 		if err != nil {
 			panic(err)
 		}
-		gotLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Lyrics")})
+		gotLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Lyrics")})
 		if err != nil {
 			panic(err)
 		}
@@ -213,7 +213,7 @@ ImportOsb reads a .osb file from disk.
 
 ```go
 	osbPath := filepath.Join(root, "import.osb")
-	if err := shared.WriteText(osbPath, "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"); err != nil {
+	if err := helpers.WriteText(osbPath, "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"); err != nil {
 		panic(err)
 	}
 	imported, _, err := sb.ImportOsb(ctx, options.PathOptions{Path: osbPath})
@@ -233,33 +233,33 @@ ImportOsb reads a .osb file from disk.
 		panic(err)
 	}
 	generatorFftFrequency, _, err := sb.GetFftFrequency(ctx, options.FftFrequencyOptions{
-		CustomFrequency: shared.Ptr(1000.0),
+		CustomFrequency: helpers.Ptr(1000.0),
 	})
 	if err != nil {
 		panic(err)
 	}
-	mapset := shared.Attempt("Generator.loadMapset", func() (*osb.BeatmapsResult, error) {
+	mapset := helpers.Attempt("Generator.loadMapset", func() (*osb.BeatmapsResult, error) {
 		value, _, err := sb.LoadMapset(ctx, options.PathOptions{Path: root})
 		return value, err
 	})
-	mapsetFile := shared.Attempt("Generator.readMapsetFile", func() (string, error) {
+	mapsetFile := helpers.Attempt("Generator.readMapsetFile", func() (string, error) {
 		value, _, err := sb.ReadMapsetFile(ctx, options.PathOptions{Path: "map.osu"})
 		return value, err
 	})
-	mapsetBitmap := shared.Attempt("Generator.getMapsetBitmap", func() (*osb.BitmapInfo, error) {
+	mapsetBitmap := helpers.Attempt("Generator.getMapsetBitmap", func() (*osb.BitmapInfo, error) {
 		value, _, err := sb.GetMapsetBitmap(ctx, options.PathOptions{Path: "bg.png"})
 		return value, err
 	})
-	projectBitmap := shared.Attempt("Generator.getProjectBitmap", func() (*osb.BitmapInfo, error) {
+	projectBitmap := helpers.Attempt("Generator.getProjectBitmap", func() (*osb.BitmapInfo, error) {
 		value, _, err := sb.GetProjectBitmap(ctx, options.PathOptions{Path: projectFile})
 		return value, err
 	})
-	anyBitmap := shared.Attempt("Generator.getBitmap", func() (*osb.BitmapInfo, error) {
+	anyBitmap := helpers.Attempt("Generator.getBitmap", func() (*osb.BitmapInfo, error) {
 		value, _, err := sb.GetBitmap(ctx, options.PathOptions{Path: projectFile})
 		return value, err
 	})
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"generated":             len(generated.Layers),
 		"groupHandle":           groupHandle.Handle(),
 		"layerHandle":           layerHandle.Handle(),

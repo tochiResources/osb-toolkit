@@ -20,7 +20,7 @@ cargo run --manifest-path examples/rust/Cargo.toml --example color
 ```
 
 ```rust
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
 use helpers::RGB;

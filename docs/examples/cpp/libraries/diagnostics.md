@@ -14,7 +14,7 @@ editLink: false
 Source: [`examples/cpp/libraries/diagnostics.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/libraries/diagnostics.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

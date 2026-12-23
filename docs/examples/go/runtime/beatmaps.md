@@ -26,28 +26,28 @@ import (
 	"context"
 	"path/filepath"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("runtime-beatmaps")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("runtime-beatmaps")
+	defer helpers.RemoveDirAll(root)
 	osuPath := filepath.Join(root, "map.osu")
-	if err := shared.WriteText(osuPath, shared.OSU); err != nil {
+	if err := helpers.WriteText(osuPath, helpers.OSU); err != nil {
 		panic(err)
 	}
 
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
-		loaded, _, err := sb.LoadBeatmap(ctx, options.TextRequestOptions{Text: shared.OSU})
+		loaded, _, err := sb.LoadBeatmap(ctx, options.TextRequestOptions{Text: helpers.OSU})
 		if err != nil {
 			panic(err)
 		}
-		loadedFile := shared.Attempt("Generator.loadBeatmapFile", func() (*osb.LoadBeatmapResult, error) {
+		loadedFile := helpers.Attempt("Generator.loadBeatmapFile", func() (*osb.LoadBeatmapResult, error) {
 			value, _, err := sb.LoadBeatmapFile(ctx, options.PathOptions{Path: osuPath})
 			return value, err
 		})
@@ -102,7 +102,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		beatmapInfo := shared.AsModel[osb.Beatmap](beatmapInfoClient.Value())
+		beatmapInfo := helpers.AsModel[osb.Beatmap](beatmapInfoClient.Value())
 		beatmapDifficulty, _, err := beatmap.DifficultyRange(ctx, options.DifficultyRangeOptions{
 			Difficulty: 5, Max: 10, Mid: 6, Min: 4,
 		})
@@ -148,7 +148,7 @@ func main() {
 			panic(err)
 		}
 
-		controlPoint := shared.AsModel[osb.Beatmap](beatmap.Value()).TimingPoints[0]
+		controlPoint := helpers.AsModel[osb.Beatmap](beatmap.Value()).TimingPoints[0]
 		cp := osbClientRuntime.NewControlPointWithValue(controlPoint)
 		defer cp.Close()
 		cpBpm, _, err := cp.Bpm(ctx)
@@ -164,9 +164,9 @@ func main() {
 		if beatmapControlPoint.ControlPoint.IsSet() && beatmapControlPoint.ControlPoint.Get() != nil {
 			cpTime = beatmapControlPoint.ControlPoint.Get().Time
 		}
-		timingPointTime := shared.AsModel[osb.ControlPoint](beatmapTimingPoint.Value()).Time
+		timingPointTime := helpers.AsModel[osb.ControlPoint](beatmapTimingPoint.Value()).Time
 
-		shared.Print(map[string]any{
+		helpers.Print(map[string]any{
 			"loaded":            loaded.HitObjects,
 			"loadedFile":        loadedFile,
 			"beatmapCount":      beatmapCount,

@@ -17,20 +17,23 @@ Source: [`examples/cpp/libraries/subdivision.cpp`](https://github.com/tochiResou
 
 ```cpp
 // Subdivision library: tessellating a quad sprite against a projected grid.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
         examples::Library lib(examples::find_library());
         const auto subdivided = examples::attempt("Subdivision.sprite", [&] {
             // The generated C++ option struct stores `projection` as a string;
-            // use the raw bridge request so the tagged JSON object is preserved.
-            const std::string fields =
-                "{\"anchor\":[0.5,0.5],\"bitmapSize\":{\"x\":100,\"y\":100},\"context\":" +
+            // send the tagged projection object directly through the public bridge.
+            const std::string request =
+                "{\"op\":\"Subdivision.sprite\",\"anchor\":[0.5,0.5],"
+                "\"bitmapSize\":{\"x\":100,\"y\":100},\"context\":" +
                 osbtk::osb_client::json(examples::camera_context()) +
                 ",\"projection\":{\"mode\":\"grid\",\"slicesX\":2,\"slicesY\":2}}";
-            const osbtk::sdk::Json result =
-                examples::raw_call(lib, "Subdivision.sprite", fields);
+            const osbtk::sdk::Json result = osbtk::sdk::detail::parse_json(lib.exec(request));
+            if (const osbtk::sdk::Json* error = result.find("error"); error != nullptr) {
+                throw std::runtime_error("osbtk: " + error->string());
+            }
             return static_cast<int>(result.at("cells").array().size());
         });
         if (subdivided.ok) {
@@ -49,7 +52,7 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -57,15 +60,18 @@ int main() {
         const auto subdivided = examples::attempt("Subdivision.sprite", [&] {
 ```
 
-The generated C++ option struct stores `projection` as a string; use the raw bridge request so the tagged JSON object is preserved.
+The generated C++ option struct stores `projection` as a string; send the tagged projection object directly through the public bridge.
 
 ```cpp
-        const std::string fields =
-            "{\"anchor\":[0.5,0.5],\"bitmapSize\":{\"x\":100,\"y\":100},\"context\":" +
+        const std::string request =
+            "{\"op\":\"Subdivision.sprite\",\"anchor\":[0.5,0.5],"
+            "\"bitmapSize\":{\"x\":100,\"y\":100},\"context\":" +
             osbtk::osb_client::json(examples::camera_context()) +
             ",\"projection\":{\"mode\":\"grid\",\"slicesX\":2,\"slicesY\":2}}";
-        const osbtk::sdk::Json result =
-            examples::raw_call(lib, "Subdivision.sprite", fields);
+        const osbtk::sdk::Json result = osbtk::sdk::detail::parse_json(lib.exec(request));
+        if (const osbtk::sdk::Json* error = result.find("error"); error != nullptr) {
+            throw std::runtime_error("osbtk: " + error->string());
+        }
         return static_cast<int>(result.at("cells").array().size());
     });
     if (subdivided.ok) {

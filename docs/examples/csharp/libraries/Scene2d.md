@@ -18,7 +18,7 @@ using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 using Object2dModel = tochiRes.osbTK.Model.Object2d;
 using Scene2dModel = tochiRes.osbTK.Model.Scene2d;

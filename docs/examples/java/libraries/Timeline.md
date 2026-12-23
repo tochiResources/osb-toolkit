@@ -36,7 +36,7 @@ import moe.tochi.osbtk.client.TimelineStaggerOptions;
 import moe.tochi.osbtk.client.TimelineTimeRangeOptions;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.TimelineTree;
-import shared.Examples;
+import examples.Examples;
 
 /** Timeline helper client: composition, slicing, transforms and generic call. */
 public final class Timeline {

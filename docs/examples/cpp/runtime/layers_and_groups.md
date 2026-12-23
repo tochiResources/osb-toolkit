@@ -14,7 +14,7 @@ Layer listings, depth/index controls, flush/discard and nested groups.
 Source: [`examples/cpp/runtime/layers_and_groups.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/runtime/layers_and_groups.cpp)
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

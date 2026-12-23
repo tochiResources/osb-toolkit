@@ -1,0 +1,71 @@
+/* Code-block folding (docs/.vitepress/theme/code-fold.ts). */
+.vp-doc div[class*='language-'].osbtk-code-foldable {
+  padding-bottom: 42px;
+}
+
+.vp-doc div[class*='language-'].osbtk-code-foldable:not(.osbtk-code-expanded) > pre {
+  max-height: 230px;
+  overflow-y: hidden;
+}
+
+.vp-doc div[class*='language-'].osbtk-code-foldable:not(.osbtk-code-expanded)::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 42px;
+  height: 96px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--vp-code-block-bg) 85%);
+}
+
+.vp-doc .osbtk-code-fold-toggle {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--vp-c-text-2);
+  background-color: var(--vp-c-bg-soft);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.vp-doc .osbtk-code-fold-toggle:hover,
+.vp-doc .osbtk-code-fold-toggle:focus-visible {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.vp-doc .osbtk-code-fold-toggle:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.vp-doc .osbtk-code-fold-chevron {
+  transition: transform 0.2s ease;
+}
+
+.vp-doc .osbtk-code-expanded > .osbtk-code-fold-toggle .osbtk-code-fold-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc .osbtk-code-fold-toggle,
+  .vp-doc .osbtk-code-fold-chevron {
+    transition: none;
+  }
+}

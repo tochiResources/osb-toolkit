@@ -25,18 +25,18 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
@@ -76,7 +76,7 @@ func main() {
 		sample, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
 			Path:   "audio/hit.wav",
 			Time:   500,
-			Volume: shared.Ptr(80.0),
+			Volume: helpers.Ptr(80.0),
 		})
 		if err != nil {
 			panic(err)
@@ -97,14 +97,14 @@ func main() {
 		sample2, _, err := sample.Create(ctx, options.CreateSampleOptions{
 			Path:   "audio/hit.wav",
 			Time:   750,
-			Volume: shared.Ptr(70.0),
-			Layer:  shared.Ptr("Foreground"),
+			Volume: helpers.Ptr(70.0),
+			Layer:  helpers.Ptr("Foreground"),
 		})
 		if err != nil {
 			panic(err)
 		}
 
-		shared.Print(map[string]any{
+		helpers.Print(map[string]any{
 			"animation": map[string]any{
 				"end":          animationEnd,
 				"frame":        animationFrame.Frame,

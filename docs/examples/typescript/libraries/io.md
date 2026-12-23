@@ -24,12 +24,12 @@ import { join } from 'node:path';
 
 import { createClient } from '@tochii/osb-sdk-js';
 
-import { createTempRoot } from '../shared/helpers';
+import { createTempRoot } from '../helpers';
 
 const client = createClient();
 
 async function main(): Promise<void> {
-  const root = await createTempRoot('libraries-io');
+  const root = await createTempRoot('libraries-io', client);
   const ioDir = join(root, 'io');
   await client.io.createDirAll(ioDir);
   const ioPath = join(ioDir, 'a.txt');

@@ -26,18 +26,18 @@ import (
 	"context"
 	"path/filepath"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("libraries-audio")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("libraries-audio")
+	defer helpers.RemoveDirAll(root)
 	wavPath := filepath.Join(root, "tone.wav")
-	if err := shared.WriteWav(wavPath); err != nil {
+	if err := helpers.WriteWav(wavPath); err != nil {
 		panic(err)
 	}
 
@@ -51,16 +51,16 @@ func main() {
 		panic(err)
 	}
 
-	audioFft := shared.Attempt("Audio.fft", func() (*osb.FftResult, error) {
-		value, _, err := audio.Fft(ctx, options.FftOptions{Path: wavPath, Magnitudes: shared.Ptr(int32(4))})
+	audioFft := helpers.Attempt("Audio.fft", func() (*osb.FftResult, error) {
+		value, _, err := audio.Fft(ctx, options.FftOptions{Path: wavPath, Magnitudes: helpers.Ptr(int32(4))})
 		return value, err
 	})
-	audioFrequency := shared.Attempt("Audio.getFftFrequency", func() (float64, error) {
-		value, _, err := audio.GetFftFrequency(ctx, options.FftFrequencyOptions{CustomFrequency: shared.Ptr(800.0)})
+	audioFrequency := helpers.Attempt("Audio.getFftFrequency", func() (float64, error) {
+		value, _, err := audio.GetFftFrequency(ctx, options.FftFrequencyOptions{CustomFrequency: helpers.Ptr(800.0)})
 		return value, err
 	})
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"audioFft":       audioFft,
 		"audioFrequency": audioFrequency,
 	})

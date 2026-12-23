@@ -14,10 +14,10 @@ below explains one example section by section and ends with its complete source.
 
 | SDK | Examples |
 | --- | --- |
-| [TypeScript](./typescript/) | 40 |
-| [Python](./python/) | 38 |
-| [C#](./csharp/) | 39 |
-| [Java](./java/) | 38 |
-| [Go](./go/) | 39 |
-| [Rust](./rust/) | 34 |
-| [C++](./cpp/) | 38 |
+| [TypeScript](./typescript/) | 53 |
+| [Python](./python/) | 51 |
+| [C#](./csharp/) | 51 |
+| [Java](./java/) | 50 |
+| [Go](./go/) | 49 |
+| [Rust](./rust/) | 47 |
+| [C++](./cpp/) | 46 |

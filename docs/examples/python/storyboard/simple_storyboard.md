@@ -41,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU, create_temp_root, remove_tree, sb_layer, write_text
+from helpers import OSU, create_temp_root, remove_tree, write_text
 
 from osbtk import Generator, StoryboardOptions, create_storyboard, client
 from osbtk.client.options import (
@@ -58,8 +58,8 @@ from osbtk.client.options import (
 from osbtk.models import CubicBezierEasing, OsbEasing, OsbLoopType, OsbOrigin, Vector2
 
 
-def author(sb: Generator) -> None:
-    background = sb_layer(sb, "Background")
+def build_storyboard(sb: Generator) -> None:
+    background = sb.get_layer("Background")
     backdrop = background.create_sprite(
         CreateSpriteOptions(
             path="sb/bg.png",
@@ -77,7 +77,7 @@ def author(sb: Generator) -> None:
         {"x": 320, "y": 235},
     )
 
-    foreground = sb_layer(sb, "Foreground")
+    foreground = sb.get_layer("Foreground")
     title = foreground.create_sprite(
         CreateSpriteOptions(
             path="sb/title.png",
@@ -125,8 +125,7 @@ def author(sb: Generator) -> None:
     )
 
     # A nested group with a transform, reversed depth and custom indices.
-    group = sb_layer(sb, "Group")
-    child = group.create_group()
+    child = sb.get_layer("Group").create_group()
     child.rotate(OsbEasing.NONE, 0, 1500, 0.0, 0.35)
     child.fade(OsbEasing.OUTQUAD, 0, 1500, 1.0, 0.8)
     child.reverse_depth(True)
@@ -156,7 +155,7 @@ def main() -> None:
     try:
 
         def run(sb: Generator) -> None:
-            author(sb)
+            build_storyboard(sb)
 
             # Inspect the live model and handles.
             storyboard = sb.storyboard()
@@ -224,7 +223,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU, create_temp_root, remove_tree, sb_layer, write_text
+from helpers import OSU, create_temp_root, remove_tree, write_text
 
 from osbtk import Generator, StoryboardOptions, create_storyboard, client
 from osbtk.client.options import (
@@ -241,8 +240,8 @@ from osbtk.client.options import (
 from osbtk.models import CubicBezierEasing, OsbEasing, OsbLoopType, OsbOrigin, Vector2
 
 
-def author(sb: Generator) -> None:
-    background = sb_layer(sb, "Background")
+def build_storyboard(sb: Generator) -> None:
+    background = sb.get_layer("Background")
     backdrop = background.create_sprite(
         CreateSpriteOptions(
             path="sb/bg.png",
@@ -260,7 +259,7 @@ def author(sb: Generator) -> None:
         {"x": 320, "y": 235},
     )
 
-    foreground = sb_layer(sb, "Foreground")
+    foreground = sb.get_layer("Foreground")
     title = foreground.create_sprite(
         CreateSpriteOptions(
             path="sb/title.png",
@@ -317,8 +316,7 @@ foreground.create_sample(
 A nested group with a transform, reversed depth and custom indices.
 
 ```python
-    group = sb_layer(sb, "Group")
-    child = group.create_group()
+    child = sb.get_layer("Group").create_group()
     child.rotate(OsbEasing.NONE, 0, 1500, 0.0, 0.35)
     child.fade(OsbEasing.OUTQUAD, 0, 1500, 1.0, 0.8)
     child.reverse_depth(True)
@@ -348,7 +346,7 @@ def main() -> None:
     try:
 
         def run(sb: Generator) -> None:
-            author(sb)
+            build_storyboard(sb)
 ```
 
 Inspect the live model and handles.

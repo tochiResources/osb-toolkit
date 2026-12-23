@@ -17,7 +17,7 @@ Source: [`examples/cpp/libraries/optimize.cpp`](https://github.com/tochiResource
 
 ```cpp
 // Optimize library: storyboard/beatmap optimization, export and live-model export.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -80,7 +80,7 @@ int main() {
 :::
 
 ```cpp
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

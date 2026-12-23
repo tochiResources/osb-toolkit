@@ -13,16 +13,28 @@ These examples use the header-only C++ bindings and osbClient bindings in
 `osbtk_sdk.hpp` and load the `osb_native` shared library from
 `target/debug` or `target/release` at runtime (debug is preferred; or point
 `OSBTK_NATIVE_LIB` at it). Each example lives in its own `.cpp` file with its
-own `main()`, grouped by category like the TypeScript examples. Shared fixtures, native-library
-discovery and host helpers live in
-[`shared/helpers.hpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/shared/helpers.hpp).
+own `main()`, grouped by category like the TypeScript examples. Shared fixtures,
+native-library discovery and host helpers live in
+[`helpers.hpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/helpers.hpp).
+
+**Contents**
+
+- [Storyboard](#storyboard)
+- [Runtime](#runtime)
+- [Libraries](#libraries)
+- [Operations](#operations)
+- [Benchmark](#benchmark)
+- [Building and running](#building-and-running)
+  - [Host and binding notes](#host-and-binding-notes)
 
 ## Storyboard
 
+The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK storyboard sources in [`storyboard/angelic/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/storyboard/angelic), split by beatmap data, live effects, lyrics and 3D world bakes. Beatmap, hit-object and asset data come from the showcase mapset fixture in `fixtures/storyboards/2301567`; runtime-generated assets such as lyric text units are written to a temporary asset root (`osbtk-cpp-angelic-layer`) so the fixture tree stays untouched. The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
+
 | File                                                          | What it shows                                                                                                                                                                                                                                                                                                                                               |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`simple_storyboard.cpp`](./storyboard/simple_storyboard) | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and file output.                                                                                                                                                               |
-| [`full_pipeline.cpp`](./storyboard/full_pipeline)         | End-to-end Angelic Layer storyboard pipeline recreating the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://osu.ppy.sh/users/3664366) for [beatmapset 2301567](https://osu.ppy.sh/beatmapsets/2301567): live 2D effects, synthetic beatmap, 3D world bakes, diagnostics, optimized `.osb` export, parser round-trip and temp file output. |
+| [`simple_storyboard.cpp`](./storyboard/simple_storyboard) | A runnable minimal storyboard: scoped `create_storyboard`, layers, sprites, typed animation/sample handles, direct runtime commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and file output.                                                                                                                                         |
+| [`full_pipeline.cpp`](./storyboard/full_pipeline)         | End-to-end Angelic Layer storyboard pipeline recreating the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://osu.ppy.sh/users/3664366) for [beatmapset 2301567](https://osu.ppy.sh/beatmapsets/2301567): fixture mapset loading, live 2D effects, baked 3D worlds, diagnostics, optimized `.osb` export, parser round-trip and temp file output. |
 
 ## Runtime
 
@@ -98,7 +110,7 @@ generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
 
 Run from the repository root. The helper script locates MSVC with `vswhere` on
 Windows and falls back to a system `c++` compiler on other hosts. It builds
-against `packages/cpp` and `examples/cpp/shared`, and writes outputs under
+against `packages/cpp` and `examples/cpp`, and writes outputs under
 `examples/cpp/build/`.
 
 ```powershell
@@ -132,7 +144,7 @@ Windows / MSVC (from a Developer Command Prompt, or after calling
 `VsDevCmd.bat`):
 
 ```bat
-cl /nologo /std:c++17 /EHsc /I packages\cpp /I examples\cpp\shared ^
+cl /nologo /std:c++17 /EHsc /I packages\cpp /I examples\cpp ^
   examples\cpp\storyboard\simple_storyboard.cpp ^
   /Fo:examples\cpp\build\simple_storyboard.obj ^
   /Fe:examples\cpp\build\simple_storyboard.exe
@@ -142,7 +154,7 @@ cl /nologo /std:c++17 /EHsc /I packages\cpp /I examples\cpp\shared ^
 Portable C++ compiler:
 
 ```bash
-c++ -std=c++17 -I packages/cpp -I examples/cpp/shared \
+c++ -std=c++17 -I packages/cpp -I examples/cpp \
   examples/cpp/storyboard/simple_storyboard.cpp -o examples/cpp/build/simple_storyboard
 ./examples/cpp/build/simple_storyboard
 ```
@@ -155,13 +167,13 @@ c++ -std=c++17 -I packages/cpp -I examples/cpp/shared \
   `Media.extractAudio` reports `unavailable` when the generated image-sequence
   clip has no audio stream.
 - A few generated `osb_client` option structs model tagged JSON objects as
-  plain strings or pass an empty body for no-option calls. Those examples
-  (`core.cpp` math, `orientation.cpp`, `subdivision.cpp`, `procedural.cpp`,
-  `cameras.cpp`, `scene2d.cpp`, `scene3d.cpp`, and the cubic-bezier/diagnostic
-  calls in `simple_storyboard.cpp`) send the same bridge request through
-  `osbtk::Library::exec` / `examples::raw_call` so the example stays runnable
-  while still using the header-only C++ binding.
-- `command.cpp` uses the `sdk::Client` `Commands`/`Helpers` clients with raw
-  command JSON so the tagged command value shapes are preserved.
+  plain strings. Those examples (`libraries/orientation.cpp`,
+  `libraries/procedural.cpp` and `libraries/subdivision.cpp`) send the same
+  tagged bridge request through `Library::exec` so the example stays runnable
+  while still using the header-only C++ binding. Runtime camera and 3D scene
+  state examples construct the SDK's typed models directly.
 - Examples create deterministic temporary directories under the system temp
-  directory named `osbtk-cpp-*` and remove them on exit.
+  directory named `osbtk-cpp-*` and remove them on exit. The full storyboard
+  pipeline keeps its generated runtime asset root at
+  `osbtk-cpp-angelic-layer` so generated `sb/lyrics/...` texture paths resolve
+  there without writing into the fixture mapset.
