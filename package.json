@@ -59,6 +59,7 @@
         "diagrams": "tsx scripts/render-diagrams.ts",
         "bench": "tsx scripts/bench.ts",
         "render:video": "tsx scripts/render-video.ts",
+        "render:video:full": "tsx scripts/render-video.ts full",
         "docs:examples": "tsx scripts/generate-example-docs.ts",
         "docs:reference": "tsx scripts/generate-sdk-reference.ts",
         "docs:generate": "yarn docs:examples && yarn docs:reference && yarn diagrams",

@@ -12,8 +12,22 @@
 // anything else uses Media.exportStoryboardVideo. Optional flags:
 //   --width N --height N --fps N --start S --end S --audio FILE --crf N
 //   --preset ultrafast|veryfast|faster|fast|medium|slow|slower|veryslow
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+//
+// Full-map preset (Angelic Layer fixture, 1920x1080, complete 321 s map):
+//   yarn render:video:full [resourceDir] [output.mp4]
+// The resource directory defaults to `fixtures/storyboards` (or
+// `OSBTK_VIDEO_RESOURCE_DIR`); point it at the extracted mapset folder so
+// textures and the map audio are available. Flags override the defaults:
+//   --storyboard FILE --width N --height N --fps N --start S --end S --audio FILE
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 
 import {
   Color4,
@@ -485,31 +499,63 @@ async function renderShowcase(): Promise<void> {
   console.log(`frames: ${framesDir}`);
 }
 
-async function renderExisting(): Promise<void> {
-  const [osbPath, resourceDir, output] = process.argv.slice(2, 5);
-  if (!osbPath || !resourceDir || !output) {
-    throw new Error('usage: tsx scripts/render-video.ts <storyboard.osb> <resourceDir> <output>');
+interface RenderDefaults {
+  width: number;
+  height: number;
+  fps: number;
+  start: number;
+  end?: number;
+  audioPath?: string;
+  crf?: number;
+  preset?: keyof typeof VideoPreset;
+}
+
+function findMapAudio(resourceDir: string): string | undefined {
+  let best: { path: string; size: number } | undefined;
+  try {
+    for (const entry of readdirSync(resourceDir, { withFileTypes: true })) {
+      if (!entry.isFile() || !/\.(mp3|ogg|wav|m4a)$/i.test(entry.name)) continue;
+      const path = join(resourceDir, entry.name);
+      const size = statSync(path).size;
+      if (!best || size > best.size) best = { path, size };
+    }
+  } catch {
+    // Missing resources still render (missing textures are skipped).
   }
+  return best?.path;
+}
+
+async function renderFile(
+  osbPath: string,
+  resourceDir: string,
+  output: string,
+  defaults: RenderDefaults
+): Promise<void> {
   const text = readFileSync(osbPath, 'utf8');
-  const width = Math.round(numberOption('--width', 640));
-  const height = Math.round(numberOption('--height', 480));
-  const fps = numberOption('--fps', 30);
-  const start = numberOption('--start', 0);
-  const crf = Math.round(numberOption('--crf', 20));
+  const width = Math.round(numberOption('--width', defaults.width));
+  const height = Math.round(numberOption('--height', defaults.height));
+  const fps = numberOption('--fps', defaults.fps);
+  const start = numberOption('--start', defaults.start);
+  const crf = Math.round(numberOption('--crf', defaults.crf ?? 20));
   const endOption = option('--end');
-  const audioPath = option('--audio');
-  const presetName = (option('--preset') ?? 'medium') as keyof typeof VideoPreset;
+  const end = endOption !== undefined ? Number.parseFloat(endOption) : defaults.end;
+  const audioPath = option('--audio') ?? defaults.audioPath;
+  const presetName = (option('--preset') ??
+    defaults.preset ??
+    'medium') as keyof typeof VideoPreset;
   const options = {
     width,
     height,
     fps,
     start,
     crf,
-    ...(endOption !== undefined ? { end: Number.parseFloat(endOption) } : {}),
+    ...(end !== undefined && Number.isFinite(end) ? { end } : {}),
     ...(audioPath ? { audioPath } : {}),
     ...(presetName in VideoPreset ? { preset: VideoPreset[presetName] } : {}),
     onProgress: progressLogger(output.endsWith('.gif') ? 'gif' : 'video'),
   };
+  const parent = dirname(resolve(output));
+  mkdirSync(parent, { recursive: true });
   if (/\.gif$/i.test(output)) {
     const info = await client.media.exportStoryboardGIF(
       text,
@@ -535,9 +581,87 @@ async function renderExisting(): Promise<void> {
   }
 }
 
-const positional = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
-if (positional.length >= 3) {
-  await renderExisting();
+const VALUE_FLAGS = new Set([
+  '--width',
+  '--height',
+  '--fps',
+  '--start',
+  '--end',
+  '--audio',
+  '--crf',
+  '--preset',
+  '--storyboard',
+  '--resources',
+  '--output',
+]);
+
+function positionalArgs(args: string[]): string[] {
+  const positional: string[] = [];
+  for (let index = 0; index < args.length; index++) {
+    const arg = args[index]!;
+    if (arg.startsWith('--')) {
+      if (VALUE_FLAGS.has(arg)) index++;
+      continue;
+    }
+    positional.push(arg);
+  }
+  return positional;
+}
+
+async function renderExisting(positional: string[]): Promise<void> {
+  const [osbPath, resourceDir, output] = positional;
+  if (!osbPath || !resourceDir || !output) {
+    throw new Error('usage: tsx scripts/render-video.ts <storyboard.osb> <resourceDir> <output>');
+  }
+  await renderFile(osbPath, resourceDir, output, {
+    width: 640,
+    height: 480,
+    fps: 30,
+    start: 0,
+  });
+}
+
+async function renderFull(positional: string[]): Promise<void> {
+  const storyboard = option('--storyboard') ?? resolve('fixtures/storyboards/2301567.osb');
+  const resourceDir =
+    positional[0] ??
+    option('--resources') ??
+    process.env.OSBTK_VIDEO_RESOURCE_DIR ??
+    resolve('fixtures/storyboards');
+  const output =
+    positional[1] ??
+    option('--output') ??
+    process.env.OSBTK_VIDEO_OUTPUT ??
+    join(VIDEO_DIR, 'angelic-layer-full.mp4');
+  if (!existsSync(storyboard)) {
+    throw new Error(`Angelic Layer storyboard not found: ${storyboard}`);
+  }
+  const audioPath = option('--audio') ?? findMapAudio(resourceDir);
+  if (!existsSync(join(resourceDir, 'sb'))) {
+    console.warn(
+      `warning: no storyboard texture folder at ${join(resourceDir, 'sb')}; pass the mapset folder or set OSBTK_VIDEO_RESOURCE_DIR for the artwork`
+    );
+  }
+  console.log(`rendering full Angelic Layer map from ${storyboard}`);
+  console.log(`  resources: ${resourceDir}`);
+  console.log(`  output:    ${output}`);
+  if (audioPath) console.log(`  audio:     ${audioPath}`);
+  await renderFile(storyboard, resourceDir, output, {
+    width: 1920,
+    height: 1080,
+    fps: 30,
+    start: 0,
+    end: 321,
+    audioPath,
+  });
+}
+
+const args = process.argv.slice(2);
+const mode = args[0];
+if (mode === 'full' || mode === 'angelic' || mode === 'angelic-layer') {
+  await renderFull(positionalArgs(args.slice(1)));
+} else if (positionalArgs(args).length >= 3) {
+  await renderExisting(positionalArgs(args));
 } else {
   await renderShowcase();
 }
