@@ -110,7 +110,7 @@ yarn sdk:publish --dry-run    # preview publishing changed SDK versions
 yarn w:docs dev        # run the documentation site
 yarn render:video      # render the 8-second showcase into artifacts/videos/
 yarn render:video:full # render the full Angelic Layer map at 1920x1080
-                       # (pass the mapset folder or set OSBTK_VIDEO_RESOURCE_DIR)
+                       # (override the default fixture mapset folder with an arg)
 ```
 
 Rust and SDK builds default to the debug/dev profile; pass `--release` to

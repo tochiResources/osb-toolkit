@@ -15,9 +15,9 @@
 //
 // Full-map preset (Angelic Layer fixture, 1920x1080, complete 321 s map):
 //   yarn render:video:full [resourceDir] [output.mp4]
-// The resource directory defaults to `fixtures/storyboards` (or
-// `OSBTK_VIDEO_RESOURCE_DIR`); point it at the extracted mapset folder so
-// textures and the map audio are available. Flags override the defaults:
+// The resource directory defaults to `fixtures/storyboards/2301567` (or
+// `OSBTK_VIDEO_RESOURCE_DIR`); pass another mapset folder so textures and the
+// map audio are available. Flags override the defaults:
 //   --storyboard FILE --width N --height N --fps N --start S --end S --audio FILE
 import {
   existsSync,
@@ -622,12 +622,13 @@ async function renderExisting(positional: string[]): Promise<void> {
 }
 
 async function renderFull(positional: string[]): Promise<void> {
-  const storyboard = option('--storyboard') ?? resolve('fixtures/storyboards/2301567.osb');
+  const storyboard =
+    option('--storyboard') ?? resolve('fixtures/storyboards/2301567/2301567.osb');
   const resourceDir =
     positional[0] ??
     option('--resources') ??
     process.env.OSBTK_VIDEO_RESOURCE_DIR ??
-    resolve('fixtures/storyboards');
+    resolve('fixtures/storyboards/2301567');
   const output =
     positional[1] ??
     option('--output') ??

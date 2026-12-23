@@ -59,7 +59,7 @@ function within(actual: number, expected: number, tolerance: number): boolean {
 
 describe('Angelic Layer storyboard pipeline', { timeout: 120_000 }, () => {
   it('recreates the fixture layers, paths, counts and time ranges structurally', async () => {
-    const text = readFileSync(join(root, 'fixtures/storyboards/2301567.osb'), 'utf8');
+    const text = readFileSync(join(root, 'fixtures/storyboards/2301567/2301567.osb'), 'utf8');
     const fixture = await Parsing.parseStoryboard({ text });
     const actual = await buildAngelicLayer();
 
