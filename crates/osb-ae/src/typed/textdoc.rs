@@ -162,14 +162,7 @@ impl TextDocument {
         let top = parse_dict(body);
         let run = top.get("1")?.get("1")?.at(0)?.get("0")?;
         let raw_text = run.get("0")?.as_str()?.to_string();
-        let style = run
-            .get("6")?
-            .get("0")?
-            .at(0)?
-            .get("0")?
-            .get("0")?
-            .get("0")?
-            .get("6")?;
+        let style = run.get("6")?.get("0")?.at(0).and_then(style_of_run)?;
         let fill_argb = colour_of(style, "53")?;
         let font_index = usize::try_from(style.get("0")?.as_i64()?).ok()?;
         let fonts: Vec<String> = match top
@@ -316,12 +309,7 @@ fn style_runs(run: &TextValue, incomplete: &mut usize) -> Vec<StyleRun> {
             *incomplete += 1;
             continue;
         };
-        let Some(style) = entry
-            .get("0")
-            .and_then(|v| v.get("0"))
-            .and_then(|v| v.get("0"))
-            .and_then(|v| v.get("6"))
-        else {
+        let Some(style) = style_of_run(entry) else {
             *incomplete += 1;
             continue;
         };
@@ -419,22 +407,39 @@ fn default_style() -> StyleRun {
     }
 }
 
+fn style_of_run(entry: &TextValue) -> Option<&TextValue> {
+    let holder = entry.get("0")?.get("0")?;
+    // Authentic AE text COS keeps the style at `<run>/0/0/6`; older
+    // synthetic fixtures nested one extra `/0` wrapper (`.../0/0/0/6`).
+    holder.get("6").or_else(|| holder.get("0")?.get("6"))
+}
+
 fn kern_runs(run: &TextValue) -> Vec<KernRun> {
     let Some(TextValue::Array(items)) = run.get("8").and_then(|v| v.get("0")) else {
         return Vec::new();
     };
-    let runs: Vec<KernRun> = items
-        .iter()
-        .filter_map(|entry| {
-            let length = entry.get("1").and_then(usize_of)?;
-            let amount = entry
-                .get("0")
-                .and_then(|v| v.get("0"))
-                .and_then(TextValue::as_f64)
-                .filter(|v| v.is_finite());
-            Some(KernRun { length, amount })
-        })
-        .collect();
+    let mut runs: Vec<KernRun> = Vec::new();
+    for entry in items {
+        let Some(length) = entry.get("1").and_then(usize_of) else {
+            continue;
+        };
+        let amount = entry
+            .get("0")
+            .and_then(|v| v.get("0"))
+            .and_then(TextValue::as_f64)
+            .filter(|v| v.is_finite());
+        let Some(amount) = amount else {
+            continue;
+        };
+        if let Some(last) = runs.last_mut().filter(|last| last.amount == Some(amount)) {
+            last.length = last.length.saturating_add(length);
+        } else {
+            runs.push(KernRun {
+                length,
+                amount: Some(amount),
+            });
+        }
+    }
     if runs.iter().any(|run| run.amount.is_some_and(|a| a != 0.0)) {
         runs
     } else {

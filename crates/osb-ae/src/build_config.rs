@@ -85,10 +85,53 @@ impl Timebase {
         }
     }
 
-    pub(crate) fn paired_rational(&self, ms: f64) -> (i32, u32) {
-        let units = self.units(ms);
-        (units, self.timescale.max(1))
+    /// After Effects' internal composition timebase and timebase units per
+    /// frame for this frame rate (see `frame_grid` in the format notes).
+    pub fn frame_grid(&self) -> (u32, u32) {
+        let fps = self.frame_rate();
+        let p = (fps * 1000.0 + 0.5).floor().max(1.0) as i128;
+        let mut q = 1000i128;
+        let mut a = p;
+        let mut b = q;
+        while b != 0 {
+            let r = a % b;
+            a = b;
+            b = r;
+        }
+        if a > 0 {
+            q /= a;
+            let p = p / a;
+            return frame_grid_ratio(p, q);
+        }
+        frame_grid_ratio(p, q)
     }
+
+    /// The composition's internal ticks per second.
+    pub fn internal_timebase(&self) -> u32 {
+        self.frame_grid().0
+    }
+
+    /// A time in milliseconds in the composition's internal ticks.
+    pub fn tick_units(&self, ms: f64) -> i32 {
+        (ms / 1000.0 * f64::from(self.internal_timebase()))
+            .round()
+            .clamp(f64::from(i32::MIN), f64::from(i32::MAX)) as i32
+    }
+}
+
+fn frame_grid_ratio(p: i128, q: i128) -> (u32, u32) {
+    if p <= 0 || q <= 0 {
+        return (30_720, 1024);
+    }
+    let mut upf = q;
+    while p * upf * 2 < 40_000 * q {
+        upf *= 2;
+    }
+    while p * upf > 115_200 * q && upf > 1 {
+        upf /= 2;
+    }
+    let internal = (p * upf) / q;
+    (internal.max(1) as u32, upf.max(1) as u32)
 }
 
 /// The working colour space written into `PwCs`.
@@ -127,7 +170,7 @@ impl IccProfile {
             ),
             _ => "{}".to_string(),
         };
-        vec![data(b"PwCs", Vec::new()), data(b"Utf8", json.into_bytes())]
+        vec![data(b"PwCs", vec![1]), data(b"Utf8", json.into_bytes())]
     }
 }
 
@@ -174,17 +217,60 @@ impl Default for ProjectConfig {
     }
 }
 
-pub(crate) fn version_word(version: AeVersion) -> u32 {
-    let major = version.major & 0x1f;
-    let minor = version.minor & 0x0f;
-    let b0 = (major >> 3) & 0x03;
-    let b1 = ((major & 0x07) << 3) | ((minor >> 1) & 0x07);
-    let b2 = ((minor & 0x01) << 7) | ((version.bugfix & 0x0f) << 3) | (version.stage & 0x07);
-    u32::from_be_bytes([b0, b1, b2, version.build])
+/// The file-format `(version, minor)` pair stamp for an AE major version.
+fn format_version_pair(major: u8) -> (u8, u8) {
+    match major {
+        15 => (92, 14),
+        16 => (93, 5),
+        17 => (93, 22),
+        18 => (93, 29),
+        22 => (93, 43),
+        23 => (94, 9),
+        24 => (95, 6),
+        25 => (96, 9),
+        _ => (97, 2),
+    }
 }
 
+pub(crate) fn version_word(version: AeVersion) -> u32 {
+    let major = u32::from(version.major);
+    let minor = u32::from(version.minor);
+    let bugfix = u32::from(version.bugfix);
+    let build = u32::from(version.build);
+    // Bits 10 and 9 are reserved=1 and release (non-beta), which AE writes
+    // for every saved project; `AeVersion::stage` reflects those bits when
+    // parsed from an existing file, not a selector of the stamped version.
+    ((major / 8) & 0x1f) << 26
+        | (12 & 0x0f) << 22
+        | ((major % 8) & 0x07) << 19
+        | (minor & 0x0f) << 15
+        | (bugfix & 0x0f) << 11
+        | 0x0000_0600
+        | (build & 0xff)
+}
+
+/// The 20-byte `head` chunk body.
+pub(crate) fn head_bytes(config: &ProjectConfig, next_item_id: u32) -> Vec<u8> {
+    let (file_format_version, minor) = format_version_pair(config.version.major);
+    let mut head = vec![0u8; 20];
+    head[1] = file_format_version;
+    head[3] = minor;
+    head[4..8].copy_from_slice(&version_word(config.version).to_be_bytes());
+    head[8] = 0x80;
+    head[12..16].copy_from_slice(&next_item_id.max(1).to_be_bytes());
+    head[16..20].copy_from_slice(&1u32.to_be_bytes());
+    head
+}
+
+/// The 4-byte `svap` save-application marker.
+pub(crate) fn svap_bytes(config: &ProjectConfig) -> Vec<u8> {
+    vec![0x0f, 0x10, 0x06, config.version.build]
+}
+
+/// The 32-byte `nhed` settings-snapshot body.
 pub(crate) fn nhed_bytes(config: &ProjectConfig) -> AeResult<Vec<u8>> {
-    let mut nhed = vec![0u8; 16];
+    let mut nhed = vec![0u8; 32];
+    nhed[7] = 5;
     nhed[15] = match config.bit_depth {
         8 => 0,
         16 => 1,
@@ -195,6 +281,11 @@ pub(crate) fn nhed_bytes(config: &ProjectConfig) -> AeResult<Vec<u8>> {
             )))
         }
     };
+    nhed[9] = 1;
+    nhed[10] = 1;
+    nhed[12] = 30;
+    nhed[13] = 0x10;
+    nhed[14] = if config.frame_start == 1 { 1 } else { 2 };
     match config.time_display {
         crate::typed::TimeDisplay::Timecode => {
             nhed[8] = 0;
@@ -209,8 +300,54 @@ pub(crate) fn nhed_bytes(config: &ProjectConfig) -> AeResult<Vec<u8>> {
             nhed[13] = frames_per_foot;
         }
     }
-    nhed[14] = if config.frame_start == 1 { 1 } else { 2 };
     Ok(nhed)
+}
+
+/// The 40-byte `nnhd` display-settings body.
+pub(crate) fn nnhd_bytes(config: &ProjectConfig) -> AeResult<Vec<u8>> {
+    let mut nnhd = vec![0u8; 40];
+    nnhd[7] = 5;
+    nnhd[9] = 1;
+    nnhd[10] = 1;
+    nnhd[14] = 0;
+    nnhd[15] = 30;
+    nnhd[16] = 0;
+    nnhd[17] = 0;
+    nnhd[18] = 0;
+    nnhd[19] = 0x10;
+    nnhd[20] = if config.frame_start == 1 { 1 } else { 2 };
+    nnhd[24] = match config.bit_depth {
+        8 => 0,
+        16 => 1,
+        32 => 2,
+        other => {
+            return Err(AeError::Malformed(format!(
+                "unsupported bit depth {other} (expected 8, 16 or 32)"
+            )))
+        }
+    };
+    if config.version.major >= 26 {
+        nnhd[26..28].copy_from_slice(&65001u16.to_be_bytes());
+    } else {
+        nnhd[26..28].copy_from_slice(&1252u16.to_be_bytes());
+    }
+    match config.time_display {
+        crate::typed::TimeDisplay::Timecode => {
+            nnhd[8] = 0;
+        }
+        crate::typed::TimeDisplay::Frames => {
+            nnhd[8] = 1;
+            nnhd[11] = 0;
+        }
+        crate::typed::TimeDisplay::FeetFrames { frames_per_foot } => {
+            nnhd[8] = 1;
+            nnhd[11] = 1;
+            if frames_per_foot != 0 {
+                nnhd[13] = frames_per_foot;
+            }
+        }
+    }
+    Ok(nnhd)
 }
 
 fn icc_profile_v4(description: &str) -> Vec<u8> {

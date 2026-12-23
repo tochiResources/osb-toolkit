@@ -354,10 +354,10 @@ fn builds_project_tree_footage_layers_content_and_roundtrips() {
     let comp = comp_item.comp().unwrap();
     let header = comp.header().unwrap();
     assert_eq!((header.width, header.height), (640, 480));
-    assert!((header.time_base.frame_rate().unwrap() - 30_000.0 / 1001.0).abs() < 1e-9);
+    assert!((header.time_base.frame_rate().unwrap() - 29.97).abs() < 1e-6);
     assert_eq!(header.background, [10, 20, 30]);
     assert!(header.motion_blur);
-    assert_eq!(header.work_area_end_units, Some(45_000));
+    assert_eq!(header.work_area_end_units, Some(35_964));
     let renderer = comp.renderer().unwrap();
     assert_eq!(renderer.match_name, "ADBE Classic 3D");
     assert_eq!(renderer.display_name, "Classic 3D");
@@ -417,9 +417,12 @@ fn builds_project_tree_footage_layers_content_and_roundtrips() {
     let fx = &effects[0];
     assert_eq!(fx.match_name(), "ADBE Test");
     assert_eq!(fx.display_name().as_deref(), Some("Test Effect"));
-    assert_eq!(view.definition_source(fx), typed::DefinitionSource::Project);
+    assert_eq!(
+        view.definition_source(fx),
+        typed::DefinitionSource::Instance
+    );
     let params = view.effect_params(fx);
-    assert_eq!(params.len(), 3);
+    assert_eq!(params.len(), 4);
     assert_eq!(params[0].name, "Amount");
     assert_eq!(
         params[0].pard_default(),
@@ -481,21 +484,37 @@ fn builds_project_tree_footage_layers_content_and_roundtrips() {
     );
     let camera_position = camera.camera_position().unwrap();
     assert_eq!(camera_position.stored, [0.0, 0.0, -1000.0]);
-    let camera_transform = match camera
-        .properties()
-        .unwrap()
-        .get("ADBE Transform Group")
-        .unwrap()
-    {
+    let camera_root = camera.properties().unwrap();
+    let camera_transform = match camera_root.get("ADBE Transform Group").unwrap() {
         PropNode::Group(group) => group,
         _ => panic!("camera transform"),
     };
     assert_eq!(
-        property_number(&camera_transform, "ADBE Camera Zoom"),
+        property_number(&camera_transform, "ADBE Envir Appear in Reflect"),
+        Some(1.0)
+    );
+    let camera_options = match camera_root.get("ADBE Camera Options Group").unwrap() {
+        PropNode::Group(group) => group,
+        _ => panic!("camera options"),
+    };
+    assert_eq!(
+        property_number(&camera_options, "ADBE Camera Zoom"),
         Some(1000.0)
     );
     assert_eq!(
-        property_number(&camera_transform, "ADBE Camera Auto Focus"),
+        property_number(&camera_options, "ADBE Camera Focus Distance"),
+        Some(1000.0)
+    );
+    assert_eq!(
+        property_number(&camera_options, "ADBE Camera Aperture"),
+        Some(5.0)
+    );
+    assert_eq!(
+        property_number(&camera_options, "ADBE Camera Blur Level"),
+        Some(50.0)
+    );
+    assert_eq!(
+        property_number(&camera_options, "ADBE Camera Depth of Field"),
         Some(1.0)
     );
     let light = layers
@@ -526,6 +545,131 @@ fn builds_project_tree_footage_layers_content_and_roundtrips() {
     let reparsed_xml = AeDocument::parse_aepx(&xml).unwrap();
     assert_eq!(reparsed_xml.file(), parsed.file());
     document.file_mut().chunks.clear();
+}
+
+#[test]
+fn builds_animated_multiaxis_transform_keyframes() {
+    let timebase = Timebase::from_frame_rate(30.0).unwrap();
+    let mut layer = LayerSpec::new(10, "animated");
+    layer.transform.position_keys = vec![
+        KeyframeSpec::linear(0.0, [10.0, 20.0, 0.0]),
+        KeyframeSpec::bezier(
+            1000.0,
+            [110.0, 70.0, 0.0],
+            vec![0.5],
+            vec![33.0],
+            vec![0.7],
+            vec![66.0],
+        )
+        .with_spatial_continuous(true),
+    ];
+    layer.transform.anchor_keys = vec![
+        KeyframeSpec::linear(0.0, [0.5, 0.5, 0.0]),
+        KeyframeSpec::linear(500.0, [0.25, 0.75, 0.0]),
+    ];
+    layer.transform.scale_keys = vec![
+        KeyframeSpec::linear(0.0, [100.0, 100.0, 100.0]),
+        KeyframeSpec::bezier(
+            1000.0,
+            [200.0, 50.0, 100.0],
+            vec![0.1, 0.2, 0.0],
+            vec![10.0, 20.0, 10.0],
+            vec![0.3, 0.4, 0.0],
+            vec![30.0, 40.0, 30.0],
+        ),
+    ];
+    layer.transform.rotation_keys = vec![
+        KeyframeSpec::linear(0.0, [0.0]),
+        KeyframeSpec::linear(500.0, [45.0]),
+        KeyframeSpec::hold(1000.0, [90.0]),
+    ];
+    layer.transform.opacity_keys = vec![
+        KeyframeSpec::linear(0.0, [100.0]),
+        KeyframeSpec::linear(1000.0, [25.0]),
+    ];
+    let composition = CompositionSpec {
+        width: 320,
+        height: 180,
+        timebase,
+        duration_ms: 2000.0,
+        layers: vec![layer],
+        ..CompositionSpec::default()
+    };
+    let mut builder = DocumentBuilder::new();
+    builder.add_composition(20, "Animated", composition);
+    let document = builder.build().unwrap();
+    let bytes = document.write_aep().unwrap();
+    let parsed = AeDocument::parse_aep(&bytes).unwrap();
+    let view = parsed.view().unwrap();
+    let comp_item = view.item_by_id(20).unwrap();
+    let comp = comp_item.comp().unwrap();
+    let layer = comp.layers().next().unwrap();
+    let group = match layer
+        .properties()
+        .unwrap()
+        .get("ADBE Transform Group")
+        .unwrap()
+    {
+        typed::PropNode::Group(group) => group,
+        _ => panic!("transform group"),
+    };
+    let property = |name: &str| match group.get(name).unwrap() {
+        typed::PropNode::Property(property) => property,
+        _ => panic!("property {name}"),
+    };
+
+    let position = property("ADBE Position");
+    assert!(position.is_animated());
+    assert_eq!(position.dims(), Some(3));
+    assert!(position.expression().is_none());
+    let keys = position.keys().unwrap();
+    let position_keys: Vec<_> = keys.keyframes().collect();
+    assert_eq!(position_keys.len(), 2);
+    assert_eq!(position_keys[0].value().unwrap(), vec![10.0, 20.0, 0.0]);
+    assert_eq!(position_keys[1].value().unwrap(), vec![110.0, 70.0, 0.0]);
+    assert!(position_keys[0].spatial().is_some());
+    assert!(position_keys[0].spatial().unwrap().segment_length > 100.0);
+    let position_second = position_keys[1].spatial().unwrap();
+    assert!(position_second.auto_bezier_flag & 1 != 0);
+    assert!((position_second.ease[0] - 0.5).abs() < 1e-9);
+    assert!((position_second.ease[1] - 33.0).abs() < 1e-9);
+    assert!((position_second.ease[2] - 0.7).abs() < 1e-9);
+    assert!((position_second.ease[3] - 66.0).abs() < 1e-9);
+    assert_eq!(position_second.segment_length, 0.0);
+    assert_eq!(position_second.value, vec![110.0, 70.0, 0.0]);
+
+    let scale = property("ADBE Scale");
+    assert!(scale.is_animated());
+    assert_eq!(scale.dims(), Some(3));
+    let scale_keys: Vec<_> = scale.keys().unwrap().keyframes().collect();
+    assert_eq!(scale_keys.len(), 2);
+    assert_eq!(scale_keys[0].value().unwrap(), vec![100.0, 100.0, 100.0]);
+    assert_eq!(scale_keys[1].value().unwrap(), vec![200.0, 50.0, 100.0]);
+    let scale_ease = scale_keys[1].ease_component(1).unwrap();
+    assert!((scale_ease.in_speed - 0.2).abs() < 1e-9);
+    assert!((scale_ease.in_influence - 20.0).abs() < 1e-9);
+    assert!((scale_ease.out_speed - 0.4).abs() < 1e-9);
+    assert!((scale_ease.out_influence - 40.0).abs() < 1e-9);
+
+    let anchor = property("ADBE Anchor Point");
+    assert_eq!(anchor.keys().unwrap().keyframes().count(), 2);
+    let rotation = property("ADBE Rotate Z");
+    let rotation_keys: Vec<_> = rotation.keys().unwrap().keyframes().collect();
+    assert_eq!(rotation_keys.len(), 3);
+    assert_eq!(
+        rotation_keys[2].interpolation_out(),
+        Some(typed::Interpolation::Hold)
+    );
+    assert_eq!(rotation_keys[2].value().unwrap(), vec![90.0]);
+    let opacity = property("ADBE Opacity");
+    let opacity_keys: Vec<_> = opacity.keys().unwrap().keyframes().collect();
+    assert_eq!(opacity_keys[1].value().unwrap(), vec![0.25]);
+    let transform = layer.transform(320, 180).unwrap();
+    assert_eq!(transform.position.value, [10.0, 20.0, 0.0]);
+    assert_eq!(transform.scale_percent.value, [100.0, 100.0, 100.0]);
+    assert_eq!(transform.rotation_degrees.value, 0.0);
+    assert_eq!(transform.opacity_percent.value, 100.0);
+    assert!(document.write_aepx_with_report().unwrap().1.is_lossless());
 }
 
 #[test]

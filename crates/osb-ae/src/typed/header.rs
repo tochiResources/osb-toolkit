@@ -440,17 +440,32 @@ pub struct CompHeader {
 impl CompHeader {
     pub fn parse(cdta: &[u8]) -> Option<Self> {
         let work_end = be_u32(cdta, 36)?;
-        Some(CompHeader {
-            time_base: TimeBase {
+        let authentic = cdta.get(0..4) == Some(&[0, 1, 0, 1][..]);
+        let time_base = if authentic {
+            let time_scale = u32::from(be_u16(cdta, 5)?) * 256 + u32::from(*cdta.get(7)?);
+            TimeBase {
+                frame_duration: time_scale.max(1),
+                timescale: be_u32(cdta, 8)?,
+            }
+        } else {
+            TimeBase {
                 frame_duration: be_u32(cdta, 4)?,
                 timescale: be_u32(cdta, 8)?,
-            },
+            }
+        };
+        let shutter_angle = if authentic {
+            u32::from(be_u16(cdta, 174)?)
+        } else {
+            be_u32(cdta, 172)?
+        };
+        Some(CompHeader {
+            time_base,
             frame_rate_fixed: be_u32(cdta, 156)?,
             duration_units: be_u32(cdta, 44)?,
             work_area_start_units: be_u32(cdta, 28)?,
             work_area_end_units: (work_end != u32::MAX).then_some(work_end),
             background: array::<3>(cdta, 52)?,
-            shutter_angle: be_u32(cdta, 172)?,
+            shutter_angle,
             width: be_u16(cdta, 140)?,
             height: be_u16(cdta, 142)?,
             pixel_aspect: Rational {

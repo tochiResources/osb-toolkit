@@ -53,6 +53,7 @@ pub use settings::{AeVersion, ProjectSettings, TimeDisplay, WorkingSpace};
 pub use shapes::{
     GradientType, PolystarType, ShapeGroup, ShapeItem, Stroke, StrokeCap, StrokeJoin,
 };
+pub use textdict::serialize_text_dict;
 pub use textdoc::{
     parse_text_dict, AutoKern, Caps, FontBaseline, Justification, KernRun, ParagraphRun, StyleRun,
     TextBox, TextDocument, TextValue,

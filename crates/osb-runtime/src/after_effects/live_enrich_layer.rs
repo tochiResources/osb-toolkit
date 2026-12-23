@@ -873,9 +873,11 @@ pub(super) fn layer_meta_of(
                 light_type,
                 intensity: number("ADBE Light Intensity"),
                 color,
-                radius: number("ADBE Light Radius"),
-                falloff: number("ADBE Light Falloff"),
-                casts_shadows: bool_prop("ADBE Light Casts Shadows"),
+                radius: number("ADBE Light Falloff Start").or_else(|| number("ADBE Light Radius")),
+                falloff: number("ADBE Light Falloff Distance")
+                    .or_else(|| number("ADBE Light Falloff")),
+                casts_shadows: bool_prop("ADBE Casts Shadows")
+                    || bool_prop("ADBE Light Casts Shadows"),
                 shadow_darkness: number("ADBE Light Shadow Darkness"),
                 shadow_diffusion: number("ADBE Light Shadow Diffusion"),
                 properties: None,

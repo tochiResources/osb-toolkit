@@ -8,6 +8,8 @@ pub enum TextValue {
     Dict(Vec<(String, TextValue)>),
     Array(Vec<TextValue>),
     Str(String),
+    /// A parenthesized string that was not UTF-16BE (raw bytes preserved).
+    RawString(Vec<u8>),
     Bytes(Vec<u8>),
     Name(String),
     Int(i64),
@@ -49,6 +51,50 @@ impl TextValue {
     pub fn as_i64(&self) -> Option<i64> {
         match self {
             TextValue::Int(value) => Some(*value),
+            _ => None,
+        }
+    }
+
+    pub fn get_mut(&mut self, key: &str) -> Option<&mut TextValue> {
+        match self {
+            TextValue::Dict(pairs) => pairs
+                .iter_mut()
+                .rev()
+                .find(|(k, _)| k == key)
+                .map(|(_, v)| v),
+            _ => None,
+        }
+    }
+
+    pub fn set(&mut self, key: &str, value: TextValue) {
+        if let TextValue::Dict(pairs) = self {
+            if let Some((_, existing)) = pairs.iter_mut().rev().find(|(k, _)| k == key) {
+                *existing = value;
+            } else {
+                pairs.push((key.to_string(), value));
+            }
+        }
+    }
+
+    pub fn remove(&mut self, key: &str) -> Option<TextValue> {
+        if let TextValue::Dict(pairs) = self {
+            if let Some(index) = pairs.iter().rposition(|(k, _)| k == key) {
+                return Some(pairs.remove(index).1);
+            }
+        }
+        None
+    }
+
+    pub fn as_array(&self) -> Option<&[TextValue]> {
+        match self {
+            TextValue::Array(items) => Some(items),
+            _ => None,
+        }
+    }
+
+    pub fn as_array_mut(&mut self) -> Option<&mut Vec<TextValue>> {
+        match self {
+            TextValue::Array(items) => Some(items),
             _ => None,
         }
     }
@@ -190,12 +236,8 @@ impl<'a> Parser<'a> {
                         .map(|pair| u16::from_be_bytes(*pair))
                         .collect();
                     Some(TextValue::Str(String::from_utf16_lossy(&units)))
-                } else if body.starts_with(&[0xef, 0xbb, 0xbf]) {
-                    Some(TextValue::Str(
-                        String::from_utf8_lossy(&body[3..]).into_owned(),
-                    ))
                 } else {
-                    Some(TextValue::Bytes(body))
+                    Some(TextValue::RawString(body))
                 }
             }
             b'<' => {
@@ -256,4 +298,155 @@ pub(super) fn parse_dict(body: &[u8]) -> TextValue {
     Parser::new(&wrapped)
         .value(0)
         .unwrap_or_else(|| TextValue::Dict(Vec::new()))
+}
+
+/// Serialize a parsed text dictionary back to AE's COS binary syntax.
+///
+/// Mirrors AE 2026's serialization conventions: a leading space before the
+/// top-level dictionary contents, no outer `<< >>` at the top level, UTF-16BE
+/// strings with BOM, identifiers starting with `/`, and AE's float formatting.
+pub fn serialize_text_dict(value: &TextValue) -> Vec<u8> {
+    let mut out = vec![b' '];
+    write_value(&mut out, value, true);
+    out
+}
+
+fn write_space(out: &mut Vec<u8>) {
+    if out.last().is_some_and(|byte| !is_ws(*byte)) {
+        out.push(b' ');
+    }
+}
+
+fn write_identifier(out: &mut Vec<u8>, name: &str) {
+    out.push(b'/');
+    for byte in name.bytes() {
+        if !(0x21..=0x7e).contains(&byte)
+            || matches!(
+                byte,
+                b'(' | b')' | b'[' | b']' | b'<' | b'>' | b'{' | b'}' | b'/' | b'%' | b'#'
+            )
+        {
+            out.extend_from_slice(format!("#{byte:02x}").as_bytes());
+        } else {
+            out.push(byte);
+        }
+    }
+}
+
+fn write_escaped(out: &mut Vec<u8>, raw: &[u8]) {
+    out.push(b'(');
+    for &byte in raw {
+        match byte {
+            b'(' => out.extend_from_slice(b"\\("),
+            b')' => out.extend_from_slice(b"\\)"),
+            b'\\' => out.extend_from_slice(b"\\\\"),
+            other => out.push(other),
+        }
+    }
+    out.push(b')');
+}
+
+fn write_utf16_string(out: &mut Vec<u8>, text: &str) {
+    let mut raw = Vec::with_capacity(text.len() * 2 + 2);
+    raw.extend_from_slice(b"\xfe\xff");
+    for unit in text.encode_utf16() {
+        raw.extend_from_slice(&unit.to_be_bytes());
+    }
+    write_escaped(out, &raw);
+}
+
+fn format_float(value: f64) -> String {
+    if !value.is_finite() {
+        return format!("{value}");
+    }
+    if value.fract() == 0.0 {
+        let normalized = if value == 0.0 { 0.0 } else { value };
+        let mut text = format!("{normalized:.1}");
+        if text == "-0.0" {
+            text = "0.0".to_string();
+        }
+        return text;
+    }
+    let mut text = format!("{value:.5}");
+    while text.ends_with('0') {
+        text.pop();
+    }
+    if text.ends_with('.') {
+        text.push('0');
+    }
+    if text.starts_with("0.") {
+        text.remove(0);
+    } else if text.starts_with("-0.") {
+        text.remove(1);
+    }
+    text
+}
+
+fn write_value(out: &mut Vec<u8>, value: &TextValue, top_level: bool) {
+    match value {
+        TextValue::Dict(pairs) => {
+            if top_level {
+                write_dict_content(out, pairs);
+            } else {
+                write_space(out);
+                out.extend_from_slice(b"<<");
+                write_dict_content(out, pairs);
+                write_space(out);
+                out.extend_from_slice(b">>");
+            }
+        }
+        TextValue::Array(items) => {
+            write_space(out);
+            out.push(b'[');
+            for item in items {
+                write_value(out, item, false);
+            }
+            write_space(out);
+            out.push(b']');
+        }
+        TextValue::Str(text) => {
+            write_space(out);
+            write_utf16_string(out, text);
+        }
+        TextValue::RawString(bytes) => {
+            write_space(out);
+            write_escaped(out, bytes);
+        }
+        TextValue::Bytes(bytes) => {
+            write_space(out);
+            out.push(b'<');
+            for byte in bytes {
+                out.extend_from_slice(format!("{byte:02x}").as_bytes());
+            }
+            out.push(b'>');
+        }
+        TextValue::Name(name) => {
+            write_space(out);
+            write_identifier(out, name);
+        }
+        TextValue::Int(number) => {
+            write_space(out);
+            out.extend_from_slice(number.to_string().as_bytes());
+        }
+        TextValue::Float(number) => {
+            write_space(out);
+            out.extend_from_slice(format_float(*number).as_bytes());
+        }
+        TextValue::Bool(flag) => {
+            write_space(out);
+            out.extend_from_slice(if *flag { b"true" } else { b"false" });
+        }
+        TextValue::Token(token) => {
+            write_space(out);
+            out.extend_from_slice(token.as_bytes());
+        }
+    }
+}
+
+fn write_dict_content(out: &mut Vec<u8>, pairs: &[(String, TextValue)]) {
+    for (key, value) in pairs {
+        write_space(out);
+        write_identifier(out, key);
+        write_value(out, value, false);
+    }
 }

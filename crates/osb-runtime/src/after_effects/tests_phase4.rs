@@ -203,7 +203,14 @@ fn static_document_normalizes_rich_models_like_live_enrichment() {
     assert_eq!(text.font_name.as_deref(), Some("MyriadPro-Regular"));
     assert_eq!(text.font_size, Some(72.0));
     assert_eq!(text.color.as_deref(), Some("#8040bf"));
-    assert_eq!(text.fonts, vec!["MyriadPro-Regular".to_string()]);
+    assert_eq!(
+        text.fonts,
+        vec![
+            "Myriad-Roman".to_string(),
+            "MyriadPro-Regular".to_string(),
+            "AdobeInvisFont".to_string()
+        ]
+    );
     assert_eq!(text.style_runs.len(), 1);
     let run = &text.style_runs[0];
     assert!(run.faux_bold && run.faux_italic);
@@ -232,7 +239,8 @@ fn static_document_normalizes_rich_models_like_live_enrichment() {
         .unwrap();
     let camera_info = camera.camera.as_ref().expect("camera");
     assert_eq!(camera_info.zoom, Some(1000.0));
-    assert!(camera_info.auto_focus);
+    // Real After Effects stores no camera Auto Focus property.
+    assert!(!camera_info.auto_focus);
     assert!(camera_info.depth_of_field);
     assert_eq!(camera_info.aperture, Some(5.0));
     assert_eq!(camera_info.blur_level, Some(50.0));

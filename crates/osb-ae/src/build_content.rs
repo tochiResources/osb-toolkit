@@ -21,17 +21,37 @@ impl LayerSpec {
     fn header(&self, timebase: &Timebase, duration_ms: f64) -> Vec<u8> {
         let mut ldta = vec![0u8; 164];
         ldta[0..4].copy_from_slice(&self.id.to_be_bytes());
-        ldta[5] = self.quality;
+        ldta[4..6].copy_from_slice(&(u16::from(self.quality)).to_be_bytes());
         ldta[8..12].copy_from_slice(&self.stretch.0.to_be_bytes());
         ldta[108..112].copy_from_slice(&self.stretch.1.to_be_bytes());
+        let tick_base = timebase.internal_timebase().max(1);
         let write_time = |buffer: &mut [u8], at: usize, ms: f64| {
-            let units = timebase.units(ms);
+            let units = timebase.tick_units(ms);
             buffer[at..at + 4].copy_from_slice(&units.to_be_bytes());
-            buffer[at + 4..at + 8].copy_from_slice(&timebase.timescale.to_be_bytes());
+            buffer[at + 4..at + 8].copy_from_slice(&tick_base.to_be_bytes());
         };
         write_time(&mut ldta, 12, self.start_ms);
         write_time(&mut ldta, 20, self.in_ms);
         write_time(&mut ldta, 28, self.out_ms.unwrap_or(duration_ms));
+        ldta[59] = if matches!(self.kind, LayerKind::Camera | LayerKind::Light) {
+            0
+        } else {
+            1
+        };
+        if matches!(self.kind, LayerKind::Camera | LayerKind::Light) {
+            ldta[40..44].copy_from_slice(
+                &self
+                    .source_id
+                    .unwrap_or(if self.kind == LayerKind::Light {
+                        0xffff_ffff
+                    } else {
+                        0
+                    })
+                    .to_be_bytes(),
+            );
+        } else {
+            ldta[40..44].copy_from_slice(&self.source_id.unwrap_or(0).to_be_bytes());
+        }
         let mut flags = [0u8; 3];
         if self.guide {
             flags[0] |= 0x02;
@@ -73,7 +93,6 @@ impl LayerSpec {
             flags[1] |= 0x40;
         }
         ldta[37..40].copy_from_slice(&flags);
-        ldta[40..44].copy_from_slice(&self.source_id.unwrap_or(0).to_be_bytes());
         ldta[61] = self.label;
         let name = self.name.as_bytes();
         let len = name.len().min(31);
@@ -83,30 +102,38 @@ impl LayerSpec {
             ldta[107] = matte.code();
             ldta[160..164].copy_from_slice(&matte.layer_id.to_be_bytes());
         }
-        ldta[128..132].copy_from_slice(
-            &match self.kind {
-                LayerKind::Light => 1u32,
-                LayerKind::Camera => 2,
-                LayerKind::Text => 3,
-                LayerKind::Shape => 4,
-                _ => 0,
-            }
-            .to_be_bytes(),
-        );
+        ldta[131] = match self.kind {
+            LayerKind::Light => 1,
+            LayerKind::Camera => 2,
+            LayerKind::Text => 3,
+            LayerKind::Shape => 4,
+            _ => 0,
+        };
         ldta[132..136].copy_from_slice(&self.parent_id.unwrap_or(0).to_be_bytes());
-        ldta[136..140].copy_from_slice(
-            &self
+        if self.kind == LayerKind::Light {
+            ldta[4..6].copy_from_slice(&0u16.to_be_bytes());
+            ldta[139] = self
                 .light
                 .as_ref()
-                .map_or(0, |light| light.kind.code())
-                .to_be_bytes(),
-        );
+                .map_or(0, |light| light.kind.code() as u8);
+        }
+        if self.kind == LayerKind::Camera {
+            ldta[4..6].copy_from_slice(&0u16.to_be_bytes());
+        }
         ldta
     }
 
     fn transform_group(&self, timebase: &Timebase) -> Chunk {
-        let prop = |values: &[f64], expr: Option<&str>, spatial: bool| {
-            property_static(values, timebase, expr, spatial)
+        let prop = |name: &str,
+                    values: &[f64],
+                    keys: &[crate::build_spec::KeyframeSpec],
+                    expr: Option<&str>,
+                    kind: PropKind| {
+            if keys.is_empty() {
+                property_static_kind(Some(name), values, timebase, expr, kind)
+            } else {
+                property_animated_kind(Some(name), keys, values, timebase, expr, kind)
+            }
         };
         let position = match self.kind {
             LayerKind::Camera => self
@@ -119,116 +146,312 @@ impl LayerSpec {
                 .map_or(self.transform.position, |light| light.position),
             _ => self.transform.position,
         };
-        let mut entries = vec![
+        let scale_values = self.transform.scale_percent;
+        let scale_keys: Vec<crate::build_spec::KeyframeSpec> = self.transform.scale_keys.clone();
+        let opacity_keys: Vec<crate::build_spec::KeyframeSpec> = self
+            .transform
+            .opacity_keys
+            .iter()
+            .map(|key| {
+                let mut key = key.clone();
+                for value in &mut key.value {
+                    *value /= 100.0;
+                }
+                key
+            })
+            .collect();
+        let spatial_kind = if matches!(self.kind, LayerKind::Camera | LayerKind::Light) {
+            PropKind::CameraSpatial
+        } else {
+            PropKind::Spatial
+        };
+        if matches!(self.kind, LayerKind::Camera | LayerKind::Light) {
+            let anchor = match &self.kind {
+                LayerKind::Camera => self
+                    .camera
+                    .as_ref()
+                    .map_or([0.0, 0.0, 0.0], |camera| camera.point_of_interest),
+                _ => [0.0, 0.0, 0.0],
+            };
+            let entries = vec![
+                (
+                    "ADBE Anchor Point",
+                    prop(
+                        "ADBE Anchor Point",
+                        &anchor,
+                        &[],
+                        None,
+                        PropKind::CameraSpatial,
+                    ),
+                ),
+                (
+                    "ADBE Position",
+                    prop(
+                        "ADBE Position",
+                        &position,
+                        &self.transform.position_keys,
+                        self.transform.position_expression.as_deref(),
+                        PropKind::CameraSpatial,
+                    ),
+                ),
+                (
+                    "ADBE Position_0",
+                    prop("ADBE Position_0", &[0.0], &[], None, PropKind::Scalar),
+                ),
+                (
+                    "ADBE Position_1",
+                    prop("ADBE Position_1", &[0.0], &[], None, PropKind::Scalar),
+                ),
+                (
+                    "ADBE Position_2",
+                    prop("ADBE Position_2", &[0.0], &[], None, PropKind::Scalar),
+                ),
+                (
+                    "ADBE Scale",
+                    prop(
+                        "ADBE Scale",
+                        &scale_values,
+                        &scale_keys,
+                        self.transform.scale_expression.as_deref(),
+                        PropKind::Scalar,
+                    ),
+                ),
+                (
+                    "ADBE Rotate Z",
+                    prop(
+                        "ADBE Rotate Z",
+                        &[self.transform.rotation],
+                        &self.transform.rotation_keys,
+                        self.transform.rotation_expression.as_deref(),
+                        PropKind::Scalar,
+                    ),
+                ),
+                (
+                    "ADBE Opacity",
+                    prop(
+                        "ADBE Opacity",
+                        &[self.transform.opacity / 100.0],
+                        &opacity_keys,
+                        self.transform.opacity_expression.as_deref(),
+                        PropKind::Scalar,
+                    ),
+                ),
+                (
+                    "ADBE Envir Appear in Reflect",
+                    prop(
+                        "ADBE Envir Appear in Reflect",
+                        &[1.0],
+                        &[],
+                        None,
+                        PropKind::Bool,
+                    ),
+                ),
+            ];
+            return tdgp(entries, vec![]);
+        }
+        let entries = vec![
             (
                 "ADBE Position",
                 prop(
+                    "ADBE Position",
                     &position,
+                    &self.transform.position_keys,
                     self.transform.position_expression.as_deref(),
-                    true,
+                    spatial_kind,
                 ),
             ),
             (
                 "ADBE Anchor Point",
-                prop(&self.transform.anchor_fraction, None, true),
+                prop(
+                    "ADBE Anchor Point",
+                    &self.transform.anchor_fraction,
+                    &self.transform.anchor_keys,
+                    self.transform.anchor_expression.as_deref(),
+                    spatial_kind,
+                ),
             ),
             (
                 "ADBE Scale",
                 prop(
-                    &self.transform.scale_percent.map(|value| value / 100.0),
-                    None,
-                    false,
+                    "ADBE Scale",
+                    &scale_values,
+                    &scale_keys,
+                    self.transform.scale_expression.as_deref(),
+                    PropKind::Scalar,
                 ),
             ),
             (
                 "ADBE Rotate Z",
-                prop(&[self.transform.rotation], None, false),
+                prop(
+                    "ADBE Rotate Z",
+                    &[self.transform.rotation],
+                    &self.transform.rotation_keys,
+                    self.transform.rotation_expression.as_deref(),
+                    PropKind::Scalar,
+                ),
             ),
             (
                 "ADBE Opacity",
                 prop(
+                    "ADBE Opacity",
                     &[self.transform.opacity / 100.0],
+                    &opacity_keys,
                     self.transform.opacity_expression.as_deref(),
-                    false,
+                    PropKind::Scalar,
                 ),
             ),
         ];
-        if let Some(camera) = &self.camera {
-            entries.push((
-                "ADBE Point of Interest",
-                prop(&camera.point_of_interest, None, true),
-            ));
-            entries.push(("ADBE Camera Zoom", prop(&[camera.zoom], None, false)));
-            entries.push((
-                "ADBE Camera Depth of Field",
-                prop(&[f64::from(camera.depth_of_field)], None, false),
-            ));
-            entries.push((
-                "ADBE Camera Auto Focus",
-                prop(&[f64::from(camera.auto_focus)], None, false),
-            ));
-            if let Some(value) = camera.focus_distance {
-                entries.push(("ADBE Camera Focus Distance", prop(&[value], None, false)));
-            }
-            if let Some(value) = camera.aperture {
-                entries.push(("ADBE Camera Aperture", prop(&[value], None, false)));
-            }
-            if let Some(value) = camera.blur_level {
-                entries.push(("ADBE Camera Blur Level", prop(&[value], None, false)));
-            }
-        }
         tdgp(entries, vec![])
+    }
+
+    fn camera_options_chunk(&self, timebase: &Timebase) -> Option<Chunk> {
+        let camera = self.camera.as_ref()?;
+        let prop = |name: &str, values: &[f64], kind: PropKind| {
+            property_static_kind(Some(name), values, timebase, None, kind)
+        };
+        let mut entries = vec![(
+            "ADBE Camera Zoom",
+            prop("ADBE Camera Zoom", &[camera.zoom], PropKind::Scalar),
+        )];
+        entries.push((
+            "ADBE Camera Depth of Field",
+            prop(
+                "ADBE Camera Depth of Field",
+                &[f64::from(camera.depth_of_field)],
+                PropKind::Bool,
+            ),
+        ));
+        if let Some(value) = camera.focus_distance {
+            entries.push((
+                "ADBE Camera Focus Distance",
+                prop("ADBE Camera Focus Distance", &[value], PropKind::Scalar),
+            ));
+        }
+        if let Some(value) = camera.aperture {
+            entries.push((
+                "ADBE Camera Aperture",
+                prop("ADBE Camera Aperture", &[value], PropKind::Scalar),
+            ));
+        }
+        if let Some(value) = camera.blur_level {
+            entries.push((
+                "ADBE Camera Blur Level",
+                prop("ADBE Camera Blur Level", &[value], PropKind::Scalar),
+            ));
+        }
+        Some(tdgp(entries, vec![]))
+    }
+
+    fn mask_path_property(&self, mask: &MaskSpec, timebase: &Timebase) -> Chunk {
+        let mut header = vec![0u8; 124];
+        header[0..2].copy_from_slice(&0xdb99u16.to_be_bytes());
+        header[2..4].copy_from_slice(&1u16.to_be_bytes());
+        header[5] = 7;
+        header[6..8].copy_from_slice(&1u16.to_be_bytes());
+        header[8..10].copy_from_slice(&2u16.to_be_bytes());
+        header[10] = 0;
+        header[11] = 7;
+        header[12..16].copy_from_slice(&timebase.internal_timebase().to_be_bytes());
+        header[16..24].copy_from_slice(&0.0001f64.to_be_bytes());
+        for at in [24usize, 32, 40, 48] {
+            header[at..at + 8].copy_from_slice(&1.0f64.to_be_bytes());
+        }
+        header[57] = 1;
+        header[59] = 8;
+        header[79] = 1;
+        let tdbs = list(
+            b"tdbs",
+            vec![
+                data(b"tdsb", vec![0, 0, 0, 1]),
+                tdsn("-_0_/-"),
+                data(b"tdb4", header),
+                data(b"cdat", vec![0, 0, 0, 0]),
+            ],
+        );
+        list(b"om-s", vec![tdbs, list(b"omks", vec![mask.path.chunk()])])
     }
 
     fn mask_parade_chunk(&self, timebase: &Timebase) -> Chunk {
         let mut children = Vec::new();
         for (index, mask) in self.masks.iter().enumerate() {
-            let mut mkif = vec![0u8; 16];
+            let mut mkif = vec![0u8; 48];
             mkif[0] = u8::from(mask.inverted);
-            mkif[4..8].copy_from_slice(&mask.mode.code().to_be_bytes());
+            mkif[1] = 0; // unlocked
+            mkif[2] = 0; // motion blur: same as layer
+            mkif[3] = 0; // smooth feather falloff
+            mkif[6..8].copy_from_slice(&(mask.mode.code() as u16).to_be_bytes());
             mkif[8..12].copy_from_slice(&((index + 1) as u32).to_be_bytes());
-            let oms = list(
-                b"om-s",
+            let oms = self.mask_path_property(mask, timebase);
+            const MASK_COLORS: [[u8; 3]; 8] = [
+                [30, 64, 30],
+                [181, 56, 56],
+                [228, 216, 76],
+                [169, 203, 199],
+                [229, 188, 201],
+                [169, 169, 202],
+                [231, 193, 158],
+                [179, 199, 179],
+            ];
+            let color = MASK_COLORS[index % MASK_COLORS.len()];
+            mkif[45..48].copy_from_slice(&color);
+            let atom = tdgp_named(
+                Some(&mask.name),
                 vec![
-                    property_static(&[0.0], timebase, None, false),
-                    list(b"omks", vec![mask.path.chunk()]),
-                ],
-            );
-            let atom = tdgp(
-                vec![
+                    ("ADBE Mask Shape", oms),
                     (
                         "ADBE Mask Feather",
-                        property_static(&mask.feather, timebase, None, false),
+                        property_static_kind(
+                            Some("ADBE Mask Feather"),
+                            &mask.feather,
+                            timebase,
+                            None,
+                            PropKind::Scalar,
+                        ),
                     ),
                     (
                         "ADBE Mask Opacity",
-                        property_static(&[mask.opacity_percent / 100.0], timebase, None, false),
+                        property_static_kind(
+                            Some("ADBE Mask Opacity"),
+                            &[mask.opacity_percent / 100.0],
+                            timebase,
+                            None,
+                            PropKind::Scalar,
+                        ),
                     ),
                     (
                         "ADBE Mask Offset",
-                        property_static(&[mask.expansion], timebase, None, false),
+                        property_static_kind(
+                            Some("ADBE Mask Offset"),
+                            &[mask.expansion],
+                            timebase,
+                            None,
+                            PropKind::Scalar,
+                        ),
                     ),
-                    ("ADBE Mask Shape", oms),
                 ],
-                vec![tdsn(&mask.name)],
+                vec![],
             );
             children.push(tdmn("ADBE Mask Atom"));
             children.push(data(b"mkif", mkif));
             children.push(atom);
         }
-        list(b"tdgp", children)
+        tdgp_children(None, children)
     }
 
-    fn effects_parade_chunk(&self, timebase: &Timebase) -> Option<Chunk> {
+    fn effects_parade_chunk(
+        &self,
+        timebase: &Timebase,
+        project_definitions: &[crate::build_text_effects::EffectDefinition],
+    ) -> Option<Chunk> {
         if self.effects.is_empty() {
             return None;
         }
         let mut children = Vec::new();
         for effect in &self.effects {
             children.push(tdmn(&effect.match_name));
-            children.push(effect.chunk(timebase));
+            children.push(effect.chunk_with_project(timebase, project_definitions));
         }
-        Some(list(b"tdgp", children))
+        Some(tdgp_children(None, children))
     }
 
     fn layer_styles_chunk(&self, timebase: &Timebase) -> Option<Chunk> {
@@ -245,33 +468,90 @@ impl LayerSpec {
             styles.push(tdmn(&style.name));
             styles.push(tdgp(entries, vec![]));
         }
-        Some(list(b"tdgp", styles))
+        Some(tdgp_children(None, styles))
     }
 
     fn light_group_chunk(&self, timebase: &Timebase) -> Option<Chunk> {
         let light = self.light.as_ref()?;
-        let prop = |values: &[f64]| property_static(values, timebase, None, false);
+        let prop = |name: &str, values: &[f64], kind: PropKind| {
+            property_static_kind(Some(name), values, timebase, None, kind)
+        };
         Some(tdgp(
             vec![
-                ("ADBE Light Intensity", prop(&[light.intensity])),
-                ("ADBE Light Color", prop(&light.color)),
-                ("ADBE Light Radius", prop(&[light.radius])),
-                ("ADBE Light Falloff", prop(&[light.falloff])),
                 (
-                    "ADBE Light Casts Shadows",
-                    prop(&[f64::from(light.casts_shadows)]),
+                    "ADBE Light Intensity",
+                    prop("ADBE Light Intensity", &[light.intensity], PropKind::Scalar),
                 ),
-                ("ADBE Light Shadow Darkness", prop(&[light.shadow_darkness])),
+                (
+                    "ADBE Light Color",
+                    prop("ADBE Light Color", &light.color, PropKind::Color),
+                ),
+                (
+                    "ADBE Light Cone Angle",
+                    prop("ADBE Light Cone Angle", &[90.0], PropKind::Scalar),
+                ),
+                (
+                    "ADBE Light Cone Feather 2",
+                    prop("ADBE Light Cone Feather 2", &[50.0], PropKind::Scalar),
+                ),
+                (
+                    "ADBE Light Falloff Type",
+                    prop(
+                        "ADBE Light Falloff Type",
+                        &[f64::from(light.kind != LightKind::Parallel)],
+                        PropKind::Bool,
+                    ),
+                ),
+                (
+                    "ADBE Light Falloff Start",
+                    prop(
+                        "ADBE Light Falloff Start",
+                        &[light.radius],
+                        PropKind::Scalar,
+                    ),
+                ),
+                (
+                    "ADBE Light Falloff Distance",
+                    prop(
+                        "ADBE Light Falloff Distance",
+                        &[light.falloff],
+                        PropKind::Scalar,
+                    ),
+                ),
+                (
+                    "ADBE Casts Shadows",
+                    prop(
+                        "ADBE Casts Shadows",
+                        &[f64::from(light.casts_shadows)],
+                        PropKind::Bool,
+                    ),
+                ),
+                (
+                    "ADBE Light Shadow Darkness",
+                    prop(
+                        "ADBE Light Shadow Darkness",
+                        &[light.shadow_darkness],
+                        PropKind::Scalar,
+                    ),
+                ),
                 (
                     "ADBE Light Shadow Diffusion",
-                    prop(&[light.shadow_diffusion]),
+                    prop(
+                        "ADBE Light Shadow Diffusion",
+                        &[light.shadow_diffusion],
+                        PropKind::Scalar,
+                    ),
                 ),
             ],
             vec![],
         ))
     }
 
-    fn root_group(&self, timebase: &Timebase) -> Chunk {
+    fn root_group(
+        &self,
+        timebase: &Timebase,
+        project_definitions: &[crate::build_text_effects::EffectDefinition],
+    ) -> Chunk {
         let mut entries: Vec<(&str, Chunk)> = Vec::new();
         entries.push(("ADBE Transform Group", self.transform_group(timebase)));
         if !self.masks.is_empty() {
@@ -284,12 +564,12 @@ impl LayerSpec {
             ));
         }
         if let Some(text) = &self.text {
-            entries.push(("ADBE Text Properties", text.text_group_chunk()));
+            entries.push(("ADBE Text Properties", text.text_group_chunk(timebase)));
         }
         if let Some(animators) = text_animators_chunk(&self.text_animators, timebase) {
             entries.push(("ADBE Text Animators", animators));
         }
-        if let Some(effects) = self.effects_parade_chunk(timebase) {
+        if let Some(effects) = self.effects_parade_chunk(timebase, project_definitions) {
             entries.push(("ADBE Effect Parade", effects));
         }
         if let Some(styles) = self.layer_styles_chunk(timebase) {
@@ -298,6 +578,27 @@ impl LayerSpec {
         if let Some(light) = self.light_group_chunk(timebase) {
             entries.push(("ADBE Light Options Group", light));
         }
+        if let Some(camera) = self.camera_options_chunk(timebase) {
+            entries.push(("ADBE Camera Options Group", camera));
+        }
+        if matches!(
+            self.kind,
+            LayerKind::Av | LayerKind::Shape | LayerKind::Text
+        ) {
+            if self.layer_styles.is_empty() {
+                entries.push(("ADBE Layer Styles", tdgp(vec![], vec![])));
+            }
+            if self.kind == LayerKind::Av {
+                entries.push(("ADBE Plane Options Group", tdgp(vec![], vec![])));
+            }
+            entries.push(("ADBE Extrsn Options Group", tdgp(vec![], vec![])));
+            entries.push(("ADBE Material Options Group", tdgp(vec![], vec![])));
+            entries.push(("ADBE Audio Group", tdgp(vec![], vec![])));
+            if self.kind == LayerKind::Av {
+                entries.push(("ADBE Data Group", tdgp(vec![], vec![])));
+            }
+            entries.push(("ADBE Layer Sets", tdgp(vec![], vec![])));
+        }
         let mut extra = Vec::new();
         for prop in &self.extra_properties {
             entries.push((prop.name.as_str(), prop.chunk(timebase)));
@@ -305,13 +606,7 @@ impl LayerSpec {
         if let Some(markers) = markers_chunk(&self.markers, timebase) {
             extra.push(markers);
         }
-        let mut children = Vec::new();
-        for (name, node) in entries {
-            children.push(tdmn(name));
-            children.push(node);
-        }
-        children.extend(extra);
-        list(b"tdgp", children)
+        tdgp_root(entries, extra)
     }
 }
 
@@ -323,6 +618,7 @@ pub(crate) fn layer_chunk(
     _width: u16,
     _height: u16,
     duration_ms: f64,
+    project_definitions: &[crate::build_text_effects::EffectDefinition],
 ) -> AeResult<Chunk> {
     if layer.id == 0 {
         return Err(AeError::Malformed("layer id 0 is reserved".into()));
@@ -331,12 +627,11 @@ pub(crate) fn layer_chunk(
         // A shape layer without groups is valid but unusual; keep it.
     }
     let mut children = vec![
-        text(b"Utf8", &layer.name),
         data(b"ldta", layer.header(timebase, duration_ms)),
-        layer.root_group(timebase),
+        text(b"Utf8", &layer.name),
+        layer.root_group(timebase, project_definitions),
+        gide_chunk(),
     ];
-    // Place layer time remapping as a root property when requested through
-    // extra properties; markers were appended to the root group above.
     let _ = &mut children;
     Ok(list(b"Layr", children))
 }
@@ -348,18 +643,18 @@ fn markers_chunk(markers: &[MarkerSpec], timebase: &Timebase) -> Option<Chunk> {
     let mut times = Vec::new();
     let mut records = Vec::with_capacity(markers.len());
     for marker in markers {
-        let units = timebase.units(marker.time_ms);
+        let units = timebase.tick_units(marker.time_ms);
         let mut record = vec![0u8; 16];
         record[0..4].copy_from_slice(&units.to_be_bytes());
         record[4] = 3;
         record[5] = 3;
         times.push(record);
-        let duration_units = timebase.units(marker.duration_ms).max(0) as u32;
+        let duration_units = timebase.tick_units(marker.duration_ms).max(0) as u32;
         let mut header = vec![0u8; 20];
         header[0..4].copy_from_slice(&marker.cue_type.to_be_bytes());
         header[4..8].copy_from_slice(&(marker.cue_params.len() as u32).to_be_bytes());
         header[8..12].copy_from_slice(&duration_units.to_be_bytes());
-        header[12..16].copy_from_slice(&timebase.timescale.to_be_bytes());
+        header[12..16].copy_from_slice(&timebase.internal_timebase().to_be_bytes());
         header[16] = marker.label;
         let mut nmrd = vec![
             data(b"NmHd", header),
@@ -388,24 +683,36 @@ fn markers_chunk(markers: &[MarkerSpec], timebase: &Timebase) -> Option<Chunk> {
 }
 
 fn property_key_list(timebase: &Timebase, records: Vec<Vec<u8>>) -> Chunk {
-    let mut header = vec![0u8; 124];
-    header[2..4].copy_from_slice(&1u16.to_be_bytes());
-    header[12..16].copy_from_slice(&timebase.timescale.to_be_bytes());
-    let mut lhd3 = vec![0u8; 52];
-    lhd3[8..12].copy_from_slice(&(records.len() as u32).to_be_bytes());
-    lhd3[16..20].copy_from_slice(&16u32.to_be_bytes());
+    let header = tdb4_marker_header(timebase.internal_timebase());
+    let lhd3 = lhd3_bytes(records.len() as u32, 16, 4);
     let record_data: Vec<u8> = records.into_iter().flatten().collect();
     list(
         b"tdbs",
         vec![
+            data(b"tdsb", vec![0, 0, 0, 1]),
+            tdsn("-_0_/-"),
             data(b"tdb4", header),
             list(
                 b"list",
                 vec![data(b"lhd3", lhd3), data(b"ldat", record_data)],
             ),
-            data(b"tdsb", 1u32.to_be_bytes().to_vec()),
         ],
     )
+}
+
+fn tdb4_marker_header(internal_timebase: u32) -> Vec<u8> {
+    let mut header = vec![0u8; 124];
+    header[0..2].copy_from_slice(&0xdb99u16.to_be_bytes());
+    header[2..4].copy_from_slice(&2u16.to_be_bytes());
+    header[5] = 0;
+    header[8..10].copy_from_slice(&2u16.to_be_bytes());
+    header[10] = 0xff;
+    header[11] = 0xff;
+    header[12..16].copy_from_slice(&internal_timebase.to_be_bytes());
+    header[59] = 0x04;
+    header[60] = 0x02;
+    header[68] = 1;
+    header
 }
 
 pub(crate) use crate::build_text_effects::effect_definitions_chunk;

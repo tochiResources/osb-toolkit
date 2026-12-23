@@ -189,10 +189,18 @@ pub struct Comp<'f, 'a: 'f> {
 impl<'f, 'a: 'f> Comp<'f, 'a> {
     pub fn time_base(&self) -> Option<TimeBase> {
         let cdta = self.item.child(b"cdta")?.bytes()?;
-        Some(TimeBase {
-            frame_duration: be_u32(cdta, 4)?,
-            timescale: be_u32(cdta, 8)?,
-        })
+        if cdta.get(0..4) == Some(&[0, 1, 0, 1][..]) {
+            let time_scale = u32::from(be_u16(cdta, 5)?) * 256 + u32::from(*cdta.get(7)?);
+            Some(TimeBase {
+                frame_duration: time_scale.max(1),
+                timescale: be_u32(cdta, 8)?,
+            })
+        } else {
+            Some(TimeBase {
+                frame_duration: be_u32(cdta, 4)?,
+                timescale: be_u32(cdta, 8)?,
+            })
+        }
     }
 
     pub fn layers(&self) -> impl Iterator<Item = Layer<'f, 'a>> + 'f {

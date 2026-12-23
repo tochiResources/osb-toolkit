@@ -144,7 +144,7 @@ impl<'f, 'a: 'f> Layer<'f, 'a> {
         Some(Transform {
             position: read(&group, "ADBE Position", centre, 1.0),
             anchor_fraction: read(&group, "ADBE Anchor Point", [0.5, 0.5, 0.0], 1.0),
-            scale_percent: read(&group, "ADBE Scale", [100.0, 100.0, 100.0], 100.0),
+            scale_percent: read(&group, "ADBE Scale", [100.0, 100.0, 100.0], 1.0),
             rotation_degrees: Tracked {
                 value: rotation.value[0],
                 source: rotation.source,

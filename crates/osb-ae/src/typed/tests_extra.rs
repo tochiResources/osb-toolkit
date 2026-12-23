@@ -635,3 +635,12 @@ fn camera_position_time_remap_and_damaged_data() {
     // Suppress warnings for helpers kept for symmetry.
     let _ = comp_cdta();
 }
+
+#[test]
+fn text_cos_template_roundtrips() {
+    let raw = include_bytes!("../../assets/text_cos_template.cos");
+    let value = parse_text_dict(raw);
+    let out = crate::typed::serialize_text_dict(&value);
+    assert_eq!(out.len(), raw.len());
+    assert_eq!(out.as_slice(), raw.as_slice());
+}
