@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use osb_ae::{
     AeDocument, CompositionSpec, DocumentBuilder, FootageSpec, KeyframeSpec, LayerKind, LayerSpec,
-    ProjectConfig, ProjectItem, SequenceSpec, Timebase, TransformSpec,
+    MarkerSpec, ProjectConfig, ProjectItem, SequenceSpec, Timebase, TransformSpec,
 };
 use osb_api::after_effects::{AeBuildAepRequest, AeBuildOptions};
 use osb_api::import_plan::{ImportPlan, ImportPlanLayer};
@@ -100,6 +100,14 @@ impl<'a> Assembler<'a> {
         } else {
             sprite.texture_path.clone()
         };
+        // An image sequence is stored with the storyboard's animation base
+        // path (frame numbers are inserted before the extension), while the
+        // first frame is only used to read the texture dimensions.
+        let asset_path = if animation.is_some() {
+            sprite.texture_path.clone()
+        } else {
+            base_path.clone()
+        };
         let key = if let Some(animation) = animation {
             format!(
                 "seq:{}:{}:{}:{}",
@@ -119,7 +127,7 @@ impl<'a> Assembler<'a> {
             return (*id, width, height);
         }
         let id = self.id();
-        let resolved = self.resolved_path(&base_path);
+        let resolved = self.resolved_path(&asset_path);
         let name = self.display_name(&base_path);
         let mut footage = FootageSpec::image(resolved, width, height);
         footage.file_type = media_file_type(&base_path, true);
@@ -321,6 +329,19 @@ impl<'a> Assembler<'a> {
             scale_expression: None,
             rotation_expression: None,
         };
+        // Triggers fire on hit objects and have no free-running timeline in AE;
+        // keep them as markers so baking the project back restores the trigger
+        // groups.
+        output.markers = sprite
+            .triggers()
+            .iter()
+            .map(|trigger| {
+                MarkerSpec::new(
+                    trigger.start_time,
+                    format!("trigger;{};{}", trigger.trigger_name, trigger.group),
+                )
+            })
+            .collect();
         output
     }
 

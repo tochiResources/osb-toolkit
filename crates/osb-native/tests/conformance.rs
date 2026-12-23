@@ -306,6 +306,71 @@ fn builds_an_executable_aep_from_storyboard_and_plan() {
 }
 
 #[test]
+fn round_trips_animation_sequences_and_trigger_markers_through_aep() {
+    let osb = "[Events]\nAnimation,Foreground,Centre,\"sb/anim.png\",100,100,4,100,LoopForever\n F,0,0,400,1,1\n T,hit,0,400\n  S,0,0,100,1,2\n";
+    let storyboard = parse(osb);
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "storyboard": storyboard,
+        "options": { "fps": 30, "planOptions": { "composition": "Seq", "width": 640, "height": 480 } }
+    }));
+    assert!(document.get("error").is_none(), "{document}");
+    let binary = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    assert!(binary["error"].is_null(), "{binary}");
+    let project = call(json!({ "op": "AfterEffects.parseAep", "bytes": binary["bytes"] }));
+    assert!(project.get("error").is_none(), "{project}");
+    let foreground = project["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|item| item["name"] == "(Foreground) Seq")
+        .expect("foreground composition");
+    let layer = foreground["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["name"] == "anim")
+        .expect("animation layer");
+    assert_eq!(layer["layerType"], "Sequence", "{layer}");
+    assert_eq!(layer["autoGen"], true, "{layer}");
+    assert_eq!(layer["path"], "sb/anim.png", "{layer}");
+    assert_eq!(layer["frameRate"], 10.0, "{layer}");
+    assert!(
+        layer["markers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|marker| marker["comment"] == "trigger;hit;0"),
+        "{layer}"
+    );
+
+    let baked = call(json!({
+        "op": "ImportPlan.bakeAeProject",
+        "project": project,
+        "options": { "composition": "(Foreground) Seq" }
+    }));
+    assert!(baked.get("error").is_none(), "{baked}");
+    let sprite = baked["storyboard"]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().unwrap())
+        .find(|sprite| sprite["texturePath"] == "sb/anim.png")
+        .expect("baked animation sprite");
+    assert_eq!(sprite["animation"]["frames"], 4, "{sprite}");
+    assert_eq!(sprite["animation"]["frameDelay"], 100.0, "{sprite}");
+    assert_eq!(sprite["origin"], "Centre", "{sprite}");
+    assert!(
+        sprite["triggers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|trigger| trigger["name"] == "hit"),
+        "{sprite}"
+    );
+}
+
+#[test]
 fn reports_unparseable_after_effects_projects() {
     let result = call(json!({ "op": "AfterEffects.parseAep", "bytes": [1, 2, 3, 4] }));
     assert!(result["error"].is_string(), "{result}");
