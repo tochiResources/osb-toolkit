@@ -2,6 +2,7 @@
 
 use osb_ae::typed;
 
+use super::live_enrich_map::markers_of;
 #[allow(unused_imports)]
 use super::*;
 
@@ -120,6 +121,13 @@ pub(super) fn merge_comp(
             changed = true;
         }
     }
+    if live.markers.is_empty() {
+        let markers = markers_of(comp.markers());
+        if !markers.is_empty() {
+            live.markers = markers;
+            changed = true;
+        }
+    }
     (conflicts, changed)
 }
 
@@ -144,8 +152,12 @@ pub(super) struct LayerMeta {
     pub(super) effects_enabled: bool,
     pub(super) audio_enabled: bool,
     pub(super) three_d: bool,
+    pub(super) sequence: bool,
+    pub(super) frame_rate: Option<f64>,
+    pub(super) sequence_suffix: Option<String>,
     pub(super) time_remap: Option<serde_json::Value>,
     pub(super) expressions: Vec<AeExpression>,
+    pub(super) markers: Vec<AeMarker>,
     pub(super) masks: Vec<AeMask>,
     pub(super) shapes: Vec<AeShape>,
     pub(super) text: Option<AeText>,
@@ -206,6 +218,34 @@ pub(super) fn merge_layer(
         live.source_ae_item_id = meta.source_id.map(i64::from);
         outcome.changed = true;
     }
+    if meta.sequence {
+        if matches!(
+            live.layer_type,
+            AeLayerType::Image | AeLayerType::Video | AeLayerType::Placeholder
+        ) {
+            live.layer_type = AeLayerType::Sequence;
+            outcome.changed = true;
+        }
+        if !live.auto_gen && live.layer_type == AeLayerType::Sequence {
+            live.auto_gen = true;
+            outcome.changed = true;
+        }
+        if live.frame_rate.is_none() {
+            if let Some(rate) = meta
+                .frame_rate
+                .filter(|rate| rate.is_finite() && *rate > 0.0)
+            {
+                live.frame_rate = Some(rate);
+                outcome.changed = true;
+            }
+        }
+        if let (Some(suffix), Some(path)) = (&meta.sequence_suffix, live.path.as_mut()) {
+            if !suffix.is_empty() && !path.ends_with(suffix) {
+                path.push_str(suffix);
+                outcome.changed = true;
+            }
+        }
+    }
     let fill = |slot: &mut Option<f64>, value: Option<f64>, changed: &mut bool| {
         if slot.is_none() && value.is_some() {
             *slot = value;
@@ -265,6 +305,10 @@ pub(super) fn merge_layer(
         live.time_remap = meta.time_remap.clone();
         outcome.changed = true;
     }
+    if live.markers.is_empty() && !meta.markers.is_empty() {
+        live.markers = meta.markers.clone();
+        outcome.changed = true;
+    }
     if live.expressions.is_empty() && !meta.expressions.is_empty() {
         live.expressions = meta.expressions.clone();
         outcome.changed = true;
@@ -308,6 +352,9 @@ pub(super) fn merge_layer(
 /// view. Supported effect parameter data (e.g. Fill color keyframes) kept by
 /// the legacy parser is preserved when the typed effect has no `params`.
 pub(super) fn replace_static_meta(live: &mut AeLayer, meta: &LayerMeta) {
+    if !meta.markers.is_empty() {
+        live.markers = meta.markers.clone();
+    }
     if !meta.masks.is_empty() {
         live.masks = meta.masks.clone();
     }

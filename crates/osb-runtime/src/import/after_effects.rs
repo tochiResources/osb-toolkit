@@ -422,6 +422,194 @@ pub(super) fn vector_commands(
     }
 }
 
+fn scale_axis_sample(keys: &[AeKeyframe], time: f64) -> f64 {
+    if keys.is_empty() {
+        return 1.0;
+    }
+    crate::after_effects::sample_channel_keyframes(keys, time)
+        .map(|(value, _)| value)
+        .unwrap_or(1.0)
+}
+
+fn key_at_time(keys: &[AeKeyframe], time: f64) -> Option<&AeKeyframe> {
+    keys.iter().find(|key| (key.time - time).abs() <= 1e-9)
+}
+
+fn same_bezier(
+    left: Option<&crate::animations::CubicBezierEasing>,
+    right: Option<&crate::animations::CubicBezierEasing>,
+) -> bool {
+    match (left, right) {
+        (None, None) => true,
+        (Some(a), Some(b)) => {
+            a.x1 == b.x1
+                && a.y1 == b.y1
+                && a.x2 == b.x2
+                && a.y2 == b.y2
+                && a.intensity == b.intensity
+        }
+        _ => false,
+    }
+}
+
+fn same_timing(left: &AeKeyframe, right: &AeKeyframe) -> bool {
+    left.easing == right.easing
+        && left.hold == right.hold
+        && same_bezier(left.bezier.as_ref(), right.bezier.as_ref())
+}
+
+fn push_scale_vec(
+    sprite: &mut OsbSprite,
+    start_time: f64,
+    end_time: f64,
+    from: Vec2,
+    to: Vec2,
+    timing: Option<&AeKeyframe>,
+) {
+    let easing = timing.map_or(OsbEasing::None, |key| key.easing);
+    let mut command = Command::new(
+        start_time,
+        end_time,
+        easing,
+        CommandValue::Vector2(from),
+        CommandValue::Vector2(to),
+    );
+    if let Some(key) = timing {
+        if !key.hold {
+            command.cubic_bezier = key.bezier;
+        }
+    }
+    sprite.push_command(CommandType::ScaleVec, command);
+}
+
+fn scale_value_differs(a: f64, b: f64) -> bool {
+    (a - b).abs() > 1e-4 * a.abs().max(b.abs()).max(1.0)
+}
+
+/// Convert independent AE scale axes into osu! `ScaleVec` commands. osu! has
+/// only uniform scalar `S` and vector `V` scale commands, so mismatched X/Y
+/// keys (or one animated axis against a static one) must be resampled onto a
+/// common timeline instead of broadcasting one axis to both.
+pub(super) fn scale_commands(sprite: &mut OsbSprite, x_keys: &[AeKeyframe], y_keys: &[AeKeyframe]) {
+    if x_keys.is_empty() && y_keys.is_empty() {
+        return;
+    }
+    if axes_align(x_keys, y_keys) {
+        vector_commands(sprite, CommandType::ScaleVec, x_keys, y_keys);
+        return;
+    }
+    if x_keys.len() <= 1 && y_keys.len() <= 1 {
+        let time = x_keys
+            .first()
+            .or_else(|| y_keys.first())
+            .map_or(0.0, |key| key.time);
+        let value = Vec2::new(
+            scale_axis_sample(x_keys, time),
+            scale_axis_sample(y_keys, time),
+        );
+        push_scale_vec(sprite, time, time, value, value, None);
+        return;
+    }
+    // One axis is static and the other carries the animation: keep the
+    // animated axis' exact keys, timing and holds while sampling the constant
+    // axis at each boundary.
+    if x_keys.len() <= 1 || y_keys.len() <= 1 {
+        let animated = if x_keys.len() > 1 { x_keys } else { y_keys };
+        for (start, end) in segments(animated) {
+            let end_time = end.map_or(start.time, |key| key.time);
+            let from = Vec2::new(
+                scale_axis_sample(x_keys, start.time),
+                scale_axis_sample(y_keys, start.time),
+            );
+            let to = if start.hold {
+                from
+            } else {
+                Vec2::new(
+                    scale_axis_sample(x_keys, end_time),
+                    scale_axis_sample(y_keys, end_time),
+                )
+            };
+            push_scale_vec(sprite, start.time, end_time, from, to, Some(start));
+        }
+        return;
+    }
+
+    let mut times: Vec<f64> = x_keys
+        .iter()
+        .chain(y_keys)
+        .map(|key| key.time)
+        .filter(|time| time.is_finite())
+        .collect();
+    times.sort_by(f64::total_cmp);
+    times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
+    if times.len() <= 1 {
+        let time = times.first().copied().unwrap_or(0.0);
+        let value = Vec2::new(
+            scale_axis_sample(x_keys, time),
+            scale_axis_sample(y_keys, time),
+        );
+        push_scale_vec(sprite, time, time, value, value, None);
+        return;
+    }
+    for pair in times.windows(2) {
+        let (start_time, end_time) = (pair[0], pair[1]);
+        if end_time <= start_time {
+            continue;
+        }
+        let from = Vec2::new(
+            scale_axis_sample(x_keys, start_time),
+            scale_axis_sample(y_keys, start_time),
+        );
+        let to = Vec2::new(
+            scale_axis_sample(x_keys, end_time),
+            scale_axis_sample(y_keys, end_time),
+        );
+        let shared = match (
+            key_at_time(x_keys, start_time),
+            key_at_time(y_keys, start_time),
+        ) {
+            (Some(x_key), Some(y_key)) if same_timing(x_key, y_key) => Some(x_key),
+            _ => None,
+        };
+        if let Some(timing) = shared {
+            let end_value = if timing.hold { from } else { to };
+            push_scale_vec(sprite, start_time, end_time, from, end_value, Some(timing));
+            continue;
+        }
+        let midpoint = (start_time + end_time) / 2.0;
+        let middle = Vec2::new(
+            scale_axis_sample(x_keys, midpoint),
+            scale_axis_sample(y_keys, midpoint),
+        );
+        let linear = Vec2::new((from.x + to.x) / 2.0, (from.y + to.y) / 2.0);
+        let nonlinear =
+            scale_value_differs(middle.x, linear.x) || scale_value_differs(middle.y, linear.y);
+        if !nonlinear {
+            push_scale_vec(sprite, start_time, end_time, from, to, None);
+            continue;
+        }
+        // Differing key times or curves on X/Y: sample both axes densely enough
+        // that the combined vector keeps the eased shape.
+        let span = end_time - start_time;
+        let subdivisions = ((span / (1000.0 / 60.0)).ceil() as usize).clamp(2, 512);
+        for index in 0..subdivisions {
+            let a = start_time + span * index as f64 / subdivisions as f64;
+            let b = start_time + span * (index + 1) as f64 / subdivisions as f64;
+            let a_value = if index == 0 {
+                from
+            } else {
+                Vec2::new(scale_axis_sample(x_keys, a), scale_axis_sample(y_keys, a))
+            };
+            let b_value = if index + 1 == subdivisions {
+                to
+            } else {
+                Vec2::new(scale_axis_sample(x_keys, b), scale_axis_sample(y_keys, b))
+            };
+            push_scale_vec(sprite, a, b, a_value, b_value, None);
+        }
+    }
+}
+
 pub(super) fn resolve_path(layer: &AeLayer, options: &AeStoryboardOptions) -> String {
     let raw = layer.path.clone().unwrap_or_else(|| layer.name.clone());
     let raw = crate::after_effects::project_relative_path(None, &raw);
@@ -575,13 +763,7 @@ pub(super) fn bake_layer_with_layer(
     scalar_commands(sprite, CommandType::Rotate, channel(layer, "rotation", ""));
     let scale_x = channel(layer, "scale", "x");
     let scale_y = channel(layer, "scale", "y");
-    if axes_align(scale_x, scale_y) {
-        vector_commands(sprite, CommandType::ScaleVec, scale_x, scale_y);
-    } else if !scale_x.is_empty() {
-        scalar_commands(sprite, CommandType::Scale, scale_x);
-    } else {
-        scalar_commands(sprite, CommandType::Scale, scale_y);
-    }
+    scale_commands(sprite, scale_x, scale_y);
     let fill_color = channel(layer, "fillColor", "");
     if !fill_color.is_empty() {
         color_commands(sprite, fill_color);

@@ -172,7 +172,9 @@ fn detect_origin(
     if width <= 0.0 || height <= 0.0 {
         return OsbOrigin::Centre;
     }
-    origin_for_anchor(x, y, width, height)
+    // `.aep` stores the anchor point as a fraction of the source size (x/y),
+    // while the origin lookup works in pixels.
+    origin_for_anchor(x * width, y * height, width, height)
 }
 
 fn supported_effect_type(match_name: &str) -> Option<&'static str> {

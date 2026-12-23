@@ -123,6 +123,21 @@ fn shape_path_json(path: &typed::ShapePath, width: u32, height: u32) -> serde_js
     })
 }
 
+pub(super) fn markers_of(markers: Vec<typed::Marker>) -> Vec<AeMarker> {
+    markers
+        .into_iter()
+        .map(|marker| {
+            let (kind, value) = classify_marker(&marker.comment);
+            AeMarker {
+                time: marker.time_seconds * 1000.0,
+                comment: marker.comment,
+                kind: Some(kind),
+                value,
+            }
+        })
+        .collect()
+}
+
 pub(super) fn masks_of(layer: &typed::Layer<'_, '_>, width: u32, height: u32) -> Vec<AeMask> {
     layer
         .masks()

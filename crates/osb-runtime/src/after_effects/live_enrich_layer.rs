@@ -4,7 +4,8 @@ use osb_ae::typed;
 use osb_ae::typed::{PropGroup, PropNode};
 
 use super::live_enrich_map::{
-    argb_hex, collect_expressions, find_prop_value, masks_of, matte_mode_name, rgba_hex, shapes_of,
+    argb_hex, collect_expressions, find_prop_value, markers_of, masks_of, matte_mode_name,
+    rgba_hex, shapes_of,
 };
 use super::live_enrich_merge::LayerMeta;
 #[allow(unused_imports)]
@@ -768,6 +769,20 @@ pub(super) fn layer_meta_of(
         index: Some(index),
         ..LayerMeta::default()
     };
+    if let Some(source) = view.layer_source(layer) {
+        if let Some(sequence) = source.sequence_info() {
+            meta.sequence = true;
+            if !sequence.suffix.is_empty() {
+                meta.sequence_suffix = Some(sequence.suffix);
+            }
+            meta.frame_rate = source.conform_frame_rate().map(f64::from).or_else(|| {
+                source
+                    .footage()
+                    .map(|footage| f64::from(footage.native_frame_rate))
+                    .filter(|rate| *rate > 0.0)
+            });
+        }
+    }
     if let Some(header) = layer.header() {
         meta.source_id = header.source_id;
         meta.stretch = header
@@ -908,6 +923,7 @@ pub(super) fn layer_meta_of(
         if !remap.is_empty() {
             meta.time_remap = Some(serde_json::Value::Object(remap));
         }
+        meta.markers = markers_of(layer.markers());
         meta.masks = masks_of(layer, width, height);
         meta.shapes = shapes_of(&layer.shape_groups());
         meta.text = text_of(layer);

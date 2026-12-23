@@ -76,7 +76,7 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                 }
                 let depth = line.len() - line.trim_start_matches(' ').len();
                 let resolved = apply_variables(trimmed, &variables);
-                let values: Vec<&str> = resolved.split(',').map(str::trim).collect();
+                let values = split_fields(&resolved);
                 if values.is_empty() || values[0].is_empty() {
                     continue;
                 }
@@ -285,10 +285,18 @@ fn apply_command(storyboard: &mut Storyboard, current: &Option<(String, usize)>,
             sprite.color(start, end, from, to, easing);
         }
         "P" => {
-            let parameter = match values.get(4).map(|v| v.trim()) {
-                Some("A") => ParameterType::Additive,
-                Some("H") => ParameterType::FlipHorizontal,
-                Some("V") => ParameterType::FlipVertical,
+            let parameter = match values
+                .get(4)
+                .map(|v| v.trim().to_ascii_uppercase())
+                .as_deref()
+            {
+                Some("A") | Some("ADDITIVE") => ParameterType::Additive,
+                Some("H") | Some("FLIPHORIZONTAL") | Some("FLIP_HORIZONTAL") => {
+                    ParameterType::FlipHorizontal
+                }
+                Some("V") | Some("FLIPVERTICAL") | Some("FLIP_VERTICAL") => {
+                    ParameterType::FlipVertical
+                }
                 _ => return,
             };
             sprite.parameter(start, end, parameter, 1.0, 1.0, easing);
@@ -326,10 +334,44 @@ fn apply_variables(line: &str, variables: &[(String, String)]) -> String {
     result
 }
 
+/// Splits an `.osb` event line on commas outside double-quoted fields, so
+/// asset paths containing commas survive parsing.
+fn split_fields(line: &str) -> Vec<&str> {
+    let bytes = line.as_bytes();
+    let mut fields = Vec::new();
+    let mut start = 0usize;
+    let mut index = 0usize;
+    let mut quoted = false;
+    while index < bytes.len() {
+        match bytes[index] {
+            b'"' => {
+                if quoted && bytes.get(index + 1) == Some(&b'"') {
+                    index += 2;
+                    continue;
+                }
+                quoted = !quoted;
+            }
+            b',' if !quoted => {
+                fields.push(line[start..index].trim());
+                start = index + 1;
+            }
+            _ => {}
+        }
+        index += 1;
+    }
+    fields.push(line[start..].trim());
+    fields
+}
+
 fn remove_quotes(path: &str) -> String {
     let trimmed = path.trim();
     if trimmed.len() >= 2 && trimmed.starts_with('"') && trimmed.ends_with('"') {
-        trimmed[1..trimmed.len() - 1].to_string()
+        let inner = &trimmed[1..trimmed.len() - 1];
+        if inner.contains("\"\"") {
+            inner.replace("\"\"", "\"")
+        } else {
+            inner.to_string()
+        }
     } else {
         trimmed.to_string()
     }
@@ -434,6 +476,23 @@ Sample,1500,Pass,"audio/hit.wav",80
         assert_eq!(dot.triggers()[0].trigger_name, "hit");
         assert_eq!(dot.triggers()[0].group, 0);
         assert!(!dot.triggers()[0].commands().is_empty());
+    }
+
+    #[test]
+    fn parses_quoted_commas_and_lowercase_parameters() {
+        let mut storyboard = Storyboard::new();
+        import_osb(
+            &mut storyboard,
+            "[Events]\nSprite,Foreground,Centre,\"sb/a,b\"\"c.png\",10,20\n P,0,0,1000,additive\n",
+        );
+        let foreground = storyboard.layer(OsbLayer::Foreground);
+        assert_eq!(foreground.sprites().len(), 1);
+        let sprite = &foreground.sprites()[0];
+        assert_eq!(sprite.texture_path, "sb/a,b\"c.png");
+        assert_eq!(sprite.initial_position, Vec2::new(10.0, 20.0));
+        assert!(sprite
+            .commands()
+            .contains_key(&crate::storyboarding::CommandType::Parameter));
     }
 
     #[test]

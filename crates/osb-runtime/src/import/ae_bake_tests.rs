@@ -1491,6 +1491,171 @@ fn animated_glyph_texture_changes_use_texture_swapping_without_frame_baking() {
 }
 
 #[test]
+fn bakes_mismatched_scale_axes_as_vector_commands() {
+    let mut shape = shape_layer(10, "scaled");
+    shape.channels.push(AeChannel {
+        property: "scale".into(),
+        axis: "x".into(),
+        keyframes: vec![
+            AeKeyframe {
+                time: 0.0,
+                value: 1.0,
+                ..Default::default()
+            },
+            AeKeyframe {
+                time: 1000.0,
+                value: 2.0,
+                ..Default::default()
+            },
+        ],
+    });
+    shape.channels.push(static_channel("scale", "y", 3.0));
+    let project = make_project("Main", vec![shape]);
+    let (baked, _) = bake_ae_layers_with(&project, &AeStoryboardOptions::default(), None).unwrap();
+    let baked = sprites(baked);
+    let sprite = sprite_of(&baked[0]);
+    let commands = sprite
+        .commands()
+        .get(&CommandType::ScaleVec)
+        .expect("box scale uses ScaleVec");
+    assert_eq!(
+        commands[0].start_value,
+        CommandValue::Vector2(Vec2::new(1.0, 3.0))
+    );
+    assert_eq!(
+        commands.last().unwrap().end_value,
+        CommandValue::Vector2(Vec2::new(2.0, 3.0))
+    );
+    assert!(!sprite.commands().contains_key(&CommandType::Scale));
+
+    // Both axes animated with different key times stay on one vector timeline.
+    let mut shape = shape_layer(11, "skewed");
+    shape.channels.push(AeChannel {
+        property: "scale".into(),
+        axis: "x".into(),
+        keyframes: vec![
+            AeKeyframe {
+                time: 0.0,
+                value: 1.0,
+                ..Default::default()
+            },
+            AeKeyframe {
+                time: 1000.0,
+                value: 2.0,
+                ..Default::default()
+            },
+        ],
+    });
+    shape.channels.push(AeChannel {
+        property: "scale".into(),
+        axis: "y".into(),
+        keyframes: vec![
+            AeKeyframe {
+                time: 0.0,
+                value: 1.0,
+                ..Default::default()
+            },
+            AeKeyframe {
+                time: 500.0,
+                value: 4.0,
+                ..Default::default()
+            },
+            AeKeyframe {
+                time: 1000.0,
+                value: 1.0,
+                ..Default::default()
+            },
+        ],
+    });
+    let project = make_project("Main", vec![shape]);
+    let (baked, _) = bake_ae_layers_with(&project, &AeStoryboardOptions::default(), None).unwrap();
+    let baked = sprites(baked);
+    let sprite = sprite_of(&baked[0]);
+    let commands = sprite
+        .commands()
+        .get(&CommandType::ScaleVec)
+        .expect("vector scale");
+    assert!(commands.len() >= 2);
+    assert_eq!(
+        commands[0].start_value,
+        CommandValue::Vector2(Vec2::new(1.0, 1.0))
+    );
+    assert!(commands
+        .iter()
+        .any(|command| { command.start_value == CommandValue::Vector2(Vec2::new(1.5, 4.0)) }));
+    assert_eq!(
+        commands.last().unwrap().end_value,
+        CommandValue::Vector2(Vec2::new(2.0, 1.0))
+    );
+}
+
+#[test]
+fn reports_precomp_parent_features_that_cannot_expand() {
+    let mut inner_child = layer(20, "child.png", AeLayerType::Image);
+    inner_child.path = Some("assets/child.png".to_string());
+    let inner = AeItem {
+        id: 2,
+        name: "Inner".to_string(),
+        kind: AeItemKind::Composition,
+        width: 640,
+        height: 480,
+        layers: vec![inner_child],
+        ..AeItem::default()
+    };
+    let mut precomp = layer(30, "precomp", AeLayerType::Composition);
+    precomp.source_id = Some(2);
+    precomp.path = Some("Inner".to_string());
+    precomp.effects_enabled = true;
+    precomp.effects.push(crate::after_effects::AeEffect {
+        match_name: "ADBE Tint".to_string(),
+        effect_type: "tint".to_string(),
+        enabled: true,
+        ..Default::default()
+    });
+    precomp.matte = Some(crate::after_effects::AeTrackMatte::default());
+    precomp.blending_mode = "Multiply".to_string();
+    precomp.markers.push(crate::after_effects::AeMarker {
+        time: 0.0,
+        comment: "loop".to_string(),
+        ..Default::default()
+    });
+    precomp
+        .layer_styles
+        .push(crate::after_effects::AeLayerStyle::default());
+    let outer = AeItem {
+        id: 1,
+        name: "Outer".to_string(),
+        kind: AeItemKind::Composition,
+        width: 640,
+        height: 480,
+        layers: vec![precomp],
+        ..AeItem::default()
+    };
+    let project = AeProject {
+        items: vec![outer, inner],
+        ..AeProject::default()
+    };
+    let options = AeStoryboardOptions {
+        composition: Some("Outer".to_string()),
+        ..Default::default()
+    };
+    let (_, report) = bake_ae_layers_with(&project, &options, None).unwrap();
+    for kind in [
+        "precomp-effect",
+        "precomp-matte",
+        "precomp-blend-mode",
+        "precomp-markers",
+        "precomp-layer-style",
+    ] {
+        assert!(
+            report.unsupported.iter().any(|entry| entry.contains(kind)),
+            "missing {kind}: {:?}",
+            report.unsupported
+        );
+    }
+}
+
+#[test]
 fn preserves_effect_layer_effects_in_storyboard() {
     let mut shape = layer(1, "shape", AeLayerType::Shape);
     shape.index = 2;

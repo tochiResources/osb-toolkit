@@ -262,6 +262,69 @@ fn static_document_normalizes_rich_models_like_live_enrichment() {
 }
 
 #[test]
+fn static_sequence_layers_keep_animation_metadata_and_path() {
+    let mut builder = DocumentBuilder::new();
+    let mut sequence = FootageSpec::image("assets/frame_", 32, 32);
+    sequence.file_type = "png!".to_string();
+    sequence.name = Some("frame_0001.png".to_string());
+    sequence.native_frame_rate = 24;
+    sequence.conform_frame_rate = Some(24);
+    sequence.duration = Some((3, 24));
+    sequence.sequence = Some(SequenceSpec {
+        prefix: "frame_".to_string(),
+        suffix: ".png".to_string(),
+        start: 1,
+        end: 3,
+        digits: 4,
+        files: Vec::new(),
+    });
+    builder.add_item(ProjectItem::folder(
+        1,
+        "Assets",
+        vec![ProjectItem::footage(11, "frame_0001.png", sequence)],
+    ));
+    let mut image = LayerSpec::new(30, "seq");
+    image.source_id = Some(11);
+    let composition = CompositionSpec {
+        width: 640,
+        height: 480,
+        timebase: Timebase::from_frame_rate(30.0).unwrap(),
+        duration_ms: 1000.0,
+        layers: vec![image],
+        ..CompositionSpec::default()
+    };
+    builder.add_composition(20, "Main", composition);
+    let bytes = builder.build().unwrap().write_aep().unwrap();
+    let document = osb_ae::AeDocument::parse_aep(&bytes).unwrap();
+    let project = AeProject::from_document(&document, &AeParseOptions::default());
+    let layer = &project
+        .compositions()
+        .find(|comp| comp.name == "Main")
+        .unwrap()
+        .layers[0];
+    assert_eq!(layer.layer_type, AeLayerType::Sequence);
+    assert!(layer.auto_gen);
+    assert_eq!(layer.frame_rate, Some(24.0));
+    assert_eq!(layer.path.as_deref(), Some("assets/frame_.png"));
+
+    let (storyboard, _) = crate::import::from_ae_project_with(
+        &project,
+        &crate::import::AeStoryboardOptions::default(),
+        None,
+    )
+    .unwrap();
+    let sprites: Vec<_> = storyboard
+        .layers()
+        .flat_map(|layer| layer.sprites())
+        .collect();
+    assert_eq!(sprites.len(), 1);
+    assert_eq!(sprites[0].texture_path, "assets/frame_.png");
+    let animation = sprites[0].animation.expect("sequence animation");
+    assert_eq!(animation.frame_delay, 42.0);
+    assert_eq!(animation.frame_count, 24);
+}
+
+#[test]
 fn static_documents_detect_adobe_disk_cache_metadata() {
     let json = br#"{"adobeDiskCache":{"directory":"D:/ae-cache","frames":[{"composition":"Main","timeMs":250,"file":"frame.aecache","width":640,"height":480}]}}"#;
     let document = osb_ae::AeDocument::from_chunks(

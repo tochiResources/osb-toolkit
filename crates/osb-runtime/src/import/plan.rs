@@ -168,16 +168,32 @@ pub(super) fn shift_sprite_time(sprite: &mut OsbSprite, shift: f64) {
 pub(super) fn reuse_key(layer: &ImportLayer) -> Option<String> {
     let sprite = layer.sprite.as_ref()?;
     // Sprites only merge within one osu! layer: merging across layers would
-    // drop the other layer's group.
-    Some(format!(
-        "{:?}:{:?}:{}:{:?}:{}:{}",
+    // drop the other layer's group. Everything that affects a sprite's static
+    // rendering state, metadata or timeline identity must also match, because
+    // a merged sprite keeps the first layer's state while combining commands.
+    let state = (
         layer.kind,
         layer.osb_layer,
-        sprite.texture_path,
+        sprite.texture_path.as_str(),
         sprite.origin,
-        sprite.initial_position.x,
-        sprite.initial_position.y
-    ))
+        sprite.anchor_point,
+        sprite.initial_position,
+        sprite.initial_scale,
+        sprite.initial_rotation,
+        sprite.initial_opacity,
+        sprite.initial_color,
+        sprite.additive,
+        sprite.flip_h,
+    );
+    let timeline = (
+        sprite.flip_v,
+        sprite.animation,
+        &sprite.effects,
+        &sprite.texture_swaps,
+        &sprite.active_spans,
+        sprite.command_split_threshold,
+    );
+    Some(format!("{state:?}:{timeline:?}"))
 }
 
 pub(super) fn has_commands(sprite: &OsbSprite) -> bool {

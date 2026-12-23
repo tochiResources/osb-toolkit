@@ -132,6 +132,41 @@ fn reuses_sprites_with_non_overlapping_windows() {
 }
 
 #[test]
+fn reuse_keeps_different_sprite_identity_apart() {
+    let mut storyboard = Storyboard::new();
+    let layer = storyboard.layer(OsbLayer::Foreground);
+    layer
+        .create_sprite_at(
+            "sb/dot.png",
+            crate::storyboarding::OsbOrigin::Centre,
+            Vec2::new(0.0, 0.0),
+        )
+        .fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+    let second = layer.create_sprite_at(
+        "sb/dot.png",
+        crate::storyboarding::OsbOrigin::Centre,
+        Vec2::new(0.0, 0.0),
+    );
+    second.initial_scale = Vec2::new(2.0, 2.0);
+    second.initial_rotation = 0.5;
+    second.fade(2000.0, 3000.0, 0.0, 1.0, OsbEasing::None);
+    let plan = plan(
+        &storyboard,
+        &ImportPlanOptions {
+            reuse_sprites: true,
+            ..Default::default()
+        },
+    );
+    assert_eq!(
+        plan.layers.len(),
+        2,
+        "sprites with different state must not merge"
+    );
+    assert_eq!(plan.layers[0].sprite.as_ref().unwrap().initial_scale.x, 1.0);
+    assert_eq!(plan.layers[1].sprite.as_ref().unwrap().initial_scale.x, 2.0);
+}
+
+#[test]
 fn reuse_keeps_sprites_on_different_layers_apart() {
     let mut storyboard = Storyboard::new();
     for (layer, start) in [(OsbLayer::Background, 0.0), (OsbLayer::Foreground, 2000.0)] {

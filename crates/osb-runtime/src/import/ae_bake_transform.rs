@@ -508,5 +508,43 @@ pub(super) fn inflate_precomp_child(
             parent.name
         ));
     }
+    if parent.effects_enabled && parent.effects.iter().any(|effect| effect.enabled) {
+        report.unsupported.push(format!(
+            "precomp-effect: effects on precomp layer `{}` are not baked",
+            parent.name
+        ));
+    }
+    if parent.matte.is_some() {
+        report.unsupported.push(format!(
+            "precomp-matte: track matte on precomp layer `{}` is not baked",
+            parent.name
+        ));
+    }
+    if !parent.blending_mode.is_empty()
+        && !matches!(parent.blending_mode.as_str(), "Normal" | "Add" | "Dissolve")
+    {
+        report.unsupported.push(format!(
+            "precomp-blend-mode: `{}` on precomp layer `{}` is not baked",
+            parent.blending_mode, parent.name
+        ));
+    }
+    if parent.additive && parent.blending_mode != "Add" {
+        report.unsupported.push(format!(
+            "precomp-blend-mode: additive on precomp layer `{}` is not baked",
+            parent.name
+        ));
+    }
+    if !parent.layer_styles.is_empty() {
+        report.unsupported.push(format!(
+            "precomp-layer-style: layer styles on precomp layer `{}` are not baked",
+            parent.name
+        ));
+    }
+    if !parent.markers.is_empty() {
+        report.unsupported.push(format!(
+            "precomp-markers: markers on precomp layer `{}` are not baked",
+            parent.name
+        ));
+    }
     inflated
 }
