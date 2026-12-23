@@ -15,10 +15,14 @@
 //
 // Full-map preset (Angelic Layer fixture, 1920x1080, complete 321 s map):
 //   yarn render:video:full [resourceDir] [output.mp4]
+// It uses the hardest `.osu` in the resource folder (override with
+// `--beatmap FILE`) to render the gameplay hit objects and mix map/skin
+// hitsounds; pass `--no-hitobjects` or `--no-hitsounds` to disable those.
 // The resource directory defaults to `fixtures/storyboards/2301567` (or
 // `OSBTK_VIDEO_RESOURCE_DIR`); pass another mapset folder so textures and the
 // map audio are available. Flags override the defaults:
-//   --storyboard FILE --width N --height N --fps N --start S --end S --audio FILE
+//   --storyboard FILE --beatmap FILE --mapset DIR --mods HD,HR --skin DIR
+//   --width N --height N --fps N --start S --end S --audio FILE
 import {
   existsSync,
   mkdirSync,
@@ -506,8 +510,40 @@ interface RenderDefaults {
   start: number;
   end?: number;
   audioPath?: string;
+  beatmapPath?: string;
+  mapsetPath?: string;
+  hitobjects?: boolean;
+  hitsounds?: boolean;
+  mods?: string[];
+  skinPath?: string;
+  skinHitsounds?: boolean;
   crf?: number;
   preset?: keyof typeof VideoPreset;
+}
+
+type BeatmapModel = Awaited<ReturnType<typeof client.parsing.parseOsu>>;
+
+async function loadBeatmap(path: string): Promise<BeatmapModel> {
+  return await client.parsing.parseOsu({ text: readFileSync(path, 'utf8') });
+}
+
+async function findHardestBeatmap(resourceDir: string): Promise<string | undefined> {
+  let best: { path: string; score: number } | undefined;
+  try {
+    for (const entry of readdirSync(resourceDir, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.toLowerCase().endsWith('.osu')) continue;
+      const path = join(resourceDir, entry.name);
+      const beatmap = await loadBeatmap(path);
+      const score =
+        beatmap.overallDifficulty * 100 +
+        beatmap.approachRate +
+        Math.min(beatmap.hitObjects.length, 9999) / 10000;
+      if (!best || score > best.score) best = { path, score };
+    }
+  } catch {
+    // Leave beatmap selection unset when the folder has no readable beatmaps.
+  }
+  return best?.path;
 }
 
 function findMapAudio(resourceDir: string): string | undefined {
@@ -540,6 +576,30 @@ async function renderFile(
   const endOption = option('--end');
   const end = endOption !== undefined ? Number.parseFloat(endOption) : defaults.end;
   const audioPath = option('--audio') ?? defaults.audioPath;
+  const beatmapPath = option('--beatmap') ?? defaults.beatmapPath;
+  const beatmap = beatmapPath ? await loadBeatmap(beatmapPath) : undefined;
+  const mapsetPath = option('--mapset') ?? defaults.mapsetPath;
+  const hitobjects = process.argv.includes('--no-hitobjects')
+    ? false
+    : process.argv.includes('--hitobjects')
+      ? true
+      : defaults.hitobjects;
+  const hitsounds = process.argv.includes('--no-hitsounds')
+    ? false
+    : process.argv.includes('--hitobjects')
+      ? true
+      : defaults.hitsounds;
+  const modsOption = option('--mods');
+  const mods = modsOption
+    ? modsOption
+        .split(',')
+        .map(mod => mod.trim())
+        .filter(Boolean)
+    : defaults.mods;
+  const skinPath = option('--skin') ?? defaults.skinPath;
+  const skinHitsounds = process.argv.includes('--skin-hitsounds')
+    ? true
+    : defaults.skinHitsounds;
   const presetName = (option('--preset') ??
     defaults.preset ??
     'medium') as keyof typeof VideoPreset;
@@ -551,6 +611,13 @@ async function renderFile(
     crf,
     ...(end !== undefined && Number.isFinite(end) ? { end } : {}),
     ...(audioPath ? { audioPath } : {}),
+    ...(beatmap ? { beatmap } : {}),
+    ...(mapsetPath ? { mapsetPath } : {}),
+    ...(hitobjects !== undefined ? { hitobjects } : {}),
+    ...(hitsounds !== undefined ? { hitsounds } : {}),
+    ...(mods ? { mods } : {}),
+    ...(skinPath ? { skinPath } : {}),
+    ...(skinHitsounds !== undefined ? { skinHitsounds } : {}),
     ...(presetName in VideoPreset ? { preset: VideoPreset[presetName] } : {}),
     onProgress: progressLogger(output.endsWith('.gif') ? 'gif' : 'video'),
   };
@@ -593,6 +660,10 @@ const VALUE_FLAGS = new Set([
   '--storyboard',
   '--resources',
   '--output',
+  '--beatmap',
+  '--mapset',
+  '--mods',
+  '--skin',
 ]);
 
 function positionalArgs(args: string[]): string[] {
@@ -638,6 +709,7 @@ async function renderFull(positional: string[]): Promise<void> {
     throw new Error(`Angelic Layer storyboard not found: ${storyboard}`);
   }
   const audioPath = option('--audio') ?? findMapAudio(resourceDir);
+  const beatmapPath = option('--beatmap') ?? (await findHardestBeatmap(resourceDir));
   if (!existsSync(join(resourceDir, 'sb'))) {
     console.warn(
       `warning: no storyboard texture folder at ${join(resourceDir, 'sb')}; pass the mapset folder or set OSBTK_VIDEO_RESOURCE_DIR for the artwork`
@@ -647,6 +719,7 @@ async function renderFull(positional: string[]): Promise<void> {
   console.log(`  resources: ${resourceDir}`);
   console.log(`  output:    ${output}`);
   if (audioPath) console.log(`  audio:     ${audioPath}`);
+  if (beatmapPath) console.log(`  beatmap:   ${beatmapPath}`);
   await renderFile(storyboard, resourceDir, output, {
     width: 1920,
     height: 1080,
@@ -654,6 +727,11 @@ async function renderFull(positional: string[]): Promise<void> {
     start: 0,
     end: 321,
     audioPath,
+    beatmapPath,
+    mapsetPath: resourceDir,
+    hitobjects: true,
+    hitsounds: true,
+    mods: [],
   });
 }
 
