@@ -528,18 +528,32 @@ function publishCpp(
   const assets = [sourceArchive];
   for (const target of targets) {
     const archive = join(outputDir, `osbtk-cpp-${version}-${target.id}.tar.gz`);
-    run('tar', [
-      '-czf',
-      archive,
-      '-C',
-      root,
-      'packages/cpp',
-      'LICENSE',
-      `dist/sdk/${target.id}/native/${target.library}`,
-    ]);
+    const staged = join(root, 'dist', 'sdk', target.id, 'cpp');
+    if (existsSync(join(staged, 'lib', target.library))) {
+      run('tar', ['-czf', archive, '-C', staged, '.']);
+    } else {
+      run('tar', [
+        '-czf',
+        archive,
+        '-C',
+        root,
+        'packages/cpp',
+        'LICENSE',
+        `dist/sdk/${target.id}/native/${target.library}`,
+      ]);
+    }
     assets.push(archive);
   }
   return { changed: true, assets, tag };
+}
+
+function nativeReleaseAssets(): string[] {
+  const libsDir = join(root, 'libs', 'native');
+  if (!existsSync(libsDir)) return [];
+  return readdirSync(libsDir)
+    .filter(file => /^osb_native_js-.+\.(?:dll|dylib|so)$/.test(file))
+    .sort()
+    .map(file => join(libsDir, file));
 }
 
 function publishGitHubRelease(
@@ -549,10 +563,10 @@ function publishGitHubRelease(
   const tag = `v${version}`;
   const releaseExists = tagExists(tag);
   const ghToken = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN ?? envValue('GH_TOKEN');
-  const assets = cppResult.assets;
+  const assets = [...cppResult.assets, ...nativeReleaseAssets()];
   if (releaseExists) {
     if (assets.length > 0) {
-      console.log(`==> github release: upload C++ assets to existing ${tag}`);
+      console.log(`==> github release: upload release assets to existing ${tag}`);
       run('gh', ['release', 'upload', tag, ...assets, '--clobber'], {
         env: { GH_TOKEN: ghToken },
         redact: redaction(ghToken),
@@ -580,6 +594,7 @@ function publishGitHubRelease(
     notesPath,
     ...assets,
   ];
+  console.log(`==> github release: create ${tag} with ${assets.length} asset(s)`);
   if (version.includes('-')) args.push('--prerelease');
   console.log(`==> github release: create ${tag}`);
   run('gh', args, {

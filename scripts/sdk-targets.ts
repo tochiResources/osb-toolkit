@@ -376,7 +376,8 @@ export interface SdkManifest {
     python?: { wheels: string[]; version: string };
     go?: { moduleDir: string };
     rust?: { sourceDir: string };
-    cpp?: { includeDir: string };
+    cpp?: { includeDir: string; nativeLibrary?: string };
+    nativeAddon?: string;
   };
 }
 

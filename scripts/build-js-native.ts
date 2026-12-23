@@ -1,39 +1,35 @@
 #!/usr/bin/env -S tsx
-// Builds the native Node-API addon (`crates/osb-native-js`, which embeds the
-// Rust `osb-sdk`) and copies it next to the JS SDK dist bundle. The
-// `@tochii/osb-sdk-js/native` entry point loads this addon and falls back to the
-// WASM bridge when it is absent.
+// Builds the Node-API native library (`crates/osb-native-js`, which embeds the
+// Rust `osb-sdk`) and writes a version- and target-suffixed copy into the
+// repository's `libs/native/` directory. The `@tochii/osb-sdk-js` postinstall
+// script installs the matching artifact into the package, and the release
+// workflow publishes every file in `libs/native/`.
 //
-// Usage: tsx scripts/build-js-native.ts [--release] [--skip-pack]
-import { cpSync, existsSync, mkdirSync } from 'node:fs';
+// Usage: tsx scripts/build-js-native.ts [--release] [--target <id>] [--skip-pack]
+import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { localBin, root, run } from './sdk-targets';
+import { buildNativeAddon } from './native-addon';
+import { hostTarget, localBin, resolveTarget, root, run } from './sdk-targets';
 
 const release = process.argv.includes('--release');
 const skipPack = process.argv.includes('--skip-pack');
+const targetFlag = process.argv.indexOf('--target');
+const target = targetFlag >= 0 ? resolveTarget(process.argv[targetFlag + 1] ?? '') : hostTarget();
 const profile = release ? 'release' : 'debug';
-const cargoArgs = ['build', '-p', 'osb-native-js'];
-if (release) cargoArgs.push('--release');
-run('cargo', cargoArgs, { cwd: root });
-
-const extension =
-  process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so';
-const libraryName =
-  process.platform === 'win32' ? `osb_native_js.${extension}` : `libosb_native_js.${extension}`;
-const source = join(root, 'target', profile, libraryName);
-if (!existsSync(source)) {
-  throw new Error(`built native addon not found: ${source}`);
-}
 
 const jsDir = join(root, 'packages', 'js');
 if (!skipPack) {
   run(localBin('vp'), ['pack'], { cwd: jsDir });
 }
-const dist = join(jsDir, 'dist');
-mkdirSync(dist, { recursive: true });
-const destination = join(dist, 'osb_native_js.node');
-cpSync(source, destination, { force: true });
-const targetCopy = join(root, 'target', profile, 'osb_native_js.node');
-cpSync(source, targetCopy, { force: true });
-console.log(`js-native: copied ${source} -> ${destination}`);
+
+const built = buildNativeAddon(target, profile);
+console.log(`js-native: wrote ${built.artifactPath}`);
+
+for (const legacy of [
+  join(jsDir, 'native', 'osb_native_js.node'),
+  join(jsDir, 'dist', 'osb_native_js.node'),
+  join(root, 'target', profile, 'osb_native_js.node'),
+]) {
+  rmSync(legacy, { force: true });
+}

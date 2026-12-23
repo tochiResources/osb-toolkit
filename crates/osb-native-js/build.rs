@@ -1,5 +1,5 @@
-//! Locates the Node-API import library when cross-linking a Windows `.node`
-//! addon. Node, Bun and Deno all expose the Node-API symbols at runtime; on
+//! Locates the Node-API import library when cross-linking the Windows native
+//! library. Node, Bun and Deno all expose the Node-API symbols at runtime; on
 //! Unix-like systems a dynamic library resolves them from the host process,
 //! while Windows needs Node's import library at link time.
 

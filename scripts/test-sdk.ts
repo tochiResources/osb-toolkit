@@ -165,7 +165,10 @@ function nativePathFor(targetDir: string, manifest: SdkManifest): string {
 function testCpp(targetDir: string, manifest: SdkManifest, testDir: string): number {
   if (!manifest.artifacts.cpp) throw new Error('Manifest has no staged C++ headers');
   const includeDir = join(targetDir, manifest.artifacts.cpp.includeDir);
-  const nativePath = nativePathFor(targetDir, manifest);
+  const bundled = manifest.artifacts.cpp.nativeLibrary
+    ? join(targetDir, manifest.artifacts.cpp.nativeLibrary)
+    : undefined;
+  const nativePath = bundled && existsSync(bundled) ? bundled : nativePathFor(targetDir, manifest);
   const outDir = join(testDir, 'cpp-build');
   const script = join(root, 'examples', 'cpp', 'build.ps1');
   const shell = process.platform === 'win32' ? 'powershell' : 'pwsh';

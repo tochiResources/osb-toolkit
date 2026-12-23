@@ -11,6 +11,8 @@ import { createNativeRuntime } from './wasm.js';
 export { nodeRequire } from './require.js';
 export { initializeWasm, invoke, invokeBlob } from './wasm.js';
 export * from './stateless/index.js';
+export { parseProgressEvent, reportHostProgress, reportProgress } from './progress.js';
+export type { ProgressCallback, ProgressEvent } from './progress.js';
 
 /** A live runtime (storyboard + context) - the storyboard API. */
 export class Runtime implements Disposable {
@@ -27,8 +29,8 @@ export class Runtime implements Disposable {
   }
 
   /** Runs a JSON request against this runtime. */
-  exec(request: Json): Json {
-    return JSON.parse(this.inner.exec(JSON.stringify(request))) as Json;
+  exec(request: Json, onProgress?: import('./progress.js').ProgressCallback): Json {
+    return JSON.parse(this.inner.exec(JSON.stringify(request), onProgress)) as Json;
   }
 
   /** Releases the underlying native runtime. Safe to call more than once. */

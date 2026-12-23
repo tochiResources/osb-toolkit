@@ -21,6 +21,9 @@
         "tsx": "catalog:",
         "typescript": "catalog:"
     },
+    "scripts": {
+        "postinstall": "node scripts/postinstall.cjs"
+    },
     "publishConfig": {
         "access": "public"
     },
@@ -33,6 +36,7 @@
     "types": "./dist/index.d.ts",
     "files": [
         "dist",
+        "scripts",
         "LICENSE"
     ],
     "exports": {

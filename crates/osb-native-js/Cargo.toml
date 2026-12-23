@@ -1,6 +1,6 @@
 [package]
 name = "osb-native-js"
-description = "Node-API addon exposing the native Rust osb-sdk to Node, Bun and Deno."
+description = "Node-API native library exposing the native Rust osb-sdk to Node, Bun and Deno."
 version = "0.17.0"
 edition = "2021"
 license = "MIT"

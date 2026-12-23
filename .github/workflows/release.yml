@@ -19,19 +19,19 @@ jobs:
             os: windows-latest
             platform: windows
             rust-targets: ""
-            build: yarn sdk:build:release --platform windows --components native,dotnet,java,python,go,rust,cpp --clean
+            build: yarn sdk:build:release --platform windows --components native,dotnet,java,python,go,rust,cpp,js --clean
             test: yarn sdk:test
           - name: linux
             os: ubuntu-latest
             platform: linux
             rust-targets: ""
-            build: yarn sdk:build:release --platform linux --components native,dotnet,java,python,go,rust,cpp --clean
+            build: yarn sdk:build:release --platform linux --components native,dotnet,java,python,go,rust,cpp,js --clean
             test: yarn sdk:test
           - name: macos
             os: macos-latest
             platform: macos
             rust-targets: ""
-            build: yarn sdk:build:release --platform macos --components native,dotnet,java,python,go,rust,cpp --clean
+            build: yarn sdk:build:release --platform macos --components native,dotnet,java,python,go,rust,cpp,js --clean
             test: yarn sdk:test
           - name: wasm
             os: ubuntu-latest
@@ -44,22 +44,52 @@ jobs:
             os: windows-latest
             platform: windows
             rust-targets: i686-pc-windows-msvc
+            node-arch: ia32
             apt: ""
-            build: yarn sdk:build:release --target windows-x86 --components native,dotnet,java,python,go,cpp --clean
+            build: yarn sdk:build:release --target windows-x86 --components native,dotnet,java,python,go,cpp,js --clean
             test: ""
           - name: linux-x86
             os: ubuntu-latest
             platform: linux
             rust-targets: i686-unknown-linux-gnu
             apt: gcc-multilib g++-multilib
-            build: yarn sdk:build:release --target linux-x86 --components native,dotnet,java,python,go,cpp --clean
+            build: yarn sdk:build:release --target linux-x86 --components native,dotnet,java,python,go,cpp,js --clean
             test: ""
           - name: linux-arm
             os: ubuntu-latest
             platform: linux
             rust-targets: armv7-unknown-linux-gnueabihf
             apt: gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
-            build: yarn sdk:build:release --target linux-arm --components native,dotnet,java,python,go,cpp --clean
+            build: yarn sdk:build:release --target linux-arm --components native,dotnet,java,python,go,cpp,js --clean
+            test: ""
+          - name: windows-arm64
+            os: windows-latest
+            platform: windows
+            rust-targets: aarch64-pc-windows-msvc
+            node-arch: arm64
+            apt: ""
+            build: yarn sdk:build:release --target windows-arm64 --components js --clean
+            test: ""
+          - name: linux-arm64
+            os: ubuntu-latest
+            platform: linux
+            rust-targets: aarch64-unknown-linux-gnu
+            apt: gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+            build: yarn sdk:build:release --target linux-arm64 --components js --clean
+            test: ""
+          - name: macos-x64
+            os: macos-latest
+            platform: macos
+            rust-targets: x86_64-apple-darwin
+            apt: ""
+            build: yarn sdk:build:release --target macos-x64 --components js --clean
+            test: ""
+          - name: macos-arm64
+            os: macos-latest
+            platform: macos
+            rust-targets: aarch64-apple-darwin
+            apt: ""
+            build: yarn sdk:build:release --target macos-arm64 --components js --clean
             test: ""
     steps:
       - name: Checkout
@@ -73,6 +103,9 @@ jobs:
           cache: true
       - name: Install JavaScript dependencies
         run: yarn install --immutable
+      - name: Install Node headers for target architecture
+        if: matrix.node-arch == 'ia32' || matrix.node-arch == 'arm64'
+        run: "npx --yes node-gyp@latest install --arch ${{ matrix.node-arch }}"
       - name: Install Rust toolchain
         if: matrix.platform != 'wasm'
         uses: dtolnay/rust-toolchain@stable
@@ -154,6 +187,9 @@ jobs:
           CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER: arm-linux-gnueabihf-gcc
           CC_armv7_unknown_linux_gnueabihf: arm-linux-gnueabihf-gcc
           CXX_armv7_unknown_linux_gnueabihf: arm-linux-gnueabihf-g++
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+          CC_aarch64_unknown_linux_gnu: aarch64-linux-gnu-gcc
+          CXX_aarch64_unknown_linux_gnu: aarch64-linux-gnu-g++
       - name: Upload built SDK artifacts
         uses: actions/upload-artifact@v7
         with:
@@ -234,6 +270,13 @@ jobs:
           pattern: sdk-*
           path: dist/sdk
           merge-multiple: true
+      - name: Collect native addon artifacts
+        run: |-
+          set -euo pipefail
+          yarn native:prune
+          mkdir -p libs/native
+          find dist/sdk -type f -path '*/native-addon/osb_native_js-*' -exec cp -f {} libs/native/ \;
+          ls -la libs/native
       - name: Extract release notes
         env:
           GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
@@ -263,6 +306,20 @@ jobs:
           fi
           git push origin "$tag" || true
           gh release create "$tag" "${args[@]}"
+      - name: Upload native libraries to GitHub release
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |-
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          tag="v$version"
+          shopt -s nullglob
+          assets=(libs/native/*)
+          if [ ${#assets[@]} -eq 0 ]; then
+            echo "No native libraries to upload."
+            exit 0
+          fi
+          gh release upload "$tag" "${assets[@]}" --clobber
       - name: Configure Maven Central credentials
         env:
           MAVEN_CENTRAL_USERNAME: "${{ secrets.MAVEN_CENTRAL_USERNAME }}"

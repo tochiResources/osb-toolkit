@@ -2,6 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
+import { buildNativeAddon } from './native-addon';
 import {
   allTargets,
   bindgenWasm,
@@ -74,6 +75,8 @@ Options:
       --profile <name>        debug (default) or release
       --release               Use the release profile (same as --profile release)
       --components <list>     native,wasm,js,dotnet,java,python,go,rust,cpp,all
+                              (js packs the npm packages for wasm and builds the
+                              Node-API native library for native targets)
   -o, --out <dir>             Output root (default: dist/sdk)
       --clean                 Remove each target output before building
       --dry-run               Print commands without executing them
@@ -511,13 +514,21 @@ function buildRust(
 }
 
 function buildCpp(
+  target: SdkTarget,
   targetDir: string,
+  nativePath: string,
   dryRun: boolean
 ): NonNullable<SdkManifest['artifacts']['cpp']> {
   const cppDir = join(targetDir, 'cpp');
+  const nativeRelative = `lib/${target.nativeLibrary}`;
   if (dryRun) {
-    console.log(`[dry-run] stage C++ headers into ${cppDir}`);
-    return { includeDir: 'cpp' };
+    console.log(`[dry-run] stage C++ headers and ${target.nativeLibrary} into ${cppDir}`);
+    return { includeDir: 'cpp', nativeLibrary: nativeRelative };
+  }
+  if (!target.nativeLibrary || !existsSync(nativePath)) {
+    throw new Error(
+      `C++ SDK staging for ${target.id} needs the native library ${target.nativeLibrary}; build the native component first`
+    );
   }
   resetDir(cppDir);
   for (const file of ['osbtk.hpp', 'osbtk_sdk.hpp', 'osbtk_osb_client.hpp', 'CMakeLists.txt']) {
@@ -533,8 +544,11 @@ function buildCpp(
       force: true,
     });
   }
+  const nativeDestination = join(cppDir, nativeRelative);
+  ensureDir(dirname(nativeDestination));
+  cpSync(nativePath, nativeDestination, { force: true });
   copyLicense(cppDir, dryRun);
-  return { includeDir: 'cpp' };
+  return { includeDir: 'cpp', nativeLibrary: `cpp/${nativeRelative}` };
 }
 
 function buildTarget(target: SdkTarget, options: BuildOptions): void {
@@ -595,7 +609,9 @@ function buildTarget(target: SdkTarget, options: BuildOptions): void {
       manifest.artifacts.native = `native/${target.nativeLibrary}`;
     }
 
-    if (components.has('cpp')) manifest.artifacts.cpp = buildCpp(targetDir, options.dryRun);
+    if (components.has('cpp')) {
+      manifest.artifacts.cpp = buildCpp(target, targetDir, nativePath, options.dryRun);
+    }
     if (components.has('dotnet')) {
       manifest.artifacts.dotnet = buildDotnet(
         target,
@@ -625,7 +641,11 @@ function buildTarget(target: SdkTarget, options: BuildOptions): void {
       manifest.artifacts.wasm = 'wasm';
     }
     if (components.has('js')) {
-      manifest.artifacts.npm = packNpmPackages(targetDir, options.dryRun);
+      const addon = buildNativeAddon(target, options.profile, {
+        dryRun: options.dryRun,
+        stageDir: targetDir,
+      });
+      manifest.artifacts.nativeAddon = addon.stagedRelative;
     }
   }
 

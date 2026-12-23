@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { Parsing, ShapeKind, createClient } from '../../src/index';
+import { Parsing, ShapeKind, VideoCodec, createClient } from '../../src/index';
 
 const client = createClient();
 
@@ -105,12 +105,17 @@ describe('media video export (Node ffmpeg)', () => {
     try {
       await renderDot(root);
       const output = join(root, 'out.mp4');
+      const progress: { operation: string; phase: string; done: boolean; total?: number; current: number }[] = [];
       const info = await client.media.exportStoryboardVideo(OSB, root, output, 64, 48, {
         fps: 5,
         end: 0.4,
         crf: 45,
         preset: 'ultrafast',
+        onProgress: event => progress.push(event),
       });
+      expect(progress[0]).toMatchObject({ operation: 'Media.exportStoryboardVideo', phase: 'start' });
+      expect(progress.some(event => event.phase === 'encode' && (event.total ?? 0) > 0)).toBe(true);
+      expect(progress.at(-1)?.done).toBe(true);
       expect(existsSync(output)).toBe(true);
       expect(info.width).toBe(64);
       expect(info.height).toBe(48);
@@ -132,11 +137,15 @@ describe('media video export (Node ffmpeg)', () => {
     try {
       await renderDot(root);
       const pngDir = join(root, 'png');
+      const frameProgress: { phase: string; current: number; total?: number; done: boolean }[] = [];
       const png = await client.media.exportStoryboardFrames(OSB, root, pngDir, 32, 24, {
         fps: 5,
         end: 0.4,
         format: 'png',
+        onProgress: event => frameProgress.push(event),
       });
+      expect(frameProgress.some(event => event.phase === 'render' && event.total === 2)).toBe(true);
+      expect(frameProgress.at(-1)?.done).toBe(true);
       expect(png.count).toBe(2);
       expect(png.pattern).toBe('frame_%04d.png');
       expect(existsSync(join(pngDir, 'frame_0000.png'))).toBe(true);
@@ -154,10 +163,14 @@ describe('media video export (Node ffmpeg)', () => {
       expect(existsSync(join(jpgDir, 'frame_0000.jpg'))).toBe(true);
 
       const gif = join(root, 'out.gif');
+      const gifProgress: { phase: string; done: boolean }[] = [];
       const info = await client.media.exportStoryboardGIF(OSB, root, gif, 32, 24, {
         fps: 5,
         end: 0.4,
+        onProgress: event => gifProgress.push(event),
       });
+      expect(gifProgress.some(event => event.phase === 'encode')).toBe(true);
+      expect(gifProgress.at(-1)?.done).toBe(true);
       expect(info.format).toBe('gif');
       expect(info.width).toBe(32);
       expect(info.height).toBe(24);
@@ -240,11 +253,84 @@ describe('media video export (Node ffmpeg)', () => {
     try {
       await client.media.setTools({ ffmpeg: 'Z:/nowhere/ffmpeg.exe' });
       const error = await failureMessage(
-        client.media.exportStoryboardVideo(OSB, tmpdir(), join(tmpdir(), 'missing.mp4'), 64, 48)
+        client.media.exportStoryboardVideo(OSB, tmpdir(), join(tmpdir(), 'missing.mp4'), 64, 48, {
+          codec: VideoCodec.H264Nvenc,
+        })
       );
       expect(error).toMatch(/Media\.setTools.*Z:\/nowhere/);
     } finally {
       await client.media.resetTools();
     }
   });
+
+  it('uses the pure-Rust codecs without ffmpeg configured', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-media-native-')).replaceAll('\\', '/');
+    try {
+      await renderDot(root);
+      const output = join(root, 'native.mp4');
+      await client.media.setTools({ ffmpeg: 'Z:/nowhere/ffmpeg.exe' });
+      const info = await client.media.exportStoryboardVideo(OSB, root, output, 32, 24, {
+        fps: 5,
+        end: 0.4,
+        crf: 45,
+      });
+      expect(info.width).toBe(32);
+      expect(info.height).toBe(24);
+      expect(info.videoCodec).toBe('h264');
+      expect(existsSync(output)).toBe(true);
+      const probed = await client.media.info(output);
+      expect(probed.width).toBe(32);
+      expect(probed.videoCodec).toBe('h264');
+    } finally {
+      await client.media.resetTools();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(!hasFfmpeg())(
+    'routes findTools, extractFrames, encodeVideo and extractAudio through the Node host',
+    async () => {
+      const root = mkdtempSync(join(tmpdir(), 'osbtk-media-host-')).replaceAll('\\', '/');
+      try {
+        await renderDot(root);
+        const tools = client.media.findTools();
+        expect(tools.ffmpeg).toBeTruthy();
+        expect(tools.ffprobe).toBeTruthy();
+
+        const frames = join(root, 'frames');
+        await client.media.exportStoryboardFrames(OSB, root, frames, 32, 24, {
+          fps: 5,
+          end: 0.4,
+        });
+        const video = join(root, 'encoded.mp4');
+        const info = client.media.encodeVideo({
+          inputPattern: join(frames, 'frame_%04d.png'),
+          output: video,
+          fps: 5,
+          codec: VideoCodec.Libx264,
+          crf: 45,
+        });
+        expect(info.width).toBe(32);
+        expect(info.height).toBe(24);
+        expect(existsSync(video)).toBe(true);
+
+        const extracted = join(root, 'extracted');
+        const result = client.media.extractFrames({
+          input: video,
+          outputDir: extracted,
+          count: 2,
+        });
+        expect(result.count).toBe(2);
+        expect(existsSync(join(extracted, 'frame_0000.png'))).toBe(true);
+
+        const audio = join(root, 'song.wav').replaceAll('\\', '/');
+        writeSineWav(audio, 0.3);
+        const extractedAudio = join(root, 'audio.wav');
+        client.media.extractAudio({ input: audio, output: extractedAudio });
+        expect(existsSync(extractedAudio)).toBe(true);
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    }
+  );
 });

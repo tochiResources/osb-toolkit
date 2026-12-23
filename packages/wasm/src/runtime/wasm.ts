@@ -8,6 +8,11 @@ import type * as Wasm from '../../wasm/osb_wasm.js';
 import type { MediaInfo, StoryboardVideoFrames } from '../media/types.js';
 import type { IOContext } from '../types/index.js';
 import type { Json } from '../types/runtime.js';
+import {
+  parseProgressEvent,
+  reportHostProgress,
+  type ProgressCallback,
+} from './progress.js';
 import { nodeRequire } from './require.js';
 
 interface WasmScope {
@@ -27,12 +32,22 @@ type AsyncWasmModule = typeof Wasm & {
 };
 
 interface NativeRuntimeHandle {
-  exec(request: string): string;
+  exec(request: string, onProgress?: ProgressCallback): string;
   free(): void;
 }
 
 interface WasmBlobModule {
   execBlob?(request: string, input: Uint8Array): { meta: string; bytes: Uint8Array };
+}
+
+interface WasmProgressModule {
+  execWithProgress?(request: string, callback: (eventJson: string) => void): string;
+}
+
+interface WasmRuntimeHandle {
+  exec(request: string): string;
+  execWithProgress?(request: string, callback: (eventJson: string) => void): string;
+  free(): void;
 }
 
 let loaded: typeof Wasm | undefined;
@@ -266,12 +281,20 @@ function asBytes(value: unknown): Uint8Array<ArrayBuffer> | undefined {
 }
 
 /** Runs a raw JSON bridge request against the stateless WASM runtime. */
-export function invoke(request: Json): Json {
+export function invoke(request: Json, onProgress?: ProgressCallback): Json {
   const fields =
     typeof request === 'object' && request !== null && !Array.isArray(request)
       ? { ...(request as Record<string, unknown>) }
       : undefined;
   const op = typeof fields?.op === 'string' ? fields.op : '';
+  const embedded = fields?.onProgress;
+  const progress =
+    typeof onProgress === 'function'
+      ? onProgress
+      : typeof embedded === 'function'
+        ? (embedded as ProgressCallback)
+        : undefined;
+  if (fields) delete fields.onProgress;
   if (fields && RAW_IO_OPS.has(op)) {
     let input = new Uint8Array();
     const content = fields.content;
@@ -293,18 +316,37 @@ export function invoke(request: Json): Json {
       }
       delete fields.blob;
     }
+    reportHostProgress(progress, op, 'start', 0, 1);
     const result = invokeBlob(fields, input);
     const meta =
       typeof result.meta === 'object' && result.meta !== null && !Array.isArray(result.meta)
         ? (result.meta as Record<string, unknown>)
         : {};
+    reportHostProgress(progress, op, 'complete', 1, 1, undefined, true);
     if (op.includes('read') || op.includes('write') || op.includes('closeWriteStream')) {
       return { ...meta, content: Array.from(result.bytes) };
     }
     return meta;
   }
-  const prepared = prepareBridgeRequest(request);
-  const response = JSON.parse(wasm().exec(JSON.stringify(prepared))) as Json;
+  const prepared = prepareBridgeRequest(fields ?? request);
+  const module = wasm() as typeof Wasm & WasmProgressModule;
+  let response: Json;
+  if (progress && typeof module.execWithProgress === 'function') {
+    const errors: unknown[] = [];
+    const handler = (eventJson: string): void => {
+      try {
+        progress(parseProgressEvent(eventJson));
+      } catch (error) {
+        errors.push(error);
+      }
+    };
+    response = JSON.parse(module.execWithProgress(JSON.stringify(prepared), handler)) as Json;
+    if (errors.length > 0) throw errors[0];
+  } else {
+    if (progress) reportHostProgress(progress, op, 'start', 0, 1);
+    response = JSON.parse(module.exec(JSON.stringify(prepared))) as Json;
+    if (progress) reportHostProgress(progress, op, 'complete', 1, 1, undefined, true);
+  }
   return transformBridgeResponse(response);
 }
 
@@ -327,12 +369,26 @@ export function invokeBlob(request: Json, input: Uint8Array): { meta: Json; byte
 
 /** Creates a new live WASM runtime handle. */
 export function createNativeRuntime(width: number, height: number): NativeRuntimeHandle {
-  const inner = new (wasm().Runtime)(width, height) as NativeRuntimeHandle;
+  const inner = new (wasm().Runtime)(width, height) as WasmRuntimeHandle;
   return {
-    exec(request: string): string {
+    exec(request: string, onProgress?: ProgressCallback): string {
       const parsed = JSON.parse(request) as Json;
       const prepared = prepareBridgeRequest(parsed);
-      const response = JSON.parse(inner.exec(JSON.stringify(prepared))) as Json;
+      const errors: unknown[] = [];
+      let response: Json;
+      if (onProgress && typeof inner.execWithProgress === 'function') {
+        const handler = (eventJson: string): void => {
+          try {
+            onProgress(parseProgressEvent(eventJson));
+          } catch (error) {
+            errors.push(error);
+          }
+        };
+        response = JSON.parse(inner.execWithProgress(JSON.stringify(prepared), handler)) as Json;
+      } else {
+        response = JSON.parse(inner.exec(JSON.stringify(prepared))) as Json;
+      }
+      if (errors.length > 0) throw errors[0];
       return JSON.stringify(transformBridgeResponse(response));
     },
     free(): void {

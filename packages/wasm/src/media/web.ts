@@ -6,6 +6,8 @@
 // CommonJS hosts that never export a video never load it.
 import type * as Mediabunny from 'mediabunny';
 
+import type { ProgressCallback } from '../runtime/progress.js';
+import { reportHostProgress } from '../runtime/progress.js';
 import type { MediaInfo, StoryboardVideoFrames, WebVideoSettings } from './types.js';
 
 let loaded: Promise<typeof Mediabunny> | undefined;
@@ -62,7 +64,8 @@ export async function encodeVideo(
   settings: WebVideoSettings,
   audio: Uint8Array | undefined,
   thumbnail?: Uint8Array,
-  hitsounds?: Uint8Array
+  hitsounds?: Uint8Array,
+  onProgress?: ProgressCallback
 ): Promise<{ bytes: Uint8Array; info: MediaInfo }> {
   requireWebCodecs();
   const mb = await mediabunny();
@@ -78,6 +81,9 @@ export async function encodeVideo(
   const video = new mb.VideoSampleSource({
     codec: videoCodec,
     quality: quality(mb, settings.videoBitrate, settings.quantizer),
+    ...(settings.hardwareAcceleration
+      ? { hardwareAcceleration: settings.hardwareAcceleration }
+      : {}),
   });
   output.addVideoTrack(video, { frameRate: frames.fps });
   const metadata = settings.metadata;
@@ -150,7 +156,9 @@ export async function encodeVideo(
   await output.start();
 
   const encodeFrames = async (): Promise<void> => {
-    for (let index = 0; index < frames.frameCount; index++) {
+    const total = frames.frameCount;
+    reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'encode', 0, total);
+    for (let index = 0; index < total; index++) {
       const sample = new mb.VideoSample(frames.render(index), {
         format: 'RGBA',
         codedWidth: frames.width,
@@ -163,8 +171,10 @@ export async function encodeVideo(
       } finally {
         sample.close();
       }
+      reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'encode', index + 1, total);
     }
     video.close();
+    reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'mux', 0, 1);
   };
 
   // The audio starting at `audioStart` (negative delays it for pre-roll),
@@ -197,6 +207,7 @@ export async function encodeVideo(
   try {
     // Both tracks run at once so the muxer can interleave them.
     await Promise.all([encodeFrames(), encodeAudio()]);
+    reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'mux', 0, 1);
     await output.finalize();
   } catch (error) {
     if (output.state !== 'finalized') await output.cancel();
@@ -207,6 +218,7 @@ export async function encodeVideo(
 
   const buffer = target.buffer;
   if (!buffer) throw new Error('Mediabunny produced no output.');
+  reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'complete', 1, 1, undefined, true);
   return {
     bytes: new Uint8Array(buffer),
     info: {

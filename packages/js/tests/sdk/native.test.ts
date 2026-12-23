@@ -6,8 +6,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { BrowserIO } from '@tochii/osb-sdk-wasm/browser';
-
 import { resolveFilesystem, resolveIO } from '../../src/generated/bridge';
 import {
   createClient,
@@ -17,6 +15,51 @@ import {
   IO,
   OsbOrigin,
 } from '../../src/native/index';
+
+const packageDir = fileURLToPath(new URL('../..', import.meta.url));
+
+function targetId(): string {
+  const os =
+    process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'macos' : 'linux';
+  const arch =
+    process.arch === 'x64'
+      ? 'x64'
+      : process.arch === 'ia32'
+        ? 'x86'
+        : process.arch === 'arm64'
+          ? 'arm64'
+          : 'arm';
+  return `${os}-${arch}`;
+}
+
+function libraryName(): string {
+  const ext = process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so';
+  return `osb_native_js.${ext}`;
+}
+
+function stagePackage(name: string): { staging: string; packageJson: string } {
+  const staging = mkdtempSync(join(packageDir, name));
+  cpSync(join(packageDir, 'dist'), join(staging, 'dist'), { recursive: true });
+  cpSync(join(packageDir, 'package.json'), join(staging, 'package.json'));
+  return { staging, packageJson: join(staging, 'package.json') };
+}
+
+async function runStagedImport(staging: string, scriptBody: string): Promise<unknown> {
+  const nativeUrl = pathToFileURL(join(staging, 'dist', 'native.js')).href;
+  const env = { ...process.env };
+  delete env.OSBTK_NATIVE_PATH;
+  delete env.OSBTK_NATIVE_ADDON;
+  const script = `
+    const nativeUrl = ${JSON.stringify(nativeUrl)};
+    ${scriptBody}
+  `;
+  const output = execFileSync(process.execPath, ['--input-type=module', '--eval', script], {
+    cwd: packageDir,
+    env,
+    encoding: 'utf8',
+  });
+  return JSON.parse(output) as unknown;
+}
 
 describe('@tochii/osb-sdk-js/native', () => {
   it('uses the native FFI bridge with the native filesystem by default', async () => {
@@ -39,6 +82,18 @@ describe('@tochii/osb-sdk-js/native', () => {
     }
   });
 
+  it('forwards progress callbacks through the native FFI bridge', async () => {
+    const events: { operation: string; phase: string; done: boolean; fraction?: number }[] = [];
+    const text = await IO.exportOsb({
+      text: '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,1000,1,1\n',
+      onProgress: event => events.push(event),
+    });
+    expect(text).toContain('Sprite,Foreground');
+    expect(events[0]).toMatchObject({ operation: 'IO.exportOsb', phase: 'start', done: false });
+    expect(events.some(event => event.fraction !== undefined && event.phase === 'export')).toBe(true);
+    expect(events.at(-1)).toMatchObject({ operation: 'IO.exportOsb', done: true });
+  });
+
   it('runs storyboard runtime clients through the native runtime handle', async () => {
     const generator = new Generator();
     try {
@@ -51,76 +106,85 @@ describe('@tochii/osb-sdk-js/native', () => {
     }
   });
 
-  it('keeps real filesystem IO when the native addon is unavailable', () => {
-    const packageDir = fileURLToPath(new URL('../..', import.meta.url));
-    const staging = mkdtempSync(join(packageDir, '.native-fallback-'));
-    const root = mkdtempSync(join(tmpdir(), 'osbtk-native-fallback-'));
-    const file = join(root, 'fallback.txt').replaceAll('\\', '/');
-    const env = { ...process.env };
-    delete env.OSBTK_NATIVE_PATH;
-    delete env.OSBTK_NATIVE_ADDON;
+  it('throws when the native library is unavailable', { timeout: 20_000 }, async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-native-missing-'));
+    const { staging } = stagePackage('.native-missing-');
+    const nativeUrl = pathToFileURL(join(staging, 'dist', 'native.js')).href;
     try {
-      cpSync(join(packageDir, 'dist'), join(staging, 'dist'), {
-        recursive: true,
-        filter: source => !source.endsWith('.node'),
+      const result = await runStagedImport(
+        staging,
+        `
+          let error;
+          try {
+            await import(${JSON.stringify(nativeUrl)});
+          } catch (caught) {
+            error = caught;
+          }
+          console.log(JSON.stringify({
+            code: error && error.code,
+            message: error && error.message,
+          }));
+        `
+      );
+      expect(result).toEqual({
+        code: 'OSBTK_NATIVE_ADDON_UNAVAILABLE',
+        message: expect.stringMatching(/postinstall[\s\S]*OSBTK_NATIVE_PATH/),
       });
-      const nativeUrl = pathToFileURL(join(staging, 'dist', 'native.js')).href;
-      const script = `
-        const sdk = await import(${JSON.stringify(nativeUrl)});
-        const file = ${JSON.stringify(file)};
-        const environment = await sdk.IO.environment();
-        const written = await sdk.IO.writeString(file, 'disk via fallback');
-        console.log(JSON.stringify({
-          environment,
-          written: written.written,
-          exists: sdk.IO.existsSync(file),
-          content: sdk.IO.readStringSync(file),
-        }));
-      `;
-      const output = execFileSync(process.execPath, ['--input-type=module', '--eval', script], {
-        cwd: packageDir,
-        env,
-        encoding: 'utf8',
-      });
-      expect(JSON.parse(output)).toEqual({
-        environment: 'node',
-        written: true,
-        exists: true,
-        content: 'disk via fallback',
-      });
-      expect(existsSync(file)).toBe(true);
     } finally {
       rmSync(staging, { recursive: true, force: true });
       rmSync(root, { recursive: true, force: true });
     }
   });
 
-  it('can switch from the native context to the browser/memory context and back', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'osbtk-native-switch-'));
-    const diskFile = join(root, 'disk.txt').replaceAll('\\', '/');
-    const client = createClient();
-    try {
-      expect(await IO.environment()).toBe('native');
-
-      const browserIO = resolveFilesystem('memory');
-      expect(browserIO).toBeInstanceOf(BrowserIO);
-      expect(await IO.environment()).toBe('browser');
-
-      await createStoryboard({ filesystem: 'memory' }, async () => {
-        await client.io.writeString({ path: '/virtual/file.txt', content: 'memory' });
-        expect(await client.io.readString({ path: '/virtual/file.txt' })).toBe('memory');
-        expect(await client.io.exists({ path: diskFile })).toBe(false);
-      });
-      expect(existsSync(diskFile)).toBe(false);
-
-      resolveFilesystem('native');
-      expect(await IO.environment()).toBe('native');
-      await client.io.writeString({ path: diskFile, content: 'disk' });
-      expect(existsSync(diskFile)).toBe(true);
-      expect(await client.io.readString({ path: diskFile })).toBe('disk');
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-      resolveFilesystem('native');
+  it(
+    'preserves the loader error for a corrupt installed native library',
+    { timeout: 20_000 },
+    async () => {
+      const { staging } = stagePackage('.native-corrupt-');
+      const nativeDir = join(staging, 'native', targetId());
+      const libraryPath = join(nativeDir, libraryName());
+      try {
+        cpSync(join(packageDir, 'package.json'), join(staging, 'package.json'));
+        await import('node:fs').then(fs => {
+          fs.mkdirSync(nativeDir, { recursive: true });
+          fs.writeFileSync(libraryPath, 'not a shared library');
+        });
+        const result = (await runStagedImport(
+          staging,
+          `
+          let error;
+          try {
+            await import(nativeUrl);
+          } catch (caught) {
+            error = caught;
+          }
+          console.log(JSON.stringify({
+            code: error && error.code,
+            message: error && error.message,
+            path: error && error.path,
+            causeCode: error && error.cause && error.cause.code,
+            causeMessage: error && error.cause && error.cause.message,
+          }));
+        `
+        )) as Record<string, unknown>;
+        expect(result.code).toBe('OSBTK_NATIVE_ADDON_LOAD_FAILED');
+        expect(result.path).toBe(libraryPath);
+        expect(result.message).toContain(libraryPath);
+        expect(result.causeCode).toBe('ERR_DLOPEN_FAILED');
+        expect(result.message).toContain(String(result.causeMessage));
+      } finally {
+        rmSync(staging, { recursive: true, force: true });
+      }
     }
+  );
+
+  it('does not fall back to browser or memory hosts', async () => {
+    expect(await IO.environment()).toBe('native');
+    expect(() => resolveFilesystem('memory')).toThrow(/No browser IO host is installed/);
+    expect(() => createClient(undefined, 'browser')).toThrow(/No browser IO host is installed/);
+    expect(() => createStoryboard({ filesystem: 'memory' }, () => 'unreachable')).toThrow(
+      /No browser IO host is installed/
+    );
+    expect(await IO.environment()).toBe('native');
   });
 });

@@ -66,6 +66,18 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
     expect(beatmap.hitObjects[0]?.kind).toBe('Circle');
   });
 
+  it('forwards progress callbacks from stateless export/import operations', () => {
+    const events: { operation: string; phase: string; done: boolean; fraction?: number }[] = [];
+    const output = Stateless.IO.exportOsb({
+      text: '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,1000,1,1\n',
+      onProgress: (event: (typeof events)[number]) => events.push(event),
+    }) as { value: string };
+    expect(output.value).toContain('Sprite,Foreground');
+    expect(events[0]).toMatchObject({ operation: 'IO.exportOsb', phase: 'start', done: false });
+    expect(events.some(event => event.fraction !== undefined)).toBe(true);
+    expect(events.at(-1)).toMatchObject({ operation: 'IO.exportOsb', done: true });
+  });
+
   it('parses an osb summary', () => {
     const summary = Stateless.Parsing.parseOsb({
       text: '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n',
@@ -94,6 +106,18 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
 
     const plan = Stateless.ImportPlan.create({ storyboard }) as { layers: { name: string }[] };
     expect(plan.layers.length).toBeGreaterThan(0);
+
+    const aeDocument = Stateless.AfterEffects.buildAep({
+      storyboard,
+      options: { fps: 30 },
+    }) as { chunks: unknown[] };
+    expect(aeDocument.chunks.length).toBeGreaterThan(0);
+    const aeBinary = Stateless.AfterEffects.writeAep({ document: aeDocument }) as {
+      bytes: number[];
+      report: { lossless: boolean };
+    };
+    expect(aeBinary.report.lossless).toBe(true);
+    expect(aeBinary.bytes[0]).toBe(0x52);
 
     const scripts = Stateless.Scriptgen.storybrew({ project, bake }) as {
       files: { path: string; contents: string }[];

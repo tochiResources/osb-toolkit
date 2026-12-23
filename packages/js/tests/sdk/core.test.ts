@@ -71,6 +71,22 @@ describe('@tochii/osb-sdk-js (core)', () => {
     }
   });
 
+  it('builds an editable .aep document from a storyboard', async () => {
+    const storyboard = await client.parsing.parseStoryboard(
+      '[Events]\nSprite,Foreground,Centre,"dot.png",100,100\n M,0,0,1000,100,200,300,400\n F,0,0,1000,1,0\n'
+    );
+    const document = await client.afterEffects.buildAep({
+      storyboard,
+      options: { fps: 30, planOptions: { composition: 'SDK', width: 640, height: 480 } },
+    });
+    expect(document.chunks.length).toBeGreaterThan(0);
+    const saved = await client.afterEffects.writeAep({ document });
+    expect(saved.report.lossless).toBe(true);
+    expect(saved.bytes?.[0]).toBe(0x52);
+    const project = await client.afterEffects.parseAep({ bytes: saved.bytes ?? [] });
+    expect(project.items.some(item => item.name === '(Foreground) SDK')).toBe(true);
+  });
+
   it('exposes the non-runtime Engine subpath', async () => {
     const beatmap = await Parsing.parseOsu({ text: OSU });
     expect(beatmap.audioFilename).toBe('song.mp3');

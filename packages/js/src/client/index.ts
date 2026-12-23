@@ -6,6 +6,27 @@ import {
   Adapter,
   AfterEffects,
   Assets,
+  AudioEffects,
+  BlurSharpenEffects,
+  ChannelEffects,
+  ColorCorrectionEffects,
+  DistortEffects,
+  ExpressionControlsEffects,
+  GenerateEffects,
+  ImmersiveVideoEffects,
+  KeyingEffects,
+  MatteEffects,
+  NoiseGrainEffects,
+  ObsoleteEffects,
+  PaintEffects,
+  PerspectiveEffects,
+  SimulationEffects,
+  StylizeEffects,
+  TextEffects,
+  ThreeDChannelEffects,
+  TimeEffects,
+  TransitionEffects,
+  UtilityEffects,
   Color,
   Command,
   Engine,
@@ -90,6 +111,9 @@ export {
   World,
   World2d,
   World3d,
+  EffectLayer,
+  EffectLayer2d,
+  EffectLayer3d,
   StoryboardObjectGenerator,
   StoryboardObjectScene2d,
   StoryboardObjectScene3d,
@@ -101,6 +125,29 @@ export {
   Animation,
   Sample,
   ControlPoint,
+} from '../generated/client';
+export {
+  AudioEffects,
+  BlurSharpenEffects,
+  ChannelEffects,
+  ColorCorrectionEffects,
+  DistortEffects,
+  ExpressionControlsEffects,
+  GenerateEffects,
+  ImmersiveVideoEffects,
+  KeyingEffects,
+  MatteEffects,
+  NoiseGrainEffects,
+  ObsoleteEffects,
+  PaintEffects,
+  PerspectiveEffects,
+  SimulationEffects,
+  StylizeEffects,
+  TextEffects,
+  ThreeDChannelEffects,
+  TimeEffects,
+  TransitionEffects,
+  UtilityEffects,
 } from '../generated/client';
 export * from '../generated/client/options';
 export * from '../generated/models';
@@ -205,6 +252,48 @@ export interface Client {
   render: typeof Render;
   /** The adapter registry. */
   adapter: typeof Adapter;
+  /** The `AudioEffects` effect factories. */
+  audioEffects: typeof AudioEffects;
+  /** The `BlurSharpenEffects` effect factories. */
+  blurSharpenEffects: typeof BlurSharpenEffects;
+  /** The `ChannelEffects` effect factories. */
+  channelEffects: typeof ChannelEffects;
+  /** The `ColorCorrectionEffects` effect factories. */
+  colorCorrectionEffects: typeof ColorCorrectionEffects;
+  /** The `DistortEffects` effect factories. */
+  distortEffects: typeof DistortEffects;
+  /** The `ExpressionControlsEffects` effect factories. */
+  expressionControlsEffects: typeof ExpressionControlsEffects;
+  /** The `GenerateEffects` effect factories. */
+  generateEffects: typeof GenerateEffects;
+  /** The `ImmersiveVideoEffects` effect factories. */
+  immersiveVideoEffects: typeof ImmersiveVideoEffects;
+  /** The `KeyingEffects` effect factories. */
+  keyingEffects: typeof KeyingEffects;
+  /** The `MatteEffects` effect factories. */
+  matteEffects: typeof MatteEffects;
+  /** The `NoiseGrainEffects` effect factories. */
+  noiseGrainEffects: typeof NoiseGrainEffects;
+  /** The `ObsoleteEffects` effect factories. */
+  obsoleteEffects: typeof ObsoleteEffects;
+  /** The `PaintEffects` effect factories. */
+  paintEffects: typeof PaintEffects;
+  /** The `PerspectiveEffects` effect factories. */
+  perspectiveEffects: typeof PerspectiveEffects;
+  /** The `SimulationEffects` effect factories. */
+  simulationEffects: typeof SimulationEffects;
+  /** The `StylizeEffects` effect factories. */
+  stylizeEffects: typeof StylizeEffects;
+  /** The `TextEffects` effect factories. */
+  textEffects: typeof TextEffects;
+  /** The `ThreeDChannelEffects` effect factories. */
+  threeDChannelEffects: typeof ThreeDChannelEffects;
+  /** The `TimeEffects` effect factories. */
+  timeEffects: typeof TimeEffects;
+  /** The `TransitionEffects` effect factories. */
+  transitionEffects: typeof TransitionEffects;
+  /** The `UtilityEffects` effect factories. */
+  utilityEffects: typeof UtilityEffects;
 }
 
 /**
@@ -268,6 +357,27 @@ export function createClient(
     mask: Mask,
     render: Render,
     adapter: Adapter,
+    audioEffects: AudioEffects,
+    blurSharpenEffects: BlurSharpenEffects,
+    channelEffects: ChannelEffects,
+    colorCorrectionEffects: ColorCorrectionEffects,
+    distortEffects: DistortEffects,
+    expressionControlsEffects: ExpressionControlsEffects,
+    generateEffects: GenerateEffects,
+    immersiveVideoEffects: ImmersiveVideoEffects,
+    keyingEffects: KeyingEffects,
+    matteEffects: MatteEffects,
+    noiseGrainEffects: NoiseGrainEffects,
+    obsoleteEffects: ObsoleteEffects,
+    paintEffects: PaintEffects,
+    perspectiveEffects: PerspectiveEffects,
+    simulationEffects: SimulationEffects,
+    stylizeEffects: StylizeEffects,
+    textEffects: TextEffects,
+    threeDChannelEffects: ThreeDChannelEffects,
+    timeEffects: TimeEffects,
+    transitionEffects: TransitionEffects,
+    utilityEffects: UtilityEffects,
   };
 }
 
@@ -313,3 +423,5 @@ export {
   runtimeConfiguration,
   runtimeFetch,
 } from '../interceptor';
+
+export type { ProgressCallback, ProgressEvent } from '../progress';

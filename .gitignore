@@ -1,4 +1,6 @@
 node_modules/
+packages/js/native/
+libs/native/
 dist/
 dist-*/
 .turbo/

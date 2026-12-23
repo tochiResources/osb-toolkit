@@ -7,6 +7,8 @@ import type * as Fs from 'node:fs';
 import type * as Path from 'node:path';
 
 import { nodeBuiltin } from '../runtime/require.js';
+import { reportHostProgress } from '../runtime/progress.js';
+import type { ProgressCallback } from '../runtime/progress.js';
 import { createStoryboardVideo, invoke, mediaProbeArgs, parseMediaProbe } from '../runtime/wasm.js';
 import type {
   MediaInfo,
@@ -201,7 +203,8 @@ async function probeOutput(
 async function encodeFrames(
   frames: StoryboardVideoFrames,
   args: string[],
-  ffmpeg: string
+  ffmpeg: string,
+  onProgress?: ProgressCallback
 ): Promise<void> {
   const { spawn } = childProcess();
   let child: ChildProcess.ChildProcess;
@@ -250,8 +253,10 @@ async function encodeFrames(
   stdin.on('close', wakeWriter);
 
   let writeFailure: Error | undefined;
+  const total = frames.frameCount;
+  reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'encode', 0, total);
   try {
-    for (let index = 0; index < frames.frameCount; index++) {
+    for (let index = 0; index < total; index++) {
       if (spawnFailure || stdinFailure) {
         writeFailure = spawnFailure ?? stdinFailure;
         break;
@@ -273,6 +278,7 @@ async function encodeFrames(
           if (spawnFailure || stdinFailure || stdin.destroyed) wakeWriter();
         });
       }
+      reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'encode', index + 1, total);
     }
     if (!writeFailure && !spawnFailure && !stdinFailure) stdin.end();
     else stdin.destroy();
@@ -295,8 +301,10 @@ async function encodeFrames(
 
 /** Renders a storyboard to a video with the system ffmpeg on Node. */
 export async function exportStoryboardVideo(
-  request: StoryboardVideoExportRequest
+  request: StoryboardVideoExportRequest,
+  onProgress?: ProgressCallback
 ): Promise<MediaInfo> {
+  const progress = onProgress ?? request.onProgress;
   const frames = createStoryboardVideo(request);
   try {
     const args = JSON.parse(frames.ffmpegArgs()) as string[];
@@ -306,14 +314,200 @@ export async function exportStoryboardVideo(
     if (directory && directory !== '.') {
       fs().mkdirSync(directory, { recursive: true });
     }
-    await encodeFrames(frames, args, ffmpeg);
+    await encodeFrames(frames, args, ffmpeg, progress);
   } finally {
     frames.free();
   }
-  return await probeOutput(request.output, request.ffprobePath);
+  reportHostProgress(progress, 'Media.exportStoryboardVideo', 'probe', 0, 1);
+  const info = await probeOutput(request.output, request.ffprobePath);
+  reportHostProgress(progress, 'Media.exportStoryboardVideo', 'complete', 1, 1, undefined, true);
+  return info;
 }
 
 /** Reads a media file's metadata with the system ffprobe on Node. */
 export async function mediaInfo(request: MediaInfoRequest): Promise<MediaInfo> {
   return await probeOutput(request.path, request.ffprobePath);
+}
+
+function runToolSync(
+  executable: string,
+  name: 'ffmpeg' | 'ffprobe',
+  option: string,
+  args: string[]
+): { status: number | null; stdout: string; stderr: string; error?: Error } {
+  const { spawnSync } = childProcess();
+  const result = spawnSync(executable, args, {
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  }) as ChildProcess.SpawnSyncReturns<string>;
+  if (result.error) {
+    return {
+      status: null,
+      stdout: result.stdout ?? '',
+      stderr: result.stderr ?? '',
+      error: spawnError(result.error, name, option),
+    };
+  }
+  return {
+    status: result.status,
+    stdout: result.stdout ?? '',
+    stderr: result.stderr ?? '',
+  };
+}
+
+function probeOutputSync(file: string, ffprobePath: string | null | undefined): MediaInfo {
+  const configured = configuredTools();
+  const ffprobe = resolveTool('ffprobe', ffprobePath, configured.ffprobe, () =>
+    ffprobeSibling(configured.ffmpeg)
+  );
+  const result = runToolSync(ffprobe, 'ffprobe', 'ffprobePath', mediaProbeArgs(file));
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    const message = result.stderr.trim();
+    throw new Error(message || `ffprobe could not read ${file}`);
+  }
+  return parseMediaProbe(result.stdout);
+}
+
+function ffmpegPathFor(requestFfmpegPath: string | null | undefined): string {
+  const configured = configuredTools();
+  return resolveTool('ffmpeg', requestFfmpegPath, configured.ffmpeg);
+}
+
+function runFfmpegSync(args: string[], requestFfmpegPath: string | null | undefined): void {
+  const ffmpeg = ffmpegPathFor(requestFfmpegPath);
+  const result = runToolSync(ffmpeg, 'ffmpeg', 'ffmpegPath', args);
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    const message = result.stderr.trim();
+    throw new Error(message || `ffmpeg exited with code ${result.status}`);
+  }
+}
+
+function ensureParent(file: string): void {
+  const directory = path().dirname(file);
+  if (directory && directory !== '.') fs().mkdirSync(directory, { recursive: true });
+}
+
+/** The media tools found now (ffmpeg/ffprobe), for `Media.findTools` on Node. */
+export function findMediaTools(): { ffmpeg?: string; ffprobe?: string } {
+  const configured = configuredTools();
+  const ffmpeg = nonBlank(configured.ffmpeg) ?? findOnPath('ffmpeg');
+  const ffprobe =
+    nonBlank(configured.ffprobe) ?? ffprobeSibling(configured.ffmpeg) ?? findOnPath('ffprobe');
+  return {
+    ...(ffmpeg ? { ffmpeg } : {}),
+    ...(ffprobe ? { ffprobe } : {}),
+  };
+}
+
+export interface ExtractFramesExportRequest {
+  onProgress?: ProgressCallback;
+  input: string;
+  outputDir: string;
+  fps?: number | null;
+  start?: number | null;
+  end?: number | null;
+  pixelFormat?: string | null;
+  count?: number | null;
+  width?: number | null;
+  height?: number | null;
+  ffmpegPath?: string | null;
+}
+
+export interface EncodeVideoExportRequest {
+  onProgress?: ProgressCallback;
+  inputPattern: string;
+  output: string;
+  fps: number;
+  codec?: string | null;
+  crf?: number | null;
+  pixelFormat?: string | null;
+  ffmpegPath?: string | null;
+  ffprobePath?: string | null;
+}
+
+export interface ExtractAudioExportRequest {
+  onProgress?: ProgressCallback;
+  input: string;
+  output: string;
+  ffmpegPath?: string | null;
+}
+
+/** Extracts image frames with the system ffmpeg on Node (`Media.extractFrames`). */
+export function extractFramesSync(request: ExtractFramesExportRequest): {
+  count: number;
+  outputDir: string;
+  pattern: string;
+} {
+  const outputDir = request.outputDir;
+  fs().mkdirSync(outputDir, { recursive: true });
+  const pattern = path().join(outputDir, 'frame_%04d.png');
+  const args = ['-y', '-v', 'error'];
+  if (request.start !== undefined && request.start !== null) {
+    args.push('-ss', String(request.start));
+  }
+  args.push('-i', request.input);
+  if (request.end !== undefined && request.end !== null) {
+    const start = request.start ?? 0;
+    args.push('-t', String(Math.max(0, request.end - start)));
+  }
+  const filters: string[] = [];
+  if (request.fps !== undefined && request.fps !== null) {
+    filters.push(`fps=${request.fps}`);
+  }
+  if (
+    (request.width !== undefined && request.width !== null) ||
+    (request.height !== undefined && request.height !== null)
+  ) {
+    const width = request.width ?? -2;
+    const height = request.height ?? -2;
+    filters.push(`scale=${width}:${height}`);
+  }
+  if (filters.length > 0) args.push('-vf', filters.join(','));
+  if (request.pixelFormat) args.push('-pix_fmt', request.pixelFormat);
+  if (request.count !== undefined && request.count !== null) {
+    args.push('-frames:v', String(request.count));
+  }
+  args.push('-start_number', '0');
+  args.push(pattern);
+  runFfmpegSync(args, request.ffmpegPath);
+  const count = fs()
+    .readdirSync(outputDir)
+    .filter(entry => entry.startsWith('frame_')).length;
+  return { count, outputDir, pattern: 'frame_%04d.png' };
+}
+
+/** Encodes an image sequence with the system ffmpeg on Node (`Media.encodeVideo`). */
+export function encodeVideoSync(request: EncodeVideoExportRequest): MediaInfo {
+  ensureParent(request.output);
+  const args = [
+    '-y',
+    '-v',
+    'error',
+    '-framerate',
+    String(request.fps),
+    '-i',
+    request.inputPattern,
+    '-c:v',
+    request.codec ?? 'libx264',
+    '-pix_fmt',
+    request.pixelFormat ?? 'yuv420p',
+  ];
+  if (request.crf !== undefined && request.crf !== null) {
+    args.push('-crf', String(request.crf));
+  }
+  args.push(request.output);
+  runFfmpegSync(args, request.ffmpegPath);
+  return probeOutputSync(request.output, request.ffprobePath);
+}
+
+/** Extracts a media file's audio with the system ffmpeg on Node (`Media.extractAudio`). */
+export function extractAudioSync(request: ExtractAudioExportRequest): { ok: true } {
+  ensureParent(request.output);
+  runFfmpegSync(
+    ['-y', '-v', 'error', '-i', request.input, '-vn', request.output],
+    request.ffmpegPath
+  );
+  return { ok: true };
 }

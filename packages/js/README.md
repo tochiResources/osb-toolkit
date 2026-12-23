@@ -8,16 +8,16 @@ github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolk
 Every entry point exports the same SDK. They differ in the bridge and the IO
 contexts they install:
 
-| Import                             | Bridge / IO contexts                                                                       |
-| ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| `@tochii/osb-sdk-js`               | WASM bridge, Node and browser                                                              |
-| `@tochii/osb-sdk-js/async`         | WASM bridge, Node and browser, with an async WASM initializer                              |
-| `@tochii/osb-sdk-js/async/node`    | WASM bridge, Node plus memory, with an async WASM initializer                              |
-| `@tochii/osb-sdk-js/async/browser` | WASM bridge, browser (in-memory), with an async WASM initializer                           |
-| `@tochii/osb-sdk-js/node`          | WASM bridge, Node plus the in-memory host (`filesystem: 'memory'`)                         |
-| `@tochii/osb-sdk-js/native`        | native `osb-native-js` FFI bridge, native context by default; can switch to browser/memory |
-| `@tochii/osb-sdk-js/browser`       | WASM bridge, browser (in-memory) only                                                      |
-| `@tochii/osb-sdk-js/core`          | WASM bridge, Node and browser (the non-runtime stateless API)                              |
+| Import                             | Bridge / IO contexts                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| `@tochii/osb-sdk-js`               | WASM bridge, Node and browser                                                  |
+| `@tochii/osb-sdk-js/async`         | WASM bridge, Node and browser, with an async WASM initializer                  |
+| `@tochii/osb-sdk-js/async/node`    | WASM bridge, Node plus memory, with an async WASM initializer                  |
+| `@tochii/osb-sdk-js/async/browser` | WASM bridge, browser (in-memory), with an async WASM initializer               |
+| `@tochii/osb-sdk-js/node`          | WASM bridge, Node plus the in-memory host (`filesystem: 'memory'`)             |
+| `@tochii/osb-sdk-js/native`        | native `osb-native-js` FFI bridge, native filesystem only (requires the addon) |
+| `@tochii/osb-sdk-js/browser`       | WASM bridge, browser (in-memory) only                                          |
+| `@tochii/osb-sdk-js/core`          | WASM bridge, Node and browser (the non-runtime stateless API)                  |
 
 The main entry point imports neither `/node`, `/native` nor `/browser`, so a
 bundle ships only the hosts of the entry point it imports.
@@ -29,17 +29,73 @@ be used directly without creating a client.
 
 ### Native FFI entry
 
-`@tochii/osb-sdk-js/native` uses the `osb-native-js` Node-API addon
-(`crates/osb-native-js`, built on the Rust `osb-sdk`) for synchronous calls
-directly into the native engine, avoiding the JS/memory/native file IO bridge.
-Its default IO context is `native` (the real filesystem); call
-`resolveFilesystem('memory')`, `createStoryboard({ filesystem: 'memory' }, ...)`
-or `createClient(undefined, 'browser')` to switch to the in-memory browser host,
-and `resolveFilesystem('native')` to switch back. The addon is loaded from
-`globalThis.__osbtk_native`, `globalThis.__osbtk_native_path`,
-`OSBTK_NATIVE_PATH`, or `osb_native_js.node` next to the package dist. When the
-addon is unavailable the entry falls back to the WASM bridge, using the Node
-filesystem host on Node so files still go to disk rather than to memory.
+`@tochii/osb-sdk-js/native` uses the `osb-native-js` Node-API native
+library (`crates/osb-native-js`, built on the Rust `osb-sdk`) for synchronous
+calls directly into the native engine, avoiding the JS/memory/native file IO
+bridge. The library is a regular native shared library (`osb_native_js.dll` on
+Windows, `osb_native_js.so` on Linux, `osb_native_js.dylib` on macOS), loaded
+with `process.dlopen`. Its IO context is the native filesystem; there is no
+WASM/browser fallback on this entry point.
+
+Importing it without an installed native library for the current platform throws
+`OSBTK_NATIVE_ADDON_UNAVAILABLE`. If the library exists but cannot be loaded
+(for example a corrupt file, wrong architecture or missing system dependency),
+the compiler/loader error is preserved as `cause` on an
+`OSBTK_NATIVE_ADDON_LOAD_FAILED` error together with the attempted `path`. A
+library that loads but does not export the expected SDK functions throws
+`OSBTK_NATIVE_ADDON_INVALID`. To use a downloaded or local build, set
+`OSBTK_NATIVE_PATH` or `OSBTK_NATIVE_ADDON` to its path (relative paths are
+resolved from the process working directory).
+
+The native library is not bundled in the npm tarball. The package's `postinstall`
+script installs the version- and target-suffixed artifact for the current
+platform (`osb_native_js-<version>-<platform>-<arch>.dll`/`.so`/`.dylib`) into
+`native/<platform>-<arch>/osb_native_js.dll`/`.so`/`.dylib`. It first looks in the
+repository's `libs/native/` directory when the package is used from a checkout,
+then downloads the matching artifact from the GitHub releases page. Supported
+targets are `windows-x64`, `windows-x86`, `windows-arm64`, `linux-x64`,
+`linux-x86`, `linux-arm64`, `linux-arm`, `macos-x64` and `macos-arm64`. Set
+`OSBTK_NATIVE_URL` to override the download URL or
+`OSBTK_SKIP_NATIVE_POSTINSTALL=1` to skip installation.
+
+To let the `postinstall` script run when installing the package (required for
+`@tochii/osb-sdk-js/native`), allow install scripts in your package manager:
+for Yarn 4 set `enableScripts: true` in `.yarnrc.yml`, for pnpm 10 approve the
+`@tochii/osb-sdk-js` build (`pnpm approve-builds` or
+`onlyBuiltDependencies`), and for npm avoid `--ignore-scripts`. You can also
+download the desired file manually from the GitHub release into
+`libs/native/` (and rebuild the package/install hook) or point
+`OSBTK_NATIVE_PATH` at it.
+
+### Progress callbacks
+
+Every generated export/import client method accepts an optional
+`onProgress(event)` callback in its options object. This includes storyboard
+video/GIF/frame exports, media extraction/encoding, storyboard/beatmap/archive
+import/export, project pack/unpack, After Effects document reads and writes,
+asset copies and runtime storyboard imports.
+
+```ts
+import { createClient } from '@tochii/osb-sdk-js';
+
+const client = createClient();
+await client.media.exportStoryboardVideo(text, mapsetDir, output, 1280, 720, {
+  fps: 60,
+  onProgress(event) {
+    // { operation, phase, current, total?, fraction?, percent?, message?, done }
+    console.log(`${event.operation} ${event.phase} ${event.percent?.toFixed(1) ?? 0}%`);
+  },
+});
+```
+
+Events carry the bridge `operation`, the current `phase` (`start`, `parse`,
+`render`, `encode`, `export`, `pack`, `unpack`, `write`, `complete`, ...),
+`current` and optional `total` units, normalized `fraction` (0..1) and `percent`
+(0..100), an optional `message` naming the layer, sprite, animation, sample,
+composition or asset currently being processed, and `done: true` on the final
+event. The same callback works through the WASM, Node host and `/native` FFI
+entries; the stateless `@tochii/osb-sdk-wasm` functions accept `onProgress` on
+their request objects.
 
 ### Asynchronous loading
 

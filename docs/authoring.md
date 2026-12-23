@@ -506,9 +506,11 @@ abstract base classes instead of duplicating operations per class:
   `Line2d` / `Triangle2d` / `Mesh2d`.
 - `Object3d` (abstract) -> `Node3d`, `Sprite3d` (abstract) ->
   `Line3d` / `Triangle3d` / `Mesh3d`.
-- Runtime `Animation` inherits `Sprite`, and the abstract effect generator
+- Runtime `Animation` inherits `Sprite`, the abstract effect generator
   subclasses the abstract generated `Generator` base and adds abstract
-  `generate()`.
+  `generate()`, and the effect-layer clients `EffectLayer`/`EffectLayer2d`/
+  `EffectLayer3d` derive from `Layer`/`Layer2d`/`Layer3d` with the effect
+  add/remove/get operations.
 
 Base classes cannot be instantiated directly; the 2D and 3D trees stay
 independent so 2D operations never leak into 3D leaves. Shared operations such
@@ -593,6 +595,42 @@ Group handles are shared with layer handles, so `layer.createGroup()` and
 `group.createGroup()` nest groups, and sprites created inside a transformed
 group export with the group transform baked in.
 
+### Effect layers and effect factories
+
+`EffectLayer`, `EffectLayer2d` and `EffectLayer3d` are layer clients created by
+`StoryboardObjectGenerator` (`createEffectLayer`, `getEffectLayer` and the
+`*2d`/`*3d` variants). An effect layer behaves like an After Effects adjustment
+layer: effects added to it apply recursively to its sprites, sprite groups,
+2D/3D nodes and all of their descendants, and are preserved on the generated
+storyboard layers, sprites and scene objects. They expose `addEffect`,
+`addEffects`, `removeEffect`, `removeEffects`, `getEffect` and `getEffects`,
+with positional overloads (`addEffect(effect)`, `removeEffect(index)`,
+`getEffect(index)`, ...) alongside the options-object forms.
+
+All 308 EffectCraft effects have static factory classes named
+`<Category>Effects` (for example `BlurSharpenEffects`, `ColorCorrectionEffects`,
+`StylizeEffects`, `ThreeDChannelEffects`, ...) with a `create<Effect>(...)`
+operation per effect. A factory takes the effect's visible parameters and
+merges EffectCraft's defaults, returning the unified `Effect` model:
+
+```ts
+await createStoryboard(async generator => {
+  const world = generator.createWorld();
+  const blur = BlurSharpenEffects.createGaussianBlur({ blurriness: 12 });
+  const adjustment = world.createEffectLayer2d({
+    name: 'Adjustments',
+    osbLayer: OsbLayer.Foreground,
+  });
+  adjustment.addEffect(blur);
+  const effects = adjustment.getEffects().effects;
+  return generator.generate();
+});
+```
+
+After Effects import preserves both a layer's own effects and the effects of
+adjustment layers above it as storyboard effect metadata on the baked layers,
+sprites and nodes instead of discarding them.
+
 ## Worlds, scenes, cameras and timelines
 
 A generator runtime has **one world** and can create **multiple scenes**.
@@ -651,6 +689,31 @@ const context = await sb.activeContext({ time: 0 });
 The stateless `World.*` and `TimelineContext.*` clients provide the same value
 operations (`assignMapset`, `assignDifficulty`, `selectMapset`,
 `selectDifficulty`, `activeBeatmap`, `contextInfo`) for editor tooling.
+
+**3D depth ordering.** 3D bakes (`depthSort`, on by default) order visible
+sprites that overlap on screen by camera/painter depth (the projected camera
+depth combined with accumulated `zDepth`; nearer sprites draw last, on top).
+Sprites that do not overlap keep their node/index order. When the relation
+changes over an animated bake — a depth crossing, or an overlap starting or
+ending while depth and index order disagree — the affected sprites are cut at
+the transition with the command-cutting span helpers and emitted as time-clipped
+OSB sprites, with `depthBuckets` mapping automatic sprites into osu! layers.
+Explicit `osbLayer` choices are preserved, and 2D scenes embedded in `Node3d`
+participate in 3D ordering unless their nodes set an explicit layer.
+
+**Occlusion and culling.** Hidden-surface removal is configurable through
+`OcclusionOptions` on `GenerateOptions.occlusion` (and
+`Generator.createGenerateOptions`), `AeStoryboardOptions.occlusion`,
+`BakeOptions.occlusion`, and camera create/configure/state-input options.
+`method` selects `auto` (the default), `none`, `painter`, `zBuffer`,
+`visibility` or `invertedHull`; explicit toggles (`occlusionCulling`,
+`hiddenSurfaceRemoval`, `visibleSurfaceDetermination`, `zBuffering`, `painter`,
+`visibility`, `invertedHull`, `frontFaceCulling`, `backfaceCulling`) select and
+override the same passes. The default `auto` resolves to painter depth ordering
+with backface culling, preserving the previous default output; `invertedHull`
+swaps the default to front-face culling. Options apply to all sprites by
+default, or can target individual sprites with `allSprites`, `sprites` (indices)
+and `spriteNames`; `2d` and `3d` hold recursive per-dimension overrides.
 
 ## Layer objects, command sampling and generate options
 
@@ -737,7 +800,41 @@ keyframes (sampled, clipped, intensities baked, offsets applied, loops unrolled)
 and plain sprites on their commands. You can then inspect them with `commands`
 or the object values without generating a storyboard.
 
+## Media export and hardware acceleration
+
+`Media.exportStoryboardVideo`, `Media.exportStoryboardGIF` and
+`Media.exportStoryboardFrames` render the storyboard in the native engine and
+encode or write it directly. Frame rendering uses the GPU compositor when
+`hardwareAcceleration` is enabled (the default) and a hardware adapter is
+available; `backend` (`auto`/`cpu`/`gpu`), `gpuIndex`, `gpuAdapter`,
+`cpuCores`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb` and `maxMemoryMb`
+select and bound the processing resources. Setting `hardwareAcceleration: false`
+forces CPU rendering.
+
+Video encoding is native-first through the pure-Rust `craft-libs` codecs:
+MP4/MOV with H.264, HEVC, AV1 or ProRes video and AAC or PCM audio, and
+WebM/Matroska with VP8, VP9 or AV1 video and Opus audio. `Media.info` probes
+media with pure Rust first (ISO BMFF MP4/MOV, Matroska/WebM, Ogg, WAV, AIFF,
+FLAC, MP3, ADTS/AAC and images), and hitsounds are decoded natively too.
+`ffmpeg` and `ffprobe` are explicit fallbacks: requests with an explicit
+`ffmpegPath`/`ffprobePath`, unsupported codec/container combinations, or
+attached video thumbnails use the system tools when available. In the browser,
+storyboard videos fall back to WebCodecs through Mediabunny, and the matching
+`hardwareAcceleration` hint is passed to the browser encoder. `Media.extractFrames`,
+`Media.encodeVideo` and `Media.extractAudio` still use `ffmpeg`.
+
 ## After Effects baking and native storyboard features
+
+`AfterEffects.buildAep` builds an editable After Effects project document from
+a `Storyboard` model or an `ImportPlan` without After Effects (or ExtendScript)
+running: it lays out the `(Main)` and per-layer/samples compositions, imports
+image/sequence/audio footage (resolved against `options.mapsetPath` when given),
+creates video/audio layers with visibility windows, markers, blend modes and
+samples, and writes animated position/scale/rotation/opacity transform channels
+as multi-axis keyframes (spatial position/anchor keys, per-dimension scale
+temporal eases, frame-baked non-linear easings). Pass the returned `AeDocument`
+to `AfterEffects.writeAep` (optionally with `path`) to save the `.aep` binary
+and verify the image with `AfterEffects.parseAep` or `parseDocument`.
 
 The After Effects importer prefers native storyboard features whenever a layer
 can be represented without rasterizing whole frames. Transform channels keep
@@ -748,3 +845,17 @@ animators bake into per-glyph sprites with sampled `M`/`V`/`R`/`F`/`C`
 channels, and glyph texture changes use texture-swapping spans instead of frame
 sequences. Image-generation effect/text parameters also sample keyed values
 with their named easing, cubic-bezier control points and hold segments.
+
+
+## Progress callbacks
+
+Export and import operations accept an optional `onProgress(event)` callback
+on their options object (see the JavaScript SDK README for the event shape).
+The Rust core exposes the same sink through
+`osb_native::exec_with_progress(request, callback)` and
+`osb_native::runtime_exec_with_progress(runtime, request, callback)`;
+events are JSON strings with `operation`, `phase`, `current`, optional
+`total`/`fraction`/`percent`/`message` and `done`. When available, `message`
+names the layer, sprite, animation, sample, composition or asset currently being
+processed (for example `composition (Main) Storyboard Import` or
+`layer Foreground · sprite "sb/dot.png"`).

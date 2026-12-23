@@ -1,4 +1,7 @@
-//! Node-API addon exposing the native Rust `osb-sdk` to Node, Bun and Deno.
+//! Node-API native library exposing the native Rust `osb-sdk` to Node, Bun and Deno.
+//!
+//! Built as a regular shared library (`.dll`/`.so`/`.dylib`), not a `.node`
+//! extension; the JavaScript loader opens it with `process.dlopen`.
 //!
 //! The surface is intentionally tiny: `exec`/`version` for the stateless
 //! engine and a `Runtime` handle (`createRuntime`/`runtimeExec`/`runtimeFree`)
@@ -89,6 +92,14 @@ extern "C" {
     ) -> i32;
     fn napi_get_value_external(env: napi_env, value: napi_value, result: *mut *mut c_void) -> i32;
     fn napi_get_undefined(env: napi_env, result: *mut napi_value) -> i32;
+    fn napi_call_function(
+        env: napi_env,
+        recv: napi_value,
+        func: napi_value,
+        argc: usize,
+        argv: *const napi_value,
+        result: *mut napi_value,
+    ) -> i32;
     fn napi_throw_error(env: napi_env, code: *const c_char, message: *const c_char) -> i32;
 }
 
@@ -286,6 +297,33 @@ unsafe extern "C" fn js_exec(env: napi_env, info: napi_callback_info) -> napi_va
     })
 }
 
+fn call_progress(env: napi_env, callback: napi_value, event_json: &str) {
+    unsafe {
+        let mut undefined = ptr::null_mut();
+        if napi_get_undefined(env, &mut undefined) != 0 {
+            return;
+        }
+        let argument = make_string(env, event_json);
+        let args = [argument];
+        let mut result = ptr::null_mut();
+        let _ = napi_call_function(env, undefined, callback, 1, args.as_ptr(), &mut result);
+    }
+}
+
+unsafe extern "C" fn js_exec_with_progress(env: napi_env, info: napi_callback_info) -> napi_value {
+    guarded(env, || {
+        let argv = callback_args::<2>(env, info)?;
+        let request = get_string(env, argv[0])?;
+        let callback = argv[1];
+        let env_ptr = env;
+        let callback_ptr = callback;
+        let result = osb_sdk::bridge::exec_with_progress(&request, move |event| {
+            call_progress(env_ptr, callback_ptr, event);
+        });
+        Ok(make_string(env, &result))
+    })
+}
+
 unsafe extern "C" fn js_exec_blob(env: napi_env, info: napi_callback_info) -> napi_value {
     guarded(env, || {
         let argv = callback_args::<2>(env, info)?;
@@ -296,16 +334,11 @@ unsafe extern "C" fn js_exec_blob(env: napi_env, info: napi_callback_info) -> na
         check(napi_create_object(env, &mut object))?;
         let meta = make_string(env, &result.meta);
         let bytes = make_bytes(env, &result.bytes)?;
+        check(napi_set_named_property(env, object, c"meta".as_ptr(), meta))?;
         check(napi_set_named_property(
             env,
             object,
-            b"meta\0".as_ptr().cast(),
-            meta,
-        ))?;
-        check(napi_set_named_property(
-            env,
-            object,
-            b"bytes\0".as_ptr().cast(),
+            c"bytes".as_ptr(),
             bytes,
         ))?;
         Ok(object)
@@ -345,6 +378,27 @@ unsafe extern "C" fn js_runtime_exec(env: napi_env, info: napi_callback_info) ->
     })
 }
 
+unsafe extern "C" fn js_runtime_exec_with_progress(
+    env: napi_env,
+    info: napi_callback_info,
+) -> napi_value {
+    guarded(env, || {
+        let argv = callback_args::<3>(env, info)?;
+        let slot = runtime_slot(env, argv[0])?;
+        let request = get_string(env, argv[1])?;
+        let callback = argv[2];
+        let Some(runtime) = (*slot).runtime.as_mut() else {
+            return Err("runtime has already been disposed".to_string());
+        };
+        let env_ptr = env;
+        let callback_ptr = callback;
+        let result = runtime.exec_with_progress(&request, move |event| {
+            call_progress(env_ptr, callback_ptr, event);
+        });
+        Ok(make_string(env, &result))
+    })
+}
+
 unsafe extern "C" fn js_runtime_free(env: napi_env, info: napi_callback_info) -> napi_value {
     guarded(env, || {
         let argv = callback_args::<1>(env, info)?;
@@ -372,12 +426,17 @@ unsafe extern "C" fn finalize_runtime(_env: napi_env, data: *mut c_void, _hint: 
 }
 
 fn register(env: napi_env, exports: napi_value) -> Result<(), String> {
-    let functions: [(&[u8], napi_callback); 6] = [
+    let functions: [(&[u8], napi_callback); 8] = [
         (b"version\0", Some(js_version)),
         (b"exec\0", Some(js_exec)),
+        (b"execWithProgress\0", Some(js_exec_with_progress)),
         (b"execBlob\0", Some(js_exec_blob)),
         (b"createRuntime\0", Some(js_create_runtime)),
         (b"runtimeExec\0", Some(js_runtime_exec)),
+        (
+            b"runtimeExecWithProgress\0",
+            Some(js_runtime_exec_with_progress),
+        ),
         (b"runtimeFree\0", Some(js_runtime_free)),
     ];
     for (name, callback) in functions {

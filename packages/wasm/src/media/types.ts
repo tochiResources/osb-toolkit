@@ -1,4 +1,5 @@
 // Types shared by the WASM media hosts (browser Mediabunny, Node ffmpeg).
+import type { ProgressCallback } from '../runtime/progress.js';
 
 /** A media file's metadata (the `MediaInfo` model). */
 export interface MediaInfo {
@@ -97,12 +98,15 @@ export interface WebVideoSettings {
   thumbnailMimeType?: string;
   /** A temporary WAV of the beatmap hitsounds aligned to the video. */
   hitsoundPath?: string;
+  /** WebCodecs hardware-acceleration hint. */
+  hardwareAcceleration?: 'no-preference' | 'prefer-hardware' | 'prefer-software';
 }
 
 /** A `Media.info` request (the JS SDK's generated request body). */
 export interface MediaInfoRequest {
   path: string;
   ffprobePath?: string | null;
+  onProgress?: ProgressCallback;
 }
 
 /** A `Media.exportStoryboardVideo` request (the JS SDK's generated request body). */
@@ -142,4 +146,14 @@ export interface StoryboardVideoExportRequest {
   audioBitrate?: number | null;
   ffmpegPath?: string | null;
   ffprobePath?: string | null;
+  backend?: 'auto' | 'cpu' | 'gpu' | null;
+  hardwareAcceleration?: boolean | null;
+  maxCpuCores?: number | null;
+  cpuCores?: number[] | null;
+  maxGpuVramMb?: number | null;
+  gpuIndex?: number | null;
+  gpuAdapter?: string | null;
+  maxGpuFrames?: number | null;
+  maxMemoryMb?: number | null;
+  onProgress?: ProgressCallback;
 }
