@@ -59,7 +59,8 @@
         "diagrams": "tsx scripts/render-diagrams.ts",
         "bench": "tsx scripts/bench.ts",
         "render:video": "tsx scripts/render-video.ts",
-        "render:video:full": "tsx scripts/render-video.ts full",
+        "render:video:full": "yarn render:video full",
+        "docs": "yarn workspace @tochii/osb-toolkit-docs",
         "docs:examples": "tsx scripts/generate-example-docs.ts",
         "docs:reference": "tsx scripts/generate-sdk-reference.ts",
         "docs:generate": "yarn docs:examples && yarn docs:reference && yarn diagrams",
@@ -67,8 +68,7 @@
         "dbx:sync": "dbx sync --recursive",
         "dbx:watch": "dbx watch",
         "commitlint": "commitlint",
-        "postinstall": "vp hooks enable",
-        "docs": "yarn workspace @tochii/osb-toolkit-docs"
+        "postinstall": "vp hooks enable"
     },
     "resolutions": {
         "dompurify": "^3.5.1",
