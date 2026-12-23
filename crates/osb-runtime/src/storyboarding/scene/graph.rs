@@ -83,6 +83,9 @@ pub struct ResolvedChannels2d {
     pub origin: OsbOrigin,
     /// The osu! layer the sprite is written to.
     pub layer: OsbLayer,
+    /// Whether `layer` came from an explicit node/ancestor layer rather than
+    /// the default.
+    pub layer_explicit: bool,
     /// Whether the sprite is additive.
     pub additive: bool,
     /// Whether the sprite is horizontally flipped.
@@ -210,11 +213,21 @@ impl Scene2d {
         for child in &camera.children {
             collect_leaves(child.as_ref(), None, &mut Vec::new(), &mut leaves);
         }
-        let resolve = |(chain, leaf, layer): &Leaf<'_>| {
+        let resolve = |(chain, leaf, layer, layer_explicit): &Leaf<'_>| {
             // One sprite per active span, sampled exactly inside it.
             span_times(&times, &chain_activity(chain))
                 .into_iter()
-                .flat_map(|times| resolve_leaf(camera, chain, *leaf, *layer, &times, options))
+                .flat_map(|times| {
+                    resolve_leaf(
+                        camera,
+                        chain,
+                        *leaf,
+                        *layer,
+                        *layer_explicit,
+                        &times,
+                        options,
+                    )
+                })
                 .collect::<Vec<_>>()
         };
         let resolved: Vec<Vec<ResolvedChannels2d>> = if options.multithreaded && leaves.len() > 1 {

@@ -1722,3 +1722,140 @@ fn layer3d_sprite_lod_dof_fallbacks_use_fallback_texture_in_bake() {
         "{foreground}"
     );
 }
+
+#[test]
+fn effect_layer_operations_attach_recursively() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let layer = run(
+        &mut runtime,
+        serde_json::json!({ "op": "StoryboardObjectGenerator.createEffectLayer2d", "name": "Adjustments", "osbLayer": "Foreground" }),
+    );
+    assert_eq!(layer["name"], "Adjustments");
+    let effect = serde_json::json!({
+        "id": "ec.blur.gaussian",
+        "name": "Gaussian Blur",
+        "category": "Blur & Sharpen",
+        "params": { "blurriness": 12.0 }
+    });
+    let added = run(
+        &mut runtime,
+        serde_json::json!({ "op": "EffectLayer2d.addEffect", "layer": layer, "effect": effect }),
+    );
+    assert_eq!(added["name"], "Gaussian Blur");
+    assert_eq!(added["params"]["blurriness"], 12.0);
+    let sprite = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Layer2d.createSprite", "layer": layer, "texturePath": "sb/dot.png" }),
+    );
+    assert_eq!(sprite["effects"][0]["name"], "Gaussian Blur");
+    let effects = run(
+        &mut runtime,
+        serde_json::json!({ "op": "EffectLayer2d.getEffects", "layer": layer }),
+    );
+    assert_eq!(effects["effects"].as_array().unwrap().len(), 1);
+    let storyboard = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.generate" }),
+    );
+    let adjustment = storyboard["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["identifier"] == "Adjustments")
+        .unwrap();
+    assert_eq!(adjustment["effects"][0]["name"], "Gaussian Blur");
+    assert_eq!(
+        adjustment["sprites"][0]["effects"][0]["name"],
+        "Gaussian Blur"
+    );
+    let removed = run(
+        &mut runtime,
+        serde_json::json!({ "op": "EffectLayer2d.removeEffect", "layer": layer, "index": 0 }),
+    );
+    assert_eq!(removed["name"], "Gaussian Blur");
+}
+
+#[test]
+fn effect_factory_operations_return_configured_effects() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let effect = run(
+        &mut runtime,
+        serde_json::json!({ "op": "BlurSharpenEffects.createGaussianBlur", "blurriness": 24.0, "dimensions": 1, "repeatEdge": false }),
+    );
+    assert_eq!(effect["id"], "ec.blur.gaussian");
+    assert_eq!(effect["name"], "Gaussian Blur");
+    assert_eq!(effect["category"], "Blur & Sharpen");
+    assert_eq!(effect["params"]["blurriness"], 24.0);
+    assert_eq!(effect["params"]["dimensions"], 1);
+    assert_eq!(effect["params"]["repeatEdge"], false);
+    let glow = run(
+        &mut runtime,
+        serde_json::json!({ "op": "StylizeEffects.createGlow" }),
+    );
+    assert_eq!(glow["id"], "ec.stylize.glow");
+    assert!(glow["params"].is_object());
+}
+
+#[test]
+fn camera3d_configure_merges_occlusion_options() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let info = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Camera3d.configure",
+            "object": { "name": "cam" },
+            "occlusion": { "method": "zBuffer", "frontFaceCulling": true, "3d": { "backfaceCulling": false } }
+        }),
+    );
+    assert_eq!(info["occlusion"]["method"], "zBuffer");
+    assert_eq!(info["occlusion"]["frontFaceCulling"], true);
+}
+
+#[test]
+fn effect_layer_updates_refresh_existing_sprites_without_duplicates() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let _world = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.createWorld" }),
+    );
+    let layer = run(
+        &mut runtime,
+        serde_json::json!({ "op": "StoryboardObjectGenerator.createEffectLayer2d", "name": "Adjustments", "osbLayer": "Foreground" }),
+    );
+    let _sprite = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Layer2d.createSprite", "layer": layer, "texturePath": "sb/dot.png" }),
+    );
+    let blur = serde_json::json!({ "id": "ec.blur.gaussian", "name": "Gaussian Blur", "category": "Blur & Sharpen", "params": { "blurriness": 12.0 } });
+    let glow = serde_json::json!({ "id": "ec.stylize.glow", "name": "Glow", "category": "Stylize", "params": { "radius": 10.0 } });
+    run(
+        &mut runtime,
+        serde_json::json!({ "op": "EffectLayer2d.addEffect", "layer": layer, "effect": blur }),
+    );
+    run(
+        &mut runtime,
+        serde_json::json!({ "op": "EffectLayer2d.addEffects", "layer": layer, "effects": [glow] }),
+    );
+    run(
+        &mut runtime,
+        serde_json::json!({ "op": "EffectLayer2d.removeEffect", "layer": layer, "index": 0 }),
+    );
+    let storyboard = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.generate" }),
+    );
+    let adjustment = storyboard["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["identifier"] == "Adjustments")
+        .unwrap();
+    assert_eq!(adjustment["effects"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        adjustment["sprites"][0]["effects"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+}

@@ -331,13 +331,44 @@ pub fn plan_bakes(project: &AeProject, options: &BakePlanOptions) -> BakePlan {
             }
         }
     }
-    for composition in project.compositions() {
-        if options
-            .composition
-            .as_ref()
-            .is_some_and(|name| *name != composition.name)
-        {
-            continue;
+    let compositions: Vec<&crate::after_effects::AeItem> = project
+        .compositions()
+        .filter(|composition| {
+            !options
+                .composition
+                .as_ref()
+                .is_some_and(|name| *name != composition.name)
+        })
+        .collect();
+    let tracking = osb_core::progress::active();
+    let total_layers: usize = compositions
+        .iter()
+        .map(|composition| {
+            composition
+                .layers
+                .iter()
+                .filter(|layer| options.include_invisible || layer.visible)
+                .count()
+        })
+        .sum();
+    let total_events = (total_layers + compositions.len()) as f64;
+    if tracking {
+        osb_core::progress::report("plan", 0.0, Some(total_events));
+    }
+    let mut done = 0usize;
+    for composition in compositions {
+        if tracking {
+            done += 1;
+            osb_core::progress::report_with_message(
+                "plan",
+                done as f64,
+                Some(total_events),
+                Some(format!(
+                    "composition {} · {} layers",
+                    composition.name,
+                    composition.layers.len()
+                )),
+            );
         }
         let frame_rate = options.frame_rate.filter(|rate| *rate > 0.0).unwrap_or(
             if composition.frame_rate > 0.0 {
@@ -356,6 +387,24 @@ pub fn plan_bakes(project: &AeProject, options: &BakePlanOptions) -> BakePlan {
             } else {
                 classify(layer, composition, options, &resolved)
             };
+            if tracking {
+                done += 1;
+                let treatment = match treatment {
+                    LayerTreatment::Native => "native",
+                    LayerTreatment::Bake => "bake",
+                    LayerTreatment::Synthesize => "synthesize",
+                    LayerTreatment::Skip => "skip",
+                };
+                osb_core::progress::report_with_message(
+                    "plan",
+                    done as f64,
+                    Some(total_events),
+                    Some(format!(
+                        "composition {} · layer {} · {:?} -> {treatment}",
+                        composition.name, layer.name, layer.layer_type
+                    )),
+                );
+            }
             let mut entry = BakePlanLayer {
                 composition: composition.name.clone(),
                 layer_id: layer.id,

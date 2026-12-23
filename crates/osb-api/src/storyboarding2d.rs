@@ -275,6 +275,10 @@ pub struct Node2d {
     /// The active level-of-detail level used to select fallbacks.
     #[serde(default)]
     pub lod_level: usize,
+    /// The effects applied to this node and its descendants (inherited from
+    /// an effect layer or configured directly).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub effects: Vec<crate::effect::Effect>,
     /// Depth-of-field fallback textures.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub dof_sprites: Vec<crate::runtime_objects::DOFSpriteInfo>,

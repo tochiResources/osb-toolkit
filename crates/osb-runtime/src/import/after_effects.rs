@@ -204,6 +204,10 @@ pub struct AeStoryboardOptions {
     /// Fade/clip layers near or behind the camera (default true).
     #[serde(default = "default_true")]
     pub projection_depth_fade: bool,
+    /// Occlusion culling / hidden-surface removal / visible-surface
+    /// determination options applied to the bake.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<crate::storyboarding3d::OcclusionOptions>,
 }
 
 impl Default for AeStoryboardOptions {
@@ -251,6 +255,7 @@ impl Default for AeStoryboardOptions {
             projection: super::AeProjectionMode::Auto,
             projection_warp: true,
             projection_depth_fade: true,
+            occlusion: None,
         }
     }
 }
@@ -450,6 +455,42 @@ pub struct BakedLayer {
     pub name: String,
     /// The baked object.
     pub object: BakedObject,
+    /// The effects attached to this layer (own effects plus the effects of
+    /// adjustment layers above it), preserved as storyboard effect metadata.
+    pub effects: Vec<crate::storyboarding::StoryboardEffect>,
+}
+
+/// Collects the effects that apply to layer in comp: first the adjustment
+/// layers above it (in stack order), then its own enabled effects.
+pub(super) fn storyboard_effects(
+    comp: &AeItem,
+    layer: &AeLayer,
+) -> Vec<crate::storyboarding::StoryboardEffect> {
+    let mut out = Vec::new();
+    let mut adjustments: Vec<&AeLayer> = super::ae_frames::adjustment_layers(comp, layer);
+    adjustments.sort_by_key(|candidate| candidate.index);
+    for adjustment in adjustments {
+        if !adjustment.effects_enabled {
+            continue;
+        }
+        for effect in &adjustment.effects {
+            if effect.enabled {
+                out.push(crate::storyboarding::StoryboardEffect::from_ae_effect(
+                    effect,
+                ));
+            }
+        }
+    }
+    if layer.effects_enabled {
+        for effect in &layer.effects {
+            if effect.enabled {
+                out.push(crate::storyboarding::StoryboardEffect::from_ae_effect(
+                    effect,
+                ));
+            }
+        }
+    }
+    out
 }
 
 fn audio_volume(layer: &AeLayer) -> f64 {

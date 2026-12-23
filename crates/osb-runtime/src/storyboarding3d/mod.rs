@@ -39,6 +39,7 @@ pub mod r#loop;
 pub mod mesh;
 pub mod meshopt;
 pub mod node;
+pub mod occlusion;
 pub mod optimize;
 pub mod orientation;
 pub mod parser;
@@ -68,6 +69,7 @@ pub use node::{
     state_of, LeafMeta, Line3d, Mesh3d, Node3d, Object3d, Object3dState, RotationMode, Sprite3d,
     SpriteState, TransformTimeline3d, Triangle3d,
 };
+pub use occlusion::{OcclusionMethod, OcclusionOptions, ResolvedOcclusion};
 pub use optimize::{BakedCommand, BakedValue, CommandKind};
 pub use orientation::{
     resolve, AutoFlipSettings, AxisAnchor, BillboardKind, LegacyAxis, ProjectionContext,

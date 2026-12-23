@@ -99,7 +99,7 @@ pub fn generator_generate_scene(value: &Value) -> String {
     let baked = if let Some(scene) = request.scene.scene2d {
         bake_scene2d(&scene, &sampling)
     } else if let Some(scene) = request.scene.scene3d {
-        bake_scene3d(&scene, &sampling)
+        bake_scene3d(&scene, &sampling, options.occlusion.as_ref())
     } else {
         Err("Generator.generateScene requires a 2d or 3d scene".to_string())
     };
@@ -142,6 +142,7 @@ pub(super) fn scene2d_options(sampling: &crate::generate::BakeSampling) -> Scene
 pub(crate) fn bake_scene3d(
     scene: &osb_api::storyboarding3d::Scene3d,
     sampling: &crate::generate::BakeSampling,
+    occlusion: Option<&osb_api::storyboarding3d::OcclusionOptions>,
 ) -> Result<osb_runtime::storyboarding::Storyboard, String> {
     let mut scene_value = serde_json::to_value(scene).map_err(|error| error.to_string())?;
     if let Some(object) = scene_value.as_object_mut() {
@@ -154,6 +155,9 @@ pub(crate) fn bake_scene3d(
     options.time_step = sampling.time_step;
     options.sampling = sampling.sampling;
     options.multithreaded = sampling.multithreaded;
+    if let Some(occlusion) = occlusion {
+        options.occlusion = occlusion.clone();
+    }
     crate::scene3d::attach_scene2d(&mut root, &input.nodes)?;
     let world = World3d {
         root,
@@ -227,6 +231,7 @@ pub(crate) fn empty_node3d() -> Node3d {
         sort_index: None,
         draw_below_parent: None,
         active_spans: Vec::new(),
+        effects: Vec::new(),
         dof_disabled: false,
         lod_disabled: false,
         dof_level: 0,
@@ -283,6 +288,7 @@ pub fn generator_camera3d_value(value: &Value) -> Result<Camera3d, String> {
         name: request.name,
         index: request.index,
         kind: request.kind,
+        occlusion: request.occlusion,
         ..Camera3d::default()
     })
 }

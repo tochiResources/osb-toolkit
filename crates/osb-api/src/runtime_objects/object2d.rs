@@ -209,6 +209,9 @@ pub struct Object2dConfiguration {
     /// Children inherit them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub active_spans: Option<Vec<ActiveSpan>>,
+    /// The effects applied to this object and its descendants.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<crate::effect::Effect>>,
     /// Depth-of-field fallback textures.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dof_sprites: Option<Vec<crate::runtime_objects::DOFSpriteInfo>>,

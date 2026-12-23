@@ -45,17 +45,22 @@ pub fn objects_from_storyboard(storyboard: &Storyboard) -> Vec<BakedLayer> {
         .resolved_export_items()
         .into_iter()
         .map(|item| match item {
-            ExportItemOwned::Sprite { layer, sprite } => BakedLayer {
-                composition: String::new(),
-                osb_layer: layer,
-                name: sprite.name.clone(),
-                object: BakedObject::Sprite(sprite),
-            },
+            ExportItemOwned::Sprite { layer, sprite } => {
+                let effects = sprite.effects.clone();
+                BakedLayer {
+                    composition: String::new(),
+                    osb_layer: layer,
+                    name: sprite.name.clone(),
+                    object: BakedObject::Sprite(sprite),
+                    effects,
+                }
+            }
             ExportItemOwned::Sample { layer, sample } => BakedLayer {
                 composition: String::new(),
                 osb_layer: layer,
                 name: String::new(),
                 object: BakedObject::Sample(sample),
+                effects: Vec::new(),
             },
         })
         .collect()

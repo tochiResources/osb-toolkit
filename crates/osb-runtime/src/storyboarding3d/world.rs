@@ -113,27 +113,67 @@ pub fn bake_to_storyboard(baked: &BakedStoryboard) -> Storyboard {
 
 /// Materializes a baked result: one sprite per baked sprite, onto its osu! layer.
 pub fn write_baked(storyboard: &mut Storyboard, baked: &BakedStoryboard) {
+    if !baked.pieces.is_empty() {
+        for piece in &baked.pieces {
+            let Some(sprite) = baked.sprites.get(piece.sprite) else {
+                continue;
+            };
+            for built in build_baked_sprites(sprite, Some((piece.start, piece.end))) {
+                storyboard.layer(piece.layer).add_sprite(built);
+            }
+        }
+        return;
+    }
     for sprite in &baked.sprites {
         let layer = sprite
             .osb_layer
             .unwrap_or_else(|| OsbLayer::from_index(sprite.layer as usize));
-        let mut built =
-            crate::storyboarding::OsbSprite::new(sprite.sprite_path.clone(), sprite.origin);
-        built.additive = sprite.additive;
-        built.flip_h = sprite.flip_h;
-        {
-            let commands = built.commands_mut();
-            for command in sprite.commands() {
-                let (kind, command) = to_command(&command);
-                commands.entry(kind).or_default().push(command);
-            }
-        }
-        let pieces = built.split_texture_swaps(&sprite.texture_swaps);
-        let target = storyboard.layer(layer);
-        for piece in pieces {
-            target.add_sprite(piece);
+        for built in build_baked_sprites(sprite, None) {
+            storyboard.layer(layer).add_sprite(built);
         }
     }
+}
+
+/// Builds the OSB sprite(s) for a baked sprite, splitting texture swaps and
+/// clipping commands to an optional time range (leaving commands that already
+/// sit inside the range untouched).
+fn build_baked_sprites(
+    sprite: &crate::storyboarding3d::BakedSprite,
+    clip: Option<(f64, f64)>,
+) -> Vec<crate::storyboarding::OsbSprite> {
+    let mut built = crate::storyboarding::OsbSprite::new(sprite.sprite_path.clone(), sprite.origin);
+    built.additive = sprite.additive;
+    built.flip_h = sprite.flip_h;
+    {
+        let commands = built.commands_mut();
+        for command in sprite.commands() {
+            let (kind, command) = to_command(&command);
+            commands.entry(kind).or_default().push(command);
+        }
+    }
+    let pieces = built.split_texture_swaps(&sprite.texture_swaps);
+    let Some((start, end)) = clip else {
+        return pieces;
+    };
+    let mut clipped = Vec::with_capacity(pieces.len());
+    for mut piece in pieces {
+        let Some((piece_start, piece_end)) = piece.command_time_span() else {
+            continue;
+        };
+        if piece_end < start - 1e-9 || piece_start > end + 1e-9 {
+            continue;
+        }
+        let need_start = start > piece_start + 1e-9;
+        let need_end = end < piece_end - 1e-9;
+        if !need_start && !need_end {
+            clipped.push(piece);
+            continue;
+        }
+        if piece.clip_to(need_start.then_some(start), need_end.then_some(end)) {
+            clipped.push(piece);
+        }
+    }
+    clipped
 }
 
 /// Converts a baked command into a runtime command.
@@ -229,7 +269,9 @@ fn sprite_to_object(sprite: ResolvedChannels2d) -> Sprite3d {
     sprite3d.sprite_scale = sprite.scale;
     sprite3d.sprite_rotation = sprite.rotation;
     sprite3d.use_distance_fade = false;
-    sprite3d.node.layer = Some(sprite.layer);
+    if sprite.layer_explicit {
+        sprite3d.node.layer = Some(sprite.layer);
+    }
     for keyframe in sprite.position.keyframes() {
         sprite3d.node.position.add_eased(
             keyframe.time,
@@ -367,6 +409,28 @@ mod tests {
         let overlay = storyboard.layer(OsbLayer::Overlay);
         assert_eq!(overlay.len(), 1);
         assert_eq!(overlay.sprites()[0].texture_path, "sb/dot2d.png");
+    }
+
+    #[test]
+    fn embedded_2d_sprites_participate_in_3d_depth_ordering() {
+        // Near node first (holding a default-layer 2D sprite), far 3D sprite
+        // second: depth ordering must put the far sprite first and the near
+        // embedded 2D sprite last.
+        let mut near_replacement = Node3d::default();
+        near_replacement.position.add(0.0, Vec3::new(0.0, 0.0, 1.0));
+        let mut leaf = Node2d::new("leaf");
+        leaf.add(Box::new(Sprite2d::new("sb/2d-near.png", OsbOrigin::Centre)));
+        near_replacement.scene2d = Some(Box::new(leaf));
+        let mut root = Node3d::default();
+        root.add(Box::new(near_replacement));
+        let mut far = Sprite3d::new("sb/3d-far.png", OsbOrigin::Centre);
+        far.node.position.add(0.0, Vec3::new(0.0, 0.0, -1.0));
+        root.add(Box::new(far));
+        let world = World3d::new(root, facing_camera());
+        let baked = world.baked(&BakeOptions::default(), &Scene2dOptions::default());
+        assert_eq!(baked.sprites.len(), 2);
+        assert_eq!(baked.sprites[0].sprite_path, "sb/3d-far.png");
+        assert_eq!(baked.sprites[1].sprite_path, "sb/2d-near.png");
     }
 
     #[test]

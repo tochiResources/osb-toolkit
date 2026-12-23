@@ -64,7 +64,18 @@ pub fn is_safe_relative_path(value: &str) -> bool {
 pub fn build(entries: &[ArchiveEntry]) -> Vec<u8> {
     let mut index = Vec::with_capacity(entries.len());
     let mut offset = 0;
+    let total = entries.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("pack", 0.0, Some(total as f64));
     for entry in entries {
+        if tracking {
+            osb_core::progress::report_with_message(
+                "pack",
+                (index.len() + 1) as f64,
+                Some(total as f64),
+                Some(format!("entry {}", normalize_path(&entry.path))),
+            );
+        }
         index.push(IndexEntry {
             path: normalize_path(&entry.path),
             offset,
@@ -72,6 +83,7 @@ pub fn build(entries: &[ArchiveEntry]) -> Vec<u8> {
         });
         offset += entry.bytes.len();
     }
+    osb_core::progress::report("pack", total as f64, Some(total as f64));
     let index = serde_json::to_vec(&index).expect("the index serializes");
     let mut out = Vec::with_capacity(HEADER_LENGTH + index.len() + offset);
     out.extend_from_slice(&MAGIC);
@@ -122,29 +134,39 @@ fn gunzip(bytes: &[u8]) -> ProjectResult<Vec<u8>> {
 pub fn unpack(bytes: &[u8]) -> ProjectResult<Vec<ArchiveEntry>> {
     let container = gunzip(bytes)?;
     let (index, payload_start) = read_index(&container)?;
-    index
-        .into_iter()
-        .map(|entry| {
-            if !is_safe_relative_path(&entry.path) {
-                return Err(ProjectError::InvalidArchive(format!(
-                    "unsafe path `{}`",
-                    entry.path
-                )));
-            }
-            let start = payload_start + entry.offset;
-            let end = start + entry.size;
-            if end > container.len() {
-                return Err(ProjectError::InvalidArchive(format!(
-                    "entry `{}` exceeds the payload",
-                    entry.path
-                )));
-            }
-            Ok(ArchiveEntry {
-                path: entry.path,
-                bytes: container[start..end].to_vec(),
-            })
-        })
-        .collect()
+    let total = index.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("unpack", 0.0, Some(total as f64));
+    let mut out = Vec::with_capacity(total);
+    for (index_number, entry) in index.into_iter().enumerate() {
+        if !is_safe_relative_path(&entry.path) {
+            return Err(ProjectError::InvalidArchive(format!(
+                "unsafe path `{}`",
+                entry.path
+            )));
+        }
+        let start = payload_start + entry.offset;
+        let end = start + entry.size;
+        if end > container.len() {
+            return Err(ProjectError::InvalidArchive(format!(
+                "entry `{}` exceeds the payload",
+                entry.path
+            )));
+        }
+        if tracking {
+            osb_core::progress::report_with_message(
+                "unpack",
+                (index_number + 1) as f64,
+                Some(total as f64),
+                Some(format!("entry {}", entry.path)),
+            );
+        }
+        out.push(ArchiveEntry {
+            path: entry.path,
+            bytes: container[start..end].to_vec(),
+        });
+    }
+    Ok(out)
 }
 
 /// List a gzipped archive's entries.

@@ -174,6 +174,138 @@ fn parses_and_writes_after_effects_documents() {
 }
 
 #[test]
+fn builds_an_executable_aep_from_storyboard_and_plan() {
+    let osb = "[Events]\nSprite,Foreground,Centre,\"dot.png\",100,100\n M,0,0,1000,100,200,300,400\n V,0,0,1000,1,1,2,0.5\n R,0,0,1000,0,180\n F,0,0,1000,1,0\n";
+    let storyboard = parse(osb);
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "storyboard": storyboard,
+        "options": { "fps": 30, "planOptions": { "composition": "Test", "width": 640, "height": 480 } }
+    }));
+    assert!(document.get("error").is_none(), "{document}");
+    assert!(document["chunks"]
+        .as_array()
+        .is_some_and(|chunks| !chunks.is_empty()));
+    let binary = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    assert!(binary["report"]["lossless"].as_bool().unwrap(), "{binary}");
+    assert_eq!(binary["bytes"][0], 0x52);
+    let project = call(json!({ "op": "AfterEffects.parseAep", "bytes": binary["bytes"] }));
+    assert!(project.get("error").is_none(), "{project}");
+    let items = project["items"].as_array().unwrap();
+    let foreground = items
+        .iter()
+        .find(|item| item["name"] == "(Foreground) Test")
+        .expect("foreground composition");
+    let layer = foreground["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["name"] == "dot")
+        .expect("sprite layer");
+    let channels = layer["channels"].as_array().unwrap();
+    let channel = |property: &str, axis: &str| {
+        channels
+            .iter()
+            .find(|channel| channel["property"] == property && channel["axis"] == axis)
+            .unwrap_or_else(|| panic!("missing channel {property}/{axis}: {channels:?}"))
+    };
+    let position_x = channel("position", "x");
+    let keys = position_x["keyframes"].as_array().unwrap();
+    assert!(keys.len() >= 2, "{position_x}");
+    assert_eq!(keys[0]["value"], 100.0);
+    assert_eq!(keys.last().unwrap()["value"], 300.0);
+    let position_y = channel("position", "y");
+    let y_keys = position_y["keyframes"].as_array().unwrap();
+    assert_eq!(y_keys[0]["value"], 200.0);
+    assert_eq!(y_keys.last().unwrap()["value"], 400.0);
+    assert_eq!(
+        channel("scale", "x")["keyframes"]
+            .as_array()
+            .unwrap()
+            .last()
+            .unwrap()["value"],
+        2.0
+    );
+    assert_eq!(
+        channel("scale", "y")["keyframes"]
+            .as_array()
+            .unwrap()
+            .last()
+            .unwrap()["value"],
+        0.5
+    );
+    assert_eq!(
+        channel("rotation", "")["keyframes"]
+            .as_array()
+            .unwrap()
+            .last()
+            .unwrap()["value"],
+        180.0
+    );
+    assert_eq!(
+        channel("opacity", "")["keyframes"]
+            .as_array()
+            .unwrap()
+            .last()
+            .unwrap()["value"],
+        0.0
+    );
+
+    // The same builder accepts an already planned import.
+    let golden = parse(&fixture("golden.osb"));
+    let plan = call(json!({
+        "op": "ImportPlan.create",
+        "storyboard": golden,
+        "options": { "composition": "Golden", "includeAudio": true, "audioPath": "assets/song.mp3" }
+    }));
+    let planned_document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "plan": plan,
+        "options": { "fps": 30 }
+    }));
+    assert!(
+        planned_document.get("error").is_none(),
+        "{planned_document}"
+    );
+    let planned_binary = call(json!({
+        "op": "AfterEffects.writeAep",
+        "document": planned_document
+    }));
+    let planned_project = call(json!({
+        "op": "AfterEffects.parseAep",
+        "bytes": planned_binary["bytes"]
+    }));
+    let planned_items = planned_project["items"].as_array().unwrap();
+    assert!(planned_items
+        .iter()
+        .any(|item| item["name"] == "(Main) Golden"));
+    assert!(planned_items
+        .iter()
+        .any(|item| item["name"] == "(Samples) Golden"));
+    assert!(planned_items
+        .iter()
+        .any(|item| item["name"] == "(Background) Golden"));
+    let main = planned_items
+        .iter()
+        .find(|item| item["name"] == "(Main) Golden")
+        .unwrap();
+    let main_layers = main["layers"].as_array().unwrap();
+    assert!(main_layers
+        .iter()
+        .any(|layer| layer["name"] == "(Samples) Golden"));
+    assert!(main_layers.iter().any(|layer| layer["name"] == "song.mp3"));
+    let background = planned_items
+        .iter()
+        .find(|item| item["name"] == "(Background) Golden")
+        .unwrap();
+    assert!(background["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|layer| layer["name"] == "bg"));
+}
+
+#[test]
 fn reports_unparseable_after_effects_projects() {
     let result = call(json!({ "op": "AfterEffects.parseAep", "bytes": [1, 2, 3, 4] }));
     assert!(result["error"].is_string(), "{result}");

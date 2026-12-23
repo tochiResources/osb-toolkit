@@ -84,8 +84,10 @@ pub(super) fn layer_sprite_count(runtime: &OsbTKRuntime, layer: usize) -> usize 
 pub(crate) fn store_layer_object2d(
     runtime: &mut OsbTKRuntime,
     layer: usize,
-    node: Node2d,
+    mut node: Node2d,
 ) -> Node2d {
+    let effects = super::super::effects::effective_layer_effects(runtime, layer);
+    super::super::effects::apply_node2d_effects_public(&mut node, &effects);
     let node = store_value2d(runtime, node);
     let slot = layer_sprite_count(runtime, layer);
     let order = runtime.layer_nodes2d.len() + runtime.layer_nodes3d.len();
@@ -133,8 +135,10 @@ pub(crate) fn store_layer_object2d(
 pub(crate) fn store_layer_object3d(
     runtime: &mut OsbTKRuntime,
     layer: usize,
-    node: Node3d,
+    mut node: Node3d,
 ) -> Node3d {
+    let effects = super::super::effects::effective_layer_effects(runtime, layer);
+    super::super::effects::apply_node3d_effects_public(&mut node, &effects);
     let node = store_value3d(runtime, node);
     let slot = layer_sprite_count(runtime, layer);
     let order = runtime.layer_nodes2d.len() + runtime.layer_nodes3d.len();

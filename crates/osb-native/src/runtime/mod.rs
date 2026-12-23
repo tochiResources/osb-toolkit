@@ -179,6 +179,29 @@ impl Drop for OsbTKRuntime {
     }
 }
 
+/// Runs a JSON request against a runtime handle while forwarding progress events.
+pub fn runtime_exec_with_progress(
+    runtime: &mut OsbTKRuntime,
+    request: &str,
+    mut callback: impl FnMut(&str) + 'static,
+) -> String {
+    let operation = crate::exec::request_operation(request);
+    osb_core::progress::with_progress(
+        &operation,
+        move |event| {
+            if let Ok(json) = serde_json::to_string(event) {
+                callback(&json);
+            }
+        },
+        || {
+            osb_core::progress::report("start", 0.0, Some(1.0));
+            let result = runtime_exec(runtime, request);
+            osb_core::progress::report("complete", 1.0, Some(1.0));
+            result
+        },
+    )
+}
+
 /// Runs a JSON request against a runtime handle.
 pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
     let value: Value = match serde_json::from_str(request) {
@@ -390,6 +413,30 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sprite.switchTexture" => switch_texture(runtime, &value),
         "Layer.reverseDepth" => group_reverse_depth(runtime, &value),
         "Layer.configure" => layer_configure(runtime, &value),
+        "EffectLayer.addEffect" | "EffectLayer2d.addEffect" | "EffectLayer3d.addEffect" => {
+            add_effect(runtime, &value)
+        }
+        "EffectLayer.addEffects" | "EffectLayer2d.addEffects" | "EffectLayer3d.addEffects" => {
+            add_effects(runtime, &value)
+        }
+        "EffectLayer.removeEffect"
+        | "EffectLayer2d.removeEffect"
+        | "EffectLayer3d.removeEffect" => remove_effect(runtime, &value),
+        "EffectLayer.removeEffects"
+        | "EffectLayer2d.removeEffects"
+        | "EffectLayer3d.removeEffects" => remove_effects(runtime, &value),
+        "EffectLayer.getEffect" | "EffectLayer2d.getEffect" | "EffectLayer3d.getEffect" => {
+            get_effect(runtime, &value)
+        }
+        "EffectLayer.getEffects" | "EffectLayer2d.getEffects" | "EffectLayer3d.getEffects" => {
+            get_effects(runtime, &value)
+        }
+        "StoryboardObjectGenerator.createEffectLayer"
+        | "StoryboardObjectGenerator.getEffectLayer" => create_effect_layer(runtime, &value),
+        "StoryboardObjectGenerator.createEffectLayer2d"
+        | "StoryboardObjectGenerator.getEffectLayer2d" => create_effect_layer2d(runtime, &value),
+        "StoryboardObjectGenerator.createEffectLayer3d"
+        | "StoryboardObjectGenerator.getEffectLayer3d" => create_effect_layer3d(runtime, &value),
         "Layer.addIndex" => group_add_index(runtime, &value),
         "Layer.indexes" => group_indexes(runtime, &value),
         "Layer.changePosition" => group_change_position(runtime, &value),
@@ -513,6 +560,8 @@ mod state;
 use state::*;
 mod configure;
 use configure::*;
+mod effects;
+use effects::*;
 
 #[cfg(test)]
 mod tests;

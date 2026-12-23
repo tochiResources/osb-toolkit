@@ -126,6 +126,7 @@ impl EffectInstance {
                 height,
                 time,
                 concurrency: self.concurrency,
+                gpu: None,
             },
         )
     }

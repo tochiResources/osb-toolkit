@@ -202,7 +202,7 @@ pub struct GeneratorCamera2dCreateRequest {
 }
 
 /// Create a 3D camera value for a generator runtime.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct GeneratorCamera3dCreateRequest {
     /// An optional camera name for generator lookups.
@@ -214,6 +214,9 @@ pub struct GeneratorCamera3dCreateRequest {
     /// The 3D projection kind (default perspective).
     #[serde(default)]
     pub kind: Option<crate::storyboarding3d::Camera3dKind>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<crate::storyboarding3d::OcclusionOptions>,
 }
 
 /// A `Node3d.create` request: an empty group node.

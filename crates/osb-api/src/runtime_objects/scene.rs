@@ -77,6 +77,9 @@ pub struct Camera3dInfo {
     /// The camera timeline.
     #[serde(default)]
     pub timeline: Option<TransformTimeline3d>,
+    /// Occlusion culling / hidden-surface removal options for this camera.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<crate::storyboarding3d::OcclusionOptions>,
 }
 
 /// Identity information for a 2D scene.
@@ -139,12 +142,15 @@ pub struct Camera2dState {
 }
 
 /// Sampled state of a 3D camera.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dState {
     /// Shared node state.
     #[serde(flatten)]
     pub node: Node3dState,
+    /// Resolved occlusion culling / hidden-surface removal options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<crate::storyboarding3d::OcclusionOptions>,
     /// The camera view-projection matrix.
     #[serde(default)]
     pub view_projection: crate::math::Matrix4,
@@ -238,6 +244,9 @@ pub struct Camera3dConfigureRequest {
     /// The shared 3D node configuration.
     #[serde(flatten)]
     pub base: Node3dConfigureRequest,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<crate::storyboarding3d::OcclusionOptions>,
 }
 
 /// A 2D scene sampling request.
@@ -285,6 +294,9 @@ pub struct SceneCamera3dCreateRequest {
     /// The 3D projection kind.
     #[serde(default)]
     pub kind: Option<Camera3dKind>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<crate::storyboarding3d::OcclusionOptions>,
 }
 
 /// A scene object factory request with a target scene.
@@ -408,6 +420,7 @@ impl Default for Camera3dState {
     fn default() -> Self {
         Camera3dState {
             node: Node3dState::default(),
+            occlusion: None,
             view_projection: crate::math::Matrix4::default(),
             aspect_ratio: 0.0,
             focus_distance: 0.0,

@@ -10,6 +10,7 @@ use crate::model::ActiveSpan;
 use crate::object3d::LegacyAxis;
 use crate::storyboard::{StoryboardLayer, StoryboardSprite};
 use crate::storyboarding2d::{Scene2d, Timeline};
+pub use osb_runtime::storyboarding3d::{OcclusionMethod, OcclusionOptions};
 
 /// A keyframed RGBA colour.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]

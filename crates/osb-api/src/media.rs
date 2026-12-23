@@ -297,8 +297,12 @@ pub enum ReplayMode {
     Autopilot,
 }
 
+fn default_true() -> bool {
+    true
+}
+
 /// A storyboard-to-video export request.
-#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct StoryboardVideoRequest {
     /// The `.osb` storyboard text.
@@ -516,6 +520,106 @@ pub struct StoryboardVideoRequest {
     /// `ffmpeg`, then `PATH`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ffprobe_path: Option<String>,
+    /// Processing backend preference for frame rendering (`auto`/`cpu`/`gpu`).
+    #[serde(default)]
+    pub backend: osb_runtime::processing::ProcessingBackend,
+    /// Use GPU hardware acceleration for frame rendering when available (default `true`).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub hardware_acceleration: bool,
+    /// Maximum CPU worker threads used while rendering frames.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_cpu_cores: Option<u32>,
+    /// Explicit logical CPU core indices to use.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cpu_cores: Vec<u32>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_gpu_vram_mb: Option<u32>,
+    /// Explicit GPU adapter index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_index: Option<u32>,
+    /// Preferred GPU adapter name substring.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_adapter: Option<String>,
+    /// Maximum number of GPU frames in flight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_gpu_frames: Option<u32>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_memory_mb: Option<u32>,
+}
+
+impl StoryboardVideoRequest {
+    pub fn processing_settings(&self) -> osb_runtime::processing::ProcessingSettings {
+        osb_runtime::processing::ProcessingSettings {
+            backend: self.backend,
+            hardware_acceleration: self.hardware_acceleration,
+            max_cpu_cores: self.max_cpu_cores,
+            cpu_cores: self.cpu_cores.clone(),
+            max_gpu_vram_mb: self.max_gpu_vram_mb,
+            gpu_index: self.gpu_index,
+            gpu_adapter: self.gpu_adapter.clone(),
+            max_gpu_frames: self.max_gpu_frames,
+            max_memory_mb: self.max_memory_mb,
+            disk_cache: false,
+            cache_directories: Vec::new(),
+        }
+    }
+}
+
+impl Default for StoryboardVideoRequest {
+    fn default() -> Self {
+        StoryboardVideoRequest {
+            text: String::new(),
+            resource_dir: String::new(),
+            output: String::new(),
+            output_dir: None,
+            format: None,
+            jpeg_quality: None,
+            audio_path: None,
+            beatmap: None,
+            hitobjects: None,
+            skin_path: None,
+            replay_path: None,
+            replay_mode: None,
+            mods: None,
+            hitsounds: None,
+            skin_hitsounds: None,
+            mapset_path: None,
+            storyboard_dim: None,
+            gameplay: None,
+            thumbnail_path: None,
+            thumbnail_time: None,
+            embed_thumbnail: None,
+            embed_metadata: None,
+            width: 0,
+            height: 0,
+            resolution_x: None,
+            resolution_y: None,
+            fps: None,
+            start: None,
+            end: None,
+            pixel_format: None,
+            crf: None,
+            codec: None,
+            video_bitrate: None,
+            preset: None,
+            audio_codec: None,
+            audio_bitrate: None,
+            ffmpeg_path: None,
+            ffprobe_path: None,
+            backend: osb_runtime::processing::ProcessingBackend::Auto,
+            hardware_acceleration: true,
+            max_cpu_cores: None,
+            cpu_cores: Vec::new(),
+            max_gpu_vram_mb: None,
+            gpu_index: None,
+            gpu_adapter: None,
+            max_gpu_frames: None,
+            max_memory_mb: None,
+        }
+    }
 }
 
 /// The `ffmpeg`/`ffprobe` executables media operations use.

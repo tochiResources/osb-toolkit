@@ -154,7 +154,7 @@ fn bake_pending_3d(
         nodes: vec![node],
         ..Default::default()
     };
-    let baked = crate::scene_ops::bake_scene3d(&scene, sampling)?;
+    let baked = crate::scene_ops::bake_scene3d(&scene, sampling, options.occlusion.as_ref())?;
     Ok(Some((
         object.layer,
         object.slot,

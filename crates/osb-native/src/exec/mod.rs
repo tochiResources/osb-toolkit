@@ -85,7 +85,68 @@ pub fn exec_blob(request: &str, input: &[u8]) -> (String, Vec<u8>) {
     }
 }
 
+#[derive(serde::Deserialize)]
+struct OperationHead {
+    #[serde(default)]
+    op: String,
+    #[serde(default)]
+    filesystem: Option<String>,
+}
+
+/// Handles model-to-`.osb` export straight from the request string: a large
+/// storyboard model should not be materialized as a generic `Value` tree first.
+pub(crate) fn request_operation(request: &str) -> String {
+    serde_json::from_str::<OperationHead>(request)
+        .map(|head| head.op)
+        .unwrap_or_default()
+}
+
+fn export_storyboard_direct(request: &str) -> Option<String> {
+    if !request.contains("IO.exportStoryboard") {
+        return None;
+    }
+    let head: OperationHead = serde_json::from_str(request).ok()?;
+    if head.op != "IO.exportStoryboard" && head.op != "IO.exportStoryboardSync" {
+        return None;
+    }
+    let context = match head.filesystem.as_deref() {
+        Some(name) => match osb_core::io::FilesystemContext::from_name(name) {
+            Some(context) => context,
+            None => return Some(error_json(&format!("unknown filesystem context: {name}"))),
+        },
+        None => osb_core::io::FilesystemContext::Native,
+    };
+    let _filesystem = osb_core::io::with_filesystem(context);
+    let typed: ExportStoryboardRequest = match serde_json::from_str(request) {
+        Ok(request) => request,
+        Err(error) => return Some(error_json(&error.to_string())),
+    };
+    Some(optimize::export_storyboard_model_request(typed))
+}
+
+/// Runs a JSON request while forwarding progress events to `callback` as JSON strings.
+pub fn exec_with_progress(request: &str, mut callback: impl FnMut(&str) + 'static) -> String {
+    let operation = request_operation(request);
+    osb_core::progress::with_progress(
+        &operation,
+        move |event| {
+            if let Ok(json) = serde_json::to_string(event) {
+                callback(&json);
+            }
+        },
+        || {
+            osb_core::progress::report("start", 0.0, Some(1.0));
+            let result = exec(request);
+            osb_core::progress::report("complete", 1.0, Some(1.0));
+            result
+        },
+    )
+}
+
 pub fn exec(request: &str) -> String {
+    if let Some(result) = export_storyboard_direct(request) {
+        return result;
+    }
     let value: Value = match serde_json::from_str(request) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
@@ -105,6 +166,13 @@ pub fn exec(request: &str) -> String {
     };
     if let Some(result) = crate::runtime_object_ops::dispatch(operation, &value) {
         return result;
+    }
+    if osb_api::effect_factories::is_effect_factory_op(operation) {
+        return match osb_api::effect_factories::build_effect(operation, &value) {
+            Some(Ok(effect)) => to_json(&effect),
+            Some(Err(error)) => error_json(&error),
+            None => error_json(&format!("unknown op: {operation}")),
+        };
     }
     match operation {
         "Engine.version" => to_json(&VersionResult {
@@ -152,6 +220,18 @@ pub fn exec(request: &str) -> String {
         "Scene2d.addTimeline" => crate::world_ops::scene2d_add_timeline(&value),
         "Scene3d.createNode" => crate::scene_ops::node3d_create(&value),
         "Scene3d.addTimeline" => crate::world_ops::scene3d_add_timeline(&value),
+        "StoryboardObjectGenerator.createEffectLayer"
+        | "StoryboardObjectGenerator.getEffectLayer" => {
+            crate::scene_ops::stateless_effect_layer(&value, None)
+        }
+        "StoryboardObjectGenerator.createEffectLayer2d"
+        | "StoryboardObjectGenerator.getEffectLayer2d" => {
+            crate::scene_ops::stateless_effect_layer(&value, Some(2))
+        }
+        "StoryboardObjectGenerator.createEffectLayer3d"
+        | "StoryboardObjectGenerator.getEffectLayer3d" => {
+            crate::scene_ops::stateless_effect_layer(&value, Some(3))
+        }
         "StoryboardObjectGenerator.getLayer2d"
         | "StoryboardObjectGenerator.getLayer3d"
         | "StoryboardObjectScene2d.getLayer2d"

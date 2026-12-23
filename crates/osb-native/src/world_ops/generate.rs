@@ -256,7 +256,7 @@ pub fn world_generate(value: &Value) -> String {
             scene2d: None,
             scene3d: Some(Scene3d {
                 nodes: world.children.clone(),
-                options: request.options,
+                options: request.options.clone(),
                 ..Default::default()
             }),
         };

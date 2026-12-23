@@ -10,7 +10,7 @@ pub(super) enum Leaf2d<'a> {
     Mesh(&'a Mesh2d),
 }
 
-pub(super) type Leaf<'a> = (Vec<&'a dyn Object2d>, Leaf2d<'a>, OsbLayer);
+pub(super) type Leaf<'a> = (Vec<&'a dyn Object2d>, Leaf2d<'a>, OsbLayer, bool);
 
 pub(super) fn node_has_any_animation(node: &Node2d) -> bool {
     [
@@ -69,23 +69,37 @@ pub(super) fn collect_leaves<'a>(
     out: &mut Vec<Leaf<'a>>,
 ) {
     let layer = object.layer().or(inherited_layer);
+    let layer_explicit = layer.is_some();
+    let resolved_layer = layer.unwrap_or_default();
     chain.push(object);
     if let Some(sprite) = object.sprite() {
         out.push((
             chain.clone(),
             Leaf2d::Sprite(sprite),
-            layer.unwrap_or_default(),
+            resolved_layer,
+            layer_explicit,
         ));
     } else if let Some(line) = object.line() {
-        out.push((chain.clone(), Leaf2d::Line(line), layer.unwrap_or_default()));
+        out.push((
+            chain.clone(),
+            Leaf2d::Line(line),
+            resolved_layer,
+            layer_explicit,
+        ));
     } else if let Some(triangle) = object.triangle() {
         out.push((
             chain.clone(),
             Leaf2d::Triangle(triangle),
-            layer.unwrap_or_default(),
+            resolved_layer,
+            layer_explicit,
         ));
     } else if let Some(mesh) = object.mesh() {
-        out.push((chain.clone(), Leaf2d::Mesh(mesh), layer.unwrap_or_default()));
+        out.push((
+            chain.clone(),
+            Leaf2d::Mesh(mesh),
+            resolved_layer,
+            layer_explicit,
+        ));
     }
     for child in object.children() {
         collect_leaves(child.as_ref(), layer, chain, out);
@@ -186,24 +200,42 @@ pub(super) fn compose_chain(
     (final_world, final_opacity, final_color)
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn resolve_leaf(
     camera: &Camera2d,
     chain: &[&dyn Object2d],
     leaf: Leaf2d,
     layer: OsbLayer,
+    layer_explicit: bool,
     times: &[f64],
     options: &Scene2dOptions,
 ) -> Vec<ResolvedChannels2d> {
     let sprite = match leaf {
         Leaf2d::Sprite(sprite) => sprite,
         Leaf2d::Line(line) => {
-            return vec![resolve_line(camera, chain, line, layer, times, options)];
+            return vec![resolve_line(
+                camera,
+                chain,
+                line,
+                layer,
+                layer_explicit,
+                times,
+                options,
+            )];
         }
         Leaf2d::Triangle(triangle) => {
-            return resolve_triangle(camera, chain, triangle, layer, times, options);
+            return resolve_triangle(
+                camera,
+                chain,
+                triangle,
+                layer,
+                layer_explicit,
+                times,
+                options,
+            );
         }
         Leaf2d::Mesh(mesh) => {
-            return resolve_mesh(camera, chain, mesh, layer, times, options);
+            return resolve_mesh(camera, chain, mesh, layer, layer_explicit, times, options);
         }
     };
     let mut position = KeyframedValue::new();
@@ -279,6 +311,7 @@ pub(super) fn resolve_leaf(
         texture_path: base_texture.unwrap_or_else(|| sprite.texture_path.clone()),
         origin: sprite.origin,
         layer,
+        layer_explicit,
         additive: sprite.additive,
         flip_h: false,
         position,
@@ -297,6 +330,7 @@ pub(super) fn resolve_line(
     chain: &[&dyn Object2d],
     line: &Line2d,
     layer: OsbLayer,
+    layer_explicit: bool,
     times: &[f64],
     options: &Scene2dOptions,
 ) -> ResolvedChannels2d {
@@ -335,6 +369,7 @@ pub(super) fn resolve_line(
         texture_path: line.texture_path.clone(),
         origin: line.origin,
         layer,
+        layer_explicit,
         additive: false,
         flip_h: false,
         position,
@@ -356,6 +391,7 @@ pub(super) fn triangle_sprite(
     texture_path: &str,
     origin: OsbOrigin,
     layer: OsbLayer,
+    layer_explicit: bool,
     flip_h: bool,
     position: KeyframedValue<Vec2>,
     scale: KeyframedValue<Vec2>,
@@ -381,6 +417,7 @@ pub(super) fn triangle_sprite(
         texture_path: texture_path.to_string(),
         origin,
         layer,
+        layer_explicit,
         additive: false,
         flip_h,
         position,
@@ -402,6 +439,7 @@ pub(super) fn resolve_triangle(
     chain: &[&dyn Object2d],
     triangle: &Triangle2d,
     layer: OsbLayer,
+    layer_explicit: bool,
     times: &[f64],
     options: &Scene2dOptions,
 ) -> Vec<ResolvedChannels2d> {
@@ -452,6 +490,7 @@ pub(super) fn resolve_triangle(
             &triangle.texture_path,
             triangle.origin,
             layer,
+            layer_explicit,
             false,
             left_position,
             left_scale,
@@ -465,6 +504,7 @@ pub(super) fn resolve_triangle(
             &triangle.texture_path,
             triangle.origin,
             layer,
+            layer_explicit,
             true,
             right_position,
             right_scale,

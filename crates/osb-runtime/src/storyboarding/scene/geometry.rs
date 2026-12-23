@@ -57,11 +57,13 @@ pub(super) struct MeshPart {
     pub(super) color: KeyframedValue<Color4>,
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn resolve_mesh(
     camera: &Camera2d,
     chain: &[&dyn Object2d],
     mesh: &Mesh2d,
     layer: OsbLayer,
+    layer_explicit: bool,
     times: &[f64],
     options: &Scene2dOptions,
 ) -> Vec<ResolvedChannels2d> {
@@ -137,6 +139,7 @@ pub(super) fn resolve_mesh(
                 &part.texture_path,
                 mesh.origin,
                 layer,
+                layer_explicit,
                 part.flip_h,
                 part.position,
                 part.scale,

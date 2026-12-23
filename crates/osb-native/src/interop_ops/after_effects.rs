@@ -31,10 +31,13 @@ pub(super) fn clear_cache() -> String {
 }
 
 pub(super) fn parse_aep(value: &Value) -> String {
+    osb_core::progress::report("parse", 0.0, Some(1.0));
     let request: osb_api::after_effects::AeParseAepRequest = request!(value);
     let options = request.options.unwrap_or_default();
     if !request.bytes.is_empty() {
-        return ae_document_json(osb_ae::AeDocument::parse_aep(&request.bytes), &options);
+        let result = ae_document_json(osb_ae::AeDocument::parse_aep(&request.bytes), &options);
+        osb_core::progress::report("parse", 1.0, Some(1.0));
+        return result;
     }
     match request.path {
         Some(path) => {
@@ -48,7 +51,9 @@ pub(super) fn parse_aep(value: &Value) -> String {
                 Ok(bytes) => bytes,
                 Err(error) => return error_json(&error.to_string()),
             };
-            ae_document_json(osb_ae::AeDocument::parse_aep(&bytes), &options)
+            let result = ae_document_json(osb_ae::AeDocument::parse_aep(&bytes), &options);
+            osb_core::progress::report("parse", 1.0, Some(1.0));
+            result
         }
         None => error_json("AfterEffects.parseAep requires `path` or `bytes`"),
     }
@@ -79,6 +84,7 @@ pub(super) fn parse_aepx(value: &Value) -> String {
 }
 
 pub(super) fn parse_live(value: &Value) -> String {
+    osb_core::progress::report("parse", 0.0, Some(1.0));
     let request: osb_api::after_effects::AeParseLiveRequest = request!(value);
     let options = request.options.unwrap_or_default();
     let project = match &request.enrichment {
@@ -89,6 +95,7 @@ pub(super) fn parse_live(value: &Value) -> String {
         ),
         None => osb_api::after_effects::AeProject::from_live(&request.snapshot, &options),
     };
+    osb_core::progress::report("parse", 1.0, Some(1.0));
     to_json(&project)
 }
 
@@ -151,6 +158,9 @@ pub(super) fn bake_ae(
         }
         options.projection_warp &= generate.projection_warp;
         options.projection_depth_fade &= generate.projection_depth_fade;
+        if options.occlusion.is_none() {
+            options.occlusion = generate.occlusion.clone();
+        }
         let mut merge = |filter: &osb_api::GenerateFilter, include: bool| {
             if filter.names.is_empty() && filter.layers.is_empty() {
                 return;
@@ -312,7 +322,7 @@ fn chunk_to_wire(chunk: &Chunk) -> AeDocumentChunk {
     }
 }
 
-fn file_to_wire(file: &AepFile) -> WireDocument {
+pub(super) fn file_to_wire(file: &AepFile) -> WireDocument {
     WireDocument {
         chunks: file.chunks.iter().map(chunk_to_wire).collect(),
         trailer: file.trailer.clone(),
@@ -381,16 +391,25 @@ pub(super) fn parse_document(value: &Value) -> String {
 }
 
 fn write_document_result(bytes: Vec<u8>, report: osb_ae::AeReport, path: Option<String>) -> String {
+    osb_core::progress::report("write", 0.0, Some(1.0));
     if let Some(path) = path {
         if let Err(error) = osb_core::io::write(&path, &bytes) {
             return error_json(&error.to_string());
         }
     }
+    osb_core::progress::report("write", 1.0, Some(1.0));
     let result = AeWriteResult {
         bytes,
         report: report_to_wire(&report),
     };
     to_json(&result)
+}
+
+pub(super) fn build_aep(value: &Value) -> String {
+    match super::aep_build::build_aep_request(value) {
+        Ok(document) => to_json(&file_to_wire(document.file())),
+        Err(error) => error_json(&error),
+    }
 }
 
 pub(super) fn write_aep(value: &Value) -> String {
@@ -400,8 +419,12 @@ pub(super) fn write_aep(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let document = osb_ae::AeDocument::from_file(file);
+    osb_core::progress::report("encode", 0.0, Some(1.0));
     match document.write_aep_with_report() {
-        Ok((bytes, report)) => write_document_result(bytes, report, request.path),
+        Ok((bytes, report)) => {
+            osb_core::progress::report("encode", 1.0, Some(1.0));
+            write_document_result(bytes, report, request.path)
+        }
         Err(error) => error_json(&error.to_string()),
     }
 }

@@ -137,6 +137,10 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
                     .and_then(Value::as_str)
                     .map(str::to_string),
                 index: value.get("index").and_then(Value::as_i64),
+                occlusion: value
+                    .get("occlusion")
+                    .cloned()
+                    .and_then(|v| serde_json::from_value(v).ok()),
                 ..Default::default()
             }))
         }

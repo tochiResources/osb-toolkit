@@ -112,6 +112,21 @@ fn camera_state(input: &Camera3dState) -> CameraState {
         dof_focus: input.dof_focus,
         dof_range: input.dof_range,
         dof_max_blur: input.dof_max_blur,
+        backface_culling: input
+            .occlusion
+            .as_ref()
+            .map(|o| o.resolve(3, None, None).backface_culling)
+            .unwrap_or(true),
+        front_face_culling: input
+            .occlusion
+            .as_ref()
+            .map(|o| o.resolve(3, None, None).front_face_culling)
+            .unwrap_or(false),
+        occlusion: input
+            .occlusion
+            .as_ref()
+            .map(|o| o.resolve(3, None, None))
+            .unwrap_or_default(),
     }
 }
 

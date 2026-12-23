@@ -62,3 +62,5 @@ mod scene3d;
 pub use scene3d::*;
 mod generator;
 pub use generator::*;
+mod effects;
+pub use effects::*;

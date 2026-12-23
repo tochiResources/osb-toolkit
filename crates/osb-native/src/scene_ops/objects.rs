@@ -86,6 +86,50 @@ pub fn stateless_axis_layer(value: &Value) -> String {
     }))
 }
 
+/// Stateless `StoryboardObjectGenerator.createEffectLayer*`: resolve a layer
+/// handle without a live runtime and return the effect-layer wire model.
+pub fn stateless_effect_layer(value: &Value, dimension: Option<u8>) -> String {
+    let mut shape = match stateless_axis_layer(value) {
+        response if response.contains("\"error\"") => return response,
+        response => match serde_json::from_str::<Value>(&response) {
+            Ok(shape) => shape,
+            Err(error) => return error_json(&error.to_string()),
+        },
+    };
+    let Some(map) = shape.as_object_mut() else {
+        return error_json("effect layer factory did not produce an object");
+    };
+    let osb_layer = map
+        .get("osbLayer")
+        .and_then(|layer| serde_json::from_value::<osb_api::OsbLayer>(layer.clone()).ok())
+        .unwrap_or_default();
+    let handle = osb_layer.osb_id() as usize;
+    let effect_layer = osb_api::EffectLayer {
+        layer: handle,
+        name: map
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string(),
+        osb_layer,
+        effects: Vec::new(),
+    };
+    match dimension {
+        Some(2) => to_json(&osb_api::Layer2d {
+            layer: handle,
+            name: effect_layer.name,
+            osb_layer,
+            effects: Vec::new(),
+        }),
+        Some(3) => to_json(&osb_api::Layer3d {
+            layer: handle,
+            name: effect_layer.name,
+            osb_layer,
+            effects: Vec::new(),
+        }),
+        _ => to_json(&effect_layer),
+    }
+}
 /// One placed text unit: its mapset-relative texture and its offset from the text anchor
 /// in storyboard pixels (`+y` down).
 pub struct TextUnitPlacement {

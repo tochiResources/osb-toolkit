@@ -127,7 +127,7 @@ pub fn parse_obj(text: &str, options: &ObjParseOptions) -> ParsedMesh {
 }
 
 fn parse_f64(token: &str) -> Option<f64> {
-    token.parse::<f64>().ok()
+    token.parse::<f64>().ok().filter(|value| value.is_finite())
 }
 
 /// Applies the up-axis conversion and uniform scale to a source vertex.

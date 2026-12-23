@@ -154,6 +154,48 @@ pub struct AeReport {
     pub limitations: Vec<String>,
 }
 
+/// Options for `AfterEffects.buildAep`: converting a storyboard or import plan
+/// into an editable `.aep` document tree.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeBuildOptions {
+    /// Plan options used when `storyboard` is converted to an import plan
+    /// (ignored when `plan` is given directly).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plan_options: Option<crate::import_plan::ImportPlanOptions>,
+    /// Mapset folder used to resolve relative footage, audio and sample paths
+    /// and read their dimensions. Paths stay as written when unset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mapset_path: Option<String>,
+    /// Composition frame rate in frames per second (default `60`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fps: Option<f64>,
+    /// Cap layers per composition; overflow layers are placed in nested
+    /// sub-compositions (`0`/unset = no cap).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_layers_per_comp: Option<usize>,
+    /// Milliseconds to pull a key back before a value discontinuity at a
+    /// shared command boundary so both keys survive frame snapping (default `0.5`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub keyframe_offset_ms: Option<f64>,
+}
+
+/// `AfterEffects.buildAep`: build an executable `.aep` document from a
+/// storyboard or an import plan.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AeBuildAepRequest {
+    /// The storyboard model to plan and convert (alternative to `plan`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<crate::storyboard::Storyboard>,
+    /// An already planned import (alternative to `storyboard`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plan: Option<crate::import_plan::ImportPlan>,
+    /// Build options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<AeBuildOptions>,
+}
+
 /// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

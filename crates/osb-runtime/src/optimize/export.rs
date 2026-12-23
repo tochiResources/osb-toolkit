@@ -15,9 +15,30 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
     };
     let formatter = Formatter::new(settings);
     let mut out = String::from("osu file format v14\n\n[Events]\n");
-    for item in storyboard.resolved_export_items() {
+    let items = storyboard.resolved_export_items();
+    let total = items.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("export", 0.0, Some(total as f64));
+    for (index, item) in items.into_iter().enumerate() {
         match item {
             ExportItemOwned::Sprite { layer, sprite } => {
+                if tracking {
+                    osb_core::progress::report_with_message(
+                        "export",
+                        (index + 1) as f64,
+                        Some(total as f64),
+                        Some(format!(
+                            "layer {} · {} \"{}\"",
+                            layer.name(),
+                            if sprite.animation.is_some() {
+                                "animation"
+                            } else {
+                                "sprite"
+                            },
+                            sprite.texture_path
+                        )),
+                    );
+                }
                 out.push_str(&export_sprite_text(
                     layer.name(),
                     sprite.as_ref(),
@@ -25,6 +46,18 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
                 ));
             }
             ExportItemOwned::Sample { layer, sample } => {
+                if tracking {
+                    osb_core::progress::report_with_message(
+                        "export",
+                        (index + 1) as f64,
+                        Some(total as f64),
+                        Some(format!(
+                            "layer {} · sample \"{}\"",
+                            layer.name(),
+                            sample.path
+                        )),
+                    );
+                }
                 out.push_str(&export_sample_text(layer.name(), &sample, &formatter));
             }
         }

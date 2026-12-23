@@ -64,6 +64,9 @@ pub fn build_camera(input: &CameraInput) -> Camera3d {
 
 pub(super) fn apply_camera_identity(input: &CameraInput, camera: &mut PerspectiveCamera) {
     camera.name = input.name.clone().unwrap_or_default();
+    if let Some(occlusion) = &input.occlusion {
+        camera.occlusion = occlusion.clone();
+    }
     camera.index = input.index;
     apply_camera_nodes(
         input,
@@ -82,6 +85,9 @@ pub(super) fn apply_camera_identity(input: &CameraInput, camera: &mut Perspectiv
 
 pub(super) fn apply_camera_identity_ortho(input: &CameraInput, camera: &mut OrthographicCamera) {
     camera.name = input.name.clone().unwrap_or_default();
+    if let Some(occlusion) = &input.occlusion {
+        camera.occlusion = occlusion.clone();
+    }
     camera.index = input.index;
     apply_camera_nodes(
         input,

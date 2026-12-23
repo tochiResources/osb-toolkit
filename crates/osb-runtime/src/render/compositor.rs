@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use rayon::prelude::*;
 
 use crate::assets::TextureStore;
@@ -17,7 +19,7 @@ pub enum Concurrency {
 }
 
 /// Parameters for a single composited frame.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub struct RenderOptions {
     pub width: u32,
     pub height: u32,
@@ -25,6 +27,9 @@ pub struct RenderOptions {
     pub time: f64,
     /// Concurrency policy; defaults to [`Concurrency::Auto`].
     pub concurrency: Concurrency,
+    /// GPU compositing options. `None` (the default) renders on the CPU; `Some` uses the GPU
+    /// when a hardware adapter is available and falls back to the CPU otherwise.
+    pub gpu: Option<osb_gpu::GpuOptions>,
 }
 
 impl RenderOptions {
@@ -34,7 +39,13 @@ impl RenderOptions {
             height,
             time,
             concurrency: Concurrency::Auto,
+            gpu: None,
         }
+    }
+
+    pub fn with_gpu(mut self, gpu: Option<osb_gpu::GpuOptions>) -> Self {
+        self.gpu = gpu;
+        self
     }
 }
 
@@ -51,10 +62,16 @@ pub fn render(
 ) -> Vec<u8> {
     let width = options.width as usize;
     let height = options.height as usize;
-    let mut frame = vec![0u8; width * height * 4];
     if width == 0 || height == 0 {
-        return frame;
+        return Vec::new();
     }
+    if let Some(gpu_options) = &options.gpu {
+        if let Ok(Some(frame)) = render_gpu(storyboard, resolution, textures, &options, gpu_options)
+        {
+            return frame;
+        }
+    }
+    let mut frame = vec![0u8; width * height * 4];
 
     let scale_x = if resolution.x == 0.0 {
         1.0
@@ -91,7 +108,7 @@ pub fn render(
                         continue;
                     };
                     draw_sprite(
-                        chunk, width, row_start, band_rows, options, sprite, texture, scale_x,
+                        chunk, width, row_start, band_rows, &options, sprite, texture, scale_x,
                         scale_y,
                     );
                 }
@@ -99,6 +116,89 @@ pub fn render(
         });
 
     frame
+}
+
+fn render_gpu(
+    storyboard: &Storyboard,
+    resolution: Vec2,
+    textures: &TextureStore,
+    options: &RenderOptions,
+    gpu_options: &osb_gpu::GpuOptions,
+) -> Result<Option<Vec<u8>>, osb_gpu::GpuError> {
+    let mut texture_indices: HashMap<String, usize> = HashMap::new();
+    let mut gpu_textures: Vec<osb_gpu::SpriteTexture<'_>> = Vec::new();
+    let mut gpu_sprites: Vec<osb_gpu::RenderSprite> = Vec::new();
+    for layer in storyboard.layers() {
+        for sprite in layer.sprites() {
+            if sprite.exclude {
+                continue;
+            }
+            let animation_path = sprite.animation_texture_path_at(options.time);
+            let (key, texture) = match animation_path
+                .as_deref()
+                .and_then(|path| textures.get(path).map(|texture| (path, texture)))
+            {
+                Some(found) => found,
+                None => match textures.get(&sprite.texture_path) {
+                    Some(texture) => (sprite.texture_path.as_str(), texture),
+                    None => continue,
+                },
+            };
+            let opacity = sprite.opacity_at(options.time);
+            if opacity <= 0.0 {
+                continue;
+            }
+            let scale = sprite.scale_at(options.time);
+            if scale.x == 0.0 || scale.y == 0.0 {
+                continue;
+            }
+            let index = match texture_indices.get(key) {
+                Some(&index) => index,
+                None => {
+                    let index = gpu_textures.len();
+                    texture_indices.insert(key.to_string(), index);
+                    gpu_textures.push(osb_gpu::SpriteTexture::new(
+                        texture.width,
+                        texture.height,
+                        &texture.pixels,
+                    ));
+                    index
+                }
+            };
+            let position = sprite.position_at(options.time);
+            let rotation = sprite.rotation_at(options.time);
+            let color = sprite.color_at(options.time);
+            let anchor_vec = crate::storyboarding::OsbSprite::get_origin_vector(
+                sprite.origin,
+                texture.width as f64,
+                texture.height as f64,
+            ) + sprite.anchor_at(options.time);
+            gpu_sprites.push(osb_gpu::RenderSprite {
+                texture: index,
+                position: [position.x as f32, position.y as f32],
+                scale: [scale.x as f32, scale.y as f32],
+                anchor: [anchor_vec.x as f32, anchor_vec.y as f32],
+                rotation: rotation as f32,
+                color: [
+                    color.r as f32,
+                    color.g as f32,
+                    color.b as f32,
+                    (opacity * color.a) as f32,
+                ],
+                additive: sprite.additive_at(options.time),
+                flip_h: sprite.flip_h_at(options.time),
+                flip_v: sprite.flip_v_at(options.time),
+            });
+        }
+    }
+    osb_gpu::render_sprites(
+        gpu_options,
+        options.width,
+        options.height,
+        [resolution.x as f32, resolution.y as f32],
+        &gpu_textures,
+        &gpu_sprites,
+    )
 }
 
 fn resolve_bands(concurrency: Concurrency, height: usize) -> usize {
@@ -118,7 +218,7 @@ fn draw_sprite(
     frame_width: usize,
     row_start: usize,
     band_rows: usize,
-    options: RenderOptions,
+    options: &RenderOptions,
     sprite: &crate::storyboarding::OsbSprite,
     texture: &crate::assets::Texture,
     scale_x: f64,
@@ -279,6 +379,7 @@ mod tests {
                 height: 2,
                 time: 0.0,
                 concurrency,
+                gpu: None,
             },
         )
     }

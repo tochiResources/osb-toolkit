@@ -79,11 +79,34 @@ fn join(root: &str, relative: &str) -> String {
 /// first asset per target and sorting by target.
 pub fn manifest(assets: &[AssetSource], sb_prefix: Option<&str>) -> Vec<AssetManifestEntry> {
     let prefix = sb_prefix.unwrap_or("sb/");
+    let tracking = osb_core::progress::active();
+    let total = assets.len();
+    if tracking {
+        osb_core::progress::report("manifest", 0.0, Some(total as f64));
+    }
     let mut entries: Vec<AssetManifestEntry> = Vec::new();
-    for asset in assets {
+    for (index, asset) in assets.iter().enumerate() {
         let source = normalize_relative_path(&asset.path);
         let relative = source.strip_prefix("assets/").unwrap_or(&source);
         let target = normalize_relative_path(&format!("{prefix}{relative}"));
+        if tracking {
+            osb_core::progress::report_with_message(
+                "manifest",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(format!(
+                    "asset {} · {} \"{}\" -> \"{}\"",
+                    if entries.iter().any(|entry| entry.target == target) {
+                        "duplicate"
+                    } else {
+                        "map"
+                    },
+                    asset.kind_label(),
+                    source,
+                    target
+                )),
+            );
+        }
         if entries.iter().any(|entry| entry.target == target) {
             continue;
         }
@@ -97,24 +120,62 @@ pub fn manifest(assets: &[AssetSource], sb_prefix: Option<&str>) -> Vec<AssetMan
     entries
 }
 
+impl AssetKind {
+    fn label(self) -> &'static str {
+        match self {
+            AssetKind::Image => "image",
+            AssetKind::Audio => "audio",
+            AssetKind::Sequence => "sequence",
+            AssetKind::Other => "other",
+        }
+    }
+}
+
+impl AssetSource {
+    fn kind_label(&self) -> &'static str {
+        self.kind.label()
+    }
+}
+
 /// Resolve a manifest into absolute copies from the project to the mapset.
 pub fn copy_plan(
     manifest: &[AssetManifestEntry],
     project_root: &str,
     mapset_root: &str,
 ) -> Vec<AssetCopyEntry> {
-    manifest
-        .iter()
-        .map(|entry| AssetCopyEntry {
-            source: join(project_root, &entry.source),
-            target: join(mapset_root, &entry.target),
-        })
-        .collect()
+    let tracking = osb_core::progress::active();
+    let total = manifest.len();
+    if tracking {
+        osb_core::progress::report("plan", 0.0, Some(total as f64));
+    }
+    let mut entries = Vec::with_capacity(total);
+    for (index, entry) in manifest.iter().enumerate() {
+        let source = join(project_root, &entry.source);
+        let target = join(mapset_root, &entry.target);
+        if tracking {
+            osb_core::progress::report_with_message(
+                "plan",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(format!(
+                    "asset {} · \"{}\" -> \"{}\"",
+                    entry.kind.label(),
+                    source,
+                    target
+                )),
+            );
+        }
+        entries.push(AssetCopyEntry { source, target });
+    }
+    entries
 }
 
 /// Run a copy plan, creating target folders; returns the number of files copied.
 pub fn copy(plan: &[AssetCopyEntry]) -> std::io::Result<usize> {
-    for entry in plan {
+    let total = plan.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("copy", 0.0, Some(total as f64));
+    for (index, entry) in plan.iter().enumerate() {
         if let Some(parent) = std::path::Path::new(&entry.target).parent() {
             if !parent.as_os_str().is_empty() {
                 osb_core::io::create_dir_all(parent).map_err(std::io::Error::other)?;
@@ -122,6 +183,17 @@ pub fn copy(plan: &[AssetCopyEntry]) -> std::io::Result<usize> {
         }
         let bytes = osb_core::io::read(&entry.source).map_err(std::io::Error::other)?;
         osb_core::io::write(&entry.target, bytes).map_err(std::io::Error::other)?;
+        if tracking {
+            osb_core::progress::report_with_message(
+                "copy",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(format!(
+                    "asset \"{}\" -> \"{}\"",
+                    entry.source, entry.target
+                )),
+            );
+        }
     }
     Ok(plan.len())
 }

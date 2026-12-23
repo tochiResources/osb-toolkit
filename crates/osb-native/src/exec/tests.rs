@@ -72,6 +72,89 @@ fn parses_an_osb_summary() {
 }
 
 #[test]
+fn forwards_progress_events_for_import_and_export() {
+    use std::sync::{Arc, Mutex};
+    let events = Arc::new(Mutex::new(Vec::<osb_core::progress::ProgressEvent>::new()));
+    let sink = Arc::clone(&events);
+    let request = serde_json::json!({
+        "op": "IO.exportOsb",
+        "text": "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,1,1\n"
+    })
+    .to_string();
+    let response = exec_with_progress(&request, move |event| {
+        sink.lock()
+            .unwrap()
+            .push(serde_json::from_str(event).unwrap());
+    });
+    let value: Value = serde_json::from_str(&response).unwrap();
+    assert!(value["value"]
+        .as_str()
+        .unwrap()
+        .contains("Sprite,Foreground"));
+    let events = events.lock().unwrap();
+    assert_eq!(events.first().unwrap().phase, "start");
+    assert_eq!(events.first().unwrap().operation, "IO.exportOsb");
+    assert!(events.iter().any(|event| event.phase == "parse"));
+    assert!(events.iter().any(|event| event.phase == "export"));
+    assert!(events.iter().any(|event| {
+        event.phase == "export"
+            && event.message.as_deref().is_some_and(|message| {
+                message.contains("layer Foreground") && message.contains("sb/dot.png")
+            })
+    }));
+    let last = events.last().unwrap();
+    assert_eq!(last.phase, "complete");
+    assert!(last.done);
+    assert_eq!(last.fraction, Some(1.0));
+}
+
+#[test]
+fn progress_messages_name_planned_layers_and_compositions() {
+    use std::sync::{Arc, Mutex};
+    let osb = "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,1,1\n";
+    let storyboard: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "Parsing.parseStoryboard", "text": osb }).to_string(),
+    ))
+    .unwrap();
+
+    let events = Arc::new(Mutex::new(Vec::<osb_core::progress::ProgressEvent>::new()));
+    let sink = Arc::clone(&events);
+    let request = serde_json::json!({
+        "op": "ImportPlan.create",
+        "storyboard": storyboard,
+    })
+    .to_string();
+    let response = exec_with_progress(&request, move |event| {
+        sink.lock()
+            .unwrap()
+            .push(serde_json::from_str(event).unwrap());
+    });
+    let value: Value = serde_json::from_str(&response).unwrap();
+    assert_eq!(value["layers"].as_array().unwrap().len(), 1);
+    let events = events.lock().unwrap();
+    assert!(events.iter().any(|event| {
+        event.phase == "plan"
+            && event.message.as_deref().is_some_and(|message| {
+                message.contains("layer Foreground") && message.contains("sb/dot.png")
+            })
+    }));
+    assert!(events.iter().any(|event| {
+        event.phase == "structure"
+            && event
+                .message
+                .as_deref()
+                .is_some_and(|message| message.contains("composition (Main)"))
+    }));
+    assert!(events.iter().any(|event| {
+        event.phase == "structure"
+            && event
+                .message
+                .as_deref()
+                .is_some_and(|message| message.contains("composition (Foreground)"))
+    }));
+}
+
+#[test]
 fn rejects_unknown_operations() {
     let value: Value = serde_json::from_str(&exec(r#"{"op":"nope"}"#)).unwrap();
     assert!(value["error"].is_string());
@@ -358,7 +441,12 @@ fn optimizes_a_storyboard() {
 }
 #[test]
 fn every_openapi_operation_is_dispatched() {
-    let spec: Value = serde_json::from_str(&osb_api::openapi_json()).unwrap();
+    let spec: Value = std::thread::Builder::new()
+        .stack_size(32 * 1024 * 1024)
+        .spawn(|| serde_json::from_str::<Value>(&osb_api::openapi_json()).unwrap())
+        .unwrap()
+        .join()
+        .unwrap();
     let mut runtime = crate::runtime::OsbTKRuntime::new(640.0, 480.0);
     let mut openapi_ops = std::collections::BTreeSet::new();
     for (_path, item) in spec["paths"].as_object().unwrap() {

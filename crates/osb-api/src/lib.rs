@@ -11,6 +11,8 @@ pub mod command_factory;
 pub mod conventions;
 pub mod curve;
 pub mod diagnostics;
+pub mod effect;
+pub mod effect_factories;
 pub mod enums;
 pub mod gameplay;
 pub mod helper;
@@ -56,6 +58,8 @@ pub use curve::{
 };
 pub use diagnostics::{Diagnostic, DiagnosticCode, DiagnosticReport, DiagnosticSeverity};
 pub use doc::{openapi, openapi_json, OsbTKApi};
+pub use effect::*;
+pub use effect_factories::*;
 pub use enums::{
     AudioCodec, ChannelAxis, ColorApplyOp, ColorName, ColorSpace, CommandRequestKind,
     CubicBezierEasing, Easing, EasingValue, FilesystemContext, FlattenMode, HitObjectKind,

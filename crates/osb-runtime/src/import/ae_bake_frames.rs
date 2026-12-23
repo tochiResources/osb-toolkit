@@ -16,7 +16,9 @@ use super::ae_bake_support::{
     fnv_number, glyph_channels, strip_texture_identity, text_animator_weights,
 };
 use super::ae_bake_transform as transform;
-use super::after_effects::{bake_layer_with_layer, AeStoryboardOptions, BakedLayer, BakedObject};
+use super::after_effects::{
+    bake_layer_with_layer, storyboard_effects, AeStoryboardOptions, BakedLayer, BakedObject,
+};
 
 fn adjustment_fingerprint(comp: &AeItem, layer: &AeLayer) -> Vec<AeLayer> {
     let mut adjustments: Vec<AeLayer> = comp
@@ -491,6 +493,7 @@ impl BakeContext<'_> {
                 osb_layer,
                 name: synthetic.name,
                 object,
+                effects: storyboard_effects(comp, layer),
             });
         }
         if built_out.is_empty() {
@@ -512,7 +515,7 @@ impl BakeContext<'_> {
         out: &mut Vec<BakedLayer>,
     ) {
         if self.rasterizer.is_none() || !self.options.bake_textures {
-            self.bake_base(composition_name, layer, forced_layer, out);
+            self.bake_base(comp, composition_name, layer, forced_layer, out);
             return;
         }
         if can_bake_animated_glyphs(comp, layer)
@@ -569,7 +572,7 @@ impl BakeContext<'_> {
                 ) {
                     return;
                 }
-                self.bake_base(composition_name, layer, forced_layer, out);
+                self.bake_base(comp, composition_name, layer, forced_layer, out);
                 return;
             }
         }
@@ -585,7 +588,7 @@ impl BakeContext<'_> {
             None,
             out,
         ) {
-            self.bake_base(composition_name, layer, forced_layer, out);
+            self.bake_base(comp, composition_name, layer, forced_layer, out);
         }
     }
 
@@ -772,6 +775,7 @@ impl BakeContext<'_> {
                     osb_layer,
                     name: synthetic.name,
                     object,
+                    effects: storyboard_effects(comp, layer),
                 });
             }
             return true;
@@ -820,6 +824,7 @@ impl BakeContext<'_> {
             osb_layer,
             name: layer.name.clone(),
             object,
+            effects: storyboard_effects(comp, layer),
         });
         true
     }
@@ -1017,6 +1022,7 @@ impl BakeContext<'_> {
             osb_layer,
             name: layer.name.clone(),
             object,
+            effects: storyboard_effects(comp, layer),
         });
         true
     }
@@ -1061,7 +1067,7 @@ impl BakeContext<'_> {
                     Some((rest_start, rest_end)),
                     out,
                 ) {
-                    self.bake_base(composition_name, &rest_layer, forced_layer, out);
+                    self.bake_base(comp, composition_name, &rest_layer, forced_layer, out);
                 }
             } else {
                 let (seg_start, seg_end) = segments[seg_index];
@@ -1101,7 +1107,7 @@ impl BakeContext<'_> {
                     )
                 };
                 if !ok {
-                    self.bake_base(composition_name, &seg_layer, forced_layer, out);
+                    self.bake_base(comp, composition_name, &seg_layer, forced_layer, out);
                 }
             }
         }

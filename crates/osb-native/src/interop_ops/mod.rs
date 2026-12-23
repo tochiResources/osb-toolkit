@@ -19,6 +19,7 @@ macro_rules! request {
 }
 
 mod ae_raster;
+mod aep_build;
 mod after_effects;
 mod import_plan;
 mod mask;
@@ -32,6 +33,7 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "AfterEffects.parseAepx" => after_effects::parse_aepx(value),
         "AfterEffects.parseLive" => after_effects::parse_live(value),
         "AfterEffects.parseDocument" => after_effects::parse_document(value),
+        "AfterEffects.buildAep" => after_effects::build_aep(value),
         "AfterEffects.writeAep" => after_effects::write_aep(value),
         "AfterEffects.writeAepx" => after_effects::write_aepx(value),
         "AfterEffects.clearCache" => after_effects::clear_cache(),

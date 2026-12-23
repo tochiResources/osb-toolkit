@@ -186,6 +186,9 @@ pub(super) fn build_options(input: &OptionsInput) -> BakeOptions {
     if let Some(v) = input.depth_buckets {
         options.depth_buckets = v;
     }
+    if let Some(occlusion) = &input.occlusion {
+        options.occlusion = occlusion.clone();
+    }
     options
 }
 

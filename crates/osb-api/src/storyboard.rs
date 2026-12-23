@@ -156,6 +156,10 @@ pub struct StoryboardSprite {
     pub loops: Vec<StoryboardLoop>,
     /// The sprite's trigger groups.
     pub triggers: Vec<StoryboardTrigger>,
+    /// The effects attached to this sprite (including effects inherited from an
+    /// effect layer).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub effects: Vec<crate::effect::Effect>,
 }
 
 /// A sound sample on a layer.
@@ -190,6 +194,10 @@ pub struct StoryboardLayer {
     pub sprites: Vec<StoryboardSprite>,
     /// The layer's sound samples.
     pub samples: Vec<StoryboardSample>,
+    /// The effects attached to this layer (an effect layer applies them
+    /// recursively to its sprites, groups and scene objects).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub effects: Vec<crate::effect::Effect>,
 }
 
 /// A sprite's command list including loops and triggers.
@@ -286,9 +294,9 @@ const COMMAND_ORDER: [RuntimeCommandType; 11] = [
 impl From<RuntimeParameterValue> for ParameterValue {
     fn from(value: RuntimeParameterValue) -> Self {
         match value {
-            RuntimeParameterValue::FlipHorizontal(v) => ParameterValue::FlipHorizontal(v),
-            RuntimeParameterValue::FlipVertical(v) => ParameterValue::FlipVertical(v),
-            RuntimeParameterValue::Additive(v) => ParameterValue::Additive(v),
+            RuntimeParameterValue::FlipHorizontal(v) => ParameterValue::FlipHorizontal(finite(v)),
+            RuntimeParameterValue::FlipVertical(v) => ParameterValue::FlipVertical(finite(v)),
+            RuntimeParameterValue::Additive(v) => ParameterValue::Additive(finite(v)),
         }
     }
 }
@@ -296,12 +304,29 @@ impl From<RuntimeParameterValue> for ParameterValue {
 impl From<RuntimeCommandValue> for CommandValue {
     fn from(value: RuntimeCommandValue) -> Self {
         match value {
-            RuntimeCommandValue::Scalar(v) => CommandValue::Scalar(v),
-            RuntimeCommandValue::Vector2(v) => CommandValue::Vector2(v),
-            RuntimeCommandValue::Color(v) => CommandValue::Color(v),
+            RuntimeCommandValue::Scalar(v) => CommandValue::Scalar(finite(v)),
+            RuntimeCommandValue::Vector2(v) => {
+                CommandValue::Vector2(Vector2::new(finite(v.x), finite(v.y)))
+            }
+            RuntimeCommandValue::Color(v) => CommandValue::Color(Color4 {
+                r: finite(v.r),
+                g: finite(v.g),
+                b: finite(v.b),
+                a: finite(v.a),
+            }),
             RuntimeCommandValue::Parameter(v) => CommandValue::Parameter(v.into()),
             RuntimeCommandValue::None => CommandValue::None,
         }
+    }
+}
+
+/// JSON has no NaN/Infinity; serialize non-finite numbers as zero so the wire
+/// model always satisfies its numeric schema.
+fn finite(value: f64) -> f64 {
+    if value.is_finite() {
+        value
+    } else {
+        0.0
     }
 }
 
@@ -342,8 +367,8 @@ fn commands(map: &HashMap<RuntimeCommandType, Vec<RuntimeCommand>>) -> Vec<Story
             for command in list {
                 out.push(StoryboardCommand {
                     kind: kind.into(),
-                    start_time: command.start_time,
-                    end_time: command.end_time,
+                    start_time: finite(command.start_time),
+                    end_time: finite(command.end_time),
                     easing: command_easing_value(command),
                     start: command.start_value.into(),
                     end: command.end_value.into(),
@@ -411,6 +436,11 @@ impl From<&RuntimeSprite> for StoryboardSprite {
                 .iter()
                 .map(StoryboardTrigger::from)
                 .collect(),
+            effects: sprite
+                .effects()
+                .iter()
+                .map(crate::effect::Effect::from)
+                .collect(),
         }
     }
 }
@@ -442,19 +472,54 @@ impl From<&RuntimeLayer> for StoryboardLayer {
                     exclude: sample.exclude,
                 })
                 .collect(),
+            effects: layer
+                .effects()
+                .iter()
+                .map(crate::effect::Effect::from)
+                .collect(),
         }
     }
 }
 
 impl From<&RuntimeStoryboard> for Storyboard {
     fn from(storyboard: &RuntimeStoryboard) -> Self {
+        let handles = storyboard.layer_handles();
+        let mut effective: HashMap<usize, Vec<crate::effect::Effect>> = HashMap::new();
+        for (handle, _) in &handles {
+            let mut chain: Vec<crate::effect::Effect> = Vec::new();
+            let mut current = Some(handle.0);
+            let mut ancestors = Vec::new();
+            while let Some(id) = current {
+                let Some((_, layer)) = handles.iter().find(|(h, _)| h.0 == id) else {
+                    break;
+                };
+                ancestors.push(*layer);
+                current = layer.parent();
+            }
+            for layer in ancestors.into_iter().rev() {
+                chain.extend(layer.effects().iter().map(crate::effect::Effect::from));
+            }
+            effective.insert(handle.0, chain);
+        }
         Storyboard {
-            layers: storyboard
-                .layers()
+            layers: handles
+                .iter()
                 .enumerate()
-                .map(|(index, layer)| {
-                    let mut model = StoryboardLayer::from(layer);
+                .map(|(index, (handle, layer))| {
+                    let mut model = StoryboardLayer::from(*layer);
                     model.index = index;
+                    let inherited = effective.get(&handle.0).cloned().unwrap_or_default();
+                    if !inherited.is_empty() {
+                        model.effects = inherited.clone();
+                        for sprite in &mut model.sprites {
+                            if sprite.effects.starts_with(&inherited) {
+                                continue;
+                            }
+                            let mut combined = inherited.clone();
+                            combined.append(&mut sprite.effects);
+                            sprite.effects = combined;
+                        }
+                    }
                     model
                 })
                 .collect(),
@@ -547,6 +612,7 @@ impl StoryboardSprite {
         sprite.flip_v = self.initial.flip_v;
         sprite.exclude = self.exclude;
         sprite.command_split_threshold = self.command_split_threshold;
+        sprite.effects = self.effects.iter().map(Into::into).collect();
         sprite.animation =
             self.animation
                 .map(|animation| osb_runtime::storyboarding::AnimationMeta {
@@ -582,6 +648,7 @@ impl Storyboard {
             let target = storyboard.layer(layer.identifier.clone());
             target.set_osb_layer(layer.osb_layer);
             target.set_reverse_depth(layer.reverse_depth);
+            target.effects = layer.effects.iter().map(Into::into).collect();
             for sprite in &layer.sprites {
                 let converted = sprite.to_runtime();
                 target.add_sprite(converted);

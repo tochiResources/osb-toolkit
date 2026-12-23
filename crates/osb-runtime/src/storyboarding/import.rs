@@ -30,8 +30,26 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
     let mut section = String::new();
     let mut current: Option<(String, usize)> = None;
     let mut in_command_group = false;
+    let tracking = osb_core::progress::active();
+    let total_lines = tracking.then(|| text.lines().count().max(1) as f64);
+    let mut line_index = 0usize;
+    let mut current_object = String::from("storyboard");
 
     for raw in text.lines() {
+        if tracking {
+            line_index += 1;
+            if line_index == 1
+                || line_index.is_multiple_of(100)
+                || Some(line_index as f64) == total_lines
+            {
+                osb_core::progress::report_with_message(
+                    "parse",
+                    line_index as f64,
+                    total_lines,
+                    Some(current_object.clone()),
+                );
+            }
+        }
         let line = raw.trim_end_matches('\r');
         let trimmed = line.trim();
         if trimmed.is_empty() {
@@ -75,10 +93,21 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                             parse_f64(values.get(4).copied()),
                             parse_f64(values.get(5).copied()),
                         );
+                        if tracking {
+                            current_object = format!("layer {layer} · sprite \"{path}\"");
+                        }
                         let entry = storyboard.layer(layer.clone());
                         let index = entry.len();
                         entry.create_sprite_at(path, origin, position);
                         current = Some((layer, index));
+                        if tracking {
+                            osb_core::progress::report_with_message(
+                                "parse",
+                                line_index as f64,
+                                total_lines,
+                                Some(current_object.clone()),
+                            );
+                        }
                     }
                     "Animation" => {
                         let layer = layer_name(values.get(1).copied());
@@ -95,6 +124,9 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                             .copied()
                             .and_then(OsbLoopType::from_name)
                             .unwrap_or(OsbLoopType::LoopForever);
+                        if tracking {
+                            current_object = format!("layer {layer} · animation \"{path}\"");
+                        }
                         let entry = storyboard.layer(layer.clone());
                         let index = entry.len();
                         entry.create_animation(
@@ -106,13 +138,32 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                             position,
                         );
                         current = Some((layer, index));
+                        if tracking {
+                            osb_core::progress::report_with_message(
+                                "parse",
+                                line_index as f64,
+                                total_lines,
+                                Some(current_object.clone()),
+                            );
+                        }
                     }
                     "Sample" => {
                         let time = parse_f64(values.get(1).copied());
                         let layer = layer_name(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
                         let volume = parse_f64(values.get(4).copied());
+                        if tracking {
+                            current_object = format!("layer {layer} · sample \"{path}\"");
+                        }
                         storyboard.layer(layer).create_sample(path, time, volume);
+                        if tracking {
+                            osb_core::progress::report_with_message(
+                                "parse",
+                                line_index as f64,
+                                total_lines,
+                                Some(current_object.clone()),
+                            );
+                        }
                     }
                     "T" => {
                         if let Some(sprite) = current_sprite(storyboard, &current) {
@@ -297,7 +348,7 @@ fn parse_f64(value: Option<&str>) -> f64 {
             if v.is_empty() {
                 None
             } else {
-                v.parse::<f64>().ok()
+                v.parse::<f64>().ok().filter(|number| number.is_finite())
             }
         })
         .unwrap_or(0.0)
@@ -317,7 +368,7 @@ fn value_at(values: &[&str], index: usize, default: f64) -> f64 {
             if v.is_empty() {
                 None
             } else {
-                v.parse::<f64>().ok()
+                v.parse::<f64>().ok().filter(|number| number.is_finite())
             }
         })
         .unwrap_or(default)
@@ -383,5 +434,20 @@ Sample,1500,Pass,"audio/hit.wav",80
         assert_eq!(dot.triggers()[0].trigger_name, "hit");
         assert_eq!(dot.triggers()[0].group, 0);
         assert!(!dot.triggers()[0].commands().is_empty());
+    }
+
+    #[test]
+    fn ignores_non_finite_command_numbers() {
+        assert_eq!(parse_f64(Some("NaN")), 0.0);
+        assert_eq!(parse_f64(Some("inf")), 0.0);
+        assert_eq!(parse_f64(Some("-inf")), 0.0);
+        assert_eq!(
+            value_at(&["M", "0", "0", "100", "320", "NaN"], 5, 240.0),
+            240.0
+        );
+        assert_eq!(
+            value_at(&["M", "0", "0", "100", "320", "inf"], 5, 240.0),
+            240.0
+        );
     }
 }

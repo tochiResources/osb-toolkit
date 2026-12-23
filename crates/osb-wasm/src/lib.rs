@@ -6,7 +6,7 @@
 //! dispatched through [`exec_bridge_js`] and exposed to TypeScript by the
 //! generated stateless WASM API in `@tochii/osb-sdk-wasm/runtime`.
 
-use js_sys::{Object, Reflect, Uint8Array};
+use js_sys::{Function, Object, Reflect, Uint8Array};
 use osb_native::{exec as exec_bridge, runtime_exec, OsbTKRuntime};
 use wasm_bindgen::prelude::*;
 
@@ -20,6 +20,15 @@ pub fn version() -> String {
 #[wasm_bindgen(js_name = exec)]
 pub fn exec_bridge_js(request_json: &str) -> String {
     exec_bridge(request_json)
+}
+
+/// Runs a JSON request and forwards progress events as JSON strings.
+#[wasm_bindgen(js_name = execWithProgress)]
+pub fn exec_bridge_with_progress_js(request_json: &str, callback: &Function) -> String {
+    let callback = callback.clone();
+    osb_native::exec_with_progress(request_json, move |event| {
+        let _ = callback.call1(&JsValue::NULL, &JsValue::from_str(event));
+    })
 }
 
 /// Runs a byte-carrying IO request and returns `{ meta, bytes }`.
@@ -61,6 +70,15 @@ impl Runtime {
     #[wasm_bindgen(js_name = exec)]
     pub fn exec(&mut self, request_json: &str) -> String {
         runtime_exec(&mut self.inner, request_json)
+    }
+
+    /// Runs a JSON request and forwards progress events as JSON strings.
+    #[wasm_bindgen(js_name = execWithProgress)]
+    pub fn exec_with_progress(&mut self, request_json: &str, callback: &Function) -> String {
+        let callback = callback.clone();
+        osb_native::runtime_exec_with_progress(&mut self.inner, request_json, move |event| {
+            let _ = callback.call1(&JsValue::NULL, &JsValue::from_str(event));
+        })
     }
 }
 

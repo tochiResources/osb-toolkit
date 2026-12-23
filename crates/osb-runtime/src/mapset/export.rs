@@ -117,9 +117,20 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
     }
 
     out.push_str("[HitObjects]\n");
-    for object in &beatmap.hit_objects {
+    let total = beatmap.hit_objects.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("export", 0.0, Some(total as f64));
+    for (index, object) in beatmap.hit_objects.iter().enumerate() {
         out.push_str(&hit_object_line(object));
         out.push('\n');
+        if tracking {
+            osb_core::progress::report_with_message(
+                "export",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(format!("hit object {} · {:?}", index + 1, object.kind)),
+            );
+        }
     }
     out
 }

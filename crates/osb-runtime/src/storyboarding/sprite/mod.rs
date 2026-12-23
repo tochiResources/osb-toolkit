@@ -4,6 +4,7 @@ use crate::animations::{CubicBezierEasing, OsbEasing};
 use crate::math::{Box2, Color4, Vec2};
 
 use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
+use super::effect::StoryboardEffect;
 use super::spans::{ActiveSpan, Activity};
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
 
@@ -84,6 +85,9 @@ pub struct OsbSprite {
     /// holds the state at its edges (like an After Effects layer). Empty: active
     /// for the whole command span.
     pub active_spans: Vec<ActiveSpan>,
+    /// Effects attached to this sprite (including effects inherited from an
+    /// effect layer it was created on).
+    pub effects: Vec<StoryboardEffect>,
     /// DOF/LOD or baked texture swaps to materialize as swapped sprites when the
     /// storyboard is written.
     pub texture_swaps: Vec<crate::storyboarding::TextureSwap>,
@@ -113,12 +117,23 @@ impl OsbSprite {
             command_split_threshold: 0.0,
             animation: None,
             active_spans: Vec::new(),
+            effects: Vec::new(),
             texture_swaps: Vec::new(),
             commands: HashMap::new(),
             loops: Vec::new(),
             triggers: Vec::new(),
             active_group: None,
         }
+    }
+
+    /// The effects attached to this sprite.
+    pub fn effects(&self) -> &[StoryboardEffect] {
+        &self.effects
+    }
+
+    /// Mutable access to the sprite's effects.
+    pub fn effects_mut(&mut self) -> &mut Vec<StoryboardEffect> {
+        &mut self.effects
     }
 
     pub fn loops(&self) -> &[Loop] {

@@ -303,67 +303,99 @@ pub fn structure(base: &str, layers: &[(ImportLayerKind, OsbLayer)]) -> ImportSt
     }
 }
 
+fn kind_label(kind: ImportLayerKind) -> &'static str {
+    match kind {
+        ImportLayerKind::Sprite => "sprite",
+        ImportLayerKind::Animation => "animation",
+        ImportLayerKind::Sample => "sample",
+    }
+}
+
 /// Build an import plan from a storyboard.
 pub fn plan(storyboard: &Storyboard, options: &ImportPlanOptions) -> ImportPlan {
-    let mut layers: Vec<ImportLayer> = storyboard
-        .resolved_export_items()
-        .into_iter()
-        .enumerate()
-        .map(|(index, item)| {
-            let (osb_layer, kind, path, name, sprite, sample) = match item {
-                ExportItemOwned::Sprite { layer, sprite } => {
-                    let mut sprite = *sprite;
-                    normalize_sprite(&mut sprite);
-                    let kind = if sprite.animation.is_some() {
-                        ImportLayerKind::Animation
-                    } else {
-                        ImportLayerKind::Sprite
-                    };
-                    (
-                        layer,
-                        kind,
-                        sprite.texture_path.clone(),
-                        sprite.name.clone(),
-                        Some(sprite),
-                        None,
-                    )
-                }
-                ExportItemOwned::Sample { layer, sample } => (
+    let items = storyboard.resolved_export_items();
+    let total_items = items.len();
+    let tracking = osb_core::progress::active();
+    if tracking {
+        osb_core::progress::report("plan", 0.0, Some(total_items as f64));
+    }
+    let mut layers: Vec<ImportLayer> = Vec::with_capacity(total_items);
+    for (index, item) in items.into_iter().enumerate() {
+        let (osb_layer, kind, path, name, sprite, sample) = match item {
+            ExportItemOwned::Sprite { layer, sprite } => {
+                let mut sprite = *sprite;
+                normalize_sprite(&mut sprite);
+                let kind = if sprite.animation.is_some() {
+                    ImportLayerKind::Animation
+                } else {
+                    ImportLayerKind::Sprite
+                };
+                (
                     layer,
-                    ImportLayerKind::Sample,
-                    sample.path.clone(),
-                    String::new(),
+                    kind,
+                    sprite.texture_path.clone(),
+                    sprite.name.clone(),
+                    Some(sprite),
                     None,
-                    Some(sample),
-                ),
-            };
-            let mut base = if name.is_empty() {
-                asset_name(&path)
-            } else {
-                name
-            };
-            if base.is_empty() {
-                base = format!("{kind:?} {}", index + 1);
+                )
             }
-            let name = if options.prefix_layer {
-                format!("[{}] {base}", osb_layer.name())
-            } else {
-                base
-            };
-            let visibility = sprite.as_ref().map(visibility).unwrap_or_default();
-            ImportLayer {
-                name,
-                kind,
-                osb_layer,
-                sprite,
-                sample,
-                visibility,
-            }
-        })
-        .collect();
+            ExportItemOwned::Sample { layer, sample } => (
+                layer,
+                ImportLayerKind::Sample,
+                sample.path.clone(),
+                String::new(),
+                None,
+                Some(sample),
+            ),
+        };
+        let mut base = if name.is_empty() {
+            asset_name(&path)
+        } else {
+            name
+        };
+        if base.is_empty() {
+            base = format!("{kind:?} {}", index + 1);
+        }
+        let name = if options.prefix_layer {
+            format!("[{}] {base}", osb_layer.name())
+        } else {
+            base
+        };
+        let visibility = sprite.as_ref().map(visibility).unwrap_or_default();
+        if tracking {
+            osb_core::progress::report_with_message(
+                "plan",
+                (index + 1) as f64,
+                Some(total_items as f64),
+                Some(format!(
+                    "layer {} · {} \"{}\" · {}",
+                    osb_layer.name(),
+                    kind_label(kind),
+                    path,
+                    name
+                )),
+            );
+        }
+        layers.push(ImportLayer {
+            name,
+            kind,
+            osb_layer,
+            sprite,
+            sample,
+            visibility,
+        });
+    }
 
     if options.reuse_sprites {
         layers = merge_reusable(layers);
+        if tracking {
+            osb_core::progress::report_with_message(
+                "reuse",
+                1.0,
+                Some(1.0),
+                Some(format!("{} layers after reusing sprites", layers.len())),
+            );
+        }
     }
 
     // The storyboard is authored in the 640x480 playfield; a wider composition
@@ -431,8 +463,49 @@ pub fn plan(storyboard: &Storyboard, options: &ImportPlanOptions) -> ImportPlan 
         .iter()
         .map(|layer| (layer.kind, layer.osb_layer))
         .collect();
+    let structure = structure(&composition, &kinds);
+    if tracking {
+        let total =
+            (structure.groups.len() + usize::from(!structure.samples.is_empty()) + 1) as f64;
+        osb_core::progress::report("structure", 0.0, Some(total));
+        let mut done = 0usize;
+        for group in &structure.groups {
+            done += 1;
+            osb_core::progress::report_with_message(
+                "structure",
+                done as f64,
+                Some(total),
+                Some(format!(
+                    "composition {} · {} · {} layers",
+                    group.name,
+                    group.osb_layer.name(),
+                    group.layers.len()
+                )),
+            );
+        }
+        if !structure.samples.is_empty() {
+            done += 1;
+            osb_core::progress::report_with_message(
+                "structure",
+                done as f64,
+                Some(total),
+                Some(format!(
+                    "composition {} · {} samples",
+                    structure.samples_name,
+                    structure.samples.len()
+                )),
+            );
+        }
+        done += 1;
+        osb_core::progress::report_with_message(
+            "structure",
+            done as f64,
+            Some(total),
+            Some(format!("composition {} · main", structure.main)),
+        );
+    }
     ImportPlan {
-        structure: structure(&composition, &kinds),
+        structure,
         composition,
         width,
         height: options.height.unwrap_or(OSB_HEIGHT),

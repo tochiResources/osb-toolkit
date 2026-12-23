@@ -1,8 +1,17 @@
 use super::*;
 
+fn openapi_value() -> serde_json::Value {
+    std::thread::Builder::new()
+        .stack_size(32 * 1024 * 1024)
+        .spawn(|| serde_json::from_str(&openapi_json()).unwrap())
+        .unwrap()
+        .join()
+        .unwrap()
+}
+
 #[test]
 fn document_lists_the_expected_schemas_and_paths() {
-    let value: serde_json::Value = serde_json::from_str(&openapi_json()).unwrap();
+    let value: serde_json::Value = openapi_value();
     let schemas = &value["components"]["schemas"];
     for name in [
         "Beatmap",
@@ -39,7 +48,7 @@ fn document_lists_the_expected_schemas_and_paths() {
 
 #[test]
 fn document_lists_the_remediation_class_surface() {
-    let value: serde_json::Value = serde_json::from_str(&openapi_json()).unwrap();
+    let value: serde_json::Value = openapi_value();
     let mut tags = std::collections::BTreeSet::new();
     for item in value["paths"].as_object().unwrap().values() {
         if let Some(tag) = item["post"]["tags"][0].as_str() {
@@ -93,7 +102,7 @@ fn document_lists_the_remediation_class_surface() {
 
 #[test]
 fn operation_ids_are_class_scoped() {
-    let value: serde_json::Value = serde_json::from_str(&openapi_json()).unwrap();
+    let value: serde_json::Value = openapi_value();
     for (path, item) in value["paths"].as_object().unwrap() {
         let op = &item["post"];
         let operation_id = op["operationId"].as_str().unwrap();
@@ -110,7 +119,7 @@ fn operation_ids_are_class_scoped() {
 
 #[test]
 fn runtime_operations_are_explicitly_marked_and_default_stateless() {
-    let value: serde_json::Value = serde_json::from_str(&openapi_json()).unwrap();
+    let value: serde_json::Value = openapi_value();
     let marked = |id: &str| {
         value["paths"]
             .as_object()
@@ -154,7 +163,7 @@ fn runtime_operations_are_explicitly_marked_and_default_stateless() {
 
 #[test]
 fn doc_comments_become_descriptions() {
-    let value: serde_json::Value = serde_json::from_str(&openapi_json()).unwrap();
+    let value: serde_json::Value = openapi_value();
     assert!(value["components"]["schemas"]["SpriteState"]["description"].is_string());
     assert!(
         value["components"]["schemas"]["SpriteState"]["properties"]["position"]["description"]

@@ -30,6 +30,7 @@ pub fn camera3d_state_at(value: &Value) -> String {
         dof_focus: state.dof_focus,
         dof_range: state.dof_range,
         dof_max_blur: state.dof_max_blur,
+        occlusion: request.camera.occlusion.clone(),
     })
 }
 

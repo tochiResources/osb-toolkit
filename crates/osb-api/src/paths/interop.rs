@@ -51,6 +51,18 @@ pub(crate) fn after_effects_parse_document() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/AfterEffects.buildAep",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.buildAep",
+    description = "Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.",
+    request_body = crate::after_effects::AeBuildAepRequest,
+    responses((status = 200, description = "The built lossless document", body = crate::after_effects::AeDocument))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_build_aep() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/AfterEffects.writeAep",
     tag = "AfterEffects",
     operation_id = "AfterEffects.writeAep",

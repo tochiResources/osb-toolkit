@@ -70,7 +70,7 @@ pub type ParsedMeshResult = Node3d;
 pub use crate::runtime_objects::Camera3dState;
 
 /// The projected sprite context used by subdivision and orientation.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ProjectionContext {
     /// The world-view-projection matrix for the sprite's local space.
@@ -314,7 +314,7 @@ pub struct LoopDetectResult {
 }
 
 /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SubdivisionRequest {
     /// The projected sprite context.

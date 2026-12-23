@@ -178,6 +178,10 @@ pub struct GenerateOptions {
     #[serde(default = "default_true")]
     #[schema(default = true)]
     pub projection_depth_fade: bool,
+    /// Occlusion culling / hidden-surface removal / visible-surface
+    /// determination options applied to the bake.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<crate::storyboarding3d::OcclusionOptions>,
 }
 
 impl GenerateOptions {
@@ -231,6 +235,7 @@ impl Default for GenerateOptions {
             projection: crate::import_plan::AeProjectionMode::Auto,
             projection_warp: true,
             projection_depth_fade: true,
+            occlusion: None,
         }
     }
 }
@@ -359,6 +364,10 @@ pub struct GenerateOptionsCreateRequest {
     #[serde(default = "default_true")]
     #[schema(default = true)]
     pub projection_depth_fade: bool,
+    /// Occlusion culling / hidden-surface removal / visible-surface
+    /// determination options applied to the bake.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<crate::storyboarding3d::OcclusionOptions>,
 }
 
 impl Default for GenerateOptionsCreateRequest {
@@ -393,6 +402,7 @@ impl Default for GenerateOptionsCreateRequest {
             projection: crate::import_plan::AeProjectionMode::Auto,
             projection_warp: true,
             projection_depth_fade: true,
+            occlusion: None,
         }
     }
 }
@@ -429,6 +439,7 @@ impl From<GenerateOptionsCreateRequest> for GenerateOptions {
             projection: request.projection,
             projection_warp: request.projection_warp,
             projection_depth_fade: request.projection_depth_fade,
+            occlusion: request.occlusion,
         }
     }
 }

@@ -15,7 +15,8 @@ use super::ae_bake_transform as transform;
 use super::ae_raster::{AeLayerRenderRequest, AeRasterizer};
 use super::after_effects::{
     bake_layer_with_layer, composition_osb_layer, find_composition, is_structured_comp_name,
-    is_structured_main, structured_prefix, AeStoryboardOptions, BakedLayer, BakedObject,
+    is_structured_main, storyboard_effects, structured_prefix, AeStoryboardOptions, BakedLayer,
+    BakedObject,
 };
 
 /// Details collected while baking an AE project into a storyboard.
@@ -78,6 +79,31 @@ pub(super) struct BakeContext<'a> {
     pub(super) processing: crate::processing::ResolvedProcessing,
     pub(super) gpu_options: osb_gpu::GpuOptions,
     pub(super) adobe_cache: super::adobe_cache::AdobeCacheResolver,
+}
+
+fn report_composition(name: &str) {
+    if osb_core::progress::active() {
+        osb_core::progress::report_with_message(
+            "composition",
+            0.0,
+            None,
+            Some(format!("composition {name}")),
+        );
+    }
+}
+
+fn report_layer(composition: &str, layer: &AeLayer) {
+    if osb_core::progress::active() {
+        osb_core::progress::report_with_message(
+            "layer",
+            0.0,
+            None,
+            Some(format!(
+                "composition {composition} · layer {} · {:?}",
+                layer.name, layer.layer_type
+            )),
+        );
+    }
 }
 
 pub fn bake_ae_layers_with<'a>(
@@ -143,6 +169,7 @@ pub fn bake_ae_layers_with<'a>(
     let compositions: Vec<&AeItem> = project.compositions().collect();
     if let Some(name) = &options.composition {
         if let Some(composition) = compositions.iter().find(|item| item.name == *name) {
+            report_composition(&composition.name);
             let forced = composition_osb_layer(&composition.name);
             if context.try_bake_adobe_cache_comp(composition, &composition.name, forced, &mut out) {
                 // Complete composition frames served from the Adobe disk cache.
@@ -183,6 +210,7 @@ pub fn bake_ae_layers_with<'a>(
             .collect();
         if !mains.is_empty() {
             for main in mains {
+                report_composition(&main.name);
                 let forced = composition_osb_layer(&main.name);
                 if context.try_bake_adobe_cache_comp(main, &main.name, forced, &mut out) {
                     continue;
@@ -194,6 +222,7 @@ pub fn bake_ae_layers_with<'a>(
             }
         } else {
             for composition in compositions {
+                report_composition(&composition.name);
                 if context.try_bake_adobe_cache_comp(composition, &composition.name, None, &mut out)
                 {
                     continue;
@@ -227,9 +256,37 @@ pub fn from_ae_project_with<'a>(
     rasterizer: Option<&'a mut dyn AeRasterizer>,
 ) -> Result<(Storyboard, AeBakeReport), String> {
     let (baked, report) = bake_ae_layers_with(project, options, rasterizer)?;
+    let tracking = osb_core::progress::active();
+    let total = baked.len();
+    if tracking {
+        osb_core::progress::report("assemble", 0.0, Some(total as f64));
+    }
     let mut storyboard = Storyboard::new();
-    for layer in baked {
+    for (index, layer) in baked.into_iter().enumerate() {
+        let detail = match &layer.object {
+            BakedObject::Sprite(sprite) => format!(
+                "composition {} · layer {} · {} sprite \"{}\"",
+                layer.composition,
+                layer.name,
+                layer.osb_layer.name(),
+                sprite.texture_path
+            ),
+            BakedObject::Sample(sample) => format!(
+                "composition {} · layer {} · {} sample \"{}\"",
+                layer.composition,
+                layer.name,
+                layer.osb_layer.name(),
+                sample.path
+            ),
+        };
         let target = storyboard.layer(layer.osb_layer);
+        if !layer.effects.is_empty() {
+            for effect in &layer.effects {
+                if !target.effects().iter().any(|existing| existing == effect) {
+                    target.add_effect(effect.clone());
+                }
+            }
+        }
         match layer.object {
             BakedObject::Sprite(sprite) => {
                 let swaps = sprite.texture_swaps.clone();
@@ -244,6 +301,14 @@ pub fn from_ae_project_with<'a>(
             BakedObject::Sample(sample) => {
                 target.create_sample(sample.path, sample.time, sample.volume);
             }
+        }
+        if tracking {
+            osb_core::progress::report_with_message(
+                "assemble",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(detail),
+            );
         }
     }
     Ok((storyboard, report))
@@ -429,6 +494,7 @@ impl BakeContext<'_> {
                 osb_layer,
                 name: comp.name.clone(),
                 object,
+                effects: Vec::new(),
             });
         }
         if out.len() > before {
@@ -445,6 +511,7 @@ impl BakeContext<'_> {
 
     pub(super) fn bake_base(
         &mut self,
+        comp: &AeItem,
         composition_name: &str,
         layer: &AeLayer,
         forced_layer: Option<OsbLayer>,
@@ -454,11 +521,16 @@ impl BakeContext<'_> {
         if let BakedObject::Sprite(sprite) = &mut object {
             apply_markers(sprite, layer, &mut self.report);
         }
+        let effects = storyboard_effects(comp, layer);
+        if let BakedObject::Sprite(sprite) = &mut object {
+            sprite.effects = effects.clone();
+        }
         out.push(BakedLayer {
             composition: composition_name.to_string(),
             osb_layer,
             name: layer.name.clone(),
             object,
+            effects,
         });
     }
 
@@ -476,6 +548,7 @@ impl BakeContext<'_> {
         if layer.ignore || (!self.options.include_invisible && !layer.visible) {
             return;
         }
+        report_layer(composition_name, layer);
         if matches!(
             layer.layer_type,
             AeLayerType::Adjustment
@@ -658,7 +731,7 @@ impl BakeContext<'_> {
                 out,
             );
         } else {
-            self.bake_base(composition_name, &flattened, forced_layer, out);
+            self.bake_base(comp, composition_name, &flattened, forced_layer, out);
         }
     }
 
@@ -679,6 +752,7 @@ impl BakeContext<'_> {
                 .push(format!("{}: structured composition loop", composition.name));
             return;
         }
+        report_composition(&composition.name);
         let comp_layer = composition_osb_layer(&composition.name).or(inherited_layer);
         for layer in &composition.layers {
             if layer.ignore

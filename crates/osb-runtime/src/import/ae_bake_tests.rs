@@ -1489,3 +1489,63 @@ fn animated_glyph_texture_changes_use_texture_swapping_without_frame_baking() {
     assert_ne!(sprites[0].texture_path, sprites[1].texture_path);
     assert!(sprites.iter().all(|sprite| sprite.animation.is_none()));
 }
+
+#[test]
+fn preserves_effect_layer_effects_in_storyboard() {
+    let mut shape = layer(1, "shape", AeLayerType::Shape);
+    shape.index = 2;
+    shape.channels.push(static_channel("position", "x", 100.0));
+    shape.channels.push(static_channel("position", "y", 100.0));
+    shape.channels.push(static_channel("scale", "x", 100.0));
+    shape.channels.push(static_channel("scale", "y", 100.0));
+    shape.channels.push(static_channel("opacity", "", 100.0));
+    shape.effects_enabled = true;
+    shape.effects.push(crate::after_effects::AeEffect {
+        match_name: "ADBE Fill".to_string(),
+        effect_type: "fill".to_string(),
+        display_name: Some("Fill".to_string()),
+        enabled: true,
+        params: Some(serde_json::json!({ "color": [1.0, 0.0, 0.0, 1.0] })),
+        ..Default::default()
+    });
+    let mut adjustment = layer(2, "adjustment", AeLayerType::Adjustment);
+    adjustment.index = 1;
+    adjustment.effects_enabled = true;
+    adjustment.effects.push(crate::after_effects::AeEffect {
+        match_name: "ADBE Gaussian Blur 2".to_string(),
+        effect_type: "gaussianBlur".to_string(),
+        display_name: Some("Gaussian Blur".to_string()),
+        enabled: true,
+        params: Some(serde_json::json!({ "blurriness": 8.0 })),
+        ..Default::default()
+    });
+    let comp = AeItem {
+        id: 10,
+        name: "Main".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![adjustment, shape],
+        ..AeItem::default()
+    };
+    let project = AeProject {
+        items: vec![comp],
+        ..AeProject::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (mut storyboard, _) = from_ae_project_with(
+        &project,
+        &AeStoryboardOptions {
+            bake_textures: false,
+            ..Default::default()
+        },
+        Some(&mut raster),
+    )
+    .unwrap();
+    let background = storyboard.layer(OsbLayer::Background);
+    let names: Vec<&str> = background
+        .effects()
+        .iter()
+        .map(|effect| effect.name.as_str())
+        .collect();
+    assert!(names.contains(&"Gaussian Blur"), "{names:?}");
+    assert!(names.contains(&"Fill"), "{names:?}");
+}

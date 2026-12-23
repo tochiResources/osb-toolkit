@@ -169,6 +169,9 @@ impl OsbLayer {
     /// Maps a depth bucket / index onto a layer, clamping out-of-range values
     /// (used when a 3D bake's depth bucket is materialized as an osu! layer).
     pub fn from_index(index: usize) -> OsbLayer {
-        OsbLayer::all().get(index).copied().unwrap_or_default()
+        OsbLayer::all()
+            .get(index)
+            .copied()
+            .unwrap_or(OsbLayer::Overlay)
     }
 }

@@ -6,6 +6,7 @@ use crate::storyboarding3d::camera::{Camera, CameraState};
 use crate::storyboarding3d::node::{
     state_of, LeafMeta, Object3d, Object3dState, SorterType, SpriteState,
 };
+use crate::storyboarding3d::occlusion::OcclusionOptions;
 use crate::storyboarding3d::optimize::{
     position_spans, scale_spans, spans_1d, spans_color, BakedCommand, CommandKind,
 };
@@ -37,6 +38,8 @@ pub struct BakeOptions {
     pub depth_sort: bool,
     /// Number of depth buckets (osu! layers) sprites are grouped into.
     pub depth_buckets: u8,
+    /// Occlusion culling / hidden-surface removal options.
+    pub occlusion: OcclusionOptions,
 }
 
 impl BakeOptions {
@@ -66,6 +69,7 @@ impl Default for BakeOptions {
             adaptive_tolerance_px: 0.5,
             depth_sort: true,
             depth_buckets: 5,
+            occlusion: OcclusionOptions::default(),
         }
     }
 }
@@ -195,6 +199,8 @@ fn time_bounds(sprite: &BakedSprite) -> (f64, f64) {
 #[derive(Debug, Clone, Default)]
 pub struct BakedStoryboard {
     pub sprites: Vec<BakedSprite>,
+    /// Time-clipped draw-order pieces; empty when depth sorting is disabled.
+    pub(crate) pieces: Vec<ordering::BakedPiece>,
 }
 
 /// Projects `root` through `camera` and simplifies the per-sprite screenspace
@@ -207,7 +213,11 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
     }
     let animation_start = options.start_time;
     let sample_all = |time: f64| {
-        let camera_state = camera.state_at(time);
+        let mut camera_state = camera.state_at(time);
+        let resolved = options.occlusion.resolve(3, None, None);
+        camera_state.occlusion = resolved;
+        camera_state.backface_culling = resolved.backface_culling;
+        camera_state.front_face_culling = resolved.front_face_culling;
         let mut out = Vec::with_capacity(meta.len());
         sample_object(
             root,
@@ -246,142 +256,113 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
         times.iter().map(|&time| sample_all(time)).collect()
     };
 
-    let reduce_leaf = |(index, leaf): (usize, &LeafMeta)| -> Vec<BakedSprite> {
-        let mut out = Vec::new();
-        // One sprite per active span (the whole range when always active).
-        let spans: Vec<(f64, f64)> = match leaf.activity.spans() {
-            None => vec![(f64::NEG_INFINITY, f64::INFINITY)],
-            Some(spans) => spans
-                .iter()
-                .map(|span| {
-                    (
-                        span.in_point.unwrap_or(f64::NEG_INFINITY),
-                        span.out_point.unwrap_or(f64::INFINITY),
-                    )
-                })
-                .collect(),
-        };
-        for (low, high) in spans {
-            let mut position = KeyframedValue::new();
-            let mut scale = KeyframedValue::new();
-            let mut rotation = KeyframedValue::new();
-            let mut opacity = KeyframedValue::new();
-            let mut color = KeyframedValue::new();
-            let mut depth_sum = 0.0;
-            let mut z_depth_sum = 0.0;
-            let mut samples = 0usize;
-            let mut base_path: Option<String> = None;
-            let mut current_texture = String::new();
-            let mut texture_swaps: Vec<crate::storyboarding::TextureSwap> = Vec::new();
-            for (time_index, &time) in times.iter().enumerate() {
-                if time < low - 1e-9 || time > high + 1e-9 {
+    let reduce_leaf =
+        |(index, leaf): (usize, &LeafMeta)| -> Vec<(BakedSprite, ordering::BakedTrack)> {
+            let mut out = Vec::new();
+            // One sprite per active span (the whole range when always active).
+            let spans: Vec<(f64, f64)> = match leaf.activity.spans() {
+                None => vec![(f64::NEG_INFINITY, f64::INFINITY)],
+                Some(spans) => spans
+                    .iter()
+                    .map(|span| {
+                        (
+                            span.in_point.unwrap_or(f64::NEG_INFINITY),
+                            span.out_point.unwrap_or(f64::INFINITY),
+                        )
+                    })
+                    .collect(),
+            };
+            for (low, high) in spans {
+                let mut position = KeyframedValue::new();
+                let mut scale = KeyframedValue::new();
+                let mut rotation = KeyframedValue::new();
+                let mut opacity = KeyframedValue::new();
+                let mut color = KeyframedValue::new();
+                let mut depth_sum = 0.0;
+                let mut z_depth_sum = 0.0;
+                let mut samples = 0usize;
+                let mut base_path: Option<String> = None;
+                let mut current_texture = String::new();
+                let mut texture_swaps: Vec<crate::storyboarding::TextureSwap> = Vec::new();
+                let mut track = ordering::BakedTrack::new(leaf.origin, leaf.osb_layer);
+                for (time_index, &time) in times.iter().enumerate() {
+                    if time < low - 1e-9 || time > high + 1e-9 {
+                        continue;
+                    }
+                    samples += 1;
+                    let state = frames[time_index][index].clone();
+                    track.push(time, &state);
+                    let active_texture = if state.texture_path.is_empty() {
+                        leaf.sprite_path.clone()
+                    } else {
+                        state.texture_path.clone()
+                    };
+                    if base_path.is_none() {
+                        base_path = Some(active_texture.clone());
+                        current_texture = active_texture;
+                    } else if active_texture != current_texture {
+                        texture_swaps.push(crate::storyboarding::TextureSwap {
+                            time,
+                            texture_path: active_texture.clone(),
+                        });
+                        current_texture = active_texture;
+                    }
+                    position.add(time, state.position);
+                    scale.add(time, state.scale);
+                    rotation.add(time, state.rotation);
+                    opacity.add(time, state.opacity);
+                    color.add(time, state.color);
+                    depth_sum += state.depth;
+                    z_depth_sum += state.z_depth;
+                }
+                if samples == 0 {
                     continue;
                 }
-                samples += 1;
-                let state = frames[time_index][index].clone();
-                let active_texture = if state.texture_path.is_empty() {
-                    leaf.sprite_path.clone()
-                } else {
-                    state.texture_path.clone()
-                };
-                if base_path.is_none() {
-                    base_path = Some(active_texture.clone());
-                    current_texture = active_texture;
-                } else if active_texture != current_texture {
-                    texture_swaps.push(crate::storyboarding::TextureSwap {
-                        time,
-                        texture_path: active_texture.clone(),
-                    });
-                    current_texture = active_texture;
-                }
-                position.add(time, state.position);
-                scale.add(time, state.scale);
-                rotation.add(time, state.rotation);
-                opacity.add(time, state.opacity);
-                color.add(time, state.color);
-                depth_sum += state.depth;
-                z_depth_sum += state.z_depth;
+                options.reducers().reduce(
+                    &mut position,
+                    &mut scale,
+                    &mut rotation,
+                    &mut opacity,
+                    &mut color,
+                );
+                out.push((
+                    BakedSprite {
+                        sprite_path: base_path.unwrap_or_else(|| leaf.sprite_path.clone()),
+                        origin: leaf.origin,
+                        osb_layer: leaf.osb_layer,
+                        additive: leaf.additive,
+                        flip_h: leaf.flip_h,
+                        depth: depth_sum / samples as f64,
+                        z_depth: z_depth_sum / samples as f64,
+                        layer: 0,
+                        position,
+                        scale,
+                        rotation,
+                        opacity,
+                        color,
+                        texture_swaps,
+                    },
+                    track,
+                ));
             }
-            if samples == 0 {
-                continue;
-            }
-            options.reducers().reduce(
-                &mut position,
-                &mut scale,
-                &mut rotation,
-                &mut opacity,
-                &mut color,
-            );
-            out.push(BakedSprite {
-                sprite_path: base_path.unwrap_or_else(|| leaf.sprite_path.clone()),
-                origin: leaf.origin,
-                osb_layer: leaf.osb_layer,
-                additive: leaf.additive,
-                flip_h: leaf.flip_h,
-                depth: depth_sum / samples as f64,
-                z_depth: z_depth_sum / samples as f64,
-                layer: 0,
-                position,
-                scale,
-                rotation,
-                opacity,
-                color,
-                texture_swaps,
-            });
-        }
-        out
-    };
-    let mut sprites: Vec<BakedSprite> = if options.multithreaded && meta.len() > 1 {
-        use rayon::prelude::*;
-        meta.par_iter()
-            .enumerate()
-            .map(reduce_leaf)
-            .collect::<Vec<_>>()
-            .into_iter()
-            .flatten()
-            .collect()
-    } else {
-        meta.iter().enumerate().flat_map(reduce_leaf).collect()
-    };
-
-    assign_layers(&mut sprites, options);
-    BakedStoryboard { sprites }
-}
-
-/// Assigns each sprite a depth bucket and sorts into a stable painter order.
-fn assign_layers(sprites: &mut [BakedSprite], options: &BakeOptions) {
-    if !options.depth_sort || sprites.is_empty() {
-        return;
-    }
-    let min = sprites
-        .iter()
-        .map(|s| s.z_depth)
-        .fold(f64::INFINITY, f64::min);
-    let max = sprites
-        .iter()
-        .map(|s| s.z_depth)
-        .fold(f64::NEG_INFINITY, f64::max);
-    let buckets = options.depth_buckets.max(1);
-    for sprite in sprites.iter_mut() {
-        sprite.layer = depth_layer(sprite.z_depth, min, max, buckets);
-    }
-    // Stable sort keeps the traversal order within equal keys; smaller `z_depth`
-    // draws first (behind).
-    sprites.sort_by(|a, b| {
-        a.layer.cmp(&b.layer).then(
-            a.z_depth
-                .partial_cmp(&b.z_depth)
-                .unwrap_or(std::cmp::Ordering::Equal),
-        )
-    });
-}
-
-fn depth_layer(z: f64, min: f64, max: f64, buckets: u8) -> u8 {
-    if buckets <= 1 || (max - min).abs() < 1e-9 {
-        return 0;
-    }
-    let t = ((z - min) / (max - min)).clamp(0.0, 1.0);
-    ((t * (buckets as f64 - 1.0)).round() as u8).min(buckets - 1)
+            out
+        };
+    let reduced: Vec<(BakedSprite, ordering::BakedTrack)> =
+        if options.multithreaded && meta.len() > 1 {
+            use rayon::prelude::*;
+            meta.par_iter()
+                .enumerate()
+                .map(reduce_leaf)
+                .collect::<Vec<_>>()
+                .into_iter()
+                .flatten()
+                .collect()
+        } else {
+            meta.iter().enumerate().flat_map(reduce_leaf).collect()
+        };
+    let (mut sprites, mut tracks): (Vec<_>, Vec<_>) = reduced.into_iter().unzip();
+    let pieces = ordering::plan_ordering(&mut sprites, &mut tracks, options);
+    BakedStoryboard { sprites, pieces }
 }
 
 /// Builds the sample times: fixed steps, or adaptive subdivision where the
@@ -460,11 +441,13 @@ fn interval_error(a: &[SpriteState], b: &[SpriteState], mid: &[SpriteState]) -> 
             .abs()
             .max((sm.color.g - lerp(sa.color.g, sb.color.g)).abs())
             .max((sm.color.b - lerp(sa.color.b, sb.color.b)).abs());
+        let dkey = (sm.z_depth - sm.depth) - lerp(sa.z_depth - sa.depth, sb.z_depth - sb.depth);
         let candidate = (dx * dx + dy * dy).sqrt()
             + (dsx * dsx + dsy * dsy).sqrt()
             + drot * 100.0
             + dop * 100.0
-            + dcol * 100.0;
+            + dcol * 100.0
+            + dkey.abs() * 10.0;
         error = error.max(candidate);
     }
     error
@@ -475,3 +458,4 @@ mod tests;
 
 mod leaves;
 use leaves::*;
+mod ordering;

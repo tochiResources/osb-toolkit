@@ -17,6 +17,7 @@ use super::node::{
     Line3d, Line3dEx, Mesh3d, Node3d, Object3d, RotationMode, SorterType, Sprite3d,
     TransformTimeline3d, Triangle3d,
 };
+use super::occlusion::OcclusionOptions;
 use super::scene::{bake, BakeOptions, BakedStoryboard};
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
@@ -387,6 +388,9 @@ pub struct CameraInput {
     /// Child nodes attached to the camera node.
     #[serde(default)]
     pub children: Vec<NodeInput>,
+    /// Occlusion culling / hidden-surface removal options for this camera.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<OcclusionOptions>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -414,6 +418,8 @@ pub struct OptionsInput {
     pub depth_sort: Option<bool>,
     #[serde(default)]
     pub depth_buckets: Option<u8>,
+    #[serde(default)]
+    pub occlusion: Option<OcclusionOptions>,
 }
 
 /// Plain 3D input for the bake.

@@ -204,6 +204,146 @@ fn depth_sort_orders_nearer_sprites_last() {
 }
 
 #[test]
+fn overlap_uses_camera_depth_without_z_depth() {
+    let camera = facing_camera();
+    let mut root = Node3d::default();
+    let mut near = Sprite3d::new("sb/near.png", OsbOrigin::Centre);
+    near.node.position.add(0.0, Vec3::new(0.0, 0.0, 1.0));
+    let mut far = Sprite3d::new("sb/far.png", OsbOrigin::Centre);
+    far.node.position.add(0.0, Vec3::new(0.0, 0.0, -1.0));
+    // Near is added first; the overlapping far sprite must draw before it.
+    root.add(Box::new(near));
+    root.add(Box::new(far));
+    let baked = bake(&root, &camera, &BakeOptions::default());
+    assert_eq!(baked.sprites[0].sprite_path, "sb/far.png");
+    assert_eq!(baked.sprites[1].sprite_path, "sb/near.png");
+}
+
+#[test]
+fn non_overlapping_sprites_keep_index_order() {
+    let camera = facing_camera();
+    let mut root = Node3d::default();
+    let mut first = Sprite3d::new("sb/first.png", OsbOrigin::Centre);
+    first.node.position.add(0.0, Vec3::new(-2.0, 0.0, 1.0));
+    let mut second = Sprite3d::new("sb/second.png", OsbOrigin::Centre);
+    second.node.position.add(0.0, Vec3::new(2.0, 0.0, -1.0));
+    root.add(Box::new(first));
+    root.add(Box::new(second));
+    let baked = bake(&root, &camera, &BakeOptions::default());
+    assert_eq!(baked.sprites[0].sprite_path, "sb/first.png");
+    assert_eq!(baked.sprites[1].sprite_path, "sb/second.png");
+}
+
+#[test]
+fn animated_depth_crossing_cuts_sprites_into_ordered_segments() {
+    let camera = facing_camera();
+    let mut root = Node3d::default();
+    let mut first = Sprite3d::new("sb/first.png", OsbOrigin::Centre);
+    first.node.position.add(0.0, Vec3::new(0.0, 0.0, -1.0));
+    first.node.position.add(1000.0, Vec3::new(0.0, 0.0, 1.0));
+    let mut second = Sprite3d::new("sb/second.png", OsbOrigin::Centre);
+    second.node.position.add(0.0, Vec3::new(0.0, 0.0, 1.0));
+    second.node.position.add(1000.0, Vec3::new(0.0, 0.0, -1.0));
+    root.add(Box::new(first));
+    root.add(Box::new(second));
+    let options = BakeOptions {
+        start_time: 0.0,
+        end_time: 1000.0,
+        time_step: 100.0,
+        adaptive_sampling: false,
+        ..BakeOptions::default()
+    };
+    let baked = bake(&root, &camera, &options);
+    let storyboard = crate::storyboarding3d::bake_to_storyboard(&baked);
+    assert_eq!(storyboard.sprite_count(), 4);
+    let sprites: Vec<(String, f64, f64)> = storyboard
+        .layers()
+        .flat_map(|layer| layer.sprites())
+        .filter_map(|sprite| {
+            sprite
+                .command_time_span()
+                .map(|(start, end)| (sprite.texture_path.clone(), start, end))
+        })
+        .collect();
+    let first_before = sprites.iter().any(|(path, start, end)| {
+        path == "sb/first.png" && *start <= 0.1 && *end > 0.0 && *end < 900.0
+    });
+    let first_after = sprites
+        .iter()
+        .any(|(path, start, end)| path == "sb/first.png" && *start > 100.0 && *end >= 999.0);
+    let second_before = sprites.iter().any(|(path, start, end)| {
+        path == "sb/second.png" && *start <= 0.1 && *end > 0.0 && *end < 900.0
+    });
+    let second_after = sprites
+        .iter()
+        .any(|(path, start, end)| path == "sb/second.png" && *start > 100.0 && *end >= 999.0);
+    assert!(
+        first_before && first_after && second_before && second_after,
+        "sprites: {sprites:?}"
+    );
+    let topmost_at = |time: f64| {
+        storyboard
+            .export_items()
+            .into_iter()
+            .filter_map(|item| match item {
+                crate::storyboarding::ExportItem::Sprite { sprite, .. }
+                    if sprite.is_active_at(time) && sprite.opacity_at(time) > 0.0 =>
+                {
+                    Some(sprite.texture_path.clone())
+                }
+                _ => None,
+            })
+            .next_back()
+    };
+    assert_eq!(topmost_at(250.0).as_deref(), Some("sb/second.png"));
+    assert_eq!(topmost_at(750.0).as_deref(), Some("sb/first.png"));
+}
+
+#[test]
+fn overlap_entry_and_exit_split_segments_and_restore_index_order() {
+    let camera = facing_camera();
+    let mut root = Node3d::default();
+    let mut moving = Sprite3d::new("sb/moving.png", OsbOrigin::Centre);
+    moving.sprite_scale.add(0.0, Vec2::new(200.0, 200.0));
+    moving.node.position.add(0.0, Vec3::new(-400.0, 0.0, 1.0));
+    moving.node.position.add(1000.0, Vec3::new(400.0, 0.0, 1.0));
+    let mut still = Sprite3d::new("sb/still.png", OsbOrigin::Centre);
+    still.sprite_scale.add(0.0, Vec2::new(200.0, 200.0));
+    still.node.position.add(0.0, Vec3::new(0.0, 0.0, -1.0));
+    // Definite index order [moving, still]; while overlapping, depth puts the
+    // farther `still` first and the nearer `moving` on top.
+    root.add(Box::new(moving));
+    root.add(Box::new(still));
+    let options = BakeOptions {
+        start_time: 0.0,
+        end_time: 1000.0,
+        time_step: 100.0,
+        adaptive_sampling: false,
+        ..BakeOptions::default()
+    };
+    let baked = bake(&root, &camera, &options);
+    let storyboard = crate::storyboarding3d::bake_to_storyboard(&baked);
+    assert!(storyboard.sprite_count() >= 6);
+    let topmost_at = |time: f64| {
+        storyboard
+            .export_items()
+            .into_iter()
+            .filter_map(|item| match item {
+                crate::storyboarding::ExportItem::Sprite { sprite, .. }
+                    if sprite.is_active_at(time) && sprite.opacity_at(time) > 0.0 =>
+                {
+                    Some(sprite.texture_path.clone())
+                }
+                _ => None,
+            })
+            .next_back()
+    };
+    assert_eq!(topmost_at(0.0).as_deref(), Some("sb/still.png"));
+    assert_eq!(topmost_at(500.0).as_deref(), Some("sb/moving.png"));
+    assert_eq!(topmost_at(1000.0).as_deref(), Some("sb/still.png"));
+}
+
+#[test]
 fn animation_plane_expands_frames_with_visibility_windows() {
     let camera = facing_camera();
     let mut root = Node3d::default();

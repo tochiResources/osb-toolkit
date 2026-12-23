@@ -1,3 +1,4 @@
+use super::effect::StoryboardEffect;
 use super::spans::ActiveSpan;
 use super::sprite::{AnimationMeta, OsbSprite};
 use super::types::{OsbLayer, OsbLoopType, OsbOrigin};
@@ -43,6 +44,10 @@ pub struct Layer {
     lowest_index: f64,
     highest_index: f64,
     reverse_depth: bool,
+    /// The effects attached to this layer (an effect layer, like an After
+    /// Effects adjustment layer). They apply recursively to this layer's
+    /// sprites, nested groups and scene objects.
+    pub effects: Vec<StoryboardEffect>,
     /// The in/out point pairs applied to every sprite and sample in the layer
     /// and its groups (intersected with their own; see [`ActiveSpan`]).
     pub active_spans: Vec<ActiveSpan>,
@@ -367,6 +372,58 @@ impl Layer {
 
     pub(crate) fn children_mut(&mut self) -> &mut Vec<usize> {
         &mut self.children
+    }
+
+    /// The effects attached to this layer or group.
+    pub fn effects(&self) -> &[StoryboardEffect] {
+        &self.effects
+    }
+
+    /// Mutable access to the layer or group's effects.
+    pub fn effects_mut(&mut self) -> &mut Vec<StoryboardEffect> {
+        &mut self.effects
+    }
+
+    /// Appends one effect to the layer or group.
+    pub fn add_effect(&mut self, effect: StoryboardEffect) -> &StoryboardEffect {
+        self.effects.push(effect);
+        self.effects.last().expect("effect was just pushed")
+    }
+
+    /// Appends several effects to the layer or group.
+    pub fn add_effects(&mut self, effects: impl IntoIterator<Item = StoryboardEffect>) {
+        self.effects.extend(effects);
+    }
+
+    /// Removes the effect at `index`, returning it when present.
+    pub fn remove_effect(&mut self, index: usize) -> Option<StoryboardEffect> {
+        (index < self.effects.len()).then(|| self.effects.remove(index))
+    }
+
+    /// Removes several effects by index, returning the removed effects.
+    pub fn remove_effects(&mut self, indexes: &[usize]) -> Vec<StoryboardEffect> {
+        let mut sorted: Vec<usize> = indexes
+            .iter()
+            .copied()
+            .filter(|index| *index < self.effects.len())
+            .collect();
+        sorted.sort_unstable();
+        sorted.dedup();
+        sorted
+            .into_iter()
+            .rev()
+            .map(|index| self.effects.remove(index))
+            .collect()
+    }
+
+    /// Looks up an effect by index.
+    pub fn get_effect(&self, index: usize) -> Option<&StoryboardEffect> {
+        self.effects.get(index)
+    }
+
+    /// The effects attached to the layer or group.
+    pub fn get_effects(&self) -> &[StoryboardEffect] {
+        &self.effects
     }
 
     /// This container's ordered children (`reverse_depth` applied).

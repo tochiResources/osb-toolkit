@@ -101,7 +101,7 @@ pub(crate) fn request_filesystem(value: &Value) -> Result<osb_core::io::Filesyst
 }
 
 pub(super) fn parse_request<T: serde::de::DeserializeOwned>(value: &Value) -> Result<T, String> {
-    serde_json::from_value(value.clone()).map_err(|error| error.to_string())
+    <T as serde::Deserialize>::deserialize(value).map_err(|error| error.to_string())
 }
 
 pub(super) fn curve_length_op(value: &Value) -> String {

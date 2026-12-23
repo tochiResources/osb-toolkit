@@ -41,6 +41,8 @@ pub(super) struct SpriteInput {
     pub(super) loops: Vec<StoryboardLoop>,
     #[serde(default)]
     pub(super) triggers: Vec<StoryboardTrigger>,
+    #[serde(default)]
+    pub(super) effects: Vec<crate::effect::Effect>,
 }
 
 pub(super) fn one() -> f64 {
@@ -79,6 +81,7 @@ impl From<SpriteInput> for StoryboardSprite {
             commands: input.commands,
             loops: input.loops,
             triggers: input.triggers,
+            effects: input.effects,
         }
     }
 }
@@ -95,6 +98,8 @@ pub(super) struct LayerInput {
     pub(super) reverse_depth: bool,
     #[serde(default)]
     pub(super) sprites: Vec<Value>,
+    #[serde(default)]
+    pub(super) effects: Vec<crate::effect::Effect>,
 }
 
 impl LayerInput {
@@ -110,6 +115,7 @@ impl LayerInput {
             reverse_depth: self.reverse_depth,
             sprites,
             samples: Vec::new(),
+            effects: self.effects,
         })
     }
 }

@@ -3,6 +3,7 @@ use crate::common::transform::TransformTimeline3d;
 use crate::math::{Color4, MathHelper, Matrix4, Quaternion, Vec2, Vec3, Vec4};
 
 use super::node::Object3d;
+use super::occlusion::{OcclusionOptions, ResolvedOcclusion};
 
 /// Whether a one-component camera channel carries an animated command at `time`.
 fn channel_active<T: Copy + Interpolate>(channel: &KeyframedValue<T>, time: Option<f64>) -> bool {
@@ -107,6 +108,8 @@ pub struct PerspectiveCamera {
     pub timeline: Option<TransformTimeline3d>,
     /// Child nodes attached to the camera node.
     pub children: Vec<Box<dyn Object3d>>,
+    /// Occlusion culling / hidden-surface removal options.
+    pub occlusion: OcclusionOptions,
 }
 
 impl Default for PerspectiveCamera {
@@ -136,6 +139,7 @@ impl Default for PerspectiveCamera {
             opacity: KeyframedValue::new(),
             timeline: None,
             children: Vec::new(),
+            occlusion: OcclusionOptions::default(),
         }
     }
 }
@@ -191,6 +195,12 @@ pub struct CameraState {
     pub dof_focus: f64,
     pub dof_range: f64,
     pub dof_max_blur: f64,
+    /// Whether back-facing mesh polygons are culled.
+    pub backface_culling: bool,
+    /// Whether front-facing mesh polygons are culled.
+    pub front_face_culling: bool,
+    /// Resolved occlusion settings for this camera.
+    pub occlusion: ResolvedOcclusion,
 }
 
 /// The depth-of-field contribution for a sprite at a given camera distance.
@@ -364,6 +374,9 @@ impl PerspectiveCamera {
             dof_focus: self.dof_focus.value_at(time).unwrap_or(focus_distance),
             dof_range: self.dof_range.value_at(time).unwrap_or(0.0),
             dof_max_blur: self.dof_max_blur.value_at(time).unwrap_or(0.0),
+            backface_culling: self.occlusion.resolve(3, None, None).backface_culling,
+            front_face_culling: self.occlusion.resolve(3, None, None).front_face_culling,
+            occlusion: self.occlusion.resolve(3, None, None),
         }
     }
 }
@@ -403,6 +416,8 @@ pub struct OrthographicCamera {
     pub timeline: Option<TransformTimeline3d>,
     /// Child nodes attached to the camera node.
     pub children: Vec<Box<dyn Object3d>>,
+    /// Occlusion culling / hidden-surface removal options.
+    pub occlusion: OcclusionOptions,
 }
 
 impl Default for OrthographicCamera {
@@ -429,6 +444,7 @@ impl Default for OrthographicCamera {
             opacity: KeyframedValue::new(),
             timeline: None,
             children: Vec::new(),
+            occlusion: OcclusionOptions::default(),
         }
     }
 }
@@ -517,6 +533,9 @@ impl OrthographicCamera {
             dof_focus: self.dof_focus.value_at(time).unwrap_or(0.0),
             dof_range: self.dof_range.value_at(time).unwrap_or(0.0),
             dof_max_blur: self.dof_max_blur.value_at(time).unwrap_or(0.0),
+            backface_culling: self.occlusion.resolve(3, None, None).backface_culling,
+            front_face_culling: self.occlusion.resolve(3, None, None).front_face_culling,
+            occlusion: self.occlusion.resolve(3, None, None),
         }
     }
 }

@@ -66,7 +66,16 @@ pub(super) fn info_operation(tag: &str, value: &Value) -> Option<String> {
             Some(to_json(&info))
         }
         "Camera3d" => {
-            let camera: osb_api::Camera3d = parse(value.get("camera")?).ok()?;
+            let raw = value
+                .get("camera")
+                .or_else(|| value.get("object"))
+                .or_else(|| value.get("node"))?;
+            let mut camera: osb_api::Camera3d = parse(raw).ok()?;
+            if let Some(occlusion) = value.get("occlusion") {
+                if let Ok(parsed) = serde_json::from_value(occlusion.clone()) {
+                    camera.occlusion = Some(parsed);
+                }
+            }
             let info = json!({
                 "index": 0,
                 "name": camera.name,
@@ -79,6 +88,7 @@ pub(super) fn info_operation(tag: &str, value: &Value) -> Option<String> {
                 "cameraIndex": camera.index,
                 "kind": camera.kind,
                 "timeline": camera.timeline,
+                "occlusion": camera.occlusion,
             });
             Some(to_json(&info))
         }

@@ -30,11 +30,15 @@ pub fn import_osz(path: &str, output_dir: &str) -> Result<OszManifest, String> {
     osb_core::io::create_dir_all(output_dir).map_err(|error| error.to_string())?;
     let root = Path::new(output_dir);
     let mut manifest = OszManifest::default();
-    for index in 0..archive.len() {
+    let total = archive.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("extract", 0.0, Some(total as f64));
+    for index in 0..total {
         let mut entry = archive.by_index(index).map_err(|error| error.to_string())?;
         let Some(relative) = entry.enclosed_name() else {
             continue;
         };
+        let relative_name = relative.to_string_lossy().to_string();
         let target = safe_join(root, &relative)?;
         if entry.is_dir() {
             osb_core::io::create_dir_all(&target).map_err(|error| error.to_string())?;
@@ -60,6 +64,14 @@ pub fn import_osz(path: &str, output_dir: &str) -> Result<OszManifest, String> {
             _ => {}
         }
         manifest.files.push(relative.to_string_lossy().to_string());
+        if tracking {
+            osb_core::progress::report_with_message(
+                "extract",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(format!("entry {relative_name}")),
+            );
+        }
     }
     Ok(manifest)
 }
@@ -75,11 +87,22 @@ pub fn export_osz(output: &str, files: &[String]) -> Result<OszManifest, String>
     let options = zip::write::SimpleFileOptions::default()
         .compression_method(zip::CompressionMethod::Deflated);
     let mut manifest = OszManifest::default();
-    for path in files {
+    let total = files.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("pack", 0.0, Some(total as f64));
+    for (index, path) in files.iter().enumerate() {
         let source = Path::new(path);
         let Some(name) = source.file_name().and_then(|name| name.to_str()) else {
             continue;
         };
+        if tracking {
+            osb_core::progress::report_with_message(
+                "pack",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(format!("file \"{}\" from {}", name, path)),
+            );
+        }
         let contents = osb_core::io::read(source).map_err(|error| error.to_string())?;
         writer
             .start_file(name, options)

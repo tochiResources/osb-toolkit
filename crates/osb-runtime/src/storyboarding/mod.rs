@@ -2,6 +2,7 @@
 
 mod command;
 mod easing_bake;
+mod effect;
 mod group;
 pub mod helpers;
 mod import;
@@ -20,6 +21,7 @@ pub use easing_bake::{
     bake_storyboard_easings, bake_storyboard_easings_parallel, expand_command_for_export,
     slice_command, split_command_at, EasingBakeOptions, DEFAULT_EASING_STEP,
 };
+pub use effect::StoryboardEffect;
 pub use group::{is_identity_transform, multiply_color, ResolvedSpriteState, VectorTransform2d};
 pub use helpers::{
     align_commands, apply_command_channel, apply_command_channel_eased, command_channel,

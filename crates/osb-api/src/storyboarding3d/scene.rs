@@ -73,6 +73,9 @@ pub struct Camera3d {
     /// Node-local opacity keyframes.
     #[serde(default)]
     pub opacity: Vec<Keyframe1>,
+    /// Occlusion culling / hidden-surface removal options for this camera.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<OcclusionOptions>,
     /// The camera node's per-field transform timeline.
     #[serde(default)]
     pub timeline: Option<TransformTimeline3d>,
@@ -92,7 +95,7 @@ impl Camera3d {
 }
 
 /// Bake options.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct BakeOptions {
     /// Bake start time.
@@ -128,6 +131,9 @@ pub struct BakeOptions {
     /// Number of depth buckets.
     #[serde(default)]
     pub depth_buckets: Option<u8>,
+    /// Occlusion culling / hidden-surface removal options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub occlusion: Option<OcclusionOptions>,
 }
 
 /// A plain 3D scene: nodes, timelines and bake options. Cameras and their clip

@@ -15,9 +15,52 @@ pub(super) fn import_plan_create(value: &Value) -> String {
     to_json(&osb_api::import_plan::ImportPlan::from(&plan))
 }
 
+fn import_plan_layer_message(layer: &osb_api::import_plan::ImportPlanLayer) -> String {
+    let kind = match layer.kind {
+        osb_api::import_plan::ImportLayerKind::Sprite => "sprite",
+        osb_api::import_plan::ImportLayerKind::Animation => "animation",
+        osb_api::import_plan::ImportLayerKind::Sample => "sample",
+    };
+    let path = layer
+        .sprite
+        .as_ref()
+        .map(|sprite| sprite.texture_path.as_str())
+        .or(layer.sample.as_ref().map(|sample| sample.path.as_str()))
+        .unwrap_or("");
+    if path.is_empty() {
+        format!(
+            "layer {} · {} · {}",
+            layer.osb_layer.name(),
+            kind,
+            layer.name
+        )
+    } else {
+        format!(
+            "layer {} · {} \"{}\" · {}",
+            layer.osb_layer.name(),
+            kind,
+            path,
+            layer.name
+        )
+    }
+}
+
 pub(super) fn import_plan_estimate(value: &Value) -> String {
     use osb_runtime::import::{count_commands, estimate, EstimateLayer};
     let request: osb_api::import_plan::ImportPlanEstimateRequest = request!(value);
+    let tracking = osb_core::progress::active();
+    let total_layers = request.plan.layers.len();
+    if tracking {
+        osb_core::progress::report("estimate", 0.0, Some(total_layers as f64));
+        for (index, layer) in request.plan.layers.iter().enumerate() {
+            osb_core::progress::report_with_message(
+                "estimate",
+                (index + 1) as f64,
+                Some(total_layers as f64),
+                Some(import_plan_layer_message(layer)),
+            );
+        }
+    }
     let sprites: Vec<Option<osb_runtime::storyboarding::OsbSprite>> = request
         .plan
         .layers
@@ -41,11 +84,36 @@ pub(super) fn import_plan_estimate(value: &Value) -> String {
             commands: sprite.as_ref().map_or(0, count_commands),
         })
         .collect();
-    to_json(&estimate(
+    let result = estimate(
         &request.plan.composition,
         &layers,
         request.max_layers_per_comp.unwrap_or(0),
-    ))
+    );
+    if tracking {
+        let total = (result.per_composition.len() + 1) as f64;
+        osb_core::progress::report("compositions", 0.0, Some(total));
+        for (index, composition) in result.per_composition.iter().enumerate() {
+            osb_core::progress::report_with_message(
+                "compositions",
+                (index + 1) as f64,
+                Some(total),
+                Some(format!(
+                    "composition {} · {} layers",
+                    composition.name, composition.layers
+                )),
+            );
+        }
+        osb_core::progress::report_with_message(
+            "compositions",
+            total,
+            Some(total),
+            Some(format!(
+                "composition {} · main · {} compositions",
+                request.plan.structure.main, result.compositions
+            )),
+        );
+    }
+    to_json(&result)
 }
 
 pub(super) fn import_plan_base_name(value: &Value) -> String {

@@ -29,6 +29,10 @@ pub struct Layer2d {
     /// The osu! layer the layer's objects are written to.
     #[serde(default)]
     pub osb_layer: OsbLayer,
+    /// The effects attached to this layer (an effect layer applies them
+    /// recursively to its sprites, groups and scene objects).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub effects: Vec<crate::effect::Effect>,
 }
 
 /// A storyboard layer bound to the 3D object model.
@@ -43,6 +47,10 @@ pub struct Layer3d {
     /// The osu! layer the layer's objects are written to.
     #[serde(default)]
     pub osb_layer: OsbLayer,
+    /// The effects attached to this layer (an effect layer applies them
+    /// recursively to its sprites, groups and scene objects).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub effects: Vec<crate::effect::Effect>,
 }
 
 /// Look up a 2D object created on a layer by index or name.

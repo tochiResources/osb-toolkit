@@ -109,9 +109,21 @@ pub fn pack(
     }
     let mut files = Vec::new();
     walk(&root.join(&manifest.asset_root), &mut files)?;
-    for path in files {
+    let total = files.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("collect", 0.0, Some(total as f64));
+    for (index, path) in files.into_iter().enumerate() {
+        let relative_path = relative(root, &path);
+        if tracking {
+            osb_core::progress::report_with_message(
+                "collect",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(format!("asset {relative_path}")),
+            );
+        }
         entries.push(ArchiveEntry {
-            path: relative(root, &path),
+            path: relative_path,
             bytes: io::read(&path)?,
         });
     }
@@ -132,12 +144,24 @@ pub fn unpack(
     target: &Path,
     manifest_file: Option<&str>,
 ) -> ProjectResult<ProjectManifest> {
-    for entry in container::unpack(bytes)? {
+    let entries = container::unpack(bytes)?;
+    let total = entries.len();
+    let tracking = osb_core::progress::active();
+    osb_core::progress::report("unpack", 0.0, Some(total as f64));
+    for (index, entry) in entries.into_iter().enumerate() {
         let path = target.join(&entry.path);
         if let Some(parent) = path.parent() {
             io::create_dir_all(parent)?;
         }
         io::write(&path, &entry.bytes)?;
+        if tracking {
+            osb_core::progress::report_with_message(
+                "unpack",
+                (index + 1) as f64,
+                Some(total as f64),
+                Some(format!("entry {}", entry.path)),
+            );
+        }
     }
     read_manifest(target, manifest_file).map_err(|error| match error {
         ProjectError::Io(message) => {

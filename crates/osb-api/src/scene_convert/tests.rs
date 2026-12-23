@@ -75,6 +75,7 @@ fn converts_a_storyboard_layer_to_group_nodes_with_children() {
         identifier: "Group".to_string(),
         osb_layer: OsbLayer::Overlay,
         reverse_depth: true,
+        effects: Vec::new(),
         sprites: vec![
             StoryboardSprite {
                 index: 0,
@@ -98,6 +99,7 @@ fn converts_a_storyboard_layer_to_group_nodes_with_children() {
                 commands: Vec::new(),
                 loops: Vec::new(),
                 triggers: Vec::new(),
+                effects: Vec::new(),
             },
             StoryboardSprite {
                 index: 1,
@@ -121,6 +123,7 @@ fn converts_a_storyboard_layer_to_group_nodes_with_children() {
                 commands: Vec::new(),
                 loops: Vec::new(),
                 triggers: Vec::new(),
+                effects: Vec::new(),
             },
         ],
         samples: Vec::new(),

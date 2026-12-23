@@ -268,17 +268,26 @@ pub(super) fn get_axis_layer(runtime: &mut OsbTKRuntime, value: &Value, dimensio
             "getLayer{dimension}d: unknown layer handle {handle}"
         ));
     };
+    let effects: Vec<osb_api::Effect> = runtime
+        .storyboard
+        .layer_handles()
+        .into_iter()
+        .find(|(candidate, _)| candidate.0 == handle)
+        .map(|(_, layer)| layer.effects().iter().map(osb_api::Effect::from).collect())
+        .unwrap_or_default();
     if dimension == 2 {
         to_json(&osb_api::Layer2d {
             layer: handle,
             name,
             osb_layer,
+            effects,
         })
     } else {
         to_json(&osb_api::Layer3d {
             layer: handle,
             name,
             osb_layer,
+            effects,
         })
     }
 }

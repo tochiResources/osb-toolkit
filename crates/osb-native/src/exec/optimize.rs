@@ -176,6 +176,10 @@ pub(super) fn export_storyboard_model_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    export_storyboard_model_request(request)
+}
+
+pub(super) fn export_storyboard_model_request(request: ExportStoryboardRequest) -> String {
     let export = request
         .export_settings
         .as_ref()
