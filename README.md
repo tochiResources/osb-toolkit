@@ -84,7 +84,7 @@ yarn check:all         # typecheck, lint and test:all
 yarn build             # yarn openapi, docs:generate, then build:packages (CI runs build:packages alone)
 yarn build:packages    # the TypeScript packages and the docs site (debug profile)
 yarn build:native      # the osb-native C ABI (debug profile)
-yarn build:js-native   # the Node-API addon used by the JS SDK (debug profile)
+yarn build:js-native   # the Node-API native library used by the JS SDK (debug profile)
 yarn build:all         # yarn build, then the staged SDK artifacts (yarn sdk:build)
 yarn openapi           # only regenerate the contract, every SDK and the SDK reference
 yarn docs:generate     # example pages, SDK reference and diagrams
@@ -100,7 +100,7 @@ yarn sdk:test --target windows-x64  # run examples against the staged built SDKs
 yarn build:release          # release profile for the TypeScript/WASM packages and docs
 yarn build:packages:release # release profile for the workspace package build tasks
 yarn build:native:release   # release osb-native C ABI
-yarn build:js-native:release # release Node-API addon
+yarn build:js-native:release # release Node-API native library
 yarn sdk:build:release      # release staged SDK artifacts (same as yarn sdk:build --release)
 yarn build:all:release      # release packages plus release staged SDK artifacts
 yarn bench             # benchmark every SDK (docs/benchmarks.md)
@@ -122,6 +122,20 @@ Rust-building scripts first run `yarn clean:partial`, which keeps `target/` unde
 incremental caches first, then whole build directories, least recently used
 first. `yarn clean:rust` flushes the Rust caches, and `yarn clean` removes every
 build output.
+
+## Credits & resources
+
+Special thanks to these projects and resources for playing a major role in
+researching how osbTK could be built:
+
+- [OpenTK](https://opentk.net/api/index.html) — .NET OpenGL/OpenAL/Windowing bindings and API reference.
+- [osu!](https://github.com/ppy/osu) — osu! game and storyboarding implementation reference.
+- [Storybrew](https://github.com/Damnae/storybrew) — osu! storyboarding editor and scripting framework.
+- [ae-to-json](https://github.com/Experience-Monks/ae-to-json) — studying After Effects project data interchange.
+- [EffectCraft](https://github.com/storytold/effectcraft) — After Effects effects, keyframes, and GPU pipeline research.
+- [aftereffects-aep-parser](https://github.com/boltframe/aftereffects-aep-parser) — After Effects AEP binary format research.
+- [aftereffects-project-research](https://github.com/inlife/aftereffects-project-research) — AEP/AEPX project format documentation.
+- [aepx.js](https://github.com/actumn/aepx.js) — XML/AEPX conversion and structure research.
 
 ## License
 
