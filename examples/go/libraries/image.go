@@ -11,7 +11,7 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -19,8 +19,8 @@ import (
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("libraries-image")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("libraries-image")
+	defer helpers.RemoveDirAll(root)
 	shapeOutput := filepath.Join(root, "shape.png")
 	processedPath := filepath.Join(root, "processed.png")
 
@@ -29,13 +29,13 @@ func main() {
 		panic(err)
 	}
 
-	results := shared.Attempt("Image/ImageGen", func() (map[string]any, error) {
+	results := helpers.Attempt("Image/ImageGen", func() (map[string]any, error) {
 		var shape osb.Shape
 		shape.SetKind(osb.SHAPEKIND_RECT)
 		shape.SetCenter(osb.Vector2{X: 16, Y: 16})
 		shape.SetSize(osb.Vector2{X: 16, Y: 16})
 		shape.SetFill(osb.RgbaColor{R: 255, G: 80, B: 40, A: 255})
-		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osb.Shape{shape}, Background: &osb.RgbaColor{A: 0}, Supersample: shared.Ptr(int32(2))})
+		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osb.Shape{shape}, Background: &osb.RgbaColor{A: 0}, Supersample: helpers.Ptr(int32(2))})
 		if err != nil {
 			return nil, err
 		}
@@ -72,7 +72,7 @@ func main() {
 		if err != nil {
 			return nil, err
 		}
-		atlas, _, err := client.ImageGen.PackAtlas(ctx, options.AtlasOptions{MaxWidth: 64, Output: filepath.Join(root, "atlas.png"), Paths: []string{shapeOutput, processedPath}, Padding: shared.Ptr(int32(1))})
+		atlas, _, err := client.ImageGen.PackAtlas(ctx, options.AtlasOptions{MaxWidth: 64, Output: filepath.Join(root, "atlas.png"), Paths: []string{shapeOutput, processedPath}, Padding: helpers.Ptr(int32(1))})
 		if err != nil {
 			return nil, err
 		}
@@ -85,5 +85,5 @@ func main() {
 		}, nil
 	})
 
-	shared.Print(results)
+	helpers.Print(results)
 }

@@ -5,13 +5,15 @@ clients (`osb_sdk::osb_client::*`), the hand-written `Client`/`Runtime`/`Generat
 helpers, the library/helper modules and the re-exported `osb_sdk::io` surface.
 Examples are grouped by category folder, with each example in its own runnable
 file. Shared fixtures and host helpers live in
-[`shared/helpers.rs`](./shared/helpers.rs).
+[`helpers.rs`](./helpers.rs).
 
 ## Storyboard
 
+The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK storyboard sources in [`storyboard/angelic/`](./storyboard/angelic), split by beatmap presets, effect and 3D-bake modules. The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
+
 | File                                                        | What it shows                                                                                                                                                                                                                                                                                                            |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`simple_storyboard.rs`](./storyboard/simple_storyboard.rs) | A runnable minimal storyboard: `Generate` effect, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO.                                                                                                                                      |
+| [`simple_storyboard.rs`](./storyboard/simple_storyboard.rs) | A runnable minimal storyboard through the runtime generator: layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO.                                                                                                                              |
 | [`full_pipeline.rs`](./storyboard/full_pipeline.rs)         | Angelic Layer (Kurubukko Remix) pipeline: recreates the storyboard by [tochiii](https://osu.ppy.sh/users/3664366) for [mapset 2301567](https://osu.ppy.sh/beatmapsets/2301567) with live 2D effects, beatmap-driven spotlights, 3D world bakes, diagnostics, optimized `.osb` export, parser round-trip and file output. |
 
 ## Runtime

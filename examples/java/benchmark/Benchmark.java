@@ -231,7 +231,7 @@ public final class Benchmark {
         // fixture text.
         moe.tochi.osbtk.model.Storyboard model =
                 "1".equals(System.getenv("OSBTK_BENCH_PIPELINE"))
-                        ? shared.AngelicPipeline.buildAngelicLayer()
+                        ? storyboard.angelic.AngelicPipeline.buildAngelicLayer()
                         : moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
         Path exportPath =
                 Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");

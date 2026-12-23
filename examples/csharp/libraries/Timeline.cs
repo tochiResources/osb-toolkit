@@ -6,7 +6,7 @@ using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Libraries;
 
@@ -14,8 +14,35 @@ public static class Timeline
 {
     public static void Main()
     {
-        Channel2d channel = ExampleHelpers.Channel();
-        TimelineTree timeline = ExampleHelpers.Timeline();
+        Channel2d channel = new(
+            [
+                new ChannelKeyframe(time: 0, value: [0, 0]),
+                new ChannelKeyframe(time: 1000, value: [100, 50]),
+            ]
+        );
+        TimelineTree timeline = new(
+            clips:
+            [
+                new TimelineClipItem(
+                    channel: new Channel2d(
+                        [
+                            new ChannelKeyframe(time: 0, value: [0]),
+                            new ChannelKeyframe(time: 100, value: [1]),
+                        ]
+                    ),
+                    start: 0
+                ),
+                new TimelineClipItem(
+                    channel: new Channel2d(
+                        [
+                            new ChannelKeyframe(time: 0, value: [0, 0]),
+                            new ChannelKeyframe(time: 100, value: [100, 50]),
+                        ]
+                    ),
+                    start: 200
+                ),
+            ]
+        );
         var results = new
         {
             add = tochiRes.osbTK.Client.Core.Timeline.Add(

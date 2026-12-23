@@ -1,5 +1,5 @@
 // Easing helper client: amplification, blending, remapping, sampling and generic call.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

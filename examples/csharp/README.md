@@ -4,7 +4,7 @@ These examples use the public `tochiRes.osbTK` entry point (`osb`) and the
 generated osbClient clients over the native bridge. Examples are grouped into
 the same category folders as the TypeScript examples, with each example in its
 own runnable `.cs` file. Shared fixtures and host helpers live in
-[`shared/ExampleHelpers.cs`](./shared/ExampleHelpers.cs).
+[`ExampleHelpers.cs`](./ExampleHelpers.cs).
 
 Every example is compiled into the shared
 [`Examples.csproj`](./Examples.csproj) project, which references the existing
@@ -16,10 +16,12 @@ point. A small build target stamps the selected entry point so incremental
 
 ## Storyboard
 
+The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK sources in [`storyboard/angelic/`](./storyboard/angelic), split by effect and scene bake, and loaded from the `fixtures/storyboards/2301567` mapset. The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
+
 | File                                                      | What it shows                                                                                                                                                                                                                                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`SimpleStoryboard.cs`](./storyboard/SimpleStoryboard.cs) | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and host IO.                                                                                                 |
-| [`FullPipeline.cs`](./storyboard/FullPipeline.cs)         | Recreates the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://osu.ppy.sh/users/3664366) for [beatmapset 2301567](https://osu.ppy.sh/beatmapsets/2301567) using SDK 2D effects, synthetic beatmap parsing and 3D bakes, then diagnoses, exports, parses and writes the `.osb`. |
+| [`FullPipeline.cs`](./storyboard/FullPipeline.cs)         | Recreates the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://osu.ppy.sh/users/3664366) for [beatmapset 2301567](https://osu.ppy.sh/beatmapsets/2301567) using runtime 2D effects, the fixture mapset and 3D bakes, then diagnoses, exports, parses and writes the `.osb`. |
 
 ## Runtime
 

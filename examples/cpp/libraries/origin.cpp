@@ -1,5 +1,5 @@
 // Origin helper client: vectors, bounds, anchor resolution and 3D anchors.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

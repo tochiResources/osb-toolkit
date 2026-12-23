@@ -1,5 +1,5 @@
 // Procedural library: generating projected sprite cells from a source bitmap.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -27,16 +27,20 @@ int main() {
             osbtk::osb_client::ImageGen::render_shapes(render);
 
             // The generated C++ option struct stores `projection` as a string;
-            // use the raw bridge request so the tagged JSON object is preserved.
+            // send the tagged projection object directly through the public bridge.
             const std::string out_dir = temp.file("procedural");
-            const std::string fields =
-                "{\"anchor\":[0.5,0.5],\"bitmapSize\":{\"x\":100,\"y\":100},\"context\":" +
+            const std::string request =
+                "{\"op\":\"Procedural.generate\",\"anchor\":[0.5,0.5],"
+                "\"bitmapSize\":{\"x\":100,\"y\":100},\"context\":" +
                 osbtk::osb_client::json(examples::camera_context()) +
                 ",\"projection\":{\"mode\":\"grid\",\"slicesX\":2,\"slicesY\":2},"
-                "\"sourcePath\":" + osbtk::sdk::detail::quote(shape_output) +
+                "\"sourcePath\":" +
+                osbtk::sdk::detail::quote(shape_output) +
                 ",\"outDir\":" + osbtk::sdk::detail::quote(out_dir) + "}";
-            const osbtk::sdk::Json result =
-                examples::raw_call(lib, "Procedural.generate", fields);
+            const osbtk::sdk::Json result = osbtk::sdk::detail::parse_json(lib.exec(request));
+            if (const osbtk::sdk::Json* error = result.find("error"); error != nullptr) {
+                throw std::runtime_error("osbtk: " + error->string());
+            }
             return static_cast<int>(result.at("cells").array().size());
         });
 

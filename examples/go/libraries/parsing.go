@@ -12,7 +12,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -24,10 +24,10 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	root := shared.CreateTempRoot("libraries-parsing")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("libraries-parsing")
+	defer helpers.RemoveDirAll(root)
 	osuPath := filepath.Join(root, "map.osu")
-	if err := shared.WriteText(osuPath, shared.OSU); err != nil {
+	if err := helpers.WriteText(osuPath, helpers.OSU); err != nil {
 		panic(err)
 	}
 	oszPath := filepath.Join(root, "map.osz")
@@ -36,11 +36,11 @@ func main() {
 		panic(err)
 	}
 
-	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: shared.OSU})
+	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
 	if err != nil {
 		panic(err)
 	}
-	parsedOsb, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: shared.OSB})
+	parsedOsb, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: helpers.OSB})
 	if err != nil {
 		panic(err)
 	}
@@ -57,16 +57,16 @@ func main() {
 		panic(err)
 	}
 	// Curve simplification lives on Curve; .osu export and .osz archives on IO.
-	exportArchive := shared.Attempt("IO.exportOsz", func() (*osb.OszManifest, error) {
+	exportArchive := helpers.Attempt("IO.exportOsz", func() (*osb.OszManifest, error) {
 		value, _, err := client.IO.ExportOsz(ctx, options.OszExportOptions{Output: oszPath, Files: []string{osuPath}})
 		return value, err
 	})
-	importArchive := shared.Attempt("IO.importOsz", func() (*osb.OszManifest, error) {
+	importArchive := helpers.Attempt("IO.importOsz", func() (*osb.OszManifest, error) {
 		value, _, err := client.IO.ImportOsz(ctx, options.OszImportOptions{Path: oszPath, OutputDir: oszDir})
 		return value, err
 	})
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"audio":         beatmap.AudioFilename,
 		"parsedOsb":     parsedOsb.SpriteCount,
 		"simplified":    len(simplified.Points),

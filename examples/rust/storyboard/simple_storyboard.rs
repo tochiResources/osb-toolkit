@@ -1,185 +1,317 @@
-// A minimal, runnable storyboard authored through the hand-written Generator
-// and Runtime helpers plus the generated osb_client clients. No texture/audio
-// files are required to author the model: the storyboard is read back, exported
-// to `.osb` text, diagnosed, and round-tripped through the parser.
+// A small storyboard authored through the runtime client and its live
+// generator, then exported to `.osb`, diagnosed and parsed back. No texture or
+// audio files are needed to author the model.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example simple_storyboard
 
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
-use helpers::{create_temp_root, v2, OSU};
+use helpers::{create_temp_root, OSU};
+use osb_sdk::io;
 use osb_sdk::models::{
-    OsbEasing, OptimizeOptions, OsbLoopType, OsbOrigin, SampleHandle, ScalarResult,
+    CommandRequestKind, CommandValue, CubicBezierEasing, OptimizeOptions, OsbEasing, OsbLoopType,
+    OsbOrigin, Vector2,
 };
-use osb_sdk::osb_client::{Client, OptimizeStoryboardOptions, TextRequestOptions};
-use osb_sdk::{diagnostics, io, run, Error, Generate, Generator};
-
-struct SimpleStoryboard;
-
-impl Generate for SimpleStoryboard {
-    fn generate(&mut self, generator: &mut Generator) -> Result<(), Error> {
-        let sb = generator.sb();
-
-        {
-            let background_handle = sb.get_layer("Background")?;
-            let mut background = sb.group(background_handle);
-            let backdrop =
-                background.create_sprite_at("sb/bg.png", OsbOrigin::Centre, v2(320.0, 240.0))?;
-            let sb = background.sb();
-            sb.fade(&backdrop, OsbEasing::OutQuad, 0.0, 800.0, 0.0, 1.0)?;
-            sb.scale(&backdrop, OsbEasing::OutSine, 0.0, 4000.0, 1.05, 1.0)?;
-            sb.move_(
-                &backdrop,
-                OsbEasing::OutQuad,
-                0.0,
-                4000.0,
-                v2(320.0, 245.0),
-                v2(320.0, 235.0))?;
-        }
-
-        {
-            let foreground_handle = sb.get_layer("Foreground")?;
-            let mut foreground = sb.group(foreground_handle);
-            let title =
-                foreground.create_sprite_at("sb/title.png", OsbOrigin::Centre, v2(320.0, 220.0))?;
-            let sb = foreground.sb();
-            sb.fade(&title, OsbEasing::OutBack, 500.0, 1200.0, 0.0, 1.0)?;
-            sb.scale(&title, OsbEasing::None, 0.0, 0.0, 0.8, 0.8)?;
-            sb.anchor(
-                &title,
-                OsbEasing::OutQuad,
-                500.0,
-                1200.0,
-                v2(0.0, 0.0),
-                v2(12.0, 6.0))?;
-
-            // A looping pulse, then a trigger-group flash.
-            sb.start_loop_group(&title, 1500.0, 3.0)?;
-            sb.fade(&title, OsbEasing::OutQuad, 0.0, 250.0, 1.0, 0.35)?;
-            sb.fade(&title, OsbEasing::InQuad, 250.0, 500.0, 0.35, 1.0)?;
-            sb.end_group(&title)?;
-
-            sb.start_trigger_group(&title, "Passing", 2500.0, 3200.0)?;
-            sb.fade(&title, OsbEasing::None, 0.0, 150.0, 1.0, 0.0)?;
-            sb.fade(&title, OsbEasing::None, 150.0, 300.0, 0.0, 1.0)?;
-            sb.end_group(&title)?;
-
-            // A typed animation handle plus a sound sample.
-            let particle = foreground.create_animation(
-                "sb/particle.png",
-                4,
-                50.0,
-                OsbLoopType::LoopForever,
-                OsbOrigin::Centre,
-                v2(160.0, 320.0),
-            )?;
-            let sb = foreground.sb();
-            sb.move_(
-                &particle,
-                OsbEasing::OutExpo,
-                0.0,
-                3000.0,
-                v2(160.0, 320.0),
-                v2(500.0, 120.0))?;
-            sb.scale(&particle, OsbEasing::InQuad, 0.0, 3000.0, 1.0, 0.0)?;
-            sb.additive(&particle, OsbEasing::None, 0.0, 3000.0, 0.0, 1.0)?;
-            let _: SampleHandle = sb.exec(serde_json::json!({
-                "op": "Layer.createSample",
-                "layer": "Foreground",
-                "path": "audio/hit.wav",
-                "time": 2500.0,
-                "volume": 80.0,
-            }))?;
-        }
-
-        // A nested group with a transform, reversed depth and custom indices.
-        {
-            let group_handle = sb.get_layer("Group")?;
-            let mut group = sb.group(group_handle);
-            let mut child = group.create_group()?;
-            child.command(
-                "rotate",
-                OsbEasing::None,
-                0.0,
-                1500.0,
-                serde_json::json!(0.0),
-                serde_json::json!(0.35))?;
-            child.set_reverse_depth(true)?;
-            child.add_index(3.0)?;
-            child.add_index(-1.0)?;
-            let accent =
-                child.create_sprite_at("sb/accent.png", OsbOrigin::Centre, v2(320.0, 360.0))?;
-            let _: osb_sdk::models::OkResult = child.sb().exec(serde_json::json!({
-                "op": "Sprite.command",
-                "kind": "move",
-                "layer": accent.layer,
-                "sprite": accent.sprite,
-                "startTime": 0.0,
-                "endTime": 1500.0,
-                "easing": "None",
-                "start": { "x": 320.0, "y": 360.0 },
-                "end": { "x": 320.0, "y": 300.0 },
-                "cubicBezier": [0.42, 0.0, 0.58, 1.0],
-            }))?;
-        }
-
-        Ok(())
-    }
-}
+use osb_sdk::osb_client::{
+    CommandOptions, CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions,
+    DiagnoseStoryboardOptions, Diagnostics, GroupAddIndexOptions, GroupCommandOptions,
+    GroupReverseDepthOptions, Optimize, OptimizeStoryboardOptions, Parsing, StartLoopGroupOptions,
+    StartTriggerGroupOptions, TextRequestOptions,
+};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut effect = SimpleStoryboard;
-    let mut generator = run(&mut effect, (640.0, 480.0))?;
+    let summary = osb_sdk::osb_client::create_storyboard(
+        |generator| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+            // ## Layers and sprites
+            //
+            // Sprites are created on 2D layers; commands follow the runtime sprite API.
+            {
+                let mut background = generator.get_layer("Background")?;
+                let mut backdrop = background.create_sprite(CreateSpriteOptions {
+                    path: "sb/bg.png".to_string(),
+                    origin: OsbOrigin::Centre,
+                    position: None,
+                    layer: None,
+                })?;
+                backdrop.command(CommandOptions {
+                    kind: CommandRequestKind::Move,
+                    start_time: 0.0,
+                    end_time: 0.0,
+                    easing: Some(OsbEasing::None.into()),
+                    start: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
+                    end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
+                    parameter: None,
+                })?;
+                backdrop.command(CommandOptions {
+                    kind: CommandRequestKind::Fade,
+                    start_time: 0.0,
+                    end_time: 800.0,
+                    easing: Some(OsbEasing::OutQuad.into()),
+                    start: Some(CommandValue::scalar(0.0)),
+                    end: Some(CommandValue::scalar(1.0)),
+                    parameter: None,
+                })?;
+                backdrop.command(CommandOptions {
+                    kind: CommandRequestKind::Scale,
+                    start_time: 0.0,
+                    end_time: 4000.0,
+                    easing: Some(OsbEasing::OutSine.into()),
+                    start: Some(CommandValue::scalar(1.05)),
+                    end: Some(CommandValue::scalar(1.0)),
+                    parameter: None,
+                })?;
+                backdrop.command(CommandOptions {
+                    kind: CommandRequestKind::Move,
+                    start_time: 0.0,
+                    end_time: 4000.0,
+                    easing: Some(OsbEasing::OutQuad.into()),
+                    start: Some(CommandValue::vector2(Vector2::new(320.0, 245.0))),
+                    end: Some(CommandValue::vector2(Vector2::new(320.0, 235.0))),
+                    parameter: None,
+                })?;
+            }
 
-    // Inspect the live model and helper-created handles.
-    let storyboard = generator.storyboard()?;
-    let sprite_count = generator.sprite_count()?;
-    let _client = Client::new();
+            {
+                let mut foreground = generator.get_layer("Foreground")?;
+                {
+                    let mut title = foreground.create_sprite(CreateSpriteOptions {
+                        path: "sb/title.png".to_string(),
+                        origin: OsbOrigin::Centre,
+                        position: None,
+                        layer: None,
+                    })?;
+                    title.command(CommandOptions {
+                        kind: CommandRequestKind::Move,
+                        start_time: 0.0,
+                        end_time: 0.0,
+                        easing: Some(OsbEasing::None.into()),
+                        start: Some(CommandValue::vector2(Vector2::new(320.0, 220.0))),
+                        end: Some(CommandValue::vector2(Vector2::new(320.0, 220.0))),
+                        parameter: None,
+                    })?;
+                    title.command(CommandOptions {
+                        kind: CommandRequestKind::Fade,
+                        start_time: 500.0,
+                        end_time: 1200.0,
+                        easing: Some(OsbEasing::OutBack.into()),
+                        start: Some(CommandValue::scalar(0.0)),
+                        end: Some(CommandValue::scalar(1.0)),
+                        parameter: None,
+                    })?;
+                    title.command(CommandOptions {
+                        kind: CommandRequestKind::ScaleVec,
+                        start_time: 0.0,
+                        end_time: 0.0,
+                        easing: Some(OsbEasing::None.into()),
+                        start: Some(CommandValue::vector2(Vector2::new(0.8, 0.8))),
+                        end: Some(CommandValue::vector2(Vector2::new(0.8, 0.8))),
+                        parameter: None,
+                    })?;
+                    title.command(CommandOptions {
+                        kind: CommandRequestKind::Anchor,
+                        start_time: 500.0,
+                        end_time: 1200.0,
+                        easing: Some(OsbEasing::OutQuad.into()),
+                        start: Some(CommandValue::vector2(Vector2::new(0.0, 0.0))),
+                        end: Some(CommandValue::vector2(Vector2::new(12.0, 6.0))),
+                        parameter: None,
+                    })?;
 
-    // Lossless `.osb` export from the live model, then diagnose and parse it.
-    let exported = osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {
-            storyboard,
-            options: OptimizeOptions::default(),
-            export_settings: None,
-        })?;
-    let report = diagnostics::diagnose_osb(&exported.osb)?;
-    let parsed = osb_sdk::osb_client::Parsing::parse_osb(TextRequestOptions {
-        text: exported.osb.clone(),
-    })?;
+                    // ## Loops and triggers
+                    //
+                    // A looping pulse, then a trigger-group flash.
+                    title.start_loop_group(StartLoopGroupOptions::new(1500.0, 3.0))?;
+                    title.command(CommandOptions {
+                        kind: CommandRequestKind::Fade,
+                        start_time: 0.0,
+                        end_time: 250.0,
+                        easing: Some(OsbEasing::OutQuad.into()),
+                        start: Some(CommandValue::scalar(1.0)),
+                        end: Some(CommandValue::scalar(0.35)),
+                        parameter: None,
+                    })?;
+                    title.command(CommandOptions {
+                        kind: CommandRequestKind::Fade,
+                        start_time: 250.0,
+                        end_time: 500.0,
+                        easing: Some(OsbEasing::InQuad.into()),
+                        start: Some(CommandValue::scalar(0.35)),
+                        end: Some(CommandValue::scalar(1.0)),
+                        parameter: None,
+                    })?;
+                    title.end_group()?;
 
-    // Round-trip `.osu` text through the parser/exporter, and load it into the
-    // live generator context.
-    let beatmap = osb_sdk::osb_client::Parsing::parse_osu(TextRequestOptions {
-        text: OSU.to_string(),
-    })?;
-    let loaded = generator.sb().load_beatmap(OSU)?;
-    let beatmap_count = generator
-        .sb()
-        .exec::<ScalarResult>(serde_json::json!({ "op": "Generator.beatmapCount" }))?
-        .value as i32;
+                    title.start_trigger_group(StartTriggerGroupOptions::new(
+                        "Passing".to_string(),
+                        2500.0,
+                        3200.0,
+                        1,
+                    ))?;
+                    title.command(CommandOptions {
+                        kind: CommandRequestKind::Fade,
+                        start_time: 0.0,
+                        end_time: 150.0,
+                        easing: Some(OsbEasing::None.into()),
+                        start: Some(CommandValue::scalar(1.0)),
+                        end: Some(CommandValue::scalar(0.0)),
+                        parameter: None,
+                    })?;
+                    title.end_group()?;
+                }
 
-    // Write the generated `.osb` with the shared toolkit IO surface.
-    let root = create_temp_root("simple-storyboard")?;
-    let output_path = root.join("simple-storyboard.osb");
-    io::write_string(&output_path, &exported.osb)?;
-    let bytes = io::file_size(&output_path)?;
-    io::remove_dir_all(&root)?;
+                // ## Animations and samples
+                //
+                // A typed animation handle plus a typed sound sample.
+                {
+                    let mut particle = foreground.create_animation(CreateAnimationOptions::new(
+                        "sb/particle.png".to_string(),
+                        4,
+                        50.0,
+                        OsbLoopType::LoopForever,
+                        OsbOrigin::Centre,
+                        Vector2::new(0.0, 0.0),
+                    ))?;
+                    particle.command(CommandOptions {
+                        kind: CommandRequestKind::Move,
+                        start_time: 0.0,
+                        end_time: 0.0,
+                        easing: Some(OsbEasing::None.into()),
+                        start: Some(CommandValue::vector2(Vector2::new(160.0, 320.0))),
+                        end: Some(CommandValue::vector2(Vector2::new(160.0, 320.0))),
+                        parameter: None,
+                    })?;
+                    particle.command(CommandOptions {
+                        kind: CommandRequestKind::Move,
+                        start_time: 0.0,
+                        end_time: 3000.0,
+                        easing: Some(OsbEasing::OutExpo.into()),
+                        start: Some(CommandValue::vector2(Vector2::new(160.0, 320.0))),
+                        end: Some(CommandValue::vector2(Vector2::new(500.0, 120.0))),
+                        parameter: None,
+                    })?;
+                    particle.command(CommandOptions {
+                        kind: CommandRequestKind::Scale,
+                        start_time: 0.0,
+                        end_time: 3000.0,
+                        easing: Some(OsbEasing::InQuad.into()),
+                        start: Some(CommandValue::scalar(1.0)),
+                        end: Some(CommandValue::scalar(0.0)),
+                        parameter: None,
+                    })?;
+                    particle.command(CommandOptions {
+                        kind: CommandRequestKind::Additive,
+                        start_time: 0.0,
+                        end_time: 3000.0,
+                        easing: Some(OsbEasing::None.into()),
+                        start: Some(CommandValue::scalar(1.0)),
+                        end: Some(CommandValue::scalar(1.0)),
+                        parameter: None,
+                    })?;
+                }
+                foreground.create_sample(CreateSampleOptions {
+                    path: "audio/hit.wav".to_string(),
+                    time: 2500.0,
+                    volume: Some(80.0),
+                    layer: None,
+                })?;
+            }
 
-    let summary = serde_json::json!({
-        "sprites": sprite_count,
-        "parsedSprites": parsed.sprite_count,
-        "parsedBeatmap": beatmap.audio_filename,
-        "loadedHitObjects": loaded.hit_objects,
-        "beatmapCount": beatmap_count,
-        "diagnostics": {
-            "errors": report.error_count,
-            "warnings": report.warning_count,
+            // ## Groups
+            //
+            // A nested group with a transform, reversed depth and custom indices.
+            {
+                let mut group = generator.get_layer("Group")?;
+                let mut child = group.create_group()?;
+                child.reverse_depth(GroupReverseDepthOptions::new(true))?;
+                child.add_index(GroupAddIndexOptions::new(3.0))?;
+                child.add_index(GroupAddIndexOptions::new(-1.0))?;
+                child.command(GroupCommandOptions {
+                    kind: CommandRequestKind::Rotate,
+                    start_time: 0.0,
+                    end_time: 1500.0,
+                    easing: Some(OsbEasing::InOutSine.into()),
+                    start: Some(CommandValue::scalar(0.0)),
+                    end: Some(CommandValue::scalar(0.35)),
+                    parameter: None,
+                })?;
+                child.command(GroupCommandOptions {
+                    kind: CommandRequestKind::Fade,
+                    start_time: 0.0,
+                    end_time: 1500.0,
+                    easing: Some(OsbEasing::OutQuad.into()),
+                    start: Some(CommandValue::scalar(1.0)),
+                    end: Some(CommandValue::scalar(0.8)),
+                    parameter: None,
+                })?;
+                let mut accent = child.create_sprite(CreateSpriteOptions {
+                    path: "sb/accent.png".to_string(),
+                    origin: OsbOrigin::Centre,
+                    position: None,
+                    layer: None,
+                })?;
+                accent.command(CommandOptions {
+                    kind: CommandRequestKind::Move,
+                    start_time: 0.0,
+                    end_time: 1500.0,
+                    easing: Some(CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0).into()),
+                    start: Some(CommandValue::vector2(Vector2::new(320.0, 360.0))),
+                    end: Some(CommandValue::vector2(Vector2::new(320.0, 300.0))),
+                    parameter: None,
+                })?;
+            }
+
+            // ## Export and inspect
+            //
+            // Inspect the live model and helper-created handles.
+            let storyboard = generator.storyboard()?;
+            let sprite_count = generator.sprite_count()?;
+            let report = Diagnostics::diagnose_storyboard(DiagnoseStoryboardOptions {
+                storyboard: storyboard.clone(),
+            })?;
+
+            // Lossless `.osb` export from the live model.
+            let exported = Optimize::optimize_storyboard(OptimizeStoryboardOptions {
+                storyboard: storyboard.clone(),
+                options: OptimizeOptions::default(),
+                export_settings: None,
+            })?;
+            let parsed = Parsing::parse_osb(TextRequestOptions {
+                text: exported.osb.clone(),
+            })?;
+
+            // Parse `.osu` text, and load it into the live generator context.
+            let beatmap = Parsing::parse_osu(TextRequestOptions {
+                text: OSU.to_string(),
+            })?;
+            let loaded = generator.load_beatmap(TextRequestOptions {
+                text: OSU.to_string(),
+            })?;
+            let beatmap_count = generator.beatmap_count()? as i32;
+
+            // Write the generated `.osb` with the shared toolkit IO surface.
+            let root = create_temp_root("simple-storyboard")?;
+            let output_path = root.join("simple-storyboard.osb");
+            io::write_string(&output_path, &exported.osb)?;
+            let bytes = io::file_size(&output_path)?;
+            io::remove_dir_all(&root)?;
+
+            Ok(serde_json::json!({
+                "sprites": sprite_count,
+                "parsedSprites": parsed.sprite_count,
+                "parsedBeatmap": beatmap.audio_filename,
+                "loadedHitObjects": loaded.hit_objects,
+                "beatmapCount": beatmap_count,
+                "diagnostics": {
+                    "errors": report.error_count,
+                    "warnings": report.warning_count,
+                },
+                "stats": exported.stats,
+                "bytes": bytes,
+            }))
         },
-        "stats": exported.stats,
-        "bytes": bytes,
-    });
+    )?;
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

@@ -15,8 +15,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.angelic import build_angelic_layer
-from shared.helpers import create_temp_root, remove_tree
+from helpers import create_temp_root, remove_tree
+from storyboard.angelic import build_angelic_layer
 
 from osbtk import client
 from osbtk.client.options import OptimizeStoryboardOptions

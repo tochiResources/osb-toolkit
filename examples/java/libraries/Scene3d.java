@@ -8,7 +8,7 @@ import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimeRangeResult;
-import shared.Examples;
+import examples.Examples;
 
 /** 3D scene value library: nodes, sprites, lines, triangles, meshes and baking. */
 public final class Scene3d {

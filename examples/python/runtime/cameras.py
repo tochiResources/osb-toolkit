@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import attempt
+from helpers import attempt
 
 from osbtk import Generator
 from osbtk.client import Camera2d as Camera2dClient

@@ -16,7 +16,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
+	"github.com/tochiResources/osb-toolkit/examples/go/storyboard"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -28,12 +29,12 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	storyboard, err := shared.BuildAngelicLayer(ctx)
+	storyboardModel, err := storyboard.BuildAngelicLayer(ctx, client)
 	if err != nil {
 		panic(err)
 	}
 	report, _, err := client.Diagnostics.DiagnoseStoryboard(ctx, options.DiagnoseStoryboardOptions{
-		Storyboard: storyboard,
+		Storyboard: storyboardModel,
 	})
 	if err != nil {
 		panic(err)
@@ -42,7 +43,7 @@ func main() {
 	exportSettings.SetUseFloatForTime(false)
 	exportSettings.SetNumberPrecision(4)
 	exported, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
-		Storyboard:     storyboard,
+		Storyboard:     storyboardModel,
 		Options:        osb.OptimizeOptions{},
 		ExportSettings: exportSettings,
 	})
@@ -54,8 +55,8 @@ func main() {
 		panic(err)
 	}
 
-	rootDir := shared.CreateTempRoot("full-pipeline")
-	defer shared.RemoveDirAll(rootDir)
+	rootDir := helpers.CreateTempRoot("full-pipeline")
+	defer helpers.RemoveDirAll(rootDir)
 	outputPath := filepath.Join(rootDir, "2301567.osb")
 	if err := os.WriteFile(outputPath, []byte(exported.GetOsb()), 0o644); err != nil {
 		panic(err)
@@ -66,11 +67,11 @@ func main() {
 	}
 	stats := exported.GetStats()
 	sprites := 0
-	for _, layer := range storyboard.Layers {
+	for _, layer := range storyboardModel.Layers {
 		sprites += len(layer.Sprites)
 	}
-	shared.Print(map[string]any{
-		"layers":        len(storyboard.Layers),
+	helpers.Print(map[string]any{
+		"layers":        len(storyboardModel.Layers),
 		"sprites":       sprites,
 		"parsedSprites": parsed.GetSpriteCount(),
 		"diagnostics": map[string]any{

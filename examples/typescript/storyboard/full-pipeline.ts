@@ -7,43 +7,43 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/storyboard/full-pipeline.ts
 
-import { join } from 'node:path';
+import { join } from "node:path";
 
-import { Parsing, createClient } from '@tochii/osb-sdk-js';
+import { Parsing, createClient } from "@tochii/osb-sdk-js";
 
-import { buildAngelicLayer } from '../shared/angelic-layer';
-import { createTempRoot } from '../shared/helpers';
+import { buildAngelicLayer } from "./angelic";
+import { createTempRoot } from "../helpers";
 
 const client = createClient();
 
 async function main(): Promise<void> {
-  const storyboard = await buildAngelicLayer();
-  const report = await client.diagnostics.diagnoseStoryboard({ storyboard });
-  const exported = await client.optimize.optimizeStoryboard({
-    storyboard,
-    options: {},
-    exportSettings: { useFloatForTime: false, numberPrecision: 4 },
-  });
-  const parsed = await Parsing.parseOsb(exported.osb);
+    const storyboard = buildAngelicLayer(client);
+    const report = client.diagnostics.diagnoseStoryboard({ storyboard });
+    const exported = client.optimize.optimizeStoryboard({
+        storyboard,
+        options: {},
+        exportSettings: { useFloatForTime: false, numberPrecision: 4 },
+    });
+    const parsed = Parsing.parseOsb(exported.osb);
 
-  const rootDir = await createTempRoot('full-pipeline');
-  const outputPath = join(rootDir, '2301567.osb');
-  await client.io.writeString(outputPath, exported.osb);
-  const bytes = await client.io.fileSize(outputPath);
-  await client.io.removeDirAll(rootDir);
+    const rootDir = await createTempRoot("full-pipeline", client);
+    const outputPath = join(rootDir, "2301567.osb");
+    await client.io.writeString(outputPath, exported.osb);
+    const bytes = await client.io.fileSize(outputPath);
+    await client.io.removeDirAll(rootDir);
 
-  console.log({
-    layers: storyboard.layers.length,
-    sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
-    parsedSprites: parsed.spriteCount,
-    diagnostics: {
-      errors: report.errorCount,
-      warnings: report.warningCount,
-    },
-    commandsBefore: exported.stats.commandsBefore,
-    commandsAfter: exported.stats.commandsAfter,
-    bytes,
-  });
+    console.log({
+        layers: storyboard.layers.length,
+        sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
+        parsedSprites: parsed.spriteCount,
+        diagnostics: {
+            errors: report.errorCount,
+            warnings: report.warningCount,
+        },
+        commandsBefore: exported.stats.commandsBefore,
+        commandsAfter: exported.stats.commandsAfter,
+        bytes,
+    });
 }
 
 await main();

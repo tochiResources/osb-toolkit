@@ -14,7 +14,7 @@ import moe.tochi.osbtk.model.ShapeKind;
 import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.SpriteProjectionGrid;
 import moe.tochi.osbtk.model.Vector2;
-import shared.Examples;
+import examples.Examples;
 
 /** Procedural library: generating projected sprite cells from a source bitmap. */
 public final class Procedural {

@@ -1,5 +1,5 @@
 // Generator context, logging, dependencies, deterministic RNG and audio metadata.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

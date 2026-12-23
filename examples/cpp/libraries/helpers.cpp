@@ -1,5 +1,5 @@
 // Typed motion-graphics helper namespaces and the generated Helpers client.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

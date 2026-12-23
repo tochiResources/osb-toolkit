@@ -10,8 +10,8 @@
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
-using OsbExamples.Shared.Angelic;
+using OsbExamples;
+using OsbExamples.Storyboard.Angelic;
 
 using Diagnostics = tochiRes.osbTK.Client.Libraries.Diagnostics;
 using Optimize = tochiRes.osbTK.Client.Libraries.Optimize;

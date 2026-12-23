@@ -1,5 +1,5 @@
 // Live generator scene operations and file-backed mapset/project queries.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

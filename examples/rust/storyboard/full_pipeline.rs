@@ -7,10 +7,9 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example full_pipeline
 
-#[path = "../shared/angelic/mod.rs"]
 mod angelic;
 
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
 use angelic::build_angelic_layer;

@@ -10,7 +10,7 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -37,15 +37,15 @@ func main() {
 	var floatSettings osb.ExportSettings
 	floatSettings.SetUseFloatForMove(true)
 
-	optimizedOsb, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeRequestOptions{Text: shared.OSB, Options: optimizeOptions})
+	optimizedOsb, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeRequestOptions{Text: helpers.OSB, Options: optimizeOptions})
 	if err != nil {
 		panic(err)
 	}
-	optimizedOsu, _, err := client.Optimize.OptimizeOsu(ctx, options.OptimizeOsuOptions{Text: shared.OSU})
+	optimizedOsu, _, err := client.Optimize.OptimizeOsu(ctx, options.OptimizeOsuOptions{Text: helpers.OSU})
 	if err != nil {
 		panic(err)
 	}
-	exportedOsb, _, err := client.IO.ExportOsb(ctx, options.ExportOsbOptions{Text: shared.OSB, ExportSettings: &precisionSettings})
+	exportedOsb, _, err := client.IO.ExportOsb(ctx, options.ExportOsbOptions{Text: helpers.OSB, ExportSettings: &precisionSettings})
 	if err != nil {
 		panic(err)
 	}
@@ -59,7 +59,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"osb":                 len(optimizedOsb.Osb),
 		"osu":                 len(optimizedOsu.Text),
 		"exportedOsb":         len(exportedOsb),

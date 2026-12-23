@@ -1,5 +1,5 @@
 // Keyframe helper client: constructors, channel transforms and generic call.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

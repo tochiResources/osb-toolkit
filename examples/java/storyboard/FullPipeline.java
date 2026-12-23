@@ -13,8 +13,8 @@ import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.OptimizeResult;
 import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.Storyboard;
-import shared.AngelicPipeline;
-import shared.Examples;
+import storyboard.angelic.AngelicPipeline;
+import examples.Examples;
 
 /**
  * Full storyboard pipeline: recreates the "Angelic Layer (Kurubukko Remix)"

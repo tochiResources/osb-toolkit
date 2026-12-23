@@ -1,5 +1,5 @@
 // Optimize library: storyboard/beatmap optimization, export and live-model export.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

@@ -139,7 +139,7 @@ function main() {
   if (arg === '--run-all') {
     const all = listJavaFiles(here);
     compile(all);
-    const examples = all.filter(file => !relative(here, file).startsWith(`shared${sep}`)).sort();
+    const examples = all.filter(file => relative(here, file) !== 'Examples.java').sort();
     for (const file of examples) {
       const className = classNameFor(file);
       console.log(`\n=== ${className} ===`);
@@ -153,8 +153,8 @@ function main() {
     console.error(`Example not found: ${arg}`);
     process.exit(1);
   }
-  const shared = join(here, 'shared', 'Examples.java');
-  compile([shared, source]);
+  const helper = join(here, 'Examples.java');
+  compile([helper, source]);
   runClass(classNameFor(source));
 }
 

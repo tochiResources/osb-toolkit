@@ -85,10 +85,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     let range = Scene2d::new(model.clone()).time_range()?;
     let mut generator = Generator::new((640.0, 480.0));
-    let storyboard = generator.generate_scene(SceneGenerateOptions::new(osb_sdk::models::Scene {
-        scene2d: Some(Some(Box::new(model))),
-        scene3d: None,
-    }))?;
+    let storyboard =
+        generator.generate_scene(SceneGenerateOptions::new(osb_sdk::models::Scene {
+            scene2d: Some(Some(Box::new(model))),
+            scene3d: None,
+        }))?;
     let sprite_count: usize = storyboard
         .layers
         .iter()

@@ -1,6 +1,6 @@
 // Text: styled text rendered to PNGs, split into letters, words or lines, and
 // placed as storyboard sprites. Glyph atlases cover prepared bitmap fonts.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

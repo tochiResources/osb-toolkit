@@ -4,7 +4,7 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example text
 
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
 use helpers::create_temp_root;
@@ -21,13 +21,23 @@ use serde_json::json;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let root = create_temp_root("libraries-text")?;
     let root_text = root.to_string_lossy().to_string();
-    let black = ImageColor { r: 0, g: 0, b: 0, a: 255 };
+    let black = ImageColor {
+        r: 0,
+        g: 0,
+        b: 0,
+        a: 255,
+    };
 
     // An empty font uses the built-in bitmap font; set `family` for a system font
     // or `path` for a font file. Effects apply to every rendered image.
     let style = Text::create_style(TextStyleCreateOptions {
         size: Some(32.0),
-        color: Some(Color4 { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }),
+        color: Some(Color4 {
+            r: 1.0,
+            g: 1.0,
+            b: 1.0,
+            a: 1.0,
+        }),
         font: Some(TextFont::default()),
         letter_spacing: Some(2.0),
         effects: Some(ImageOptions {
@@ -40,14 +50,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let metrics = Text::measure(("Hello osbTK".to_string(),))?;
     let image = Text::render(TextRenderOptions {
         style: Some(style.clone()),
-        ..("Hello osbTK".to_string(), root.join("title.png").to_string_lossy().to_string()).into()
+        ..(
+            "Hello osbTK".to_string(),
+            root.join("title.png").to_string_lossy().to_string(),
+        )
+            .into()
     })?;
     // One PNG per word, named by content so reruns reuse them.
     let words = Text::render_units(TextUnitsOptions {
         unit: Some(TextUnit::Word),
         style: Some(style.clone()),
         cleanup: Some(true),
-        ..("Hello wide world".to_string(), root.join("words").to_string_lossy().to_string()).into()
+        ..(
+            "Hello wide world".to_string(),
+            root.join("words").to_string_lossy().to_string(),
+        )
+            .into()
     })?;
 
     // createText returns a new group holding one sprite per letter, in reading order.

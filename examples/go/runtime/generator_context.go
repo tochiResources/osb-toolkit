@@ -11,35 +11,35 @@ import (
 	"context"
 	"path/filepath"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	root := shared.CreateTempRoot("runtime-context")
-	defer shared.RemoveDirAll(root)
+	root := helpers.CreateTempRoot("runtime-context")
+	defer helpers.RemoveDirAll(root)
 	wavPath := filepath.Join(root, "tone.wav")
-	if err := shared.WriteWav(wavPath); err != nil {
+	if err := helpers.WriteWav(wavPath); err != nil {
 		panic(err)
 	}
 	projectFile := filepath.Join(root, "project.txt")
-	if err := shared.WriteText(projectFile, "project metadata"); err != nil {
+	if err := helpers.WriteText(projectFile, "project metadata"); err != nil {
 		panic(err)
 	}
 
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
 		configured, _, err := sb.ConfigureContext(ctx, options.GeneratorContextOptions{
-			Name:             shared.Ptr("ExampleEffect"),
-			BaseName:         shared.Ptr("map"),
-			StoryboardFolder: shared.Ptr("sb"),
-			Multithreaded:    shared.Ptr(false),
-			RandomSeed:       shared.Ptr(int64(42)),
-			ProjectPath:      shared.Ptr(root),
-			MapsetPath:       shared.Ptr(root),
+			Name:             helpers.Ptr("ExampleEffect"),
+			BaseName:         helpers.Ptr("map"),
+			StoryboardFolder: helpers.Ptr("sb"),
+			Multithreaded:    helpers.Ptr(false),
+			RandomSeed:       helpers.Ptr(int64(42)),
+			ProjectPath:      helpers.Ptr(root),
+			MapsetPath:       helpers.Ptr(root),
 		})
 		if err != nil {
 			panic(err)
@@ -84,7 +84,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		audioDuration := shared.Attempt("Generator.loadAudio", func() (float64, error) {
+		audioDuration := helpers.Attempt("Generator.loadAudio", func() (float64, error) {
 			value, _, err := sb.LoadAudio(ctx, options.PathOptions{Path: wavPath})
 			return value, err
 		})
@@ -93,17 +93,17 @@ func main() {
 			panic(err)
 		}
 		fftFrequency, _, err := sb.GetFftFrequency(ctx, options.FftFrequencyOptions{
-			CustomFrequency: shared.Ptr(800.0),
+			CustomFrequency: helpers.Ptr(800.0),
 		})
 		if err != nil {
 			panic(err)
 		}
-		projectText := shared.Attempt("Generator.readProjectFile", func() (string, error) {
+		projectText := helpers.Attempt("Generator.readProjectFile", func() (string, error) {
 			value, _, err := sb.ReadProjectFile(ctx, options.PathOptions{Path: projectFile})
 			return value, err
 		})
 
-		shared.Print(map[string]any{
+		helpers.Print(map[string]any{
 			"context":       configured.Name,
 			"info":          info.Name,
 			"logText":       logText,

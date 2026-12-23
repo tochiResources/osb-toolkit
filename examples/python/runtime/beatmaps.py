@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU, as_model, attempt, create_temp_root, remove_tree, write_text
+from helpers import OSU, as_model, attempt, create_temp_root, remove_tree, write_text
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client import ControlPoint
@@ -33,7 +33,7 @@ def main() -> None:
     osu_path = root / "map.osu"
     write_text(osu_path, OSU)
 
-    def author(sb: Generator) -> None:
+    def run_example(sb: Generator) -> None:
         generator = sb
         loaded = generator.load_beatmap(TextRequestOptions(text=OSU))
         loaded_file = attempt(
@@ -118,7 +118,7 @@ def main() -> None:
         )
 
     try:
-        create_storyboard(StoryboardOptions(width=640, height=480), author)
+        create_storyboard(StoryboardOptions(width=640, height=480), run_example)
     finally:
         remove_tree(root)
 

@@ -1,5 +1,5 @@
 // Typed Animation and Sample handles: helpers, metadata and class guards.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

@@ -11,7 +11,7 @@ import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.ChannelKeyframe;
 import moe.tochi.osbtk.model.Vector3;
 import moe.tochi.osbtk.model.Vector4;
-import shared.Examples;
+import examples.Examples;
 
 /** 2D and 3D camera value clients: creation, sampling and projections. */
 public final class Cameras {

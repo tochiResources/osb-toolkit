@@ -15,7 +15,7 @@ import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
 import moe.tochi.osbtk.model.Vector2;
-import shared.Examples;
+import examples.Examples;
 
 /** Image and ImageGen libraries: shapes, effects, processing, info and atlases. */
 public final class Image {

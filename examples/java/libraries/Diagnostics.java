@@ -7,7 +7,7 @@ import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.osb;
-import shared.Examples;
+import examples.Examples;
 
 /** Diagnostics library: `.osu`, `.osb`, beatmap and storyboard-model reports. */
 public final class Diagnostics {

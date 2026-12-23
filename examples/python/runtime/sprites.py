@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import sb_layer
+import helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client.options import (
@@ -38,8 +38,8 @@ from osbtk.models import (
 
 def main() -> None:
 
-    def author(sb: Generator) -> None:
-        foreground = sb_layer(sb, "Foreground")
+    def run_example(sb: Generator) -> None:
+        foreground = sb.get_layer("Foreground")
         sprite = foreground.create_sprite(
             CreateSpriteOptions(
                 path="sb/dot.png",
@@ -151,7 +151,7 @@ def main() -> None:
             }
         )
 
-    create_storyboard(StoryboardOptions(width=640, height=480), author)
+    create_storyboard(StoryboardOptions(width=640, height=480), run_example)
 
 
 if __name__ == "__main__":

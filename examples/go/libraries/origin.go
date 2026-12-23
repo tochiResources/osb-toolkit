@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -26,7 +26,7 @@ func main() {
 	centre := osb.OSBORIGIN_CENTRE
 	width := 100.0
 	height := 100.0
-	callResult := shared.Attempt("Origin.call", func() (any, error) {
+	callResult := helpers.Attempt("Origin.call", func() (any, error) {
 		value, _, err := client.Origin.Call(ctx, options.HelperOptions{Name: "origin.resolveAnchor", Input: map[string]any{
 			"origin":       osb.OSBORIGIN_CENTRE,
 			"anchorOffset": map[string]any{"x": 10.0, "y": -5.0},
@@ -52,7 +52,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"call":            callResult,
 		"getOriginVector": getOriginVector,
 		"inScreenBounds":  inScreenBounds,

@@ -9,7 +9,7 @@ import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.osb;
-import shared.Examples;
+import examples.Examples;
 
 /** Core concepts: version, easing, origin vectors, bounds and typed math. */
 public final class Core {

@@ -1,5 +1,5 @@
 // Parsing library: inline/file parsing, simplification, `.osu` export and `.osz` archives.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

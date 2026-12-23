@@ -11,8 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
-from shared.helpers import as_model
+import helpers  # noqa: F401  (adds packages/python to sys.path)
+from helpers import as_model
 
 from osbtk import Generator
 from osbtk.client import (

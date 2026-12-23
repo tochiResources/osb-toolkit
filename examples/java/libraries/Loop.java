@@ -7,7 +7,7 @@ import moe.tochi.osbtk.client.LoopDetectOptions;
 import moe.tochi.osbtk.model.LoopDetectionOutput;
 import moe.tochi.osbtk.model.LoopDetectResult;
 import moe.tochi.osbtk.model.LoopSample;
-import shared.Examples;
+import examples.Examples;
 
 /** Loop library: detecting periodic signals in sampled values. */
 public final class Loop {

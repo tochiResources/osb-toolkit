@@ -9,7 +9,7 @@ using Camera2dRuntime = tochiRes.osbTK.Client.Runtime.Camera2d;
 using Camera3dRuntime = tochiRes.osbTK.Client.Runtime.Camera3d;
 using Generator = tochiRes.osbTK.Client.Runtime.Generator;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

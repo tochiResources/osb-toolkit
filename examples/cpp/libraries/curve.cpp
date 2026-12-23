@@ -1,5 +1,5 @@
 // Curve library: bounding boxes, sampling, tangents, distances, fit/stroke and booleans.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

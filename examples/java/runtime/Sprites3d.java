@@ -12,7 +12,7 @@ import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Object3dState;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.TimeRangeResult;
-import shared.Examples;
+import examples.Examples;
 
 /** 3D scene value clients: sprite, triangle, line, mesh, node and object. */
 public final class Sprites3d {

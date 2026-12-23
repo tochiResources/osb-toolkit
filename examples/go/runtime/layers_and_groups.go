@@ -10,18 +10,18 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
@@ -55,13 +55,13 @@ func main() {
 		animationSprite := sb.Sprite(animationInfo.Layer, animationInfo.Sprite)
 		if _, err := animationSprite.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 1000, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start: shared.Ptr(shared.ScalarCommandValue(0)),
-			End:   shared.Ptr(shared.ScalarCommandValue(1)),
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
 		}); err != nil {
 			panic(err)
 		}
 		if _, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
-			Path: "audio/hit.wav", Time: 500, Volume: shared.Ptr(80.0),
+			Path: "audio/hit.wav", Time: 500, Volume: helpers.Ptr(80.0),
 		}); err != nil {
 			panic(err)
 		}
@@ -136,7 +136,7 @@ func main() {
 			panic(err)
 		}
 
-		shared.Print(map[string]any{
+		helpers.Print(map[string]any{
 			"spriteName":          spriteInfo.Name,
 			"animation":           animationInfo.TexturePath,
 			"sprites":             len(sprites.Sprites),

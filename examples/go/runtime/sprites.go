@@ -10,18 +10,18 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
@@ -33,78 +33,126 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		command := func(opts options.CommandOptions) {
-			if _, err := sprite.Command(ctx, opts); err != nil {
-				panic(err)
-			}
-		}
-		instantScalar := func(kind osb.CommandRequestKind, time, value float64) {
-			command(options.CommandOptions{
-				Kind: kind, StartTime: time, EndTime: time, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-				Start: shared.Ptr(shared.ScalarCommandValue(value)),
-				End:   shared.Ptr(shared.ScalarCommandValue(value)),
-			})
-		}
-		instantVector := func(kind osb.CommandRequestKind, time, x, y float64) {
-			command(options.CommandOptions{
-				Kind: kind, StartTime: time, EndTime: time, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-				Start: shared.Ptr(shared.VectorCommandValue(x, y)),
-				End:   shared.Ptr(shared.VectorCommandValue(x, y)),
-			})
-		}
-		instantColor := func(kind osb.CommandRequestKind, time float64, color osb.Color4) {
-			command(options.CommandOptions{
-				Kind: kind, StartTime: time, EndTime: time, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-				Start: shared.Ptr(shared.ColorCommandValue(color)),
-				End:   shared.Ptr(shared.ColorCommandValue(color)),
-			})
-		}
-		parameter := func(kind osb.CommandRequestKind, start, end float64, param osb.ParameterType) {
-			command(options.CommandOptions{
-				Kind: kind, StartTime: start, EndTime: end, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-				Parameter:  &param,
-				Start: shared.Ptr(shared.ScalarCommandValue(1)),
-				End:   shared.Ptr(shared.ScalarCommandValue(1)),
-			})
-		}
-
-		command(options.CommandOptions{
+		if _, err := sprite.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1000, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
-			Start: shared.Ptr(shared.VectorCommandValue(0, 0)),
-			End:   shared.Ptr(shared.VectorCommandValue(100, 0)),
-		})
-		command(options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 0, Y: 0}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 100, Y: 0}}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 1000,
-			Start:  shared.Ptr(shared.ScalarCommandValue(0)),
-			End:    shared.Ptr(shared.ScalarCommandValue(1)),
+			Start:  &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+			End:    &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
 			Easing: osb.CubicBezierEasingValue(0.42, 0, 0.58, 1),
-		})
-		command(options.CommandOptions{
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1000, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
-			Start: shared.Ptr(shared.VectorCommandValue(0, 0)),
-			End:   shared.Ptr(shared.VectorCommandValue(200, 0)),
-		})
-		instantScalar(osb.COMMANDREQUESTKIND_MOVE_X, 0, 10)
-		instantScalar(osb.COMMANDREQUESTKIND_MOVE_Y, 0, 20)
-		instantScalar(osb.COMMANDREQUESTKIND_SCALE, 0, 1.2)
-		command(options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 0, Y: 0}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 200, Y: 0}}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_MOVE_X, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 10}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 10}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_MOVE_Y, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 20}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 20}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1.2}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1.2}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_SCALE_VEC, StartTime: 0, EndTime: 1000, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start: shared.Ptr(shared.VectorCommandValue(1, 1)),
-			End:   shared.Ptr(shared.VectorCommandValue(2, 2)),
-		})
-		instantScalar(osb.COMMANDREQUESTKIND_ROTATE, 0, 0.5)
-		instantScalar(osb.COMMANDREQUESTKIND_FADE, 0, 1)
-		instantColor(osb.COMMANDREQUESTKIND_COLOR, 0, osb.Color4{R: 1, G: 1, B: 1, A: 1})
-		instantColor(osb.COMMANDREQUESTKIND_COLOR_HSB, 0, osb.Color4{R: 1, G: 0, B: 0, A: 1})
-		instantVector(osb.COMMANDREQUESTKIND_ANCHOR, 0, 10, 10)
-		parameter(osb.COMMANDREQUESTKIND_PARAMETER, 0, 500, osb.PARAMETERTYPE_ADDITIVE)
-		parameter(osb.COMMANDREQUESTKIND_PARAMETER, 0, 500, osb.PARAMETERTYPE_FLIP_HORIZONTAL)
-		parameter(osb.COMMANDREQUESTKIND_PARAMETER, 0, 500, osb.PARAMETERTYPE_FLIP_VERTICAL)
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 1, Y: 1}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 2, Y: 2}}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_ROTATE, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0.5}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0.5}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_COLOR, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueColor: &osb.CommandValueColor{Kind: "color", Value: osb.Color4{R: 1, G: 1, B: 1, A: 1}}},
+			End:   &osb.CommandValue{CommandValueColor: &osb.CommandValueColor{Kind: "color", Value: osb.Color4{R: 1, G: 1, B: 1, A: 1}}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_COLOR_HSB, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueColor: &osb.CommandValueColor{Kind: "color", Value: osb.Color4{R: 1, G: 0, B: 0, A: 1}}},
+			End:   &osb.CommandValue{CommandValueColor: &osb.CommandValueColor{Kind: "color", Value: osb.Color4{R: 1, G: 0, B: 0, A: 1}}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_ANCHOR, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 10, Y: 10}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 10, Y: 10}}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_PARAMETER, StartTime: 0, EndTime: 500, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Parameter: helpers.Ptr(osb.PARAMETERTYPE_ADDITIVE),
+			Start:     &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:       &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_PARAMETER, StartTime: 0, EndTime: 500, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Parameter: helpers.Ptr(osb.PARAMETERTYPE_FLIP_HORIZONTAL),
+			Start:     &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:       &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_PARAMETER, StartTime: 0, EndTime: 500, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Parameter: helpers.Ptr(osb.PARAMETERTYPE_FLIP_VERTICAL),
+			Start:     &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:       &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
 
 		if _, err := sprite.StartLoopGroup(ctx, options.StartLoopGroupOptions{StartTime: 1000, Count: 2}); err != nil {
 			panic(err)
 		}
-		instantScalar(osb.COMMANDREQUESTKIND_FADE, 0, 1)
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
 		if _, err := sprite.EndGroup(ctx); err != nil {
 			panic(err)
 		}
@@ -113,7 +161,13 @@ func main() {
 		}); err != nil {
 			panic(err)
 		}
-		instantScalar(osb.COMMANDREQUESTKIND_FADE, 0, 1)
+		if _, err := sprite.Command(ctx, options.CommandOptions{
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
 		if _, err := sprite.EndGroup(ctx); err != nil {
 			panic(err)
 		}
@@ -149,9 +203,9 @@ func main() {
 			panic(err)
 		}
 		initialState, _, err := sprite.SetInitialState(ctx, options.SpriteInitialStateOptions{
-			Name:     shared.Ptr("Dot"),
+			Name:     helpers.Ptr("Dot"),
 			Position: &osb.Vector2{X: 320, Y: 240},
-			Exclude:  shared.Ptr(false),
+			Exclude:  helpers.Ptr(false),
 		})
 		if err != nil {
 			panic(err)
@@ -170,9 +224,9 @@ func main() {
 		}
 		if _, _, err := sprite.ClearCommands(ctx, options.SpriteClearCommandsOptions{
 			Kind:     osb.STORYBOARDCOMMANDKIND_FADE,
-			CleanCut: shared.Ptr(true),
-			FromTime: shared.Ptr(0.0),
-			ToTime:   shared.Ptr(500.0),
+			CleanCut: helpers.Ptr(true),
+			FromTime: helpers.Ptr(0.0),
+			ToTime:   helpers.Ptr(500.0),
 		}); err != nil {
 			panic(err)
 		}
@@ -185,13 +239,15 @@ func main() {
 			panic(err)
 		}
 		anchor := stateAtZero.Anchor
-		command(options.CommandOptions{
+		if _, err := sprite.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_ANCHOR, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start: shared.Ptr(shared.VectorCommandValue(anchor.X, anchor.Y)),
-			End:   shared.Ptr(shared.VectorCommandValue(anchor.X, anchor.Y)),
-		})
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: anchor.X, Y: anchor.Y}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: anchor.X, Y: anchor.Y}}},
+		}); err != nil {
+			panic(err)
+		}
 
-		shared.Print(map[string]any{
+		helpers.Print(map[string]any{
 			"state":         state.Position,
 			"info":          spriteInfo.Name,
 			"commands":      len(spriteCommands.Commands),

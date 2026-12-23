@@ -5,12 +5,12 @@
 //   cargo run --manifest-path examples/rust/Cargo.toml --example scene_values
 
 use osb_sdk::models::{
-    BakeOptions, Node2d, Node2dChild, Node3d, Node3dKind, OsbLayer, OsbOrigin,
-    Scene, Scene2d as Scene2dModel, Scene3d as Scene3dModel,
+    BakeOptions, Node2d, Node2dChild, Node3d, Node3dKind, OsbLayer, OsbOrigin, Scene,
+    Scene2d as Scene2dModel, Scene3d as Scene3dModel,
 };
 use osb_sdk::osb_client::{
-    Client, Generator, Node3dCreateOptions, Object2d, Object2dAddChildOptions, Scene2d,
-    SceneCreateOptions, SceneGenerateOptions, Scene3d, Layer2dSpriteCreateOptions, World3d,
+    Client, Generator, Layer2dSpriteCreateOptions, Node3dCreateOptions, Object2d,
+    Object2dAddChildOptions, Scene2d, Scene3d, SceneCreateOptions, SceneGenerateOptions, World3d,
     WorldCreateOptions,
 };
 use serde_json::json;
@@ -24,10 +24,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         layer: Some(OsbLayer::Foreground),
         name: Some("root".to_string()),
     })?;
-    let sprite = scene2d.get_layer2d("main")?.create_sprite(Layer2dSpriteCreateOptions {
-        origin: Some(OsbOrigin::Centre),
-        ..Layer2dSpriteCreateOptions::new("sb/dot.png".to_string())
-    })?;
+    let sprite = scene2d
+        .get_layer2d("main")?
+        .create_sprite(Layer2dSpriteCreateOptions {
+            origin: Some(OsbOrigin::Centre),
+            ..Layer2dSpriteCreateOptions::new("sb/dot.png".to_string())
+        })?;
     let root_object = Object2d::new(serde_json::from_value(serde_json::to_value(root.value())?)?);
     let sprite_node = Node2d {
         sprite: sprite.value().sprite.clone(),
@@ -35,8 +37,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     let with_child =
         root_object.add_child(Object2dAddChildOptions::new(Node2dChild::from(sprite_node)))?;
-    let root_model: Node2d =
-        serde_json::from_value(serde_json::to_value(with_child.value())?)?;
+    let root_model: Node2d = serde_json::from_value(serde_json::to_value(with_child.value())?)?;
     let generated_scene = generator.generate_scene(SceneGenerateOptions::new(Scene {
         scene2d: Some(Some(Box::new(Scene2dModel {
             root: Some(Box::new(root_model)),

@@ -15,7 +15,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -31,13 +31,7 @@ func main() {
 			panic(err)
 		}
 
-		command := func(sprite *osbClientRuntime.Sprite, opts options.CommandOptions) {
-			if _, err := sprite.Command(ctx, opts); err != nil {
-				panic(err)
-			}
-		}
-
-		background, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Background")})
+		background, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Background")})
 		if err != nil {
 			panic(err)
 		}
@@ -49,23 +43,29 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		command(backdrop, options.CommandOptions{
+		if _, err := backdrop.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 800, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
-			Start: shared.Ptr(shared.ScalarCommandValue(0)),
-			End:   shared.Ptr(shared.ScalarCommandValue(1)),
-		})
-		command(backdrop, options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := backdrop.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 4000, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_SINE),
-			Start: shared.Ptr(shared.ScalarCommandValue(1.05)),
-			End:   shared.Ptr(shared.ScalarCommandValue(1.0)),
-		})
-		command(backdrop, options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1.05}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1.0}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := backdrop.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 4000, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
-			Start: shared.Ptr(shared.VectorCommandValue(320, 245)),
-			End:   shared.Ptr(shared.VectorCommandValue(320, 235)),
-		})
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 320, Y: 245}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 320, Y: 235}}},
+		}); err != nil {
+			panic(err)
+		}
 
-		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
@@ -77,35 +77,45 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		command(title, options.CommandOptions{
+		if _, err := title.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 500, EndTime: 1200, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_BACK),
-			Start: shared.Ptr(shared.ScalarCommandValue(0)),
-			End:   shared.Ptr(shared.ScalarCommandValue(1)),
-		})
-		command(title, options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := title.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_SCALE_VEC, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start: shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
-			End:   shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
-		})
-		command(title, options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 0.8, Y: 0.8}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 0.8, Y: 0.8}}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := title.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_ANCHOR, StartTime: 500, EndTime: 1200, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
-			Start: shared.Ptr(shared.VectorCommandValue(0, 0)),
-			End:   shared.Ptr(shared.VectorCommandValue(12, 6)),
-		})
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 0, Y: 0}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 12, Y: 6}}},
+		}); err != nil {
+			panic(err)
+		}
 
 		if _, err := title.StartLoopGroup(ctx, options.StartLoopGroupOptions{StartTime: 1500, Count: 3}); err != nil {
 			panic(err)
 		}
-		command(title, options.CommandOptions{
+		if _, err := title.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 250, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
-			Start: shared.Ptr(shared.ScalarCommandValue(1)),
-			End:   shared.Ptr(shared.ScalarCommandValue(0.35)),
-		})
-		command(title, options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0.35}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := title.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 250, EndTime: 500, Easing: osb.OsbEasingValue(osb.OSBEASING_IN_QUAD),
-			Start: shared.Ptr(shared.ScalarCommandValue(0.35)),
-			End:   shared.Ptr(shared.ScalarCommandValue(1)),
-		})
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0.35}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
 		if _, err := title.EndGroup(ctx); err != nil {
 			panic(err)
 		}
@@ -115,16 +125,20 @@ func main() {
 		}); err != nil {
 			panic(err)
 		}
-		command(title, options.CommandOptions{
+		if _, err := title.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 150, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start: shared.Ptr(shared.ScalarCommandValue(1)),
-			End:   shared.Ptr(shared.ScalarCommandValue(0)),
-		})
-		command(title, options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := title.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 150, EndTime: 300, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start: shared.Ptr(shared.ScalarCommandValue(0)),
-			End:   shared.Ptr(shared.ScalarCommandValue(1)),
-		})
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
 		if _, err := title.EndGroup(ctx); err != nil {
 			panic(err)
 		}
@@ -145,28 +159,34 @@ func main() {
 			panic(err)
 		}
 		particleRuntime := sb.Sprite(particleInfo.Layer, particleInfo.Sprite)
-		command(particleRuntime, options.CommandOptions{
+		if _, err := particleRuntime.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 3000, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_EXPO),
-			Start: shared.Ptr(shared.VectorCommandValue(160, 320)),
-			End:   shared.Ptr(shared.VectorCommandValue(500, 120)),
-		})
-		command(particleRuntime, options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 160, Y: 320}}},
+			End:   &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 500, Y: 120}}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := particleRuntime.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 3000, Easing: osb.OsbEasingValue(osb.OSBEASING_IN_QUAD),
-			Start: shared.Ptr(shared.ScalarCommandValue(1)),
-			End:   shared.Ptr(shared.ScalarCommandValue(0)),
-		})
-		command(particleRuntime, options.CommandOptions{
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := particleRuntime.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_ADDITIVE, StartTime: 0, EndTime: 3000, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start: shared.Ptr(shared.ScalarCommandValue(1)),
-			End:   shared.Ptr(shared.ScalarCommandValue(1)),
-		})
+			Start: &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+			End:   &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 1}},
+		}); err != nil {
+			panic(err)
+		}
 		if _, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
-			Path: "audio/hit.wav", Time: 2500, Volume: shared.Ptr(80.0),
+			Path: "audio/hit.wav", Time: 2500, Volume: helpers.Ptr(80.0),
 		}); err != nil {
 			panic(err)
 		}
 
-		group, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Group")})
+		group, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Group")})
 		if err != nil {
 			panic(err)
 		}
@@ -179,8 +199,8 @@ func main() {
 			StartTime: 0,
 			EndTime:   1500,
 			Easing:    osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start:     shared.Ptr(shared.ScalarCommandValue(0)),
-			End:       shared.Ptr(shared.ScalarCommandValue(0.35)),
+			Start:     &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0}},
+			End:       &osb.CommandValue{CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: 0.35}},
 		}); err != nil {
 			panic(err)
 		}
@@ -201,12 +221,14 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		command(accent, options.CommandOptions{
+		if _, err := accent.Command(ctx, options.CommandOptions{
 			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1500,
-			Start:  shared.Ptr(shared.VectorCommandValue(320, 360)),
-			End:    shared.Ptr(shared.VectorCommandValue(320, 300)),
+			Start:  &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 320, Y: 360}}},
+			End:    &osb.CommandValue{CommandValueVector2: &osb.CommandValueVector2{Kind: "vector2", Value: osb.Vector2{X: 320, Y: 300}}},
 			Easing: osb.CubicBezierEasingValue(0.42, 0, 0.58, 1),
-		})
+		}); err != nil {
+			panic(err)
+		}
 
 		storyboard, _, err := sb.Storyboard(ctx)
 		if err != nil {
@@ -239,11 +261,11 @@ func main() {
 			panic(err)
 		}
 
-		beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: shared.OSU})
+		beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
 		if err != nil {
 			panic(err)
 		}
-		loaded, _, err := sb.LoadBeatmap(ctx, options.TextRequestOptions{Text: shared.OSU})
+		loaded, _, err := sb.LoadBeatmap(ctx, options.TextRequestOptions{Text: helpers.OSU})
 		if err != nil {
 			panic(err)
 		}
@@ -252,10 +274,10 @@ func main() {
 			panic(err)
 		}
 
-		root := shared.CreateTempRoot("simple-storyboard")
-		defer shared.RemoveDirAll(root)
+		root := helpers.CreateTempRoot("simple-storyboard")
+		defer helpers.RemoveDirAll(root)
 		outputPath := filepath.Join(root, "output.osb")
-		if err := shared.WriteText(outputPath, optimized.Osb); err != nil {
+		if err := helpers.WriteText(outputPath, optimized.Osb); err != nil {
 			panic(err)
 		}
 		fileInfo, err := os.Stat(outputPath)
@@ -263,7 +285,7 @@ func main() {
 			panic(err)
 		}
 
-		shared.Print(map[string]any{
+		helpers.Print(map[string]any{
 			"outputPath":       outputPath,
 			"sprites":          spriteCount,
 			"parsedSprites":    parsed.SpriteCount,

@@ -1,5 +1,5 @@
 // Command helper client: selection, transforms, easing, quantization and generic call.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

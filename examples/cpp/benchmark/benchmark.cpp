@@ -23,8 +23,8 @@
 #include <filesystem>
 #include <functional>
 
-#include "../shared/angelic/angelic.hpp"
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
+#include "../storyboard/angelic/angelic.hpp"
 
 namespace {
 
@@ -213,24 +213,28 @@ int main() {
         std::string model;
         if (flag_enabled("OSBTK_BENCH_PIPELINE")) {
             osbtk::sdk::Json pipeline_model;
+            const std::string asset_root = examples::persistent_temp_directory("angelic-layer");
             osbtk::osb_client::create_storyboard(
                 lib,
-                osbtk::sdk::StoryboardOptions{examples::angelic::WIDTH,
-                                              examples::angelic::HEIGHT},
+                osbtk::sdk::StoryboardOptions{
+                    osbtk::osb_client::StoryboardField::WidthWidescreen,
+                    osbtk::osb_client::StoryboardField::Height},
                 [&](osbtk::osb_client::Generator& generator) {
-                    pipeline_model =
-                        examples::angelic::build_angelic_layer(generator, lib);
+                    pipeline_model = examples::angelic::build_angelic_layer(
+                        generator, asset_root);
                 });
-            model = examples::json_text(pipeline_model);
+            model = osbtk::osb_client::detail::encode_json(pipeline_model);
         } else {
-            model = lib.exec("{\"op\":\"Parsing.parseStoryboard\",\"text\":" +
-                             osbtk::sdk::detail::quote(osb) + "}");
+            const osbtk::sdk::Json parsed =
+                osbtk::osb_client::Parsing::parse_storyboard(text_options);
+            model = osbtk::osb_client::detail::encode_json(parsed);
         }
-        const std::string export_request = "{\"storyboard\":" + model + "}";
         osbtk::osb_client::IoWriteTextOptions write_options;
         write_options.path = (std::filesystem::temp_directory_path() / "osbtk-bench-cpp.osb").string();
         const double export_ms = median([&] {
-            write_options.content = examples::raw_call(lib, "IO.exportStoryboard", export_request).at("value").string();
+            const osbtk::sdk::Json exported =
+                osbtk::osb_client::Optimize::optimize_storyboard(model, "{}");
+            write_options.content = exported.at("osb").string();
             osbtk::osb_client::IO::write_string(write_options);
         });
         std::filesystem::remove(write_options.path);

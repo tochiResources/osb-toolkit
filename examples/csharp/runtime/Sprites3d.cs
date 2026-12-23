@@ -13,7 +13,7 @@ using Object3dRuntime = tochiRes.osbTK.Client.Runtime.Object3d;
 using Node3dModel = tochiRes.osbTK.Model.Node3d;
 using Generator = tochiRes.osbTK.Client.Runtime.Generator;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

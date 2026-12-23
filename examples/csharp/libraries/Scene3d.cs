@@ -11,7 +11,7 @@ using Scene3dRuntime = tochiRes.osbTK.Client.Runtime.Scene3d;
 using Node3dModel = tochiRes.osbTK.Model.Node3d;
 using Generator = tochiRes.osbTK.Client.Runtime.Generator;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Libraries;
 

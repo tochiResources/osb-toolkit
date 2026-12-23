@@ -31,7 +31,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
+	angelic "github.com/tochiResources/osb-toolkit/examples/go/storyboard"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -118,12 +119,12 @@ func videoExport(ctx context.Context, client *clientkit.Client, osbText string, 
 		Output:      output,
 		Width:       width,
 		Height:      height,
-		Fps:         shared.Ptr(fps),
-		Crf:         shared.Ptr[int32](40),
-		Preset:      shared.Ptr(osb.VIDEOPRESET_ULTRAFAST),
+		Fps:         helpers.Ptr(fps),
+		Crf:         helpers.Ptr[int32](40),
+		Preset:      helpers.Ptr(osb.VIDEOPRESET_ULTRAFAST),
 	}
 	if seconds > 0 {
-		exportOptions.End = shared.Ptr(seconds)
+		exportOptions.End = helpers.Ptr(seconds)
 	}
 	duration := 0.0
 	ms := median(func() error {
@@ -285,7 +286,7 @@ func main() {
 	// fixture text.
 	var model osb.Storyboard
 	if os.Getenv("OSBTK_BENCH_PIPELINE") == "1" {
-		model, err = shared.BuildAngelicLayer(ctx)
+		model, err = angelic.BuildAngelicLayer(ctx, client)
 		if err != nil {
 			panic(err)
 		}

@@ -1,5 +1,5 @@
 // Generator scene-value factories and scene baking.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

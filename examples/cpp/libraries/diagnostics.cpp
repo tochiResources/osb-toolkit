@@ -1,5 +1,5 @@
 // Diagnostics library: `.osu`, `.osb`, beatmap and storyboard-model reports.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

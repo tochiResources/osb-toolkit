@@ -3,22 +3,26 @@
 These examples use the public Go SDK (`osb`) together with the composed
 `clientkit` clients over the generated `osb/client/...` clients and options.
 Examples are grouped by category folder, with each example in its own runnable
-file. Shared fixtures and host helpers live in
-[`shared/helpers.go`](./shared/helpers.go).
+file. Shared fixtures and host helpers live in [`helpers.go`](./helpers.go)
+(package `helpers`), and the Angelic Layer storyboard sources live in
+[`storyboard/`](./storyboard) (package `storyboard`).
 
 Every example file carries `//go:build ignore` so it can be run individually
-with `go run`, while the `shared` package stays importable. Always run commands
-from `examples/go` (the module root with the `../../packages/go` replace).
+with `go run`, while the `helpers` and `storyboard` packages stay importable.
+Always run commands from `examples/go` (the module root with the
+`../../packages/go` replace).
 Build the native library first (`cargo build -p osb-native` builds debug by
 default; add `--release` only for release builds, or run `yarn test`), or point
 `OSBTK_NATIVE_LIB` at an existing shared library.
 
 ## Storyboard
 
+The full storyboard pipeline entry point is intentionally thin: the storyboard is authored by the `storyboard` package sources ([`angelic_layer.go`](./storyboard/angelic_layer.go), [`angelic_beatmap.go`](./storyboard/angelic_beatmap.go) and the per-effect/3D scene-bake files). The fixture mapset is loaded at runtime for beatmap and hitobject data, while generated lyric texture assets resolve under a temporary asset directory so the fixture tree stays untouched.
+
 | File                                                        | Run command                                | What it shows                                                                                                                                                                                                                                                                                                             |
 | ----------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`simple_storyboard.go`](./storyboard/simple_storyboard.go) | `go run ./storyboard/simple_storyboard.go` | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO.                                                                                                                                |
-| [`full_pipeline.go`](./storyboard/full_pipeline.go)         | `go run ./storyboard/full_pipeline.go`     | End-to-end Angelic Layer pipeline recreating the ["Angelic layer (Kurubukko Remix)"](https://osu.ppy.sh/beatmapsets/2301567) storyboard by [tochiii](https://osu.ppy.sh/users/3664366): synthetic beatmap, live 2D effects, 3D world bakes, diagnostics, optimized `.osb` export, parser round-trip and temp file output. |
+| [`full_pipeline.go`](./storyboard/full_pipeline.go)         | `go run ./storyboard/full_pipeline.go`     | End-to-end Angelic Layer pipeline recreating the ["Angelic layer (Kurubukko Remix)"](https://osu.ppy.sh/beatmapsets/2301567) storyboard by [tochiii](https://osu.ppy.sh/users/3664366): fixture mapset, live 2D effects, 3D world bakes, diagnostics, optimized `.osb` export, parser round-trip and temp file output. |
 
 ## Runtime
 
@@ -104,7 +108,7 @@ Every runnable file follows the same command shape:
 go run ./<category>/<example>.go
 ```
 
-The file-backed examples use the shared `Attempt` helper to capture
+The file-backed examples use the `Attempt` helper in the root `helpers` package to capture
 host-limited or unavailable operations instead of aborting. On the Go native
 bridge the following operations are reported as `unavailable`/`error` by the
 examples:

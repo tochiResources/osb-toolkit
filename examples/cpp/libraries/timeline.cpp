@@ -1,5 +1,5 @@
 // Timeline helper client: composition, slicing, transforms and generic call.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

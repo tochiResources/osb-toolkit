@@ -6,7 +6,7 @@ using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Libraries;
 
@@ -14,7 +14,12 @@ public static class Color
 {
     public static void Main()
     {
-        Channel2d channel = ExampleHelpers.ColorChannel();
+        Channel2d channel = new(
+            [
+                new ChannelKeyframe(time: 0, value: [1, 0, 0, 1]),
+                new ChannelKeyframe(time: 100, value: [0, 0, 1, 1]),
+            ]
+        );
         List<ColorStop> stops =
         [
             new(offset: 0, color: new Color4(a: 1, b: 0, g: 0, r: 0)),

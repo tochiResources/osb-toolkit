@@ -3,7 +3,7 @@
 // The C# SDK has no separate `IO` client; .NET's System.IO is the host
 // filesystem surface used by the SDK's file-path operations.
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Libraries;
 

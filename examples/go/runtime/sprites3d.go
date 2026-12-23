@@ -10,7 +10,7 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -31,7 +31,7 @@ func main() {
 	defer sb.Close()
 
 	origin := int32(4)
-	layer3d, _, err := sb.GetLayer3d(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+	layer3d, _, err := sb.GetLayer3d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
 	if err != nil {
 		panic(err)
 	}
@@ -88,13 +88,13 @@ func main() {
 		panic(err)
 	}
 
-	spriteModel := shared.AsModel[osb.Node3d](sprite3d.Value())
-	triangleModel := shared.AsModel[osb.Node3d](triangle3d.Value())
-	lineModel := shared.AsModel[osb.Node3d](line3dNode.Value())
-	lineExModel := shared.AsModel[osb.Node3d](line3dEx.Value())
-	meshModel := shared.AsModel[osb.Node3d](mesh3d.Value())
+	spriteModel := helpers.AsModel[osb.Node3d](sprite3d.Value())
+	triangleModel := helpers.AsModel[osb.Node3d](triangle3d.Value())
+	lineModel := helpers.AsModel[osb.Node3d](line3dNode.Value())
+	lineExModel := helpers.AsModel[osb.Node3d](line3dEx.Value())
+	meshModel := helpers.AsModel[osb.Node3d](mesh3d.Value())
 
-	root := osbClientRuntime.NewObject3dWithValue(shared.AsModel[osb.Object3d](node3d.Value()))
+	root := osbClientRuntime.NewObject3dWithValue(helpers.AsModel[osb.Object3d](node3d.Value()))
 	defer root.Close()
 	withChild, _, err := root.AddChild(ctx, options.Object3dAddChildOptions{
 		Child: osb.Node3dAsNode3dChild(&spriteModel),
@@ -124,7 +124,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	parsedStl := shared.Attempt("Parsing.parseStl", func() (*osb.Node3d, error) {
+	parsedStl := helpers.Attempt("Parsing.parseStl", func() (*osb.Node3d, error) {
 		value, _, err := client.Parsing.ParseStl(ctx, options.ParseBytesOptions{Bytes: []int32{0}})
 		return value, err
 	})
@@ -133,12 +133,12 @@ func main() {
 	for i := 0; i < len(gltfJSON); i++ {
 		bytes[i] = int32(gltfJSON[i])
 	}
-	parsedGltf := shared.Attempt("Parsing.parseGltf", func() (*osb.Node3d, error) {
+	parsedGltf := helpers.Attempt("Parsing.parseGltf", func() (*osb.Node3d, error) {
 		value, _, err := client.Parsing.ParseGltf(ctx, options.ParseBytesOptions{Bytes: bytes})
 		return value, err
 	})
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"created": map[string]any{
 			"sprite":   spriteModel.Kind.IsSet(),
 			"triangle": triangleModel.Kind.IsSet(),

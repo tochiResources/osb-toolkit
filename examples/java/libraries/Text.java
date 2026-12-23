@@ -29,7 +29,7 @@ import moe.tochi.osbtk.model.TextUnit;
 import moe.tochi.osbtk.model.TextUnitsResult;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.osb;
-import shared.Examples;
+import examples.Examples;
 
 /**
  * Text: styled text rendered to PNGs, split into letters, words or lines, and placed as

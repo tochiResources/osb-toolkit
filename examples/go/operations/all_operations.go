@@ -78,6 +78,7 @@ var operations = []operationCoverage{
 	{operation: "Beatmap.controlPoints", tag: "Beatmap", client: "client", method: "ControlPoints", call: "client.ControlPoints(ctx, options)"},
 	{operation: "Beatmap.difficultyRange", tag: "Beatmap", client: "client", method: "DifficultyRange", call: "client.DifficultyRange(ctx, options)"},
 	{operation: "Beatmap.hitObjectCount", tag: "Beatmap", client: "client", method: "HitObjectCount", call: "client.HitObjectCount(ctx, options)"},
+	{operation: "Beatmap.hitObjectPositionAt", tag: "Beatmap", client: "client", method: "HitObjectPositionAt", call: "client.HitObjectPositionAt(ctx, options)"},
 	{operation: "Beatmap.hitObjects", tag: "Beatmap", client: "client", method: "HitObjects", call: "client.HitObjects(ctx, options)"},
 	{operation: "Beatmap.info", tag: "Beatmap", client: "client", method: "Info", call: "client.Info(ctx, options)"},
 	{operation: "Beatmap.timingPointAt", tag: "Beatmap", client: "client", method: "TimingPointAt", call: "client.TimingPointAt(ctx, options)"},
@@ -582,6 +583,16 @@ var operations = []operationCoverage{
 	{operation: "IO.openReadStreamSync", tag: "IO", client: "client", method: "OpenReadStreamSync", call: "client.OpenReadStreamSync(ctx, options)"},
 	{operation: "IO.openWriteStream", tag: "IO", client: "client", method: "OpenWriteStream", call: "client.OpenWriteStream(ctx, options)"},
 	{operation: "IO.openWriteStreamSync", tag: "IO", client: "client", method: "OpenWriteStreamSync", call: "client.OpenWriteStreamSync(ctx, options)"},
+	{operation: "IO.pickFile", tag: "IO", client: "client", method: "PickFile", call: "client.PickFile(ctx, options)"},
+	{operation: "IO.pickFileSync", tag: "IO", client: "client", method: "PickFileSync", call: "client.PickFileSync(ctx, options)"},
+	{operation: "IO.pickFiles", tag: "IO", client: "client", method: "PickFiles", call: "client.PickFiles(ctx, options)"},
+	{operation: "IO.pickFilesSync", tag: "IO", client: "client", method: "PickFilesSync", call: "client.PickFilesSync(ctx, options)"},
+	{operation: "IO.pickFolder", tag: "IO", client: "client", method: "PickFolder", call: "client.PickFolder(ctx, options)"},
+	{operation: "IO.pickFolderSync", tag: "IO", client: "client", method: "PickFolderSync", call: "client.PickFolderSync(ctx, options)"},
+	{operation: "IO.pickFolders", tag: "IO", client: "client", method: "PickFolders", call: "client.PickFolders(ctx, options)"},
+	{operation: "IO.pickFoldersSync", tag: "IO", client: "client", method: "PickFoldersSync", call: "client.PickFoldersSync(ctx, options)"},
+	{operation: "IO.saveFile", tag: "IO", client: "client", method: "SaveFile", call: "client.SaveFile(ctx, options)"},
+	{operation: "IO.saveFileSync", tag: "IO", client: "client", method: "SaveFileSync", call: "client.SaveFileSync(ctx, options)"},
 	{operation: "IO.read", tag: "IO", client: "client", method: "Read", call: "client.Read(ctx, options)"},
 	{operation: "IO.readBlob", tag: "IO", client: "client", method: "ReadBlob", call: "client.ReadBlob(ctx, options)"},
 	{operation: "IO.readBlobSync", tag: "IO", client: "client", method: "ReadBlobSync", call: "client.ReadBlobSync(ctx, options)"},
@@ -839,6 +850,7 @@ var operations = []operationCoverage{
 	{operation: "Media.extractAudio", tag: "Media", client: "client", method: "ExtractAudio", call: "client.ExtractAudio(ctx, options)"},
 	{operation: "Media.extractFrames", tag: "Media", client: "client", method: "ExtractFrames", call: "client.ExtractFrames(ctx, options)"},
 	{operation: "Media.findTools", tag: "Media", client: "client", method: "FindTools", call: "client.FindTools(ctx, options)"},
+	{operation: "Media.gpuAdapters", tag: "Media", client: "client", method: "GpuAdapters", call: "client.GpuAdapters(ctx, options)"},
 	{operation: "Media.info", tag: "Media", client: "client", method: "Info", call: "client.Info(ctx, options)"},
 	{operation: "Media.resetTools", tag: "Media", client: "client", method: "ResetTools", call: "client.ResetTools(ctx, options)"},
 	{operation: "Media.setTools", tag: "Media", client: "client", method: "SetTools", call: "client.SetTools(ctx, options)"},
@@ -1519,7 +1531,6 @@ var operations = []operationCoverage{
 	{operation: "World.timeRange", tag: "World", client: "client", method: "TimeRange", call: "client.TimeRange(ctx, options)"},
 	{operation: "World2d.create", tag: "World2d", client: "client", method: "Create", call: "client.Create(ctx, options)"},
 	{operation: "World3d.create", tag: "World3d", client: "client", method: "Create", call: "client.Create(ctx, options)"},
-
 }
 
 func main() {

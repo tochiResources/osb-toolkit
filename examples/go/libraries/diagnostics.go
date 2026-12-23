@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -22,15 +22,15 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: shared.OSU})
+	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
 	if err != nil {
 		panic(err)
 	}
-	osuReport, _, err := client.Diagnostics.DiagnoseOsu(ctx, options.TextRequestOptions{Text: shared.OSU})
+	osuReport, _, err := client.Diagnostics.DiagnoseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
 	if err != nil {
 		panic(err)
 	}
-	osbReport, _, err := client.Diagnostics.DiagnoseOsb(ctx, options.TextRequestOptions{Text: shared.OSB})
+	osbReport, _, err := client.Diagnostics.DiagnoseOsb(ctx, options.TextRequestOptions{Text: helpers.OSB})
 	if err != nil {
 		panic(err)
 	}
@@ -43,7 +43,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"osu":        osuReport,
 		"osb":        osbReport,
 		"beatmap":    beatmapReport,

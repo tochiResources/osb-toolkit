@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -23,14 +23,14 @@ func main() {
 		panic(err)
 	}
 
-	channel := shared.Channel()
+	channel := helpers.Channel()
 	commands := []osb.StoryboardCommand{{
 		Kind:      osb.STORYBOARDCOMMANDKIND_FADE,
 		StartTime: 0,
 		EndTime:   100,
 		Easing:    *osb.OsbEasingValue(osb.OSBEASING_NONE),
-		Start:     shared.ScalarCommandValue(0),
-		End:       shared.ScalarCommandValue(1),
+		Start:     osb.CommandValueScalarAsCommandValue(osb.NewCommandValueScalar("scalar", 0)),
+		End:       osb.CommandValueScalarAsCommandValue(osb.NewCommandValueScalar("scalar", 1)),
 	}}
 	timeline := osb.TimelineTree{}
 
@@ -63,7 +63,7 @@ func main() {
 		"call":         call("easing.stretchEasing", stretchInput),
 		"keyframeCall": keyframes("keyframe.scaleKeyframes", map[string]any{"channel": channel, "factor": 2.0}),
 		"commandCall":  commandsResult("command.shiftCommands", map[string]any{"commands": commands, "delta": 50.0}),
-		"colorCall":    call("color.lighten", map[string]any{"color": shared.RGB, "amount": 0.2}),
+		"colorCall":    call("color.lighten", map[string]any{"color": helpers.RGB, "amount": 0.2}),
 		"originCall": call("origin.resolveAnchor", map[string]any{
 			"origin": osb.OSBORIGIN_CENTRE,
 			"anchor": map[string]any{"x": 10.0, "y": -5.0},
@@ -82,7 +82,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	typedLighten, err := osb.Helpers.Lighten(shared.RGB, 0.2)
+	typedLighten, err := osb.Helpers.Lighten(helpers.RGB, 0.2)
 	if err != nil {
 		panic(err)
 	}
@@ -99,7 +99,7 @@ func main() {
 		"keyframes": keyframes("keyframe.scaleKeyframes", map[string]any{"channel": channel, "factor": 2.0}),
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"helperResults": helperResults,
 		"helperService": helperService,
 		"typedFacade": map[string]any{

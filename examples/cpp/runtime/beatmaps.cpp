@@ -1,5 +1,5 @@
 // Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

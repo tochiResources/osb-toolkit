@@ -6,7 +6,7 @@ using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Libraries;
 
@@ -14,7 +14,12 @@ public static class Keyframe
 {
     public static void Main()
     {
-        Channel2d channel = ExampleHelpers.Channel();
+        Channel2d channel = new(
+            [
+                new ChannelKeyframe(time: 0, value: [0, 0]),
+                new ChannelKeyframe(time: 1000, value: [100, 50]),
+            ]
+        );
         var results = new
         {
             align = tochiRes.osbTK.Client.Core.Keyframe.AlignKeyframes(

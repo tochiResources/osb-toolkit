@@ -14,7 +14,7 @@ import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
 import moe.tochi.osbtk.model.Vector2;
-import shared.Examples;
+import examples.Examples;
 
 /** Media library: probing, frame extraction, encoding, audio extraction and video export. */
 public final class Media {

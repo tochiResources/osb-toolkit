@@ -1,5 +1,5 @@
 // Color helper client: adjustments, mixing, gradients, spaces and channels.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

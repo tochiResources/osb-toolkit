@@ -7,22 +7,20 @@ import { join } from 'node:path';
 
 import { createClient, createStoryboard } from '@tochii/osb-sdk-js';
 
-import { attempt, createTempRoot, writeWav } from '../shared/helpers';
+import { attempt, createTempRoot, writeWav } from '../helpers';
 
 const client = createClient();
 
 async function main(): Promise<void> {
-  const root = await createTempRoot('libraries-audio');
+  const root = await createTempRoot('libraries-audio', client);
   const wavPath = join(root, 'tone.wav');
-  await writeWav(wavPath);
+  await writeWav(wavPath, client);
 
   try {
-    await createStoryboard(async generator => {
-      const audio = await generator.createAudio();
-      const audioFft = await attempt('Audio.fft', () =>
-        audio.fft({ path: wavPath, magnitudes: 4 })
-      );
-      const audioFrequency = await attempt('Audio.getFftFrequency', () =>
+    createStoryboard(generator => {
+      const audio = generator.createAudio();
+      const audioFft = attempt('Audio.fft', () => audio.fft({ path: wavPath, magnitudes: 4 }));
+      const audioFrequency = attempt('Audio.getFftFrequency', () =>
         audio.getFftFrequency({ customFrequency: 800 })
       );
 

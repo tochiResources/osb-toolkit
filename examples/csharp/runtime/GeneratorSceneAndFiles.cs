@@ -7,7 +7,7 @@ using static tochiRes.osbTK.osb;
 
 using StoryboardModel = tochiRes.osbTK.Model.Storyboard;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

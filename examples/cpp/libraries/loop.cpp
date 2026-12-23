@@ -1,5 +1,5 @@
 // Loop library: detecting periodic signals in sampled values.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

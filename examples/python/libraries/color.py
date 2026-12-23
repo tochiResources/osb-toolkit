@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import RGB, STATELESS, attempt
+from helpers import RGB, STATELESS, attempt
 
 from osbtk.api import ColorAPI
 from osbtk.client import Color

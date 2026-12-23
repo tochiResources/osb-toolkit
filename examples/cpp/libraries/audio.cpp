@@ -1,5 +1,5 @@
 // Audio library: FFT magnitudes and frequency queries.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

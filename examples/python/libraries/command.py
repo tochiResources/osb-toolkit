@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import shared.helpers  # noqa: F401  (puts the local SDK on the import path)
+import helpers  # noqa: F401  (puts the local SDK on the import path)
 
 from osbtk import client
 from osbtk.models import (

@@ -1,5 +1,5 @@
 // Media library: probing, frame extraction, encoding, audio extraction and video export.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

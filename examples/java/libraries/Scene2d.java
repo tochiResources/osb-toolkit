@@ -10,7 +10,7 @@ import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimeRangeResult;
-import shared.Examples;
+import examples.Examples;
 
 /** 2D scene value library: nodes, sprites, lines, triangles, meshes and baking. */
 public final class Scene2d {

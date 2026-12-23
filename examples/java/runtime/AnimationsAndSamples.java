@@ -16,7 +16,7 @@ import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.SampleInfo;
 import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.Vector2;
-import shared.Examples;
+import examples.Examples;
 
 /** Typed Animation and Sample handles: helpers, metadata and class guards. */
 public final class AnimationsAndSamples {

@@ -24,7 +24,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-using OsbExamples.Shared.Angelic;
+using OsbExamples.Storyboard.Angelic;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 

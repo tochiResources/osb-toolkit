@@ -10,7 +10,7 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -35,7 +35,7 @@ func main() {
 		panic(err)
 	}
 	centre := osb.OSBORIGIN_CENTRE
-	layer2d, _, err := sceneClient.GetLayer2d(ctx, options.LayerHandleOptions{Name: shared.Ptr("main")})
+	layer2d, _, err := sceneClient.GetLayer2d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("main")})
 	if err != nil {
 		panic(err)
 	}
@@ -59,12 +59,12 @@ func main() {
 		panic(err)
 	}
 
-	spriteModel := shared.AsModel[osb.Node2d](sprite.Value())
-	lineModel := shared.AsModel[osb.Node2d](line.Value())
-	triangleModel := shared.AsModel[osb.Node2d](triangle.Value())
-	meshModel := shared.AsModel[osb.Node2d](mesh.Value())
+	spriteModel := helpers.AsModel[osb.Node2d](sprite.Value())
+	lineModel := helpers.AsModel[osb.Node2d](line.Value())
+	triangleModel := helpers.AsModel[osb.Node2d](triangle.Value())
+	meshModel := helpers.AsModel[osb.Node2d](mesh.Value())
 
-	rootObject := osbClientRuntime.NewObject2dWithValue(shared.AsModel[osb.Object2d](root.Value()))
+	rootObject := osbClientRuntime.NewObject2dWithValue(helpers.AsModel[osb.Object2d](root.Value()))
 	defer rootObject.Close()
 	withSprite, _, err := rootObject.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&spriteModel)})
 	if err != nil {
@@ -83,7 +83,7 @@ func main() {
 		panic(err)
 	}
 
-	rootModel := shared.AsModel[osb.Node2d](withChildren.Value())
+	rootModel := helpers.AsModel[osb.Node2d](withChildren.Value())
 	sceneValue := osb.Scene2d{Root: &rootModel}
 	bound := osbClientRuntime.NewScene2dWithValue(sceneValue)
 	defer bound.Close()
@@ -98,7 +98,7 @@ func main() {
 		panic(err)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"created": map[string]any{
 			"triangle": triangleModel.Triangle.IsSet(),
 			"mesh":     meshModel.Mesh.IsSet(),

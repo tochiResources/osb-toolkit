@@ -3,7 +3,7 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example color
 
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
 use helpers::RGB;

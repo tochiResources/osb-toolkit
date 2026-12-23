@@ -1,5 +1,5 @@
 // Core concepts: version, easing, origin vectors, bounds and typed math.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

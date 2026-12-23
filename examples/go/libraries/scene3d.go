@@ -10,7 +10,7 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -35,7 +35,7 @@ func main() {
 		panic(err)
 	}
 	origin := int32(4)
-	layer3d, _, err := sceneClient.GetLayer3d(ctx, options.LayerHandleOptions{Name: shared.Ptr("main")})
+	layer3d, _, err := sceneClient.GetLayer3d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("main")})
 	if err != nil {
 		panic(err)
 	}
@@ -57,11 +57,11 @@ func main() {
 		panic(err)
 	}
 
-	nodeModel := shared.AsModel[osb.Node3d](node.Value())
-	spriteModel := shared.AsModel[osb.Node3d](sprite.Value())
-	lineModel := shared.AsModel[osb.Node3d](line.Value())
-	triangleModel := shared.AsModel[osb.Node3d](triangle.Value())
-	meshModel := shared.AsModel[osb.Node3d](mesh.Value())
+	nodeModel := helpers.AsModel[osb.Node3d](node.Value())
+	spriteModel := helpers.AsModel[osb.Node3d](sprite.Value())
+	lineModel := helpers.AsModel[osb.Node3d](line.Value())
+	triangleModel := helpers.AsModel[osb.Node3d](triangle.Value())
+	meshModel := helpers.AsModel[osb.Node3d](mesh.Value())
 
 	rootValue := osb.Object3d{Children: []osb.Node3d{nodeModel}}
 	rootObject := osbClientRuntime.NewObject3dWithValue(rootValue)
@@ -82,10 +82,10 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	nodes := shared.AsModel[osb.Object3d](withChildren.Value()).Children
+	nodes := helpers.AsModel[osb.Object3d](withChildren.Value()).Children
 	sceneValue := osb.Scene3d{
 		Nodes:   nodes,
-		Options: &osb.BakeOptions{EndTime: *osb.NewNullableFloat64(shared.Ptr(100.0))},
+		Options: &osb.BakeOptions{EndTime: *osb.NewNullableFloat64(helpers.Ptr(100.0))},
 	}
 	bound := osbClientRuntime.NewScene3dWithValue(sceneValue)
 	defer bound.Close()
@@ -104,7 +104,7 @@ func main() {
 		sprites += len(layer.Sprites)
 	}
 
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"sprites": sprites,
 		"range":   timeRange,
 	})

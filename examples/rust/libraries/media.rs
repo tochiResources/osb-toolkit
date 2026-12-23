@@ -4,12 +4,12 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example media
 
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
-use helpers::{attempt, create_temp_root, v2, write_wav, OSB};
+use helpers::{attempt, create_temp_root, write_wav, OSB};
 use osb_sdk::io;
-use osb_sdk::models::{RgbaColor, Shape, ShapeKind};
+use osb_sdk::models::{RgbaColor, Shape, ShapeKind, Vector2};
 use osb_sdk::osb_client::{
     Client, EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, MediaInfoOptions,
     RenderShapesOptions, StoryboardVideoOptions,
@@ -39,7 +39,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
 
     let results = attempt("Media", || -> Result<serde_json::Value, String> {
-        let mut shape = Shape::new(v2(16.0, 16.0), ShapeKind::Rect, v2(16.0, 16.0));
+        let mut shape = Shape::new(
+            Vector2::new(16.0, 16.0),
+            ShapeKind::Rect,
+            Vector2::new(16.0, 16.0),
+        );
         shape.fill = Some(Some(Box::new(RgbaColor {
             r: 255,
             g: 80,
@@ -47,53 +51,54 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             a: 255,
         })));
         osb_sdk::osb_client::ImageGen::render_shapes(RenderShapesOptions {
-                width: 32,
-                height: 32,
-                output: shape_text.clone(),
-                shapes: vec![shape.clone()],
-                background: None,
-                supersample: None,
-            })
-            .map_err(|error| error.to_string())?;
+            width: 32,
+            height: 32,
+            output: shape_text.clone(),
+            shapes: vec![shape.clone()],
+            background: None,
+            supersample: None,
+        })
+        .map_err(|error| error.to_string())?;
         osb_sdk::osb_client::ImageGen::render_shapes(RenderShapesOptions {
-                width: 32,
-                height: 32,
-                output: dot_text.clone(),
-                shapes: vec![shape],
-                background: None,
-                supersample: None,
-            })
-            .map_err(|error| error.to_string())?;
+            width: 32,
+            height: 32,
+            output: dot_text.clone(),
+            shapes: vec![shape],
+            background: None,
+            supersample: None,
+        })
+        .map_err(|error| error.to_string())?;
 
         let info = osb_sdk::osb_client::Media::info(MediaInfoOptions {
-                path: shape_text.clone(),
-                ..Default::default()
-            })
-            .map_err(|error| error.to_string())?;
+            path: shape_text.clone(),
+            ..Default::default()
+        })
+        .map_err(|error| error.to_string())?;
         let frames = osb_sdk::osb_client::Media::extract_frames(ExtractFramesOptions {
-                input: shape_text.clone(),
-                output_dir: frames_text.clone(),
-                ..Default::default()
-            })
-            .map_err(|error| error.to_string())?;
+            input: shape_text.clone(),
+            output_dir: frames_text.clone(),
+            ..Default::default()
+        })
+        .map_err(|error| error.to_string())?;
         let input_pattern = frames_dir
             .join("frame_%04d.png")
             .to_string_lossy()
             .to_string();
         let clip = osb_sdk::osb_client::Media::encode_video(EncodeVideoOptions {
-                input_pattern,
-                output: clip_text.clone(),
-                fps: 2.0,
-                ..Default::default()
-            })
-            .map_err(|error| error.to_string())?;
+            input_pattern,
+            output: clip_text.clone(),
+            fps: 2.0,
+            ..Default::default()
+        })
+        .map_err(|error| error.to_string())?;
         osb_sdk::osb_client::Media::extract_audio(ExtractAudioOptions {
-                input: tone_text.clone(),
-                output: audio_text.clone(),
-                ..Default::default()
-            })
-            .map_err(|error| error.to_string())?;
-        let storyboard = osb_sdk::osb_client::Media::export_storyboard_video(StoryboardVideoOptions {
+            input: tone_text.clone(),
+            output: audio_text.clone(),
+            ..Default::default()
+        })
+        .map_err(|error| error.to_string())?;
+        let storyboard =
+            osb_sdk::osb_client::Media::export_storyboard_video(StoryboardVideoOptions {
                 text: OSB.to_string(),
                 resource_dir: root_text.clone(),
                 output: storyboard_text.clone(),

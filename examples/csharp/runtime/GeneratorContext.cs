@@ -5,7 +5,7 @@ using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
-using OsbExamples.Shared;
+using OsbExamples;
 
 namespace OsbExamples.Runtime;
 

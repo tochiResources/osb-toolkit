@@ -21,7 +21,7 @@ import moe.tochi.osbtk.model.ParameterType;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.Vector2;
-import shared.Examples;
+import examples.Examples;
 
 /** Command factories and the command editing helpers. */
 public final class Command {

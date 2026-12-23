@@ -4,13 +4,15 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example parsing
 
-#[path = "../shared/helpers.rs"]
+#[path = "../helpers.rs"]
 mod helpers;
 
 use helpers::{attempt, create_temp_root, describe, OSB, OSU};
 use osb_sdk::io;
+use osb_sdk::models::Vector2;
 use osb_sdk::osb_client::{
-    Client, ExportOsuOptions, OszExportOptions, OszImportOptions, SimplifyOptions, TextRequestOptions,
+    Client, ExportOsuOptions, OszExportOptions, OszImportOptions, SimplifyOptions,
+    TextRequestOptions,
 };
 use serde_json::json;
 
@@ -38,9 +40,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     })?;
     let simplified = osb_sdk::osb_client::Curve::simplify(SimplifyOptions {
         points: vec![
-            helpers::v2(0.0, 0.0),
-            helpers::v2(1.0, 0.05),
-            helpers::v2(2.0, 0.0),
+            Vector2::new(0.0, 0.0),
+            Vector2::new(1.0, 0.05),
+            Vector2::new(2.0, 0.0),
         ],
         tolerance: 0.1,
     })?;
@@ -51,26 +53,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let osu_path_text = osu_path.to_string_lossy().to_string();
     let export_archive = attempt("Parsing.exportOsz", || {
         osb_sdk::osb_client::IO::export_osz(OszExportOptions {
-                output: osz_path_text.clone(),
-                files: vec![osu_path_text],
-            })
-            .map(|manifest| manifest.files.join(","))
-            .map_err(|error| error.to_string())
+            output: osz_path_text.clone(),
+            files: vec![osu_path_text],
+        })
+        .map(|manifest| manifest.files.join(","))
+        .map_err(|error| error.to_string())
     });
     let import_archive = attempt("Parsing.importOsz", || {
         osb_sdk::osb_client::IO::import_osz(OszImportOptions {
-                path: osz_path_text,
-                output_dir: osz_dir_text,
-            })
-            .map(|manifest| {
-                let has_osu = manifest
-                    .osu_text
-                    .as_ref()
-                    .and_then(|text| text.as_ref())
-                    .is_some();
-                format!("files={};osuText={has_osu}", manifest.files.join(","))
-            })
-            .map_err(|error| error.to_string())
+            path: osz_path_text,
+            output_dir: osz_dir_text,
+        })
+        .map(|manifest| {
+            let has_osu = manifest
+                .osu_text
+                .as_ref()
+                .and_then(|text| text.as_ref())
+                .is_some();
+            format!("files={};osuText={has_osu}", manifest.files.join(","))
+        })
+        .map_err(|error| error.to_string())
     });
 
     let summary = json!({

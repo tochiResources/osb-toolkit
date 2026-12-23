@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import attempt, create_temp_root, remove_tree
+from helpers import attempt, create_temp_root, remove_tree
 
 from osbtk import client
 from osbtk.models import (

@@ -1,5 +1,5 @@
 // 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

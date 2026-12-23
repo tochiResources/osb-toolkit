@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildAngelicLayer } from '../../../../examples/typescript/shared/angelic-layer';
+import { createClient } from '@tochii/osb-sdk-js';
+
+import { buildAngelicLayer } from '../../../../examples/typescript/storyboard/angelic';
 import { Parsing, type Storyboard } from '../../src/index';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -61,7 +63,7 @@ describe('Angelic Layer storyboard pipeline', { timeout: 120_000 }, () => {
   it('recreates the fixture layers, paths, counts and time ranges structurally', async () => {
     const text = readFileSync(join(root, 'fixtures/storyboards/2301567/2301567.osb'), 'utf8');
     const fixture = await Parsing.parseStoryboard({ text });
-    const actual = await buildAngelicLayer();
+    const actual = await buildAngelicLayer(createClient());
 
     const expected = summarize(fixture);
     const built = summarize(actual);
@@ -73,7 +75,17 @@ describe('Angelic Layer storyboard pipeline', { timeout: 120_000 }, () => {
     );
     for (const [layerName, expectedLayer] of expected.layers) {
       const builtLayer = built.layers.get(layerName)!;
-      expect(builtLayer.paths, `${layerName} paths`).toEqual(expectedLayer.paths);
+      // Runtime-rendered text writes generated `sb/lyrics/text-*.png` units, so
+      // compare the authored asset paths and the runtime text unit count.
+      const isLyricsTexture = (path: string) => path.startsWith('sb/lyrics/');
+      expect(
+        builtLayer.paths.filter(path => !isLyricsTexture(path)),
+        `${layerName} paths`
+      ).toEqual(expectedLayer.paths.filter(path => !isLyricsTexture(path)));
+      expect(
+        builtLayer.paths.filter(isLyricsTexture).length,
+        `${layerName} lyric text paths`
+      ).toBe(expectedLayer.paths.filter(isLyricsTexture).length);
       if (expectedLayer.sprites === 0) continue;
       expect(
         within(builtLayer.sprites, expectedLayer.sprites, 0.1),

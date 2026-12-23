@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -25,16 +25,16 @@ func main() {
 
 	projection := osb.SpriteProjectionGridAsSpriteProjection(&osb.SpriteProjectionGrid{
 		Mode:    "grid",
-		SlicesX: shared.Ptr(int32(2)),
-		SlicesY: shared.Ptr(int32(2)),
+		SlicesX: helpers.Ptr(int32(2)),
+		SlicesY: helpers.Ptr(int32(2)),
 	})
-	subdivided := shared.Attempt("Subdivision.sprite", func() (int, error) {
-		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osb.Vector2{X: 100, Y: 100}, Context: shared.CameraContext(), Projection: projection})
+	subdivided := helpers.Attempt("Subdivision.sprite", func() (int, error) {
+		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osb.Vector2{X: 100, Y: 100}, Context: helpers.CameraContext(), Projection: projection})
 		if err != nil {
 			return 0, err
 		}
 		return len(result.Cells), nil
 	})
 
-	shared.Print(map[string]any{"subdivided": subdivided})
+	helpers.Print(map[string]any{"subdivided": subdivided})
 }

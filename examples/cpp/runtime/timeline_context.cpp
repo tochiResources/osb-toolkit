@@ -1,6 +1,6 @@
 // Runtime timeline context: mapset assignment, difficulty selection,
 // timeline-hosted scenes and world baking.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -15,40 +15,42 @@ int main() {
             const auto position = hard_text.find(from);
             if (position != std::string::npos) hard_text.replace(position, from.size(), to);
         }
-        const osbtk::sdk::Json easy = examples::raw_call(
-            lib, "Parsing.parseOsu",
-            "{\"text\":" + osbtk::sdk::detail::quote(easy_text) + "}");
-        const osbtk::sdk::Json hard = examples::raw_call(
-            lib, "Parsing.parseOsu",
-            "{\"text\":" + osbtk::sdk::detail::quote(hard_text) + "}");
+        const osbtk::sdk::Beatmap easy =
+            osbtk::osb_client::Parsing::parse_osu(easy_text);
+        const osbtk::sdk::Beatmap hard =
+            osbtk::osb_client::Parsing::parse_osu(hard_text);
 
-        osbtk::sdk::Json timeline = examples::raw_call(
-            lib, "TimelineContext.create",
-            "{\"name\":\"runtime-timeline\",\"startTime\":0,\"endTime\":4000}");
-        timeline = examples::raw_call(
-            lib, "TimelineContext.assignMapset",
-            "{\"timeline\":" + examples::json_text(timeline) +
-                ",\"mapset\":{\"name\":\"demo-mapset\",\"beatmaps\":[" +
-                examples::json_text(easy) + "," + examples::json_text(hard) +
-                "]},\"select\":true}");
-        timeline = examples::raw_call(
-            lib, "TimelineContext.selectDifficulty",
-            "{\"timeline\":" + examples::json_text(timeline) +
-                ",\"difficulty\":\"Hard\"}");
-        const osbtk::sdk::Json active = examples::raw_call(
-            lib, "TimelineContext.activeBeatmap",
-            "{\"timeline\":" + examples::json_text(timeline) + "}");
-        const osbtk::sdk::Json info = examples::raw_call(
-            lib, "TimelineContext.contextInfo",
-            "{\"timeline\":" + examples::json_text(timeline) + ",\"time\":1000}");
+        osbtk::osb_client::Mapset mapset;
+        mapset.name = "demo-mapset";
+        mapset.beatmaps = std::vector<osbtk::osb_client::BeatmapModel>{
+            osbtk::osb_client::BeatmapModel(easy),
+            osbtk::osb_client::BeatmapModel(hard),
+        };
 
-        osbtk::osb_client::Scene2d scene_factory;
-        osbtk::osb_client::Layer2dSpriteCreateOptions sprite_options;
-        sprite_options.texture_path = "sb/dot.png";
-        sprite_options.name = "dot";
-        sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
-        const osbtk::osb_client::Sprite2d sprite =
-            scene_factory.get_layer2d("main").create_sprite(sprite_options);
+        osbtk::osb_client::TimelineContextModel timeline;
+        timeline.name = "runtime-timeline";
+        timeline.start_time = 0.0;
+        timeline.end_time = 4000.0;
+        timeline.mapsets = std::vector<osbtk::osb_client::Mapset>{mapset};
+        timeline.active_mapset = "demo-mapset";
+        timeline.active_difficulty = "Hard";
+
+        osbtk::osb_client::TimelineContextAssignMapsetOptions assign_options;
+        assign_options.timeline = timeline;
+        assign_options.mapset = mapset;
+        assign_options.select = true;
+        const osbtk::sdk::Json assigned =
+            osbtk::osb_client::TimelineContext::assign_mapset(assign_options);
+        const osbtk::sdk::Json selected =
+            osbtk::osb_client::TimelineContext::select_difficulty(timeline, "Hard");
+        const osbtk::sdk::Json active =
+            osbtk::osb_client::TimelineContext::active_beatmap(timeline);
+        osbtk::osb_client::TimelineContextTimeOptions info_options;
+        info_options.timeline = timeline;
+        info_options.time = 1000.0;
+        const osbtk::sdk::Json info =
+            osbtk::osb_client::TimelineContext::context_info(info_options);
+
         osbtk::osb_client::Scene2dModel scene_model;
         scene_model.name = "timeline-scene";
         osbtk::osb_client::Node2dModel sprite_node;
@@ -59,26 +61,29 @@ int main() {
         osbtk::osb_client::Node2dModel scene_root;
         scene_root.children = std::vector<osbtk::osb_client::Node2dModel>{sprite_node};
         scene_model.root = scene_root;
-        const std::string scene_json = osbtk::osb_client::json(scene_model);
-        timeline = examples::raw_call(
-            lib, "TimelineContext.addScene",
-            "{\"timeline\":" + examples::json_text(timeline) +
-                ",\"scene\":{\"scene2d\":" + scene_json + "}}");
-        (void)sprite;
+        osbtk::osb_client::Scene scene;
+        scene.scene2d = scene_model;
+        timeline.scenes = std::vector<osbtk::osb_client::Scene>{scene};
+        const osbtk::sdk::Json with_scene =
+            osbtk::osb_client::TimelineContext::add_scene(timeline, scene);
 
-        osbtk::sdk::Json world = examples::raw_call(
-            lib, "World2d.create", "{\"name\":\"timeline-world\"}");
-        world = examples::raw_call(
-            lib, "World.addTimeline",
-            "{\"world\":" + examples::json_text(world) +
-                ",\"timeline\":" + examples::json_text(timeline) + "}");
-        const osbtk::sdk::Json active_timeline = examples::raw_call(
-            lib, "World.activeTimeline",
-            "{\"world\":" + examples::json_text(world) + ",\"time\":1000}");
-        const osbtk::sdk::Json baked = examples::raw_call(
-            lib, "World.generate",
-            "{\"world\":" + examples::json_text(world) +
-                ",\"options\":{\"startTime\":0,\"endTime\":0}}");
+        osbtk::osb_client::WorldCreateOptions world_options;
+        world_options.name = "timeline-world";
+        osbtk::osb_client::World2d world_factory;
+        osbtk::osb_client::World2d world = world_factory.create(world_options);
+        osbtk::osb_client::World with_timeline = world.add_timeline(timeline);
+        osbtk::osb_client::WorldTimeOptions time_options;
+        time_options.time = 1000.0;
+        const osbtk::sdk::Json active_timeline = with_timeline.active_timeline(time_options);
+        osbtk::osb_client::BakeOptions bake_options;
+        bake_options.start_time = 0.0;
+        bake_options.end_time = 0.0;
+        osbtk::osb_client::WorldGenerateOptions generate_options;
+        generate_options.options = bake_options;
+        const osbtk::sdk::Json baked = with_timeline.generate(generate_options);
+        (void)assigned;
+        (void)selected;
+        (void)with_scene;
 
         int sprites = 0;
         for (const auto& layer : baked.at("layers").array()) {
@@ -93,10 +98,10 @@ int main() {
         examples::print_field("bpm", info.at("bpm").number());
         examples::print_field(
             "activeTimeline",
-            std::string(active_timeline.at("found").boolean() ? "found" : "missing") +
-                " (" + (active_timeline.find("name") != nullptr
-                            ? active_timeline.at("name").string()
-                            : "") +
+            std::string(active_timeline.at("found").boolean() ? "found" : "missing") + " (" +
+                (active_timeline.find("name") != nullptr
+                     ? active_timeline.at("name").string()
+                     : "") +
                 ")");
         examples::print_field("sprites", sprites);
     } catch (const std::exception& error) {

@@ -112,7 +112,7 @@ if ($onWindows) {
 }
 
 $includeBinding = if ($env:OSBTK_CPP_INCLUDE) { $env:OSBTK_CPP_INCLUDE } else { Join-Path $root "packages\cpp" }
-$includeExamples = Join-Path $PSScriptRoot "shared"
+$includeExamples = $PSScriptRoot
 $failed = 0
 
 foreach ($item in $selected) {

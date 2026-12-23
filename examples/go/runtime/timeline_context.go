@@ -12,7 +12,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
@@ -27,14 +27,14 @@ func main() {
 	}
 
 	easy, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{
-		Text: strings.ReplaceAll(shared.OSU, "Version:Normal", "Version:Easy"),
+		Text: strings.ReplaceAll(helpers.OSU, "Version:Normal", "Version:Easy"),
 	})
 	if err != nil {
 		panic(err)
 	}
 	hard, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{
 		Text: strings.Replace(
-			strings.ReplaceAll(shared.OSU, "Version:Normal", "Version:Hard"),
+			strings.ReplaceAll(helpers.OSU, "Version:Normal", "Version:Hard"),
 			"0,500,4", "0,400,4", 1,
 		),
 	})
@@ -43,9 +43,9 @@ func main() {
 	}
 
 	timeline, _, err := client.TimelineContext.Create(ctx, options.TimelineContextCreateOptions{
-		Name:      shared.Ptr("runtime-timeline"),
-		StartTime: shared.Ptr(0.0),
-		EndTime:   shared.Ptr(4000.0),
+		Name:      helpers.Ptr("runtime-timeline"),
+		StartTime: helpers.Ptr(0.0),
+		EndTime:   helpers.Ptr(4000.0),
 	})
 	if err != nil {
 		panic(err)
@@ -56,7 +56,7 @@ func main() {
 			Name:     "demo-mapset",
 			Beatmaps: []osb.Beatmap{*easy, *hard},
 		},
-		Select: shared.Ptr(true),
+		Select: helpers.Ptr(true),
 	})
 	if err != nil {
 		panic(err)
@@ -74,7 +74,7 @@ func main() {
 	}
 	info, _, err := client.TimelineContext.ContextInfo(ctx, options.TimelineContextTimeOptions{
 		Timeline: *timeline,
-		Time:     shared.Ptr(1000.0),
+		Time:     helpers.Ptr(1000.0),
 	})
 	if err != nil {
 		panic(err)
@@ -87,20 +87,20 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	layer2d, _, err := sceneClient.GetLayer2d(ctx, options.LayerHandleOptions{Name: shared.Ptr("main")})
+	layer2d, _, err := sceneClient.GetLayer2d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("main")})
 	if err != nil {
 		panic(err)
 	}
 	sprite, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
 		TexturePath: "sb/dot.png",
-		Name:        shared.Ptr("dot"),
-		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
+		Name:        helpers.Ptr("dot"),
+		Origin:      helpers.Ptr(osb.OSBORIGIN_CENTRE),
 	})
 	if err != nil {
 		panic(err)
 	}
-	spriteModel := shared.AsModel[osb.Node2d](sprite.Value())
-	rootObject := osbClientRuntime.NewObject2dWithValue(shared.AsModel[osb.Object2d](root.Value()))
+	spriteModel := helpers.AsModel[osb.Node2d](sprite.Value())
+	rootObject := osbClientRuntime.NewObject2dWithValue(helpers.AsModel[osb.Object2d](root.Value()))
 	defer rootObject.Close()
 	withChild, _, err := rootObject.AddChild(ctx, options.Object2dAddChildOptions{
 		Child: osb.Node2dAsNode2dChild(&spriteModel),
@@ -108,7 +108,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	rootModel := shared.AsModel[osb.Node2d](withChild.Value())
+	rootModel := helpers.AsModel[osb.Node2d](withChild.Value())
 	sceneName := "timeline-scene"
 	var sceneInput osb.Scene2d
 	sceneInput.SetName(sceneName)
@@ -128,7 +128,7 @@ func main() {
 		panic(err)
 	}
 	defer sb.Close()
-	world, _, err := sb.CreateWorld(ctx, options.WorldCreateOptions{Name: shared.Ptr("timeline-world")})
+	world, _, err := sb.CreateWorld(ctx, options.WorldCreateOptions{Name: helpers.Ptr("timeline-world")})
 	if err != nil {
 		panic(err)
 	}
@@ -139,15 +139,15 @@ func main() {
 		panic(err)
 	}
 	activeTimeline, _, err := withTimeline.ActiveTimeline(ctx, options.WorldTimeOptions{
-		Time: shared.Ptr(1000.0),
+		Time: helpers.Ptr(1000.0),
 	})
 	if err != nil {
 		panic(err)
 	}
 	baked, _, err := withTimeline.Generate(ctx, options.WorldGenerateOptions{
 		Options: &osb.BakeOptions{
-			StartTime: *osb.NewNullableFloat64(shared.Ptr(0.0)),
-			EndTime:   *osb.NewNullableFloat64(shared.Ptr(0.0)),
+			StartTime: *osb.NewNullableFloat64(helpers.Ptr(0.0)),
+			EndTime:   *osb.NewNullableFloat64(helpers.Ptr(0.0)),
 		},
 	})
 	if err != nil {
@@ -159,7 +159,7 @@ func main() {
 	for _, layer := range baked.Layers {
 		sprites += len(layer.Sprites)
 	}
-	shared.Print(map[string]any{
+	helpers.Print(map[string]any{
 		"timeline":       timeline.Name,
 		"mapset":         info.GetActiveMapset(),
 		"difficulty":     info.GetActiveDifficulty(),

@@ -1,5 +1,5 @@
 // 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {

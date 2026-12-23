@@ -1,5 +1,5 @@
 // Image and ImageGen libraries: shape rendering, processing, info and atlases.
-#include "../shared/helpers.hpp"
+#include "../helpers.hpp"
 
 int main() {
     try {
@@ -57,7 +57,7 @@ int main() {
                 osbtk::sdk::detail::quote(processed.at("format").string()) +
                 ",\"info\":" +
                 osbtk::sdk::detail::number(info.at("width").number()) +
-                ",\"atlas\":" + examples::json_text(packed) + "}";
+                ",\"atlas\":" + osbtk::osb_client::detail::encode_json(packed) + "}";
             return osbtk::sdk::detail::parse_json(summary);
         });
 
