@@ -17,6 +17,8 @@ pub struct Footage {
     pub path: Option<String>,
     pub duration: Option<Rational>,
     pub native_frame_rate: u32,
+    /// Fractional native frame-rate part (1/65536 units).
+    pub native_frame_fraction: u16,
     pub bits_per_pixel: u32,
     pub file_size: u32,
     pub audio_sample_rate: Option<f64>,
@@ -28,6 +30,11 @@ impl Footage {
     pub fn solid_rgb(&self) -> Option<[f32; 3]> {
         let [_, r, g, b] = self.solid_argb?;
         Some([r, g, b])
+    }
+
+    /// Native frame rate including the fractional `sspc` part.
+    pub fn frame_rate(&self) -> f64 {
+        f64::from(self.native_frame_rate) + f64::from(self.native_frame_fraction) / 65536.0
     }
 }
 
@@ -288,7 +295,10 @@ impl<'f, 'a: 'f> Item<'f, 'a> {
                     den: i64::from(den),
                 }),
             native_frame_rate: be_u32(sspc, 56).unwrap_or(0),
-            bits_per_pixel: be_u32(sspc, 60).unwrap_or(0),
+            native_frame_fraction: super::bytes::be_u16(sspc, 60).unwrap_or(0),
+            bits_per_pixel: super::bytes::be_u16(sspc, 62)
+                .map(u32::from)
+                .unwrap_or(0),
             file_size: be_u32(sspc, 208).unwrap_or(0),
             audio_sample_rate: be_f64(sspc, 160).filter(|rate| rate.is_finite() && *rate > 0.0),
             is_sequence,

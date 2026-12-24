@@ -194,6 +194,8 @@ pub struct FootageSpec {
     pub path: String,
     pub name: Option<String>,
     pub native_frame_rate: u32,
+    /// Fractional frame-rate part in 1/65536 units, matching `sspc`.
+    pub native_frame_fraction: u16,
     pub bits_per_pixel: u32,
     pub file_size: u32,
     pub audio_sample_rate: Option<f64>,
@@ -213,6 +215,7 @@ impl FootageSpec {
             path: path.into(),
             name: None,
             native_frame_rate: 0,
+            native_frame_fraction: 0,
             bits_per_pixel: 32,
             file_size: 0,
             audio_sample_rate: None,
@@ -233,6 +236,7 @@ impl FootageSpec {
             path: String::new(),
             name: Some(name),
             native_frame_rate: 0,
+            native_frame_fraction: 0,
             bits_per_pixel: 32,
             file_size: 0,
             audio_sample_rate: None,
@@ -277,7 +281,7 @@ impl FootageSpec {
         sspc[42..46].copy_from_slice(&den.to_be_bytes());
         sspc[52..54].copy_from_slice(&600u16.to_be_bytes());
         sspc[56..60].copy_from_slice(&self.native_frame_rate.to_be_bytes());
-        sspc[60..62].copy_from_slice(&0u16.to_be_bytes());
+        sspc[60..62].copy_from_slice(&self.native_frame_fraction.to_be_bytes());
         let depth = if self.is_solid() {
             0i16
         } else {
@@ -320,10 +324,12 @@ impl FootageSpec {
             sspc[100..102].copy_from_slice(&2u16.to_be_bytes());
             sspc[160..168].copy_from_slice(&rate.to_be_bytes());
         }
+        let native_rate = f64::from(self.native_frame_rate)
+            + f64::from(self.native_frame_fraction) / 65536.0;
         let effective_rate = self
             .conform_frame_rate
             .map(f64::from)
-            .unwrap_or(f64::from(self.native_frame_rate));
+            .unwrap_or(native_rate);
         let display_fixed = (effective_rate * 65536.0).round() as u64;
         let display_int = ((display_fixed >> 16) & 0xffff) as u16;
         let display_frac = (display_fixed & 0xffff) as u16;
@@ -472,7 +478,17 @@ impl FootageSpec {
         let is_solid = self.is_solid();
         let mut children = vec![data(b"sspc", self.sspc()), text(b"Utf8", "")];
         if !self.path.is_empty() || self.sequence.is_some() {
-            let alias = alias_json(&self.path, self.sequence.is_some());
+            // Image sequences alias the containing folder (the prefix/suffix
+            // `Utf8` chunks enumerate the frames); a file alias makes After
+            // Effects import only the first frame as a still.
+            let alias_path = if self.sequence.is_some() {
+                self.path
+                    .rfind(['/', '\\'])
+                    .map_or(self.path.as_str(), |index| &self.path[..index])
+            } else {
+                self.path.as_str()
+            };
+            let alias = alias_json(alias_path, self.sequence.is_some());
             children.push(list(b"Als2", vec![data(b"alas", alias.into_bytes())]));
             if let Some(sequence) = &self.sequence {
                 // After Effects stores the sequence affixes as two plain

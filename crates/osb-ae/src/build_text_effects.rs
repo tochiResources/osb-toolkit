@@ -723,6 +723,7 @@ fn effect_tdb4_bytes(
     dims: usize,
     timebase: &Timebase,
     expression: Option<&str>,
+    animated: bool,
 ) -> Vec<u8> {
     let mut header = vec![0u8; 124];
     header[0..2].copy_from_slice(&0xdb99u16.to_be_bytes());
@@ -838,7 +839,10 @@ fn effect_tdb4_bytes(
             reserved_48 = 0x8000_0000;
         }
     }
-    header[5] = spatial_static;
+    header[5] = if animated { 0 } else { spatial_static };
+    if animated {
+        header[68] = 1;
+    }
     header[6..8].copy_from_slice(&pad2a.to_be_bytes());
     header[8..10].copy_from_slice(&hint_type.to_be_bytes());
     header[10] = hint_flag;
@@ -879,25 +883,126 @@ fn effect_cdat(kind: u32, values: &[f64]) -> Vec<u8> {
     out
 }
 
+fn effect_scalar_animated_chunk(
+    kind: u32,
+    label: Option<&str>,
+    keys: &[crate::build_spec::KeyframeSpec],
+    defaults: &[f64],
+    min: Option<f64>,
+    max: Option<f64>,
+    timebase: &Timebase,
+    expression: Option<&str>,
+) -> Chunk {
+    let default = defaults.first().copied().unwrap_or(0.0);
+    let mut sorted: Vec<&crate::build_spec::KeyframeSpec> = keys.iter().collect();
+    sorted.sort_by(|a, b| a.time_ms.total_cmp(&b.time_ms));
+    let record_size = 48usize;
+    let mut records = Vec::with_capacity(sorted.len());
+    for key in &sorted {
+        let mut record = vec![0u8; record_size];
+        let units = if key.time_ms.is_finite() {
+            timebase.tick_units(key.time_ms)
+        } else {
+            0
+        };
+        record[0..4].copy_from_slice(&units.to_be_bytes());
+        record[4] = interpolation_code(key.in_interpolation);
+        record[5] = interpolation_code(key.out_interpolation);
+        let mut flags = (u16::from(key.label) & 0x001f) << 6;
+        if key.temporal_continuous {
+            flags |= 0x0008;
+        }
+        if key.temporal_auto_bezier {
+            flags |= 0x0010;
+        }
+        if key.roving {
+            flags |= 0x0020;
+        }
+        record[6..8].copy_from_slice(&flags.to_be_bytes());
+        let value = key.value.first().copied().unwrap_or(default);
+        let in_speed = key.in_speed.first().copied().unwrap_or(0.0);
+        let in_influence = key.in_influence.first().copied().unwrap_or(0.0);
+        let out_speed = key.out_speed.first().copied().unwrap_or(0.0);
+        let out_influence = key.out_influence.first().copied().unwrap_or(0.0);
+        record[8..16].copy_from_slice(&value.to_be_bytes());
+        record[16..24].copy_from_slice(&in_speed.to_be_bytes());
+        record[24..32].copy_from_slice(&in_influence.to_be_bytes());
+        record[32..40].copy_from_slice(&out_speed.to_be_bytes());
+        record[40..48].copy_from_slice(&out_influence.to_be_bytes());
+        records.push(record);
+    }
+    let key_list = key_list_records(record_size as u32, sorted.len() as u32, records);
+    let header = effect_tdb4_bytes(kind, 1, timebase, expression, true);
+    let mut children = vec![
+        data(b"tdsb", vec![0, 0, 0, 1]),
+        tdsn(label.unwrap_or("-_0_/-")),
+        data(b"tdb4", header),
+        key_list,
+    ];
+    if let Some(expression) = expression {
+        children.push(text(b"Utf8", expression));
+    }
+    if matches!(kind, 1 | 2 | 10) {
+        let low = min.unwrap_or(0.0);
+        let high = max.unwrap_or(0.0);
+        children.push(data(b"tdum", low.to_be_bytes().to_vec()));
+        children.push(data(b"tduM", high.to_be_bytes().to_vec()));
+    }
+    list(b"tdbs", children)
+}
+
 fn effect_property_chunk(
     kind: u32,
+    label: Option<&str>,
     values: &[f64],
+    keys: &[crate::build_spec::KeyframeSpec],
     min: Option<f64>,
     max: Option<f64>,
     timebase: &Timebase,
     expression: Option<&str>,
     arbitrary: Option<&[u8]>,
 ) -> (Chunk, Option<Chunk>) {
+    if kind == 5 {
+        // Colour parameters use the same native colour `tdb4` header and
+        // 152-byte keyframe records as layer properties.
+        let chunk = if keys.is_empty() {
+            crate::build_chunks::property_static_kind(
+                Some("ADBE Fill-0002"),
+                values,
+                timebase,
+                expression,
+                PropKind::Color,
+            )
+        } else {
+            property_animated_kind(
+                Some("ADBE Fill-0002"),
+                keys,
+                values,
+                timebase,
+                expression,
+                PropKind::Color,
+            )
+        };
+        return (chunk, None);
+    }
     let dims = match kind {
-        5 => 4,
         6 => 2,
         18 => 3,
         _ => values.len().max(1),
     };
-    let header = effect_tdb4_bytes(kind, dims, timebase, expression);
+    let scalar_animated = !keys.is_empty() && dims == 1 && matches!(kind, 1 | 2 | 3 | 10);
+    if scalar_animated {
+        return (
+            effect_scalar_animated_chunk(
+                kind, label, keys, values, min, max, timebase, expression,
+            ),
+            None,
+        );
+    }
+    let header = effect_tdb4_bytes(kind, dims, timebase, expression, false);
     let mut children = vec![
         data(b"tdsb", vec![0, 0, 0, 1]),
-        tdsn("-_0_/-"),
+        tdsn(label.unwrap_or("-_0_/-")),
         data(b"tdb4", header),
         data(b"cdat", effect_cdat(kind, values)),
     ];
@@ -967,7 +1072,9 @@ pub(super) fn effect_sspc_chunk(
         values.push(tdmn(&param.match_name));
         let (stream, extra) = effect_property_chunk(
             kind,
+            definition.map(|def| def.name.as_str()),
             &param.values,
+            &param.keyframes,
             definition.and_then(|def| def.min),
             definition.and_then(|def| def.max),
             timebase,
@@ -1009,6 +1116,8 @@ pub(crate) fn effect_definitions_chunk(
 pub struct EffectParamValue {
     pub match_name: String,
     pub values: Vec<f64>,
+    /// Animated keyframes for the parameter; empty keeps it static.
+    pub keyframes: Vec<crate::build_spec::KeyframeSpec>,
     pub expression: Option<String>,
     pub arbitrary: Option<Vec<u8>>,
 }
@@ -1018,9 +1127,15 @@ impl EffectParamValue {
         EffectParamValue {
             match_name: match_name.into(),
             values,
+            keyframes: Vec::new(),
             expression: None,
             arbitrary: None,
         }
+    }
+
+    pub fn with_keyframes(mut self, keyframes: Vec<crate::build_spec::KeyframeSpec>) -> Self {
+        self.keyframes = keyframes;
+        self
     }
 }
 

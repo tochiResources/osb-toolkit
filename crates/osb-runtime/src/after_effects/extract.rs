@@ -77,6 +77,114 @@ pub(super) fn color_channel_from_stream(
     })
 }
 
+const GAIN_EFFECT: &str = "ADBE Gamma/Pedestal/Gain2";
+const GAIN_RED: &str = "ADBE Gamma/Pedestal/Gain2-0004";
+const GAIN_GREEN: &str = "ADBE Gamma/Pedestal/Gain2-0007";
+const GAIN_BLUE: &str = "ADBE Gamma/Pedestal/Gain2-0010";
+
+fn gain_curve(prop: &osb_ae::Property) -> Option<Vec<(f64, f64)>> {
+    let stream = prop.stream.as_ref()?;
+    if stream.animated && !stream.keyframes.is_empty() {
+        let mut points: Vec<(f64, f64)> = stream
+            .keyframes
+            .iter()
+            .filter_map(|key| Some((key.time_seconds, key.value.first().copied()?)))
+            .collect();
+        points.sort_by(|a, b| a.0.total_cmp(&b.0));
+        (!points.is_empty()).then_some(points)
+    } else if let Some(value) = stream.static_value.first().copied() {
+        Some(vec![(0.0, value)])
+    } else {
+        stream
+            .keyframes
+            .first()
+            .and_then(|key| key.value.first().copied())
+            .map(|value| vec![(0.0, value)])
+    }
+}
+
+fn sample_gain(points: &[(f64, f64)], time: f64) -> f64 {
+    let Some(first) = points.first() else {
+        return 1.0;
+    };
+    if time <= first.0 {
+        return first.1;
+    }
+    for pair in points.windows(2) {
+        let (start_t, start_v) = pair[0];
+        let (end_t, end_v) = pair[1];
+        if time <= end_t {
+            let span = end_t - start_t;
+            if span <= 1e-12 {
+                return end_v;
+            }
+            let t = ((time - start_t) / span).clamp(0.0, 1.0);
+            return start_v + (end_v - start_v) * t;
+        }
+    }
+    points.last().map_or(1.0, |point| point.1)
+}
+
+fn gain_color_keys(effect: &osb_ae::Property) -> Option<Vec<(f64, String)>> {
+    if effect.match_name != GAIN_EFFECT {
+        return None;
+    }
+    let curve = |name: &str| -> Vec<(f64, f64)> {
+        find_property(&effect.properties, name)
+            .and_then(gain_curve)
+            .unwrap_or_else(|| vec![(0.0, 1.0)])
+    };
+    let red = curve(GAIN_RED);
+    let green = curve(GAIN_GREEN);
+    let blue = curve(GAIN_BLUE);
+    let mut times: Vec<f64> = red
+        .iter()
+        .chain(&green)
+        .chain(&blue)
+        .map(|point| point.0)
+        .collect();
+    times.sort_by(f64::total_cmp);
+    times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
+    let hex = |value: f64| -> u8 { (value.clamp(0.0, 1.0) * 255.0).round() as u8 };
+    Some(
+        times
+            .into_iter()
+            .map(|time| {
+                let color = format!(
+                    "#{:02x}{:02x}{:02x}",
+                    hex(sample_gain(&red, time)),
+                    hex(sample_gain(&green, time)),
+                    hex(sample_gain(&blue, time))
+                );
+                (time, color)
+            })
+            .collect(),
+    )
+}
+
+fn color_channel_from_gain(
+    effect: &osb_ae::Property,
+    property: &str,
+    to_ms: &dyn Fn(f64) -> f64,
+) -> Option<AeChannel> {
+    let keys = gain_color_keys(effect)?;
+    let keyframes = keys
+        .into_iter()
+        .map(|(seconds, color)| AeKeyframe {
+            time: to_ms(seconds),
+            value: 0.0,
+            text: Some(color),
+            easing: OsbEasing::None,
+            ..AeKeyframe::default()
+        })
+        .collect();
+    Some(AeChannel {
+        property: property.to_string(),
+        axis: String::new(),
+        keyframes,
+    })
+}
+
 fn constant_color_channel(property: &str, color: Option<&str>, time: f64) -> Option<AeChannel> {
     let text = color?.to_string();
     Some(AeChannel {
@@ -179,7 +287,7 @@ fn detect_origin(
 
 fn supported_effect_type(match_name: &str) -> Option<&'static str> {
     match match_name {
-        "ADBE Fill" => Some("fill"),
+        "ADBE Fill" | "ADBE Gamma/Pedestal/Gain2" => Some("fill"),
         "ADBE AudSpect" => Some("audioSpectrum"),
         "ADBE AudWave" => Some("audioWaveform"),
         _ => None,
@@ -236,6 +344,22 @@ fn effect_param_json(
                 };
                 map.insert("color".into(), serde_json::Value::Array(values));
             }
+            if !map.contains_key("color") {
+                if let Some(keys) = gain_color_keys(effect) {
+                    let values: Vec<serde_json::Value> = keys
+                        .into_iter()
+                        .map(|(seconds, color)| {
+                            serde_json::json!({
+                                "time": to_ms(seconds),
+                                "value": color,
+                                "easing": "None",
+                            })
+                        })
+                        .collect();
+                    map.insert("color".into(), serde_json::Value::Array(values));
+                }
+            }
+            if effect.match_name == "ADBE Fill" {
             if let Some(opacity) = find_property(&effect.properties, "ADBE Fill-0003") {
                 if let Some(stream) = &opacity.stream {
                     if stream.animated && !stream.keyframes.is_empty() {
@@ -271,6 +395,7 @@ fn effect_param_json(
                 } else if let Some(value) = first_number(opacity) {
                     map.insert("opacity".into(), serde_json::json!(value));
                 }
+            }
             }
         }
         _ => {
@@ -340,6 +465,8 @@ fn extract_effects(
             if let Some(color) = find_property(&effect.properties, "ADBE Fill-0002") {
                 *fill_channel = color_channel_from_stream(color, "fillColor", to_ms);
             }
+        } else if effect.match_name == GAIN_EFFECT && fill_channel.is_none() {
+            *fill_channel = color_channel_from_gain(effect, "fillColor", to_ms);
         }
         out.push(AeEffect {
             effect_index: (index + 1) as u32,

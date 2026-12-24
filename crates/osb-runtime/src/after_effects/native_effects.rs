@@ -260,7 +260,10 @@ fn keyed_param_len(effect: &AeEffect, hints: &[&str]) -> usize {
 }
 
 fn effect_native_animated(effect: &AeEffect) -> bool {
-    keyed_param_len(effect, &["color", "fill color", "0002"]) > 1
+    let color_keys = keyed_param_len(effect, &["color", "fill color", "0002"]);
+    color_keys > 1
+        || (effect.match_name.eq_ignore_ascii_case("ADBE Gamma/Pedestal/Gain2")
+            && color_keys > 0)
         || keyed_param_len(effect, &["opacity", "0003"]) > 1
 }
 

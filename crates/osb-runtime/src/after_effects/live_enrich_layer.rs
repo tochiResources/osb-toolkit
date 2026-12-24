@@ -592,9 +592,95 @@ fn decode_effect_arbitrary(data: &[u8]) -> DecodedArbitrary {
     (None, None, None, None, None, None, None, None)
 }
 
+fn gain_param_numbers(value: &serde_json::Value) -> Option<Vec<(f64, f64)>> {
+    match value {
+        serde_json::Value::Number(number) => Some(vec![(0.0, number.as_f64()?)]),
+        serde_json::Value::Array(items) => {
+            let mut points: Vec<(f64, f64)> = items
+                .iter()
+                .filter_map(|item| {
+                    let object = item.as_object()?;
+                    let time = object.get("time")?.as_f64()?;
+                    let value = match object.get("value")? {
+                        serde_json::Value::Number(number) => number.as_f64()?,
+                        _ => return None,
+                    };
+                    Some((time, value))
+                })
+                .collect();
+            points.sort_by(|a, b| a.0.total_cmp(&b.0));
+            (!points.is_empty()).then_some(points)
+        }
+        _ => None,
+    }
+}
+
+fn gain_param_key(param_values: &serde_json::Map<String, serde_json::Value>, name: &str) -> Vec<(f64, f64)> {
+    param_values
+        .get(name)
+        .and_then(gain_param_numbers)
+        .unwrap_or_else(|| vec![(0.0, 1.0)])
+}
+
+fn gain_param_sample(points: &[(f64, f64)], time: f64) -> f64 {
+    let Some(first) = points.first() else {
+        return 1.0;
+    };
+    if time <= first.0 {
+        return first.1;
+    }
+    for pair in points.windows(2) {
+        let (start_t, start_v) = pair[0];
+        let (end_t, end_v) = pair[1];
+        if time <= end_t {
+            let span = end_t - start_t;
+            if span <= 1e-12 {
+                return end_v;
+            }
+            let t = ((time - start_t) / span).clamp(0.0, 1.0);
+            return start_v + (end_v - start_v) * t;
+        }
+    }
+    points.last().map_or(1.0, |point| point.1)
+}
+
+fn gain_color_param(
+    param_values: &serde_json::Map<String, serde_json::Value>,
+) -> Option<serde_json::Value> {
+    let red = gain_param_key(param_values, "ADBE Gamma/Pedestal/Gain2-0004");
+    let green = gain_param_key(param_values, "ADBE Gamma/Pedestal/Gain2-0007");
+    let blue = gain_param_key(param_values, "ADBE Gamma/Pedestal/Gain2-0010");
+    let mut times: Vec<f64> = red
+        .iter()
+        .chain(&green)
+        .chain(&blue)
+        .map(|point| point.0)
+        .collect();
+    times.sort_by(f64::total_cmp);
+    times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
+    let channel = |value: f64| -> u8 { (value.clamp(0.0, 1.0) * 255.0).round() as u8 };
+    let keys: Vec<serde_json::Value> = times
+        .into_iter()
+        .map(|time| {
+            let color = format!(
+                "#{:02x}{:02x}{:02x}",
+                channel(gain_param_sample(&red, time)),
+                channel(gain_param_sample(&green, time)),
+                channel(gain_param_sample(&blue, time))
+            );
+            serde_json::json!({
+                "time": time,
+                "value": color,
+                "easing": "None",
+            })
+        })
+        .collect();
+    (!keys.is_empty()).then_some(serde_json::Value::Array(keys))
+}
+
 fn effect_type_of(match_name: &str) -> String {
     match match_name {
-        "ADBE Fill" => "fill".to_string(),
+        "ADBE Fill" | "ADBE Gamma/Pedestal/Gain2" => "fill".to_string(),
         "ADBE AudSpect" => "audioSpectrum".to_string(),
         "ADBE AudWave" => "audioWaveform".to_string(),
         other => other.to_ascii_lowercase(),
@@ -722,6 +808,11 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
                 }
             }
             let effect_type = effect_type_of(effect.match_name());
+            if effect.match_name() == "ADBE Gamma/Pedestal/Gain2" {
+                if let Some(color) = gain_color_param(&param_values) {
+                    param_values.insert("color".to_string(), color);
+                }
+            }
             AeEffect {
                 effect_index: (index + 1) as u32,
                 match_name: effect.match_name().to_string(),
@@ -755,6 +846,25 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
             }
         })
         .collect()
+}
+
+fn sequence_alias_is_folder(path: Option<&str>, sequence: &typed::SequenceInfo) -> bool {
+    let Some(path) = path else {
+        return false;
+    };
+    let Some(last) = path.rsplit(['/', '\\']).next() else {
+        return false;
+    };
+    if sequence.suffix.is_empty() {
+        return false;
+    }
+    let Some(stem) = last.strip_suffix(&sequence.suffix) else {
+        return true;
+    };
+    let Some(number) = stem.strip_prefix(&sequence.prefix) else {
+        return true;
+    };
+    number.is_empty() || !number.chars().all(|ch| ch.is_ascii_digit())
 }
 
 fn sequence_base_name(sequence: &typed::SequenceInfo) -> Option<String> {
@@ -802,10 +912,14 @@ pub(super) fn layer_meta_of(
                 meta.sequence_suffix = Some(sequence.suffix.clone());
             }
             meta.sequence_base_name = sequence_base_name(&sequence);
+            meta.sequence_folder_alias = sequence_alias_is_folder(
+                source.footage().and_then(|footage| footage.path).as_deref(),
+                &sequence,
+            );
             meta.frame_rate = source.conform_frame_rate().map(f64::from).or_else(|| {
                 source
                     .footage()
-                    .map(|footage| f64::from(footage.native_frame_rate))
+                    .map(|footage| footage.frame_rate())
                     .filter(|rate| *rate > 0.0)
             });
         }

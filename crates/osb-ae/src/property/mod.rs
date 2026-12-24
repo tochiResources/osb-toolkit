@@ -366,6 +366,21 @@ pub(crate) fn parse_property(input: PropInput<'_>, match_name: &str) -> AeResult
                 }
                 let par_t = head.sublist_merge("parT");
                 let (sub_names, sub_pards) = pair_match_names(&par_t);
+                let value_tag = head.sublist_merge("tdgp");
+                let (value_names, value_map) = indexed_group_to_map(&value_tag);
+                let mut values: Vec<Option<Property>> = vec![None; value_names.len()];
+                for (value_idx, name) in value_names.iter().enumerate() {
+                    if let Some(list) = value_map.get(name) {
+                        if let Ok(mut value) = parse_property(PropInput::List(list), name) {
+                            value.index = (value_idx + 1) as u32;
+                            values[value_idx] = Some(value);
+                        }
+                    }
+                }
+                let take_value = |name: &str, values: &mut Vec<Option<Property>>| -> Option<Property> {
+                    let idx = value_names.iter().position(|value_name| value_name == name)?;
+                    values.get_mut(idx).and_then(Option::take)
+                };
                 for (idx, name) in sub_names.iter().enumerate() {
                     if idx == 0 {
                         continue;
@@ -373,9 +388,21 @@ pub(crate) fn parse_property(input: PropInput<'_>, match_name: &str) -> AeResult
                     if let Some(nodes) = sub_pards.get(idx) {
                         if let Ok(mut sub) = parse_property(PropInput::Nodes(nodes), name) {
                             sub.index = idx as u32;
-                            prop.properties.push(sub);
+                            if let Some(mut value) = take_value(name, &mut values) {
+                                value.name = sub.name.clone();
+                                value.label = sub.label.clone();
+                                value.index = sub.index;
+                                value.property_type = sub.property_type;
+                                value.select_options = sub.select_options.clone();
+                                prop.properties.push(value);
+                            } else {
+                                prop.properties.push(sub);
+                            }
                         }
                     }
+                }
+                for value in values.into_iter().flatten() {
+                    prop.properties.push(value);
                 }
             }
         }

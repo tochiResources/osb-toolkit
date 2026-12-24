@@ -3,7 +3,7 @@
 use crate::property::Interpolation;
 use crate::tree::Chunk;
 
-use crate::build_chunks::{property_animated, property_static};
+use crate::build_chunks::{property_animated_named, property_static_named};
 use crate::build_config::Timebase;
 use crate::build_shapes::{PathSpec, ShapeGroupSpec};
 use crate::build_text_effects::{EffectInstance, TextAnimatorSpec, TextDocumentSpec};
@@ -215,7 +215,8 @@ impl PropertySpec {
 
     pub(crate) fn chunk(&self, timebase: &Timebase) -> Chunk {
         if !self.keyframes.is_empty() {
-            property_animated(
+            property_animated_named(
+                Some(&self.name),
                 &self.keyframes,
                 &self.values,
                 timebase,
@@ -228,7 +229,8 @@ impl PropertySpec {
                 .iter()
                 .map(|&(time_ms, value)| KeyframeSpec::linear(time_ms, vec![value]))
                 .collect();
-            property_animated(
+            property_animated_named(
+                Some(&self.name),
                 &keys,
                 &self.values,
                 timebase,
@@ -236,7 +238,8 @@ impl PropertySpec {
                 self.spatial,
             )
         } else {
-            property_static(
+            property_static_named(
+                Some(&self.name),
                 &self.values,
                 timebase,
                 self.expression.as_deref(),

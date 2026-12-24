@@ -158,6 +158,9 @@ pub(super) struct LayerMeta {
     /// Base file name for a sequence (`anim.png` for `anim0.png`), used as
     /// the osu! animation texture path instead of a single frame's file name.
     pub(super) sequence_base_name: Option<String>,
+    /// Native AEP sequence aliases point at the containing folder; older
+    /// generated projects pointed at the first frame.
+    pub(super) sequence_folder_alias: bool,
     pub(super) time_remap: Option<serde_json::Value>,
     pub(super) expressions: Vec<AeExpression>,
     pub(super) markers: Vec<AeMarker>,
@@ -243,16 +246,29 @@ pub(super) fn merge_layer(
             }
         }
         if let (Some(suffix), Some(path)) = (&meta.sequence_suffix, live.path.as_mut()) {
-            if !suffix.is_empty() && !path.ends_with(suffix) {
+            if !meta.sequence_folder_alias
+                && !suffix.is_empty()
+                && !path.ends_with(suffix)
+            {
                 path.push_str(suffix);
                 outcome.changed = true;
             }
         }
         if let Some(base_name) = &meta.sequence_base_name {
             let path = live.path.get_or_insert_with(|| live.name.clone());
-            let replaced = match path.rfind(['/', '\\']) {
-                Some(index) => format!("{}{base_name}", &path[..=index]),
-                None => base_name.clone(),
+            let replaced = if meta.sequence_folder_alias {
+                let separator = if path.contains('\\') { '\\' } else { '/' };
+                let folder = path.trim_end_matches(['/', '\\']);
+                if folder.is_empty() {
+                    base_name.clone()
+                } else {
+                    format!("{folder}{separator}{base_name}")
+                }
+            } else {
+                match path.rfind(['/', '\\']) {
+                    Some(index) => format!("{}{base_name}", &path[..=index]),
+                    None => base_name.clone(),
+                }
             };
             if *path != replaced {
                 *path = replaced;

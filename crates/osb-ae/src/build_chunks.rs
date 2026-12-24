@@ -373,6 +373,14 @@ pub(super) fn property_static_kind(
     if let Some((min, max)) = property_bounds(name) {
         children.push(data(b"tdum", min.to_be_bytes().to_vec()));
         children.push(data(b"tduM", max.to_be_bytes().to_vec()));
+    } else if name == Some("ADBE Time Remapping") {
+        let max = values
+            .iter()
+            .copied()
+            .filter(|value| value.is_finite())
+            .fold(0.0f64, f64::max);
+        children.push(data(b"tdum", max.to_be_bytes().to_vec()));
+        children.push(data(b"tduM", max.to_be_bytes().to_vec()));
     }
     list(b"tdbs", children)
 }
@@ -383,8 +391,18 @@ pub(super) fn property_static(
     expression: Option<&str>,
     spatial: bool,
 ) -> Chunk {
+    property_static_named(None, values, timebase, expression, spatial)
+}
+
+pub(super) fn property_static_named(
+    name: Option<&str>,
+    values: &[f64],
+    timebase: &Timebase,
+    expression: Option<&str>,
+    spatial: bool,
+) -> Chunk {
     property_static_kind(
-        None,
+        name,
         values,
         timebase,
         expression,
@@ -587,12 +605,22 @@ pub(super) fn property_animated_kind(
     if let Some((min, max)) = property_bounds(name) {
         children.push(data(b"tdum", min.to_be_bytes().to_vec()));
         children.push(data(b"tduM", max.to_be_bytes().to_vec()));
+    } else if name == Some("ADBE Time Remapping") {
+        let max = values
+            .iter()
+            .flatten()
+            .chain(defaults.iter())
+            .copied()
+            .filter(|value| value.is_finite())
+            .fold(0.0f64, f64::max);
+        children.push(data(b"tdum", max.to_be_bytes().to_vec()));
+        children.push(data(b"tduM", max.to_be_bytes().to_vec()));
     }
     list(b"tdbs", children)
 }
 
-/// Build an animated property stream (`tdb4`, key `list`, `tdsb`, expression).
-pub(super) fn property_animated(
+pub(super) fn property_animated_named(
+    name: Option<&str>,
     keys: &[crate::build_spec::KeyframeSpec],
     defaults: &[f64],
     timebase: &Timebase,
@@ -600,7 +628,7 @@ pub(super) fn property_animated(
     spatial: bool,
 ) -> Chunk {
     property_animated_kind(
-        None,
+        name,
         keys,
         defaults,
         timebase,
@@ -613,7 +641,7 @@ pub(super) fn property_animated(
     )
 }
 
-fn interpolation_code(interpolation: crate::property::Interpolation) -> u8 {
+pub(super) fn interpolation_code(interpolation: crate::property::Interpolation) -> u8 {
     match interpolation {
         crate::property::Interpolation::Linear | crate::property::Interpolation::Unknown => 1,
         crate::property::Interpolation::Bezier => 2,

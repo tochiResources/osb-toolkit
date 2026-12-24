@@ -185,6 +185,18 @@ impl LayerSpec {
                 for value in &mut key.value {
                     *value /= 100.0;
                 }
+                for value in &mut key.in_speed {
+                    *value /= 100.0;
+                }
+                for value in &mut key.out_speed {
+                    *value /= 100.0;
+                }
+                for value in &mut key.in_tangent {
+                    *value /= 100.0;
+                }
+                for value in &mut key.out_tangent {
+                    *value /= 100.0;
+                }
                 key
             })
             .collect();

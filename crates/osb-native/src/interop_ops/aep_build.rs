@@ -3,8 +3,10 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use osb_ae::{
-    AeDocument, CompositionSpec, DocumentBuilder, FootageSpec, KeyframeSpec, LayerKind, LayerSpec,
-    MarkerSpec, ProjectConfig, ProjectItem, SequenceSpec, Timebase, TransformSpec,
+    AeDocument, CompositionSpec, DocumentBuilder, EffectInstance, EffectParamDefault,
+    EffectParamDefinition, EffectParamKind, EffectParamValue, FootageSpec, KeyframeSpec,
+    LayerKind, LayerSpec, MarkerSpec, ProjectConfig, ProjectItem, PropertySpec, SequenceSpec,
+    Timebase, TransformSpec,
 };
 use osb_api::after_effects::{AeBuildAepRequest, AeBuildOptions};
 use osb_api::import_plan::{ImportPlan, ImportPlanLayer};
@@ -151,10 +153,12 @@ impl<'a> Assembler<'a> {
         footage.bits_per_pixel = 32;
         if let Some(animation) = animation {
             let count = animation.frame_count.max(0) as u32;
-            let frame_delay = animation.frame_delay.max(1.0);
-            let frame_rate = (1000.0 / frame_delay).round().max(1.0) as u32;
-            footage.duration = Some((count.max(1), frame_rate));
-            footage.native_frame_rate = frame_rate;
+            let frame_delay = animation.frame_delay.max(0.001);
+            let (rate_int, rate_fraction, _actual_rate) = sequence_frame_rate(frame_delay);
+            let duration = frame_delay_rational(count.max(1), frame_delay);
+            footage.duration = Some(duration);
+            footage.native_frame_rate = rate_int;
+            footage.native_frame_fraction = rate_fraction;
             footage.conform_frame_rate = None;
             let files: Vec<String> = (0..count)
                 .map(|frame| {
@@ -214,10 +218,17 @@ impl<'a> Assembler<'a> {
         }
         let Some(root) = self
             .options
-            .mapset_path
+            .project_path
             .as_deref()
             .map(str::trim)
             .filter(|root| !root.is_empty())
+            .or_else(|| {
+                self.options
+                    .mapset_path
+                    .as_deref()
+                    .map(str::trim)
+                    .filter(|root| !root.is_empty())
+            })
         else {
             return resolved.to_string();
         };
@@ -234,13 +245,25 @@ impl<'a> Assembler<'a> {
         let root = normalize(root);
         let root = root.trim_end_matches(separator);
         let resolved = normalize(resolved);
-        let relative = resolved
-            .strip_prefix(&format!("{root}{separator}"))
+        let source_root = self
+            .options
+            .mapset_path
+            .as_deref()
+            .map(normalize)
+            .map(|value| value.trim_end_matches(separator).to_string());
+        let relative = source_root
+            .as_deref()
+            .and_then(|source| {
+                resolved
+                    .strip_prefix(&format!("{source}{separator}"))
+                    .map(str::to_string)
+            })
             .unwrap_or_else(|| {
                 resolved
                     .rsplit(separator)
                     .next()
                     .unwrap_or(resolved.as_str())
+                    .to_string()
             });
         let mut parts: Vec<String> = relative
             .split(separator)
@@ -464,6 +487,17 @@ impl<'a> Assembler<'a> {
             scale_expression: None,
             rotation_expression: None,
         };
+        if let Some(animation) = sprite.animation {
+            let remap = self.time_remap_property(
+                animation,
+                output.in_ms,
+                output.out_ms.unwrap_or(self.duration_ms),
+            );
+            output.extra_properties.push(remap);
+        }
+        if let Some(effect) = self.color_gain_effect(sprite, (width, height)) {
+            output.effects.push(effect);
+        }
         // Triggers fire on hit objects and have no free-running timeline in AE;
         // keep them as markers so baking the project back restores the trigger
         // groups.
@@ -478,6 +512,111 @@ impl<'a> Assembler<'a> {
             })
             .collect();
         output
+    }
+
+    fn time_remap_property(
+        &self,
+        animation: osb_runtime::storyboarding::AnimationMeta,
+        in_ms: f64,
+        out_ms: f64,
+    ) -> PropertySpec {
+        let count = animation.frame_count.max(1) as u32;
+        let delay_ms = animation.frame_delay.max(0.001);
+        let delay_s = delay_ms / 1000.0;
+        let cycle_s = f64::from(count) * delay_s;
+        let (_, _, actual_fps) = sequence_frame_rate(delay_ms);
+        let sample = if animation.loop_type.name() == "LoopForever" {
+            format!(
+                "(Math.floor((Math.max(time - inPoint, 0) % {cycle_s:.9}) / {delay_s:.9}) + 0.25) / {actual_fps:.12}"
+            )
+        } else {
+            format!(
+                "(Math.min(Math.floor(Math.max(time - inPoint, 0) / {delay_s:.9}), {last}) + 0.25) / {actual_fps:.12}",
+                last = count.saturating_sub(1)
+            )
+        };
+        let mut prop = PropertySpec::keyed_scalar(
+            "ADBE Time Remapping",
+            vec![
+                KeyframeSpec::linear(in_ms, vec![0.0]),
+                KeyframeSpec::linear(out_ms.max(in_ms + 1.0), vec![cycle_s]),
+            ],
+        );
+        prop.expression = Some(sample);
+        prop
+    }
+
+    fn color_gain_effect(
+        &self,
+        sprite: &OsbSprite,
+        texture_size: (f64, f64),
+    ) -> Option<EffectInstance> {
+        let command_kind = |kind: CommandType| {
+            sprite
+                .commands()
+                .get(&kind)
+                .is_some_and(|commands| !commands.is_empty())
+                || sprite
+                    .loops()
+                    .iter()
+                    .any(|group| group.commands().get(&kind).is_some_and(|c| !c.is_empty()))
+                || sprite
+                    .triggers()
+                    .iter()
+                    .any(|group| group.commands().get(&kind).is_some_and(|c| !c.is_empty()))
+        };
+        let initial = sprite.initial_color;
+        let non_white = (initial.r - 1.0).abs() > 1e-9
+            || (initial.g - 1.0).abs() > 1e-9
+            || (initial.b - 1.0).abs() > 1e-9
+            || (initial.a - 1.0).abs() > 1e-9;
+        if !non_white
+            && !command_kind(CommandType::Color)
+            && !command_kind(CommandType::ColorHsb)
+        {
+            return None;
+        }
+        // osu! storyboard colour commands multiply the texture by RGB. Use
+        // After Effects' native per-channel Gamma/Pedestal/Gain effect with
+        // gamma 1 / pedestal 0 so white masks, grayscale glows and coloured
+        // artwork all tint correctly while keeping their alpha and shading.
+        let mut effect = EffectInstance::new("ADBE Gamma/Pedestal/Gain2", "Gamma/Pedestal/Gain");
+        effect.definitions = gain_effect_definitions();
+        effect.params.push(EffectParamValue::new(
+            "ADBE Gamma/Pedestal/Gain2-0000",
+            vec![0.0],
+        ));
+        let channel = |match_name: &str,
+                           channel: Channel,
+                           initial_value: f64|
+         -> EffectParamValue {
+            let keys = self.channel_keys(sprite, channel, &[initial_value], texture_size);
+            if keys.is_empty() {
+                EffectParamValue::new(match_name, vec![initial_value])
+            } else {
+                let values = keys
+                    .first()
+                    .map(|key| key.value.clone())
+                    .unwrap_or_else(|| vec![initial_value]);
+                EffectParamValue::new(match_name, values).with_keyframes(keys)
+            }
+        };
+        effect.params.push(channel(
+            "ADBE Gamma/Pedestal/Gain2-0004",
+            Channel::ColorRed,
+            initial.r,
+        ));
+        effect.params.push(channel(
+            "ADBE Gamma/Pedestal/Gain2-0007",
+            Channel::ColorGreen,
+            initial.g,
+        ));
+        effect.params.push(channel(
+            "ADBE Gamma/Pedestal/Gain2-0010",
+            Channel::ColorBlue,
+            initial.b,
+        ));
+        Some(effect)
     }
 
     fn sample_layer(&mut self, layer: &ImportPlanLayer, source_id: u32) -> LayerSpec {
@@ -629,6 +768,9 @@ enum Channel {
     Scale,
     Rotation,
     Opacity,
+    ColorRed,
+    ColorGreen,
+    ColorBlue,
 }
 
 fn command_matches(kind: CommandType, channel: Channel) -> bool {
@@ -641,6 +783,9 @@ fn command_matches(kind: CommandType, channel: Channel) -> bool {
         Channel::Scale => matches!(kind, CommandType::Scale | CommandType::ScaleVec),
         Channel::Rotation => kind == CommandType::Rotate,
         Channel::Opacity => kind == CommandType::Fade,
+        Channel::ColorRed | Channel::ColorGreen | Channel::ColorBlue => {
+            matches!(kind, CommandType::Color | CommandType::ColorHsb)
+        }
     }
 }
 
@@ -675,6 +820,9 @@ fn channel_value(
         }
         Channel::Rotation => vec![sprite.rotation_at(time).to_degrees()],
         Channel::Opacity => vec![sprite.opacity_at(time) * 100.0],
+        Channel::ColorRed => vec![sprite.color_at(time).r],
+        Channel::ColorGreen => vec![sprite.color_at(time).g],
+        Channel::ColorBlue => vec![sprite.color_at(time).b],
     };
     let mut out = value;
     out.resize(dims, 0.0);
@@ -695,6 +843,73 @@ fn animation_frame_path(path: &str, frame: usize) -> String {
         }
         _ => format!("{path}{frame}"),
     }
+}
+
+fn sequence_frame_rate(frame_delay_ms: f64) -> (u32, u16, f64) {
+    let delay = frame_delay_ms.max(0.001);
+    let fps = (1000.0 / delay).clamp(0.0, f64::from(u32::MAX));
+    let fixed = (fps * 65536.0).round() as u64;
+    let integer = (fixed >> 16).min(u64::from(u32::MAX)) as u32;
+    let fraction = (fixed & 0xffff) as u16;
+    let actual = f64::from(integer) + f64::from(fraction) / 65536.0;
+    (integer, fraction, actual)
+}
+
+fn frame_delay_rational(count: u32, frame_delay_ms: f64) -> (u32, u32) {
+    // Exact microsecond rational reduced to 32-bit terms: `count * delayMs`.
+    let total_us = (f64::from(count.max(1)) * frame_delay_ms.max(0.001) * 1000.0)
+        .round()
+        .clamp(1.0, f64::from(u32::MAX)) as u64;
+    let mut numerator = total_us;
+    let mut denominator = 1_000_000u64;
+    let gcd = |mut a: u64, mut b: u64| {
+        while b != 0 {
+            let rem = a % b;
+            a = b;
+            b = rem;
+        }
+        a.max(1)
+    };
+    let divisor = gcd(numerator, denominator);
+    numerator /= divisor;
+    denominator /= divisor;
+    (
+        numerator.min(u64::from(u32::MAX)) as u32,
+        denominator.min(u64::from(u32::MAX)) as u32,
+    )
+}
+
+fn gain_effect_definitions() -> Vec<EffectParamDefinition> {
+    let fixed = |match_name: &str, name: &str, default: f64, min: f64, max: f64| {
+        EffectParamDefinition {
+            match_name: match_name.to_string(),
+            name: name.to_string(),
+            kind: EffectParamKind::FixedSlider,
+            default: EffectParamDefault::Fixed(default),
+            min: Some(min),
+            max: Some(max),
+        }
+    };
+    vec![
+        EffectParamDefinition {
+            match_name: "ADBE Gamma/Pedestal/Gain2-0000".to_string(),
+            name: "Input".to_string(),
+            kind: EffectParamKind::Layer,
+            default: EffectParamDefault::Layer(0),
+            min: None,
+            max: None,
+        },
+        fixed("ADBE Gamma/Pedestal/Gain2-0001", "Black Stretch", 1.0, 1.0, 4.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0002", "Red Gamma", 1.0, 0.0, 3.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0003", "Red Pedestal", 0.0, -2.0, 2.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0004", "Red Gain", 1.0, -2.0, 2.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0005", "Green Gamma", 1.0, 0.0, 3.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0006", "Green Pedestal", 0.0, -2.0, 2.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0007", "Green Gain", 1.0, -2.0, 2.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0008", "Blue Gamma", 1.0, 0.0, 3.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0009", "Blue Pedestal", 0.0, -2.0, 2.0),
+        fixed("ADBE Gamma/Pedestal/Gain2-0010", "Blue Gain", 1.0, -2.0, 2.0),
+    ]
 }
 
 fn media_file_type(path: &str, image: bool) -> String {

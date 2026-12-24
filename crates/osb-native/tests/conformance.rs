@@ -399,7 +399,14 @@ Sample,0,0,"hits\hit.wav",100
     );
     assert_eq!(
         footage("anim0.png").path.as_deref(),
-        Some(expected(r"seq\anim0.png").as_str())
+        Some(expected(r"seq").as_str())
+    );
+    let sequence_footage = footage("anim0.png");
+    let frame_rate = sequence_footage.frame_rate();
+    assert!((frame_rate - 10.0).abs() < 1e-6);
+    assert_eq!(
+        sequence_footage.duration,
+        Some(osb_ae::typed::Rational::new(1, 5).unwrap())
     );
     assert_eq!(
         footage("song.mp3").path.as_deref(),
@@ -554,6 +561,63 @@ fn round_trips_animation_sequences_and_trigger_markers_through_aep() {
             .any(|trigger| trigger["name"] == "hit"),
         "{sprite}"
     );
+}
+
+#[test]
+fn round_trips_color_commands_through_generated_gain_effect() {
+    let osb = "[Events]\nSprite,Foreground,Centre,\"sb/a.png\",100,100\n C,0,0,500,255,0,0\n C,0,500,1000,0,255,0\n F,0,0,1000,1,1\n";
+    let storyboard = parse(osb);
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "storyboard": storyboard,
+        "options": { "fps": 30, "planOptions": { "composition": "Color", "width": 640, "height": 480 } }
+    }));
+    assert!(document.get("error").is_none(), "{document}");
+    let binary = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    assert!(binary["error"].is_null(), "{binary}");
+    let project = call(json!({ "op": "AfterEffects.parseAep", "bytes": binary["bytes"] }));
+    assert!(project.get("error").is_none(), "{project}");
+    let foreground = project["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|item| item["name"] == "(Foreground) Color")
+        .expect("foreground composition");
+    let layer = foreground["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["name"] == "a")
+        .expect("sprite layer");
+    let effects = layer["effects"].as_array().unwrap();
+    assert_eq!(
+        effects[0]["matchName"], "ADBE Gamma/Pedestal/Gain2",
+        "{layer}"
+    );
+    let fill = layer["channels"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|channel| channel["property"] == "fillColor")
+        .unwrap_or_else(|| panic!("fillColor channel missing: {layer}"));
+    let keys = fill["keyframes"].as_array().unwrap();
+    assert_eq!(keys.first().unwrap()["text"], "#ff0000", "fill={fill} layer={layer}");
+    assert_eq!(keys.last().unwrap()["text"], "#00ff00", "{fill}");
+
+    let baked = call(json!({
+        "op": "ImportPlan.bakeAeProject",
+        "project": project,
+        "options": { "composition": "(Foreground) Color" }
+    }));
+    assert!(baked.get("error").is_none(), "{baked}");
+    let exported = call(json!({
+        "op": "IO.exportStoryboard",
+        "storyboard": baked["storyboard"]
+    }));
+    let text = exported["value"].as_str().unwrap();
+    assert!(text.contains(" C,"), "baked color commands missing: {text}");
+    assert!(text.contains("255,0,0"), "baked red missing: {text}");
+    assert!(text.contains("0,255,0"), "baked green missing: {text}");
 }
 
 #[test]

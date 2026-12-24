@@ -27,6 +27,7 @@ fn rich_document_bytes() -> Vec<u8> {
         EffectParamValue {
             match_name: "ADBE Test-0003".to_string(),
             values: vec![0.0],
+            keyframes: Vec::new(),
             expression: None,
             arbitrary: Some(vec![7u8; 180]),
         },

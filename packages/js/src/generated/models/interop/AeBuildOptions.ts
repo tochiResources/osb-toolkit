@@ -52,6 +52,12 @@ export interface AeBuildOptions {
      * (ignored when `plan` is given directly).
      */
     planOptions?: ImportPlanOptions | null;
+    /**
+     * Project folder used for generated `.aetoosb` cache sidecars (for
+     * example WAV audio converted for After Effects). Falls back to the
+     * mapset folder only when unset.
+     */
+    projectPath?: string | null;
 }
 
 
@@ -83,6 +89,7 @@ export function AeBuildOptionsFromWireTyped(json: any, ignoreDiscriminator: bool
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'maxLayersPerComp': json['maxLayersPerComp'] === undefined ? undefined : json['maxLayersPerComp'] === null ? null : json['maxLayersPerComp'],
         'planOptions': json['planOptions'] === undefined ? undefined : json['planOptions'] === null ? null : ImportPlanOptionsFromWire(json['planOptions']),
+        'projectPath': json['projectPath'] === undefined ? undefined : json['projectPath'] === null ? null : json['projectPath'],
     };
 }
 
@@ -108,6 +115,7 @@ export function AeBuildOptionsToWireTyped(value?: AeBuildOptions | null, ignoreD
         'mapsetPath': value['mapsetPath'],
         'maxLayersPerComp': value['maxLayersPerComp'],
         'planOptions': ImportPlanOptionsToWire(value['planOptions']),
+        'projectPath': value['projectPath'],
     };
 }
 

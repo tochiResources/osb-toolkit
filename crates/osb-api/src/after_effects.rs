@@ -171,6 +171,11 @@ pub struct AeBuildOptions {
     /// and read their dimensions. Paths stay as written when unset.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mapset_path: Option<String>,
+    /// Project folder used for generated `.aetoosb` cache sidecars (for
+    /// example WAV audio converted for After Effects). Falls back to the
+    /// mapset folder only when unset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub project_path: Option<String>,
     /// Composition frame rate in frames per second (default `60`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fps: Option<f64>,
