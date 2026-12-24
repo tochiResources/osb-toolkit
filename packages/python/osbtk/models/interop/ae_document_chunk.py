@@ -32,7 +32,7 @@ class AeDocumentChunk(BaseModel):
     A lossless chunk of an [`AeDocument`].
     """ # noqa: E501
     children: Optional[List[AeDocumentChunk]] = Field(default=None, description="Child chunks of a parsed list or nested chunk.")
-    data: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Raw body bytes of a data chunk, or bytes after a list type of an opaque list.")
+    data: bytes
     id: StrictStr = Field(description="The four-character chunk id (trailing spaces trimmed).")
     list_type: Optional[StrictStr] = Field(default=None, description="The `LIST` list type, when this is a parsed or opaque list.", alias="listType")
     nested: Optional[StrictBool] = Field(default=None, description="True when this is a non-`LIST` chunk whose body is a chunk sequence (`tdsn`/`pdnm`/`fnam`).")
@@ -70,6 +70,19 @@ class AeDocumentChunk(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of AeDocumentChunk from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of AeDocumentChunk from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

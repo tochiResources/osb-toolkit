@@ -17,7 +17,20 @@ import sys
 from pathlib import Path
 from typing import Any
 
-__all__ = ["version", "exec", "exec_blob", "parse_osu", "parse_osb", "fft", "Runtime"]
+__all__ = [
+    "version",
+    "exec",
+    "exec_value",
+    "exec_binary",
+    "call_open",
+    "call_next",
+    "call_close",
+    "exec_blob",
+    "parse_osu",
+    "parse_osb",
+    "fft",
+    "Runtime",
+]
 
 
 def _library_names() -> list[str]:
@@ -97,6 +110,32 @@ _lib.osbtk_exec_blob.argtypes = [
     ctypes.POINTER(ctypes.c_size_t),
 ]
 _lib.osbtk_exec_blob.restype = ctypes.c_int
+_lib.osbtk_exec_binary.argtypes = [
+    ctypes.c_char_p,
+    ctypes.c_size_t,
+    ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.c_size_t),
+]
+_lib.osbtk_exec_binary.restype = ctypes.c_int
+_lib.osbtk_call_open.argtypes = [
+    ctypes.c_char_p,
+    ctypes.c_size_t,
+    ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.c_size_t),
+]
+_lib.osbtk_call_open.restype = ctypes.c_int
+_lib.osbtk_call_next.argtypes = [
+    ctypes.c_uint32,
+    ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.c_size_t),
+]
+_lib.osbtk_call_next.restype = ctypes.c_int
+_lib.osbtk_call_close.argtypes = [
+    ctypes.c_uint32,
+    ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.c_size_t),
+]
+_lib.osbtk_call_close.restype = ctypes.c_int
 _lib.osbtk_bytes_free.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
 _lib.osbtk_string_free.argtypes = [ctypes.c_void_p]
 _lib.osbtk_runtime_new.argtypes = [ctypes.c_double, ctypes.c_double]
@@ -133,9 +172,75 @@ def _with_filesystem(request_json: str) -> str:
     return json.dumps(request)
 
 
+def _take_bytes(pointer: ctypes.c_void_p, length: int) -> bytes:
+    if not pointer.value or not length:
+        return b""
+    try:
+        return ctypes.string_at(pointer.value, length)
+    finally:
+        _lib.osbtk_bytes_free(pointer.value, length)
+
+
+def _binary_result(function: Any, *args: Any) -> bytes:
+    out_data = ctypes.c_void_p()
+    out_len = ctypes.c_size_t()
+    function(*args, ctypes.byref(out_data), ctypes.byref(out_len))
+    return _take_bytes(out_data, out_len.value or 0)
+
+
+def exec_binary(request: bytes) -> bytes:
+    """Runs one binary wire request and returns framed response bytes."""
+    return _binary_result(_lib.osbtk_exec_binary, request, len(request))
+
+
+def call_open(request: bytes) -> bytes:
+    """Opens a raw pull session for a binary request."""
+    return _binary_result(_lib.osbtk_call_open, request, len(request))
+
+
+def call_next(session: int) -> bytes:
+    """Pulls the next raw frame from a session."""
+    return _binary_result(_lib.osbtk_call_next, session)
+
+
+def call_close(session: int) -> bytes:
+    """Releases a raw session."""
+    return _binary_result(_lib.osbtk_call_close, session)
+
+
+def exec_value(request: dict[str, Any]) -> dict[str, Any]:
+    """Runs a request dict over the binary frame transport."""
+    from osbtk import wire
+
+    if isinstance(request, dict) and "filesystem" not in request:
+        from osbtk.bridge import filesystem_context
+
+        request = {**request, "filesystem": filesystem_context()}
+    encoded = wire.encode_wire_value(request)
+    response = exec_binary(encoded)
+    for frame in wire.decode_wire_frames(response):
+        if frame.kind == wire.FRAME_PROGRESS:
+            continue
+        if frame.kind == wire.FRAME_ERROR:
+            message = frame.value.get("error") if isinstance(frame.value, dict) else frame.value
+            raise RuntimeError(str(message or "binary bridge operation failed"))
+        if frame.kind == wire.FRAME_RESULT:
+            value = frame.value
+            if isinstance(value, dict):
+                return value
+            return {"value": value}
+    raise RuntimeError("binary bridge operation returned no result frame")
+
+
 def exec(request_json: str) -> dict[str, Any]:
-    """Runs a JSON request (``{"op": "..."}``) against the runtime."""
-    return json.loads(_take(_lib.osbtk_exec(_with_filesystem(request_json).encode("utf-8"))))
+    """Runs a JSON request (``{"op": "..."}``) over the binary transport."""
+    try:
+        request = json.loads(request_json)
+    except ValueError as error:
+        return {"error": f"invalid JSON request: {error}"}
+    if not isinstance(request, dict):
+        return {"error": "bridge request must be a JSON object"}
+    return exec_value(request)
 
 
 def exec_blob(request_json: str, input_bytes: bytes) -> tuple[dict[str, Any], bytes]:
@@ -197,6 +302,10 @@ class Runtime:
         return json.loads(
             _take(_lib.osbtk_runtime_exec(self._handle, _with_filesystem(request_json).encode("utf-8")))
         )
+
+    def exec_value(self, request: dict[str, Any]) -> dict[str, Any]:
+        """Runs a request dict against this runtime (runtime handle ABI)."""
+        return self.exec(json.dumps(request))
 
     def exec_blob(self, request_json: str, input_bytes: bytes) -> tuple[dict[str, Any], bytes]:
         """Runs a runtime byte-carrying request against the stateless surface."""

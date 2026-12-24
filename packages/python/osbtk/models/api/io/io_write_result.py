@@ -31,7 +31,7 @@ class IoWriteResult(BaseModel):
     """
     The result of writing raw bytes: whether the content was persisted, the resolved path and the bytes that were written.
     """ # noqa: E501
-    content: List[Annotated[int, Field(strict=True, ge=0)]] = Field(description="The bytes that were written.")
+    content: bytes
     filepath: StrictStr = Field(description="The resolved file path; in a browser this is reduced to its base name.")
     written: StrictBool = Field(description="Whether the content was persisted to a native filesystem (`false` in a memory filesystem context).")
     __properties: ClassVar[List[str]] = ["content", "filepath", "written"]
@@ -46,7 +46,7 @@ class IoWriteResult(BaseModel):
 
     def __init__(
         self,
-        content: List[int] = _MODEL_FIELD_UNSET,
+        content: bytes = _MODEL_FIELD_UNSET,
         filepath: str = _MODEL_FIELD_UNSET,
         written: bool = _MODEL_FIELD_UNSET,
         **data: Any,
@@ -72,6 +72,19 @@ class IoWriteResult(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of IoWriteResult from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of IoWriteResult from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

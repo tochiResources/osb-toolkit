@@ -146,6 +146,19 @@ class BakedValue(BaseModel):
             # primitive type
             return self.actual_instance
 
+        def to_wire(self) -> bytes:
+            """Returns the binary wire encoding of the actual instance."""
+            from osbtk.wire import encode_wire_value
+
+            return encode_wire_value(self.to_dict())
+
+        @classmethod
+        def from_wire(cls, data: bytes) -> Self:
+            """Creates an instance of BakedValue from binary wire bytes."""
+            from osbtk.wire import decode_wire_value
+
+            return cls.from_dict(decode_wire_value(data))
+
     def to_str(self) -> str:
         """Returns the string representation of the actual instance"""
         return pprint.pformat(self.model_dump())

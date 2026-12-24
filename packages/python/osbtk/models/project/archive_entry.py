@@ -31,7 +31,7 @@ class ArchiveEntry(BaseModel):
     """
     A file inside an archive.
     """ # noqa: E501
-    bytes: List[Annotated[int, Field(strict=True, ge=0)]] = Field(description="The file bytes.")
+    bytes: bytes
     path: StrictStr = Field(description="The relative path inside the archive (forward slashes).")
     __properties: ClassVar[List[str]] = ["bytes", "path"]
 
@@ -45,7 +45,7 @@ class ArchiveEntry(BaseModel):
 
     def __init__(
         self,
-        bytes: List[int] = _MODEL_FIELD_UNSET,
+        bytes: bytes = _MODEL_FIELD_UNSET,
         path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -68,6 +68,19 @@ class ArchiveEntry(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of ArchiveEntry from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of ArchiveEntry from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

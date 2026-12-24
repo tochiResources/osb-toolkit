@@ -31,7 +31,7 @@ class IoReadResult(BaseModel):
     """
     The bytes read from a file.
     """ # noqa: E501
-    content: List[Annotated[int, Field(strict=True, ge=0)]] = Field(description="The file's bytes.")
+    content: bytes
     __properties: ClassVar[List[str]] = ["content"]
 
     model_config = ConfigDict(
@@ -44,7 +44,7 @@ class IoReadResult(BaseModel):
 
     def __init__(
         self,
-        content: List[int] = _MODEL_FIELD_UNSET,
+        content: bytes = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -64,6 +64,19 @@ class IoReadResult(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of IoReadResult from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of IoReadResult from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

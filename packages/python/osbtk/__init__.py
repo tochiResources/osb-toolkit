@@ -13,7 +13,22 @@ from abc import abstractmethod
 from typing import Any, Callable, overload
 
 from osbtk import models  # noqa: F401  (re-export the generated models)
-from osbtk._native import exec, fft, parse_osb, parse_osu, version
+from osbtk._native import exec, exec_binary, exec_value, fft, parse_osb, parse_osu, version
+from osbtk.wire import (
+    FRAME_END,
+    FRAME_ERROR,
+    FRAME_PROGRESS,
+    FRAME_RESULT,
+    RawClient,
+    RawFrame,
+    RawGenerator,
+    RawSession,
+    decode_wire_frames,
+    decode_wire_value,
+    encode_wire_frame,
+    encode_wire_value,
+    wire_op_id,
+)
 from osbtk.api import GeneratorAPI
 from osbtk.client import (
     Adapter,

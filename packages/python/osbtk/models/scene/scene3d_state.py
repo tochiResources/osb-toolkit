@@ -55,6 +55,19 @@ class Scene3dState(Object3dState):
         """Create an instance of Scene3dState from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of Scene3dState from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
+
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 

@@ -29,7 +29,7 @@ class AeParseAepRequest(BaseModel):
     """
     `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
     """ # noqa: E501
-    bytes: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="The `.aep` file bytes.")
+    bytes: bytes
     options: Optional[AeParseOptions] = Field(default=None, description="How keyframes are parsed (custom easing intensity, ...).")
     path: Optional[StrictStr] = Field(default=None, description="The `.aep` file path (used when `bytes` is empty).")
     __properties: ClassVar[List[str]] = ["bytes", "options", "path"]
@@ -54,6 +54,19 @@ class AeParseAepRequest(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of AeParseAepRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of AeParseAepRequest from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

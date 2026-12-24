@@ -31,7 +31,7 @@ class IoStreamChunk(BaseModel):
     """
     A chunk read from a stream session.
     """ # noqa: E501
-    content: List[Annotated[int, Field(strict=True, ge=0)]] = Field(description="The bytes in this chunk.")
+    content: bytes
     done: StrictBool = Field(description="Whether the end of the stream was reached.")
     __properties: ClassVar[List[str]] = ["content", "done"]
 
@@ -45,7 +45,7 @@ class IoStreamChunk(BaseModel):
 
     def __init__(
         self,
-        content: List[int] = _MODEL_FIELD_UNSET,
+        content: bytes = _MODEL_FIELD_UNSET,
         done: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -68,6 +68,19 @@ class IoStreamChunk(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of IoStreamChunk from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of IoStreamChunk from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

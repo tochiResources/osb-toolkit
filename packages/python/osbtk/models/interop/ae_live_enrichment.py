@@ -29,7 +29,7 @@ class AeLiveEnrichment(BaseModel):
     """
     An optional static `.aep`/`.aepx` project supplied to enrich live rows.
     """ # noqa: E501
-    bytes: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="The static project bytes.")
+    bytes: bytes
     checksum: Optional[StrictStr] = Field(default=None, description="The static file's checksum, for the stale guard.")
     format: Optional[AeStaticFormat] = Field(default=None, description="The format; inferred from the path or content when absent.")
     mtime_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The static file's modification time in milliseconds, for the stale guard.", alias="mtimeMs")
@@ -57,6 +57,19 @@ class AeLiveEnrichment(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of AeLiveEnrichment from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of AeLiveEnrichment from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

@@ -226,7 +226,7 @@ class ApiClient:
         )
 
         # body
-        if body:
+        if body and getattr(self.rest_client, "_value_bridge", None) is None:
             body = self.sanitize_for_serialization(body)
 
         # request url
@@ -310,8 +310,16 @@ class ApiClient:
         # deserialize response data
         response_text = None
         return_data = None
+        bridge_response = getattr(response_data, "response", None)
+        has_payload = bool(getattr(bridge_response, "has_payload", False))
+        payload = getattr(bridge_response, "payload", None)
+        success = 200 <= response_data.status <= 299
         try:
-            if response_type in ("bytearray", "bytes"):
+            if has_payload and not success:
+                response_text = json.dumps(payload)
+            elif has_payload and response_type not in (None, "bytearray", "bytes", "file"):
+                return_data = self.__deserialize(payload, response_type)
+            elif response_type in ("bytearray", "bytes"):
                 return_data = response_data.data
             elif response_type == "file":
                 return_data = self.__deserialize_file(response_data)

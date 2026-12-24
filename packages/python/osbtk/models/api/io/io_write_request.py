@@ -31,7 +31,7 @@ class IoWriteRequest(BaseModel):
     """
     A request to write raw bytes to a file.
     """ # noqa: E501
-    content: List[Annotated[int, Field(strict=True, ge=0)]] = Field(description="The bytes to write.")
+    content: bytes
     path: StrictStr = Field(description="The destination file path.")
     __properties: ClassVar[List[str]] = ["content", "path"]
 
@@ -45,7 +45,7 @@ class IoWriteRequest(BaseModel):
 
     def __init__(
         self,
-        content: List[int] = _MODEL_FIELD_UNSET,
+        content: bytes = _MODEL_FIELD_UNSET,
         path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -68,6 +68,19 @@ class IoWriteRequest(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of IoWriteRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of IoWriteRequest from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

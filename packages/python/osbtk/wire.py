@@ -1,0 +1,309 @@
+"""Binary wire codec and raw pull transport for the osbTK native bridge.
+
+Value tags match ``crates/osb-native/src/wire.rs``:
+0 null, 1 false, 2 true, 3 i64, 4 u64, 5 f64, 6 string, 7 bytes,
+8 array, 9 map. Frames are ``[kind u8][payload_len u32 LE][payload]``.
+"""
+
+from __future__ import annotations
+
+import struct
+from dataclasses import dataclass
+from typing import Any, Iterator
+
+WIRE_PROTOCOL_VERSION = 1
+WIRE_SCHEMA_HASH = "osbtk-wire-v1"
+
+TAG_NULL = 0
+TAG_FALSE = 1
+TAG_TRUE = 2
+TAG_I64 = 3
+TAG_U64 = 4
+TAG_F64 = 5
+TAG_STR = 6
+TAG_BYTES = 7
+TAG_ARRAY = 8
+TAG_MAP = 9
+
+FRAME_RESULT = 0
+FRAME_PROGRESS = 1
+FRAME_ERROR = 2
+FRAME_END = 3
+
+
+def wire_op_id(name: str) -> int:
+    """Stable FNV-1a 32-bit operation id matching ``op_ids.rs``."""
+    value = 0x811C9DC5
+    for byte in name.encode("utf-8"):
+        value ^= byte
+        value = (value * 0x01000193) & 0xFFFFFFFF
+    return value
+
+
+def _write_len(out: bytearray, length: int) -> None:
+    if length < 0 or length > 0xFFFFFFFF:
+        raise ValueError("wire value is too large")
+    out.extend(struct.pack("<I", length))
+
+
+def _encode_into(value: Any, out: bytearray) -> None:
+    if value is None:
+        out.append(TAG_NULL)
+        return
+    if isinstance(value, bool):
+        out.append(TAG_TRUE if value else TAG_FALSE)
+        return
+    if isinstance(value, int):
+        if -(1 << 63) <= value < (1 << 63):
+            out.append(TAG_I64)
+            out.extend(struct.pack("<q", value))
+        elif 0 <= value < (1 << 64):
+            out.append(TAG_U64)
+            out.extend(struct.pack("<Q", value))
+        else:
+            raise ValueError("integer is outside the wire 64-bit range")
+        return
+    if isinstance(value, float):
+        if value != value or value in (float("inf"), float("-inf")):
+            out.append(TAG_NULL)
+        else:
+            out.append(TAG_F64)
+            out.extend(struct.pack("<d", value))
+        return
+    if isinstance(value, str):
+        encoded = value.encode("utf-8")
+        out.append(TAG_STR)
+        _write_len(out, len(encoded))
+        out.extend(encoded)
+        return
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        encoded = bytes(value)
+        out.append(TAG_BYTES)
+        _write_len(out, len(encoded))
+        out.extend(encoded)
+        return
+    if isinstance(value, (list, tuple)):
+        out.append(TAG_ARRAY)
+        _write_len(out, len(value))
+        for item in value:
+            _encode_into(item, out)
+        return
+    if isinstance(value, dict):
+        out.append(TAG_MAP)
+        _write_len(out, len(value))
+        for key, item in value.items():
+            if not isinstance(key, str):
+                raise TypeError("wire map keys must be strings")
+            encoded_key = key.encode("utf-8")
+            _write_len(out, len(encoded_key))
+            out.extend(encoded_key)
+            _encode_into(item, out)
+        return
+    # Model-like objects (e.g. pydantic models or option dataclasses) encode via to_dict.
+    to_dict = getattr(value, "to_dict", None)
+    if callable(to_dict):
+        _encode_into(to_dict(), out)
+        return
+    if hasattr(value, "value") and isinstance(getattr(value, "value"), (str, int, float, bool)):
+        _encode_into(getattr(value, "value"), out)
+        return
+    raise TypeError(f"cannot encode value of type {type(value).__name__} on the wire")
+
+
+def encode_wire_value(value: Any) -> bytes:
+    out = bytearray()
+    _encode_into(value, out)
+    return bytes(out)
+
+
+class _Reader:
+    def __init__(self, data: bytes) -> None:
+        self.data = data
+        self.offset = 0
+
+    def take(self, count: int) -> bytes:
+        end = self.offset + count
+        if count < 0 or end > len(self.data):
+            raise ValueError("truncated wire value")
+        chunk = self.data[self.offset : end]
+        self.offset = end
+        return chunk
+
+    def u8(self) -> int:
+        return self.take(1)[0]
+
+    def u32(self) -> int:
+        return struct.unpack("<I", self.take(4))[0]
+
+    def read_value(self) -> Any:
+        tag = self.u8()
+        if tag == TAG_NULL:
+            return None
+        if tag == TAG_FALSE:
+            return False
+        if tag == TAG_TRUE:
+            return True
+        if tag == TAG_I64:
+            return struct.unpack("<q", self.take(8))[0]
+        if tag == TAG_U64:
+            return struct.unpack("<Q", self.take(8))[0]
+        if tag == TAG_F64:
+            return struct.unpack("<d", self.take(8))[0]
+        if tag == TAG_STR:
+            return self.take(self.u32()).decode("utf-8")
+        if tag == TAG_BYTES:
+            return self.take(self.u32())
+        if tag == TAG_ARRAY:
+            count = self.u32()
+            return [self.read_value() for _ in range(count)]
+        if tag == TAG_MAP:
+            count = self.u32()
+            result: dict[str, Any] = {}
+            for _ in range(count):
+                key = self.take(self.u32()).decode("utf-8")
+                result[key] = self.read_value()
+            return result
+        raise ValueError(f"unknown wire value tag: {tag}")
+
+
+def decode_wire_value(data: bytes) -> Any:
+    reader = _Reader(data)
+    value = reader.read_value()
+    if reader.offset != len(data):
+        raise ValueError("wire value has trailing bytes")
+    return value
+
+
+def encode_wire_frame(kind: int, value: Any) -> bytes:
+    payload = encode_wire_value(value)
+    return struct.pack("<BI", kind & 0xFF, len(payload)) + payload
+
+
+@dataclass
+class RawFrame:
+    """One decoded operation frame."""
+
+    kind: int
+    value: Any
+
+
+def decode_wire_frames(data: bytes) -> list[RawFrame]:
+    frames: list[RawFrame] = []
+    offset = 0
+    while offset < len(data):
+        if offset + 5 > len(data):
+            raise ValueError("truncated wire frame header")
+        kind, length = struct.unpack_from("<BI", data, offset)
+        start = offset + 5
+        end = start + length
+        if end > len(data):
+            raise ValueError("truncated wire frame payload")
+        frames.append(RawFrame(kind=kind, value=decode_wire_value(data[start:end])))
+        offset = end
+    return frames
+
+
+def _error_message(value: Any) -> str:
+    if isinstance(value, dict) and isinstance(value.get("error"), str):
+        return value["error"]
+    return str(value) if value else "binary bridge operation failed"
+
+
+class RawGenerator(Iterator[RawFrame]):
+    """Pull iterator over a buffered raw binary session."""
+
+    def __init__(self, session: int) -> None:
+        self._session: int | None = session
+        self._closed = False
+
+    @classmethod
+    def open(cls, request: dict[str, Any]) -> "RawGenerator":
+        from osbtk import _native
+
+        encoded = encode_wire_value(request)
+        response = _native.call_open(encoded)
+        for frame in decode_wire_frames(response):
+            if frame.kind == FRAME_ERROR:
+                raise RuntimeError(_error_message(frame.value))
+            if frame.kind == FRAME_RESULT:
+                if isinstance(frame.value, dict) and isinstance(frame.value.get("error"), str):
+                    raise RuntimeError(frame.value["error"])
+                session = frame.value.get("session") if isinstance(frame.value, dict) else None
+                if not isinstance(session, int):
+                    raise RuntimeError("raw session open returned no session id")
+                return cls(session)
+        raise RuntimeError("raw session open returned no result frame")
+
+    def __iter__(self) -> "RawGenerator":
+        return self
+
+    def __next__(self) -> RawFrame:
+        if self._closed or self._session is None:
+            raise StopIteration
+        from osbtk import _native
+
+        data = _native.call_next(self._session)
+        if not data:
+            self.close()
+            raise StopIteration
+        frames = decode_wire_frames(data)
+        if not frames:
+            self.close()
+            raise StopIteration
+        frame = frames[0]
+        if frame.kind == FRAME_END:
+            self.close()
+            raise StopIteration
+        if frame.kind in (FRAME_RESULT, FRAME_ERROR):
+            self.close()
+        return frame
+
+    def close(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        session = self._session
+        self._session = None
+        if session is not None:
+            try:
+                from osbtk import _native
+
+                _native.call_close(session)
+            except Exception:
+                pass
+
+    def __enter__(self) -> "RawGenerator":
+        return self
+
+    def __exit__(self, *_: Any) -> None:
+        self.close()
+
+
+# Alias matching the JS runtime naming.
+RawSession = RawGenerator
+
+
+class RawClient:
+    """Raw binary bridge client: operations return frame generators/iterators."""
+
+    def __init__(self, base_request: dict[str, Any] | None = None) -> None:
+        self.base_request = dict(base_request or {})
+
+    def _merged(self, request: dict[str, Any]) -> dict[str, Any]:
+        from osbtk.bridge import filesystem_context
+
+        merged = dict(self.base_request)
+        merged.update(request)
+        merged.setdefault("filesystem", filesystem_context())
+        op = merged.pop("op", None)
+        if isinstance(op, str) and op and not op.startswith("call."):
+            merged.setdefault("opId", wire_op_id(op))
+        elif isinstance(op, str) and op:
+            merged["op"] = op
+        return merged
+
+    def open(self, request: dict[str, Any]) -> RawGenerator:
+        return RawGenerator.open(self._merged(request))
+
+    def call(self, request: dict[str, Any]) -> list[RawFrame]:
+        return list(self.open(request))

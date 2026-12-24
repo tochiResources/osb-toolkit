@@ -32,7 +32,7 @@ class AeWriteResult(BaseModel):
     """
     The result of writing an [`AeDocument`].
     """ # noqa: E501
-    bytes: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="The written bytes.")
+    bytes: bytes
     report: AeReport = Field(description="What the write changed, dropped or could not represent.")
     __properties: ClassVar[List[str]] = ["bytes", "report"]
 
@@ -66,6 +66,19 @@ class AeWriteResult(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of AeWriteResult from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of AeWriteResult from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

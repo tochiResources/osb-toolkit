@@ -28,7 +28,7 @@ class ProjectArchive(BaseModel):
     """
     An archive's bytes, or the file it was written to.
     """ # noqa: E501
-    bytes: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="The archive bytes (empty when written to `path`).")
+    bytes: bytes
     path: Optional[StrictStr] = Field(default=None, description="The file the archive was written to.")
     __properties: ClassVar[List[str]] = ["bytes", "path"]
 
@@ -52,6 +52,19 @@ class ProjectArchive(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of ProjectArchive from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of ProjectArchive from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

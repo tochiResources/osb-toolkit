@@ -32,7 +32,7 @@ class ParseBytesRequest(BaseModel):
     """
     A binary STL/GLB parsing request.
     """ # noqa: E501
-    bytes: List[Annotated[int, Field(strict=True, ge=0)]] = Field(description="The file bytes.")
+    bytes: bytes
     parse_options: Optional[ObjParseOptions] = Field(default=None, description="Parsing/material options.", alias="parseOptions")
     __properties: ClassVar[List[str]] = ["bytes", "parseOptions"]
 
@@ -46,7 +46,7 @@ class ParseBytesRequest(BaseModel):
 
     def __init__(
         self,
-        bytes: List[int] = _MODEL_FIELD_UNSET,
+        bytes: bytes = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -66,6 +66,19 @@ class ParseBytesRequest(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of ParseBytesRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of ParseBytesRequest from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.

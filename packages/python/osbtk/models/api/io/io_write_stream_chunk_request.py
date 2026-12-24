@@ -31,7 +31,7 @@ class IoWriteStreamChunkRequest(BaseModel):
     """
     A request to append a chunk to an open write stream.
     """ # noqa: E501
-    content: List[Annotated[int, Field(strict=True, ge=0)]] = Field(description="The bytes to append to the stream.")
+    content: bytes
     id: StrictStr = Field(description="The stream session id returned by `IO.openWriteStream`.")
     __properties: ClassVar[List[str]] = ["content", "id"]
 
@@ -45,7 +45,7 @@ class IoWriteStreamChunkRequest(BaseModel):
 
     def __init__(
         self,
-        content: List[int] = _MODEL_FIELD_UNSET,
+        content: bytes = _MODEL_FIELD_UNSET,
         id: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -68,6 +68,19 @@ class IoWriteStreamChunkRequest(BaseModel):
     def from_json(cls, json_str: str) -> Optional[Self]:
         """Create an instance of IoWriteStreamChunkRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
+
+    def to_wire(self) -> bytes:
+        """Return the binary wire encoding of the model."""
+        from osbtk.wire import encode_wire_value
+
+        return encode_wire_value(self.to_dict())
+
+    @classmethod
+    def from_wire(cls, data: bytes) -> Optional[Self]:
+        """Create an instance of IoWriteStreamChunkRequest from binary wire bytes"""
+        from osbtk.wire import decode_wire_value
+
+        return cls.from_dict(decode_wire_value(data))
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
