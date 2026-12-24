@@ -1154,7 +1154,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           }
         },
         "required": [
@@ -1179,7 +1180,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "id": {
             "description": "The four-character chunk id (trailing spaces trimmed).",
@@ -1233,7 +1235,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "format": {
             "oneOf": [
@@ -3068,7 +3071,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "checksum": {
             "description": "The static file's checksum, for the stale guard.",
@@ -3670,7 +3674,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "vertices": {
             "default": [],
@@ -3693,7 +3698,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "options": {
             "oneOf": [
@@ -6556,7 +6562,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "report": {
             "$ref": "#/components/schemas/AeReport",
@@ -6826,7 +6833,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "path": {
             "description": "The relative path inside the archive (forward slashes).",
@@ -51031,7 +51039,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "mimeType": {
             "description": "The blob's media type (`application/octet-stream` when omitted).",
@@ -51056,7 +51065,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           }
         },
         "required": [
@@ -51232,7 +51242,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           }
         },
         "required": [
@@ -51350,7 +51361,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "done": {
             "description": "Whether the end of the stream was reached.",
@@ -51466,7 +51478,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "path": {
             "description": "The destination file path.",
@@ -51489,7 +51502,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "filepath": {
             "description": "The resolved file path; in a browser this is reduced to its base name.",
@@ -51517,7 +51531,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "id": {
             "description": "The stream session id returned by `IO.openWriteStream`.",
@@ -61473,7 +61488,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "parseOptions": {
             "$ref": "#/components/schemas/ObjParseOptions",
@@ -61752,7 +61768,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "path": {
             "description": "The file the archive was written to.",
@@ -61806,7 +61823,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           }
         },
         "required": [
@@ -62083,7 +62101,8 @@
               "minimum": 0,
               "type": "integer"
             },
-            "type": "array"
+            "type": "array",
+            "x-osbtk-bytes": true
           },
           "manifestFile": {
             "description": "The manifest file name (`osbp.yaml` by default).",

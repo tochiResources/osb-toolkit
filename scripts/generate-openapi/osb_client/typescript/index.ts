@@ -224,7 +224,6 @@ function emitTypeScript(contract: Contract): void {
     // ---------------------------------------------------------------------
     const baseImports = [
       `import type { Configuration } from '${relativeSpecifier(baseDirSegments, ['runtime'])}';`,
-      `import { withProgress, type ProgressCallback } from '${relativeSpecifier(baseDirSegments, ['..', 'progress'])}';`,
       ...(usesLayerType && tag !== 'Layer' && !baseClientRefs.has('Layer')
         ? [
             `import type { Layer } from '${relativeSpecifier(baseDirSegments, publicClassPath('Layer'))}';`,

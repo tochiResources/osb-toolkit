@@ -22,6 +22,7 @@ pub struct ArchiveEntry {
     /// The relative path inside the archive (forward slashes).
     pub path: String,
     /// The file bytes.
+    #[serde(with = "osb_core::binary")]
     pub bytes: Vec<u8>,
 }
 

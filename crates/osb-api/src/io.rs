@@ -9,6 +9,7 @@ pub struct IoWriteRequest {
     /// The destination file path.
     pub path: String,
     /// The bytes to write.
+    #[serde(with = "crate::binary")]
     pub content: Vec<u8>,
 }
 
@@ -34,6 +35,7 @@ pub struct IoTransferRequest {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct IoReadResult {
     /// The file's bytes.
+    #[serde(with = "crate::binary")]
     pub content: Vec<u8>,
 }
 
@@ -41,6 +43,7 @@ pub struct IoReadResult {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct IoBuffer {
     /// The buffer's bytes.
+    #[serde(with = "crate::binary")]
     pub content: Vec<u8>,
 }
 
@@ -58,6 +61,7 @@ pub struct IoWriteBufferRequest {
 #[serde(rename_all = "camelCase")]
 pub struct IoBlob {
     /// The blob's bytes.
+    #[serde(with = "crate::binary")]
     pub content: Vec<u8>,
     /// The blob's media type (`application/octet-stream` when omitted).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -95,6 +99,7 @@ pub struct IoReadStreamChunkRequest {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct IoStreamChunk {
     /// The bytes in this chunk.
+    #[serde(with = "crate::binary")]
     pub content: Vec<u8>,
     /// Whether the end of the stream was reached.
     pub done: bool,
@@ -106,6 +111,7 @@ pub struct IoWriteStreamChunkRequest {
     /// The stream session id returned by `IO.openWriteStream`.
     pub id: String,
     /// The bytes to append to the stream.
+    #[serde(with = "crate::binary")]
     pub content: Vec<u8>,
 }
 
@@ -137,6 +143,7 @@ pub struct IoCreateTempDirRequest {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct IoWriteResult {
     /// The bytes that were written.
+    #[serde(with = "crate::binary")]
     pub content: Vec<u8>,
     /// The resolved file path; in a browser this is reduced to its base name.
     pub filepath: String,

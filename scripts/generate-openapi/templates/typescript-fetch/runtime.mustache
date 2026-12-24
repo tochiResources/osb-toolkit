@@ -107,7 +107,7 @@ interface FetchResponseInit {
 /** Builds a synchronous JSON response backed by a parsed JSON value. */
 export function jsonResponse(value: unknown, status: number = 200, url: string = ''): FetchResponse {
     const body = value === undefined ? null : value;
-    const text = JSON.stringify(body);
+    let text: string | undefined;
     const normalized = new Map<string, string>();
     normalized.set('content-type', 'application/json');
     const headers: FetchHeaders = {
@@ -116,6 +116,7 @@ export function jsonResponse(value: unknown, status: number = 200, url: string =
         },
     };
     const statusText = status >= 200 && status < 300 ? 'OK' : 'Error';
+    const serialize = (): string => (text ??= JSON.stringify(body));
     const response: FetchResponse = {
         status,
         statusText,
@@ -125,10 +126,10 @@ export function jsonResponse(value: unknown, status: number = 200, url: string =
             return body;
         },
         text(): string {
-            return text;
+            return serialize();
         },
         blob(): Blob {
-            return new Blob([text], { type: 'application/json' });
+            return new Blob([serialize()], { type: 'application/json' });
         },
         clone(): FetchResponse {
             return buildFetchResponse(body, { status, statusText, url, headers: Object.fromEntries(normalized) });
@@ -142,7 +143,7 @@ export function buildFetchResponse(body: unknown, init: FetchResponseInit = {}):
     const status = init.status ?? 200;
     const statusText = init.statusText ?? (status >= 200 && status < 300 ? 'OK' : 'Error');
     const url = init.url ?? '';
-    const text = typeof body === 'string' ? body : JSON.stringify(body === undefined ? null : body);
+    let text: string | undefined;
     const normalized = new Map<string, string>();
     for (const [key, headerValue] of Object.entries(init.headers ?? { 'Content-Type': 'application/json' })) {
         normalized.set(key.toLowerCase(), headerValue);
@@ -152,6 +153,8 @@ export function buildFetchResponse(body: unknown, init: FetchResponseInit = {}):
             return normalized.get(name.toLowerCase()) ?? null;
         },
     };
+    const serialize = (): string =>
+        (text ??= typeof body === 'string' ? body : JSON.stringify(body === undefined ? null : body));
     return {
         status,
         statusText,
@@ -161,10 +164,10 @@ export function buildFetchResponse(body: unknown, init: FetchResponseInit = {}):
             return typeof body === 'string' ? JSON.parse(body) : body === undefined ? null : body;
         },
         text(): string {
-            return text;
+            return serialize();
         },
         blob(): Blob {
-            return new Blob([text], { type: headers.get('Content-Type') ?? 'application/octet-stream' });
+            return new Blob([serialize()], { type: headers.get('Content-Type') ?? 'application/octet-stream' });
         },
         clone(): FetchResponse {
             return buildFetchResponse(body, {
@@ -190,12 +193,16 @@ export interface FetchParams {
     init: RequestInit;
 }
 
+/** Request-scoped progress callback passed through middleware into the bridge. */
+export const REQUEST_PROGRESS: unique symbol = Symbol('osbtk.requestProgress');
+
 export interface RequestOpts {
     path: string;
     method: HTTPMethod;
     headers: HTTPHeaders;
     query?: HTTPQuery;
     body?: HTTPBody;
+    onProgress?: (event: any) => void;
 }
 
 export function querystring(params: HTTPQuery, prefix: string = ''): string {
@@ -289,7 +296,7 @@ export function mapValues(data: any, fn: (item: any) => any) {
 }
 
 // Pass-through serializer for `any`-typed properties in form data. See #1877.
-export function anyToJSON(value: any): any {
+export function anyToWire(value: any): any {
     return value;
 }
 
@@ -434,18 +441,14 @@ function createFetchParams(configuration: Configuration, context: RequestOpts): 
         credentials: configuration.credentials,
     };
 
-    let body: any;
-    if (isFormData(initParams.body)
-        || (initParams.body instanceof URLSearchParams)
-        || isBlob(initParams.body)) {
-        body = initParams.body;
-    } else if (isJsonMime(headers['Content-Type'])) {
-        body = initParams.body === undefined ? undefined : JSON.stringify(initParams.body);
-    } else {
-        body = initParams.body;
+    const body: any = initParams.body;
+    const init = { ...initParams, body } as RequestInit & {
+        [REQUEST_PROGRESS]?: (event: any) => void;
+    };
+    if (context.onProgress) {
+        init[REQUEST_PROGRESS] = context.onProgress;
     }
-
-    return { url, init: { ...initParams, body } };
+    return { url, init };
 }
 
 function defaultFetchApi(): FetchAPI {

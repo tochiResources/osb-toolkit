@@ -17,27 +17,27 @@ export function instanceOf{{classname}}(value: any): boolean {
 /**
  * Decodes JSON data into `{{classname}}`.
  */
-export function {{classname}}FromJSON(json: any): {{classname}} {
-    return {{classname}}FromJSONTyped(json, false);
+export function {{classname}}FromWire(json: any): {{classname}} {
+    return {{classname}}FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `{{classname}}`, optionally ignoring discriminators.
  */
-export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boolean): {{classname}} {
+export function {{classname}}FromWireTyped(json: any, ignoreDiscriminator: boolean): {{classname}} {
     return json as {{classname}};
 }
 
 /**
  * Encodes `{{classname}}` as JSON-compatible data.
  */
-export function {{classname}}ToJSON(value?: {{classname}} | null): any {
+export function {{classname}}ToWire(value?: {{classname}} | null): any {
     return value as any;
 }
 
 /**
  * Encodes `{{classname}}` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function {{classname}}ToJSONTyped(value: any, ignoreDiscriminator: boolean): {{classname}} {
+export function {{classname}}ToWireTyped(value: any, ignoreDiscriminator: boolean): {{classname}} {
     return value as {{classname}};
 }

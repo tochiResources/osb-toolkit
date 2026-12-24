@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -119,6 +119,79 @@ export function generateJava(): void {
         cpSync(from, to, { force: true });
       }
     }
+    // Keep generated requests binary-first: when the configured OkHttp client
+    // carries the binary bridge, encode the typed request object straight to a
+    // wire frame request body instead of serializing JSON text on the transport.
+    const apiClientPath = join(target, 'ApiClient.java');
+    let apiClientSource = readFileSync(apiClientPath, 'utf8');
+    const importAnchor = 'import moe.tochi.osbtk.auth.Authentication;';
+    if (!apiClientSource.includes('import moe.tochi.osbtk.bridge.BridgeInterceptor;')) {
+      apiClientSource = apiClientSource.replace(
+        importAnchor,
+        [
+          'import com.google.gson.JsonElement;',
+          'import com.google.gson.JsonObject;',
+          importAnchor,
+          'import moe.tochi.osbtk.bridge.BridgeInterceptor;',
+          'import moe.tochi.osbtk.bridge.Wire;',
+        ].join('\n')
+      );
+    }
+    const oldBodyBranch = `        } else {
+            reqBody = serialize(body, contentType);
+        }`;
+    const newBodyBranch = `        } else {
+            BridgeInterceptor binaryBridge = binaryBridge();
+            String operation = path.substring(path.lastIndexOf('/') + 1);
+            if (binaryBridge != null && !BridgeInterceptor.isRawIoOp(operation)) {
+                reqBody = buildBinaryRequestBody(operation, body);
+            } else {
+                reqBody = serialize(body, contentType);
+            }
+        }`;
+    if (!apiClientSource.includes('buildBinaryRequestBody(')) {
+      if (!apiClientSource.includes(oldBodyBranch)) {
+        throw new Error('openapi: Java ApiClient binary request patch target not found');
+      }
+      apiClientSource = apiClientSource.replace(oldBodyBranch, newBodyBranch);
+      const methodAnchor = '    protected String requestBodyToString(RequestBody requestBody) throws ApiException {';
+      if (!apiClientSource.includes(methodAnchor)) {
+        throw new Error('openapi: Java ApiClient method patch target not found');
+      }
+      const helper = `    private BridgeInterceptor binaryBridge() {
+        if (httpClient == null) {
+            return null;
+        }
+        for (Interceptor interceptor : httpClient.interceptors()) {
+            if (interceptor instanceof BridgeInterceptor binary
+                    && binary.supportsBinary()) {
+                return binary;
+            }
+        }
+        return null;
+    }
+
+    private RequestBody buildBinaryRequestBody(String operation, Object body) throws ApiException {
+        final JsonElement tree;
+        try {
+            tree = JSON.getGson().toJsonTree(body);
+        } catch (RuntimeException error) {
+            throw new ApiException(error);
+        }
+        JsonObject request =
+                tree != null && tree.isJsonObject() ? tree.getAsJsonObject() : new JsonObject();
+        request.addProperty("op", operation);
+        if (!request.has("filesystem")) {
+            request.addProperty("filesystem", BridgeInterceptor.filesystemContext());
+        }
+        return RequestBody.create(
+                Wire.encode(request), MediaType.parse("application/x-osbtk-wire"));
+    }
+
+`;
+      apiClientSource = apiClientSource.replace(methodAnchor, helper + methodAnchor);
+    }
+    writeFileSync(apiClientPath, apiClientSource, 'utf8');
     emitJavaClient();
     console.log(`openapi: generated Java SDK into ${targets.java}`);
   } finally {

@@ -26,7 +26,7 @@ export type {{classname}} = {{{parent}}} & {
      * @deprecated
     {{/deprecated}}
      */
-    {{#isReadOnly}}readonly {{/isReadOnly}}{{name}}{{^required}}?{{/required}}: {{{datatypeWithEnum}}}{{#isNullable}} | null{{/isNullable}};
+    {{#isReadOnly}}readonly {{/isReadOnly}}{{name}}{{^required}}?{{/required}}: {{#vendorExtensions.x-osbtk-bytes}}Uint8Array{{/vendorExtensions.x-osbtk-bytes}}{{^vendorExtensions.x-osbtk-bytes}}{{{datatypeWithEnum}}}{{/vendorExtensions.x-osbtk-bytes}}{{#isNullable}} | null{{/isNullable}};
 {{/vendorExtensions.x-osbtk-inherited}}
 {{/vars}}
 }{{#parentIsOneOf}};{{/parentIsOneOf}}{{#hasEnums}}

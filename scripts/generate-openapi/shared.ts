@@ -120,6 +120,35 @@ export function writeSpec(): void {
       if (titles[index]) branch.title = titles[index];
     });
   }
+  const binaryFields: Record<string, string[]> = {
+    IoWriteRequest: ['content'],
+    IoReadResult: ['content'],
+    IoBuffer: ['content'],
+    IoBlob: ['content'],
+    IoStreamChunk: ['content'],
+    IoWriteStreamChunkRequest: ['content'],
+    IoWriteResult: ['content'],
+    AeParseAepRequest: ['bytes'],
+    AeDocumentParseRequest: ['bytes'],
+    AeDocumentChunk: ['data'],
+    AeDocument: ['trailer'],
+    AeWriteResult: ['bytes'],
+    ProjectArchive: ['bytes'],
+    ProjectBytesRequest: ['bytes'],
+    ProjectUnpackFolderRequest: ['bytes'],
+    ParseBytesRequest: ['bytes'],
+    ArchiveEntry: ['bytes'],
+    AeLiveEnrichment: ['bytes'],
+    AeMeshWarp: ['tail'],
+  };
+  for (const [schemaName, fields] of Object.entries(binaryFields)) {
+    const schema = document.components?.schemas?.[schemaName];
+    if (!schema) continue;
+    for (const field of fields) {
+      const property = schema.properties?.[field];
+      if (property && typeof property === 'object') property['x-osbtk-bytes'] = true;
+    }
+  }
   const spec = `${JSON.stringify(document, null, 2)}\n`;
   mkdirSync(dirname(specPath), { recursive: true });
   writeFileSync(specPath, spec, 'utf8');

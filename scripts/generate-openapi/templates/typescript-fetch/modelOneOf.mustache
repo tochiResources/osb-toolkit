@@ -5,9 +5,9 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '{{ve
 import type { {{{name}}} } from '{{path}}{{importFileExtension}}';
 import {
     instanceOf{{{name}}},
-    {{{name}}}FromJSON,
-    {{{name}}}FromJSONTyped,
-    {{{name}}}ToJSON,
+    {{{name}}}FromWire,
+    {{{name}}}FromWireTyped,
+    {{{name}}}ToWire,
 } from '{{path}}{{importFileExtension}}';
 {{/vendorExtensions.x-osbtk-ts-imports}}
 
@@ -17,14 +17,14 @@ import {
 /**
  * Decodes JSON data into `{{classname}}`.
  */
-export function {{classname}}FromJSON(json: any): {{classname}} {
-    return {{classname}}FromJSONTyped(json, false);
+export function {{classname}}FromWire(json: any): {{classname}} {
+    return {{classname}}FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `{{classname}}`, optionally ignoring discriminators.
  */
-export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boolean): {{classname}} {
+export function {{classname}}FromWireTyped(json: any, ignoreDiscriminator: boolean): {{classname}} {
     if (json == null) {
         return json;
     }
@@ -33,19 +33,19 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         return json;
     }
     if ('texturePath' in json) {
-        return StoryboardSpriteFromJSONTyped(json, true);
+        return StoryboardSpriteFromWireTyped(json, true);
     }
     if ('sprites' in json || 'identifier' in json) {
-        return StoryboardLayerFromJSONTyped(json, true);
+        return StoryboardLayerFromWireTyped(json, true);
     }
-    return {{{vendorExtensions.x-osbtk-child-node}}}FromJSONTyped(json, true);
+    return {{{vendorExtensions.x-osbtk-child-node}}}FromWireTyped(json, true);
 {{/vendorExtensions.x-osbtk-child-union}}
 {{^vendorExtensions.x-osbtk-child-union}}
 {{#discriminator}}
     switch (json['{{discriminator.propertyBaseName}}']) {
 {{#discriminator.mappedModels}}
         case '{{mappingName}}':
-            return Object.assign({}, {{modelName}}FromJSONTyped(json, true), { {{discriminator.propertyName}}: '{{mappingName}}' } as const);
+            return Object.assign({}, {{modelName}}FromWireTyped(json, true), { {{discriminator.propertyName}}: '{{mappingName}}' } as const);
 {{/discriminator.mappedModels}}
         default:
             return json;
@@ -59,7 +59,7 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     {{/-first}}
     if (instanceOf{{{.}}}(json)) {
-        return {{{.}}}FromJSONTyped(json, true);
+        return {{{.}}}FromWireTyped(json, true);
     }
     {{/oneOfModels}}
     {{#oneOfArrays}}
@@ -68,7 +68,7 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         if (json.every(item => typeof item === 'object')) {
     {{/-first}}
             if (json.every(item => instanceOf{{{.}}}(item))) {
-                return json.map(value => {{{.}}}FromJSONTyped(value, true));
+                return json.map(value => {{{.}}}FromWireTyped(value, true));
             }
     {{#-last}}
         }
@@ -190,14 +190,14 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `{{classname}}` as JSON-compatible data.
  */
-export function {{classname}}ToJSON(json: any): any {
-    return {{classname}}ToJSONTyped(json, false);
+export function {{classname}}ToWire(json: any): any {
+    return {{classname}}ToWireTyped(json, false);
 }
 
 /**
  * Encodes `{{classname}}` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function {{classname}}ToJSONTyped(value?: {{classname}} | null, ignoreDiscriminator: boolean = false): any {
+export function {{classname}}ToWireTyped(value?: {{classname}} | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -206,19 +206,19 @@ export function {{classname}}ToJSONTyped(value?: {{classname}} | null, ignoreDis
         return value;
     }
     if ('texturePath' in value) {
-        return StoryboardSpriteToJSON(value as StoryboardSprite);
+        return StoryboardSpriteToWire(value as StoryboardSprite);
     }
     if ('sprites' in value || 'identifier' in value) {
-        return StoryboardLayerToJSON(value as StoryboardLayer);
+        return StoryboardLayerToWire(value as StoryboardLayer);
     }
-    return {{{vendorExtensions.x-osbtk-child-node}}}ToJSON(value as {{{vendorExtensions.x-osbtk-child-node}}});
+    return {{{vendorExtensions.x-osbtk-child-node}}}ToWire(value as {{{vendorExtensions.x-osbtk-child-node}}});
 {{/vendorExtensions.x-osbtk-child-union}}
 {{^vendorExtensions.x-osbtk-child-union}}
 {{#discriminator}}
     switch (value['{{discriminator.propertyName}}']) {
 {{#discriminator.mappedModels}}
         case '{{mappingName}}':
-            return Object.assign({}, {{modelName}}ToJSON(value), { '{{discriminator.propertyBaseName}}': '{{mappingName}}' } as const);
+            return Object.assign({}, {{modelName}}ToWire(value), { '{{discriminator.propertyBaseName}}': '{{mappingName}}' } as const);
 {{/discriminator.mappedModels}}
         default:
             return value;
@@ -232,7 +232,7 @@ export function {{classname}}ToJSONTyped(value?: {{classname}} | null, ignoreDis
     }
     {{/-first}}
     if (instanceOf{{{.}}}(value)) {
-        return {{{.}}}ToJSON(value as {{{.}}});
+        return {{{.}}}ToWire(value as {{{.}}});
     }
     {{/oneOfModels}}
     {{#oneOfArrays}}
@@ -241,7 +241,7 @@ export function {{classname}}ToJSONTyped(value?: {{classname}} | null, ignoreDis
         if (value.every(item => typeof item === 'object')) {
     {{/-first}}
             if (value.every(item => instanceOf{{{.}}}(item))) {
-                return value.map(value => {{{.}}}ToJSON(value as {{{.}}}));
+                return value.map(value => {{{.}}}ToWire(value as {{{.}}}));
             }
     {{#-last}}
         }

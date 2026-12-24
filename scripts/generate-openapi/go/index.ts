@@ -109,6 +109,8 @@ export function generateGo(): void {
       'sdk.go',
       'sdk_test.go',
       'session.go',
+      'wire.go',
+      'wire_test.go',
     ]);
     const isHandWritten = (file: string) => goKeep.has(file) || file.startsWith('library_');
     for (const file of readdirSync(targets.go)) {

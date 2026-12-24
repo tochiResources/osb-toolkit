@@ -7,6 +7,7 @@
 
 pub mod after_effects;
 pub mod assets;
+pub mod binary;
 pub mod command_factory;
 pub mod conventions;
 pub mod curve;

@@ -59,7 +59,7 @@ pub enum VideoCodec {
 }
 
 impl VideoCodec {
-    /// The WebCodecs/Mediabunny codec family, when the browser can encode it.
+    /// The legacy browser helper's codec family name.
     pub fn web(self) -> Option<&'static str> {
         match self {
             VideoCodec::Libx264
@@ -497,8 +497,7 @@ pub struct StoryboardVideoRequest {
     pub crf: Option<u32>,
     /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
     /// The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
-    /// `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
-    /// HEVC, VP8, VP9, AV1 or ProRes).
+    /// `.mkv`, ...).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub codec: Option<VideoCodec>,
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
@@ -742,7 +741,7 @@ impl AudioCodec {
         }
     }
 
-    /// The WebCodecs/Mediabunny codec name.
+    /// The legacy browser helper's codec name.
     pub fn web(self) -> &'static str {
         match self {
             AudioCodec::Aac => "aac",

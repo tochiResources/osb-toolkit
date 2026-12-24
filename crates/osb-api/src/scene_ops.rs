@@ -239,6 +239,7 @@ pub struct Node3dCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node3dAddChildRequest {
     /// The node to update.
+    #[serde(alias = "object")]
     pub node: Node3d,
     /// The child node, storyboard sprite or storyboard layer/group to append.
     pub child: Node3dChild,
@@ -249,6 +250,7 @@ pub struct Node3dAddChildRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node3dAddChildrenRequest {
     /// The node to update.
+    #[serde(alias = "object")]
     pub node: Node3d,
     /// The child nodes, storyboard sprites and storyboard layers/groups to append.
     pub children: Vec<Node3dChild>,
@@ -516,6 +518,7 @@ pub struct Node2dCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node2dAddChildRequest {
     /// The node to update.
+    #[serde(alias = "object")]
     pub node: Node2d,
     /// The child node, storyboard sprite or storyboard layer/group to append.
     pub child: Node2dChild,
@@ -526,6 +529,7 @@ pub struct Node2dAddChildRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node2dAddChildrenRequest {
     /// The node to update.
+    #[serde(alias = "object")]
     pub node: Node2d,
     /// The child nodes, storyboard sprites and storyboard layers/groups to append.
     pub children: Vec<Node2dChild>,

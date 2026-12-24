@@ -191,9 +191,7 @@ export function tsMethod(
     info = { kind: 'effectLayerClient' };
   }
   const rawApiCall = `${clientApi}.${apiMethod}(${call})`;
-  const apiCall = option && option.properties.length > 0
-    ? `withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => ${rawApiCall})`
-    : rawApiCall;
+  const apiCall = rawApiCall;
   const asyncCall = `${callPrefix}${apiCall}`;
   if (info.kind === 'sprite') {
     statement = `        const handle = ${asyncCall};

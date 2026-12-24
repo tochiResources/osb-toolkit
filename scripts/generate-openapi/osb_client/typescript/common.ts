@@ -102,6 +102,9 @@ export function tsPropertyTypeFor(
   if (isLayerCreateOption(option, property)) {
     return `Layer | OsbLayer | string${property.nullable ? ' | null' : ''}`;
   }
+  if (property.schema?.['x-osbtk-bytes']) {
+    return `Uint8Array${property.nullable ? ' | null' : ''}`;
+  }
   if (
     property.name === 'easing' &&
     (property.refs.includes('EasingValue') ||

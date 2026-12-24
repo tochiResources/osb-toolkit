@@ -6,8 +6,8 @@ import * as runtime from '../../runtime{{importFileExtension}}';
 {{#imports}}
 import {
     type {{className}},
-    {{className}}FromJSON,
-    {{className}}ToJSON,
+    {{className}}FromWire,
+    {{className}}ToWire,
 } from '../../models/index{{importFileExtension}}';
 {{/imports}}
 
@@ -57,11 +57,12 @@ export class {{classname}} {
             },
             {{#hasBodyParam}}
             {{#bodyParam}}
-            body: {{>apisRequestBodyValue}},
+            body: {{#isFreeFormObject}}{{paramName}}{{/isFreeFormObject}}{{^isFreeFormObject}}{{dataType}}ToWire({{paramName}}){{/isFreeFormObject}},
+            onProgress: ({{paramName}} as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
             {{/bodyParam}}
             {{/hasBodyParam}}
         });
-        return {{returnBaseType}}FromJSON(response.json());
+        return {{returnBaseType}}FromWire(response.json());
     }
     {{/vendorExtensions.x-osbtk-async}}
     {{^vendorExtensions.x-osbtk-async}}
@@ -90,11 +91,12 @@ export class {{classname}} {
             },
             {{#hasBodyParam}}
             {{#bodyParam}}
-            body: {{>apisRequestBodyValue}},
+            body: {{#isFreeFormObject}}{{paramName}}{{/isFreeFormObject}}{{^isFreeFormObject}}{{dataType}}ToWire({{paramName}}){{/isFreeFormObject}},
+            onProgress: ({{paramName}} as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
             {{/bodyParam}}
             {{/hasBodyParam}}
         });
-        return {{returnBaseType}}FromJSON(response.json());
+        return {{returnBaseType}}FromWire(response.json());
     }
     {{/vendorExtensions.x-osbtk-async}}
 

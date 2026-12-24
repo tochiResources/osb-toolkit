@@ -24,6 +24,7 @@ pub struct ProjectPackRequest {
 pub struct ProjectArchive {
     /// The archive bytes (empty when written to `path`).
     #[serde(default)]
+    #[serde(with = "crate::binary")]
     pub bytes: Vec<u8>,
     /// The file the archive was written to.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -35,6 +36,7 @@ pub struct ProjectArchive {
 #[serde(rename_all = "camelCase")]
 pub struct ProjectBytesRequest {
     /// The archive bytes.
+    #[serde(with = "crate::binary")]
     pub bytes: Vec<u8>,
 }
 
@@ -81,6 +83,7 @@ pub struct ProjectPackFolderRequest {
 pub struct ProjectUnpackFolderRequest {
     /// The archive bytes (used when `path` is absent).
     #[serde(default)]
+    #[serde(with = "crate::binary")]
     pub bytes: Vec<u8>,
     /// The archive file.
     #[serde(default, skip_serializing_if = "Option::is_none")]

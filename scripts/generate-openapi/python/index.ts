@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -156,7 +156,9 @@ function annotatePythonSpec(document: any): void {
     const required = annotated ? new Set<string>(schema.required ?? []) : flattened.required;
     for (const [property, definition] of Object.entries<any>(effectiveProperties)) {
       if (!definition || typeof definition !== 'object') continue;
-      definition['x-osbtk-py-ctor-type'] = pythonType(definition);
+      definition['x-osbtk-py-ctor-type'] = definition['x-osbtk-bytes']
+        ? 'bytes'
+        : pythonType(definition);
     }
     const requiredOwn = Object.entries<any>(effectiveProperties).filter(
       ([property, definition]) =>
@@ -282,6 +284,54 @@ export function generatePython(): void {
     ]) {
       cpSync(join(source, file), join(targets.python, file));
     }
+    // Keep the generated ApiClient payload-aware so the bridge can pass typed
+    // values (including raw bytes) without JSON stringify/parse on the transport.
+    const apiClientPath = join(targets.python, 'api_client.py');
+    let apiClientSource = readFileSync(apiClientPath, 'utf8');
+    const oldDeserialize = `        # deserialize response data
+        response_text = None
+        return_data = None
+        try:
+            if response_type in ("bytearray", "bytes"):
+                return_data = response_data.data
+            elif response_type == "file":
+                return_data = self.__deserialize_file(response_data)
+            elif response_type is not None:`;
+    const newDeserialize = `        # deserialize response data
+        response_text = None
+        return_data = None
+        bridge_response = getattr(response_data, "response", None)
+        has_payload = bool(getattr(bridge_response, "has_payload", False))
+        payload = getattr(bridge_response, "payload", None)
+        success = 200 <= response_data.status <= 299
+        try:
+            if has_payload and not success:
+                response_text = json.dumps(payload)
+            elif has_payload and response_type not in (None, "bytearray", "bytes", "file"):
+                return_data = self.__deserialize(payload, response_type)
+            elif response_type in ("bytearray", "bytes"):
+                return_data = response_data.data
+            elif response_type == "file":
+                return_data = self.__deserialize_file(response_data)
+            elif response_type is not None:`;
+    if (!apiClientSource.includes(oldDeserialize)) {
+      throw new Error('openapi: Python ApiClient payload patch target not found');
+    }
+    apiClientSource = apiClientSource.replace(oldDeserialize, newDeserialize);
+    const oldBodySerialize = `        # body
+        if body:
+            body = self.sanitize_for_serialization(body)`;
+    const newBodySerialize = `        # body
+        if body and getattr(self.rest_client, "_value_bridge", None) is None:
+            body = self.sanitize_for_serialization(body)`;
+    if (!apiClientSource.includes(oldBodySerialize)) {
+      throw new Error('openapi: Python ApiClient typed body patch target not found');
+    }
+    writeFileSync(
+      apiClientPath,
+      apiClientSource.replace(oldBodySerialize, newBodySerialize),
+      'utf8'
+    );
     placementPython(targets.python);
     emitPythonClient();
     console.log(`openapi: generated Python SDK into ${targets.python}`);

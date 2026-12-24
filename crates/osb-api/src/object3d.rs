@@ -58,6 +58,7 @@ pub struct ParseObjRequest {
 #[serde(rename_all = "camelCase")]
 pub struct ParseBytesRequest {
     /// The file bytes.
+    #[serde(with = "crate::binary")]
     pub bytes: Vec<u8>,
     /// Parsing/material options.
     #[serde(default)]
