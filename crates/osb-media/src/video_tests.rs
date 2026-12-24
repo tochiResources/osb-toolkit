@@ -605,6 +605,72 @@ fn pure_rust_export_covers_mp4_mov_and_webm_codecs() {
 }
 
 #[test]
+fn pure_rust_export_embeds_metadata_and_cover_art() {
+    use craft_media::isobmff::boxes::{boxes, find};
+    let directory = osb_core::io::temp_dir_guard("osbtk-native-metadata").unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([10, 20, 30, 255]))
+        .save(directory.join("bg.png"))
+        .unwrap();
+    let audio = directory.join("song.wav");
+    let tone = craft_audio::encode(
+        &craft_audio::AudioBuffer::new(48_000, 2, 48_000),
+        &craft_audio::EncodeOptions::new(craft_audio::EncodeFormat::Wav),
+    )
+    .unwrap();
+    osb_core::io::write(&audio, &tone).unwrap();
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.wav\n\n[Metadata]\nTitle:Sound\nArtist:Test\nCreator:Mapper\nVersion:v1\nSource:src\nTags:a b\nBeatmapID:12\nBeatmapSetID:34\n\n[Events]\n0,0,\"bg.png\",0,0\n\n[TimingPoints]\n0,500,4,1,0,70,1,0\n\n[HitObjects]\n128,96,500,1,0,0:0:0:0:\n",
+    )
+    .unwrap();
+    let beatmap = osb_api::Beatmap::from(&runtime);
+    let mut request = native_request(&directory, "metadata.mp4", None);
+    request.beatmap = Some(beatmap.clone());
+    request.audio_path = Some(audio.to_string_lossy().into_owned());
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let thumbnail = osb_core::io::read(frames.thumbnail_path().unwrap()).unwrap();
+    let info = crate::native_video::export(&request, &frames).unwrap();
+    assert_eq!(info.audio_codec.as_deref(), Some("aac"));
+    let bytes = osb_core::io::read(&request.output).unwrap();
+    let file = craft_media::isobmff::open(bytes.as_slice()).unwrap();
+    assert_eq!(file.metadata.get("\u{00A9}nam"), Some("Sound"));
+    assert_eq!(file.metadata.get("\u{00A9}ART"), Some("Test"));
+    let moov = boxes(&bytes)
+        .map_while(|b| b.ok())
+        .find(|b| b.kind == b"moov")
+        .unwrap();
+    let udta = find(moov.payload, b"udta").unwrap();
+    let meta = find(udta, b"meta").unwrap();
+    let ilst = find(&meta[4..], b"ilst").unwrap();
+    let covr = find(ilst, b"covr").unwrap();
+    let data = find(covr, b"data").unwrap();
+    assert_eq!(&data[8..], thumbnail.as_slice());
+
+    let mut webm = native_request(&directory, "metadata.webm", None);
+    webm.beatmap = Some(beatmap);
+    webm.audio_path = Some(audio.to_string_lossy().into_owned());
+    let webm_frames = StoryboardFrames::new(&webm).unwrap();
+    crate::native_video::export(&webm, &webm_frames).unwrap();
+    let bytes = osb_core::io::read(&webm.output).unwrap();
+    let file = craft_media::matroska::open(bytes.as_slice()).unwrap();
+    assert_eq!(file.info.title.as_deref(), Some("Sound"));
+    let tag = &file.tags[0];
+    assert!(tag
+        .simple
+        .iter()
+        .any(|t| t.name == "TITLE" && t.string.as_deref() == Some("Sound")));
+    assert!(tag
+        .simple
+        .iter()
+        .any(|t| t.name == "ARTIST" && t.string.as_deref() == Some("Test")));
+    let attachment = file.attachments.first().unwrap();
+    assert_eq!(attachment.name, "cover.png");
+    assert_eq!(attachment.media_type, "image/png");
+    let start = attachment.data_offset as usize;
+    let end = start + attachment.data_size as usize;
+    assert_eq!(&bytes[start..end], thumbnail.as_slice());
+}
+
+#[test]
 fn pure_rust_export_covers_mp4_aac_pcm_and_webm_opus_audio() {
     use osb_api::media::AudioCodec;
     let directory = osb_core::io::temp_dir_guard("osbtk-native-audio").unwrap();

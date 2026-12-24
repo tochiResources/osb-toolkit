@@ -4,15 +4,17 @@
 //! (image sequence -> video) and extracts audio, by running the `ffmpeg`/
 //! `ffprobe` executables installed on the machine ([`tools`] finds them).
 //!
-//! WASM cannot start processes: there the storyboard frames are rendered here
-//! ([`StoryboardFrames`]) and the JavaScript host encodes them (Mediabunny in
-//! the browser, the system `ffmpeg` on Node).
+//! WASM uses the same pure-Rust media codecs and renderer; there the
+//! storyboard frames are rendered with [`StoryboardFrames`], the runtime op
+//! encodes/muxes them directly, and an explicit Node ffmpeg host is only an
+//! opt-in fallback for unsupported combinations.
 
 mod encode;
 mod frames;
 mod hitsounds;
 mod mods;
 mod native_audio;
+mod native_frames;
 mod native_video;
 mod probe;
 mod thumbnail;
@@ -22,7 +24,7 @@ mod video;
 
 use osb_api::media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
-    MediaInfoRequest, PixelFormat, VideoCodec,
+    MediaInfoRequest, PixelFormat, StoryboardVideoRequest, VideoCodec,
 };
 
 pub use frames::{export_storyboard_frames, export_storyboard_gif};
@@ -34,9 +36,10 @@ pub use video::{export_storyboard_video, StoryboardFrames};
 use std::path::Path;
 use std::process::Command;
 
-/// The error every media operation returns where no process can be started
-/// (WASM): they all run the `ffmpeg`/`ffprobe` executables.
-pub const UNSUPPORTED_IN_WASM: &str = "media operations run the ffmpeg/ffprobe executables, which WASM cannot start; use a native SDK (with ffmpeg installed) or the JavaScript SDK, whose `Media.exportStoryboardVideo` and `Media.info` encode with Mediabunny in the browser and the system ffmpeg on Node";
+/// The error returned where no media process can be started and no native
+/// codec covers an operation: use a supported format, or opt in to ffmpeg on a
+/// native/Node host (`ffmpegPath` or `Media.setTools`).
+pub const UNSUPPORTED_IN_WASM: &str = "this media operation needs an external ffmpeg/ffprobe process, which WASM cannot start; use a format covered by the native Rust codecs, or an explicit `ffmpegPath`/`ffprobePath` (or `Media.setTools`) on a native/Node host";
 
 /// `Err(UNSUPPORTED_IN_WASM)` under WASM, `Ok(())` elsewhere.
 pub(crate) fn require_processes() -> Result<(), String> {
@@ -85,16 +88,29 @@ pub fn media_info(path: &str) -> Result<MediaInfo, String> {
     })
 }
 
+fn native_fallback_allowed(request: Option<&str>, configured: Option<&str>) -> bool {
+    request.is_some_and(|value| !value.trim().is_empty())
+        || configured.is_some_and(|value| !value.trim().is_empty())
+}
+
 /// Probes a media file with the request's `ffprobe` (`Media.info`).
 ///
 /// Native container/codec readers are tried first; `ffprobe` is used only when the request names
-/// an explicit `ffprobePath` or the file is a format the native probe does not recognize.
+/// an explicit `ffprobePath` or `Media.setTools` configured a tool and the file is a format the
+/// native probe does not recognize.
 pub fn probe(request: &MediaInfoRequest) -> Result<MediaInfo, String> {
     if request.ffprobe_path.is_none() {
         match probe::probe_path(&request.path) {
             Ok(info) => return Ok(info),
             Err(native_error) => {
-                if tools::ffprobe(None).is_err() {
+                let configured = tools::tools();
+                if !native_fallback_allowed(
+                    request.ffprobe_path.as_deref(),
+                    configured
+                        .ffprobe
+                        .as_deref()
+                        .or(configured.ffmpeg.as_deref()),
+                ) {
                     return Err(native_error);
                 }
             }
@@ -156,8 +172,29 @@ fn parse_info(value: &serde_json::Value) -> MediaInfo {
 }
 
 /// Extracts frames from a video into `output_dir` as `frame_%04d.png`.
+///
+/// When no `ffmpegPath` is set, the native demuxers/decoders (`craft-media`/`craft-video`) extract
+/// MP4/MOV, WebM/MKV, AVI and MPEG streams directly to PNG without spawning `ffmpeg`. `ffmpeg`
+/// remains the fallback for unsupported containers/codecs or an explicit `ffmpegPath`.
 pub fn extract_frames(request: &ExtractFramesRequest) -> Result<FrameResult, String> {
     osb_core::io::create_dir_all(&request.output_dir).map_err(|error| error.to_string())?;
+    if request.ffmpeg_path.is_none() {
+        match native_frames::extract(request) {
+            Ok(result) => return Ok(result),
+            Err(native_error) => {
+                if !native_fallback_allowed(
+                    request.ffmpeg_path.as_deref(),
+                    tools::tools().ffmpeg.as_deref(),
+                ) {
+                    return Err(native_error);
+                }
+            }
+        }
+    }
+    extract_frames_with_ffmpeg(request)
+}
+
+fn extract_frames_with_ffmpeg(request: &ExtractFramesRequest) -> Result<FrameResult, String> {
     let ffmpeg = tools::ffmpeg(request.ffmpeg_path.as_deref())?;
     let pattern = format!(
         "{}/frame_%04d.png",
@@ -218,10 +255,43 @@ pub fn extract_frames(request: &ExtractFramesRequest) -> Result<FrameResult, Str
 }
 
 /// Encodes an image sequence into a video.
+///
+/// When no `ffmpegPath` is set and the output container/codec/pixel format is
+/// covered, the pure-Rust video encoders mux the frames directly. `ffmpeg`
+/// remains the fallback for unsupported combinations or an explicit path.
 pub fn encode_video(request: &EncodeVideoRequest) -> Result<MediaInfo, String> {
     if let Some(parent) = Path::new(&request.output).parent() {
         if !parent.as_os_str().is_empty() {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
+        }
+    }
+    if request.ffmpeg_path.is_none() {
+        if let Ok(frames) =
+            native_video::ImageSequenceFrames::open(&request.input_pattern, request.fps)
+        {
+            let video_request = StoryboardVideoRequest {
+                output: request.output.clone(),
+                width: frames.width(),
+                height: frames.height(),
+                fps: Some(request.fps),
+                codec: request.codec,
+                crf: request.crf,
+                pixel_format: request.pixel_format,
+                ..Default::default()
+            };
+            if native_video::handles(&video_request) {
+                return native_video::export_frames(&video_request, &frames, None);
+            }
+        }
+        if !native_fallback_allowed(
+            request.ffmpeg_path.as_deref(),
+            tools::tools().ffmpeg.as_deref(),
+        ) {
+            return Err(format!(
+                "Media.encodeVideo: native codecs do not cover this request (codec {:?}, output {}); set `ffmpegPath` or `Media.setTools` to use ffmpeg",
+                request.codec.unwrap_or(VideoCodec::Libx264),
+                request.output
+            ));
         }
     }
     let ffmpeg = tools::ffmpeg(request.ffmpeg_path.as_deref())?;
@@ -255,10 +325,44 @@ pub fn encode_video(request: &EncodeVideoRequest) -> Result<MediaInfo, String> {
 }
 
 /// Extracts the audio track of a media file.
+///
+/// When no `ffmpegPath` is set, native audio decoding and `craft-audio` encoding
+/// handle the common output formats without spawning `ffmpeg`; `ffmpeg` remains
+/// the fallback for unsupported containers/codecs or an explicit `ffmpegPath`.
 pub fn extract_audio(request: &ExtractAudioRequest) -> Result<(), String> {
     if let Some(parent) = Path::new(&request.output).parent() {
         if !parent.as_os_str().is_empty() {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
+        }
+    }
+    if request.ffmpeg_path.is_none() {
+        if let Some(format) = Path::new(&request.output)
+            .extension()
+            .and_then(|value| value.to_str())
+            .and_then(craft_audio::encode_format_for)
+        {
+            if let Ok(bytes) = osb_core::io::read(&request.input) {
+                let extension = Path::new(&request.input)
+                    .extension()
+                    .and_then(|value| value.to_str());
+                if let Ok((_info, buffer)) = craft_audio::decode(&bytes, extension) {
+                    let options = craft_audio::EncodeOptions::new(format);
+                    if let Ok(encoded) = craft_audio::encode(&buffer, &options) {
+                        osb_core::io::write(&request.output, &encoded)
+                            .map_err(|error| error.to_string())?;
+                        return Ok(());
+                    }
+                }
+            }
+        }
+        if !native_fallback_allowed(
+            request.ffmpeg_path.as_deref(),
+            tools::tools().ffmpeg.as_deref(),
+        ) {
+            return Err(format!(
+                "Media.extractAudio: native decoding/encoding does not cover {}; set `ffmpegPath` or `Media.setTools` to use ffmpeg",
+                request.input
+            ));
         }
     }
     let ffmpeg = tools::ffmpeg(request.ffmpeg_path.as_deref())?;

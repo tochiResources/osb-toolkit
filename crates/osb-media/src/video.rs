@@ -539,18 +539,19 @@ fn mapset_folder(path: &str) -> PathBuf {
 /// is set or the requested container/codec combination is not covered natively (for example
 /// hardware encoders or embedded thumbnails).
 pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<MediaInfo, String> {
-    if request.ffmpeg_path.is_none() && crate::native_video::handles(request) {
-        let frames = StoryboardFrames::new(request)?;
-        if frames.thumbnail_path().is_none() {
+    if request.ffmpeg_path.is_none() {
+        if crate::native_video::handles(request) {
+            let frames = StoryboardFrames::new(request)?;
             return crate::native_video::export(request, &frames);
         }
-        // Thumbnail embedding is not yet part of the native muxers: use the ffmpeg fallback
-        // when available, otherwise write the native video without the attached image.
-        if crate::tools::ffmpeg(None).is_ok() {
-            drop(frames);
-            return export_storyboard_video_with_ffmpeg(request);
+        let configured = crate::tools::tools();
+        if configured.ffmpeg.as_deref().is_none_or(|path| path.trim().is_empty()) {
+            return Err(format!(
+                "Media.exportStoryboardVideo: native codecs do not cover this request (codec {:?}, output {}); set `ffmpegPath` or `Media.setTools` to use ffmpeg",
+                request.codec,
+                request.output
+            ));
         }
-        return crate::native_video::export(request, &frames);
     }
     export_storyboard_video_with_ffmpeg(request)
 }

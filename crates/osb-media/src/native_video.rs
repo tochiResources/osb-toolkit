@@ -126,13 +126,159 @@ pub(crate) fn handles(request: &StoryboardVideoRequest) -> bool {
     true
 }
 
+/// Frame source for native video encoding (storyboard or image sequence).
+pub(crate) trait FrameSource {
+    fn fps(&self) -> f64;
+    fn frame_count(&self) -> u64;
+    fn render(&self, index: u64) -> Vec<u8>;
+    fn metadata(&self) -> Option<&VideoMetadata> {
+        None
+    }
+    fn thumbnail(&self) -> Option<&str> {
+        None
+    }
+    fn thumbnail_mime_type(&self) -> Option<&str> {
+        None
+    }
+}
+
+impl FrameSource for StoryboardFrames {
+    fn fps(&self) -> f64 {
+        StoryboardFrames::fps(self)
+    }
+
+    fn frame_count(&self) -> u64 {
+        StoryboardFrames::frame_count(self)
+    }
+
+    fn render(&self, index: u64) -> Vec<u8> {
+        StoryboardFrames::render(self, index)
+    }
+
+    fn metadata(&self) -> Option<&VideoMetadata> {
+        self.metadata.as_ref()
+    }
+
+    fn thumbnail(&self) -> Option<&str> {
+        self.thumbnail_path.as_deref()
+    }
+
+    fn thumbnail_mime_type(&self) -> Option<&str> {
+        self.thumbnail_mime_type.as_deref()
+    }
+}
+
+/// Image-sequence frame source for `Media.encodeVideo`.
+pub(crate) struct ImageSequenceFrames {
+    pattern: String,
+    fps: f64,
+    count: u64,
+    width: u32,
+    height: u32,
+}
+
+impl ImageSequenceFrames {
+    pub(crate) fn open(pattern: &str, fps: f64) -> Result<Self, String> {
+        if !(fps.is_finite() && fps > 0.0) {
+            return Err(format!("fps must be above 0, got {fps}"));
+        }
+        let first = image_sequence_path(pattern, 0);
+        let bytes = osb_core::io::read(&first).map_err(|error| format!("{first}: {error}"))?;
+        let image = image::load_from_memory(&bytes)
+            .map_err(|error| format!("{first}: {error}"))?
+            .to_rgba8();
+        let (width, height) = image.dimensions();
+        if width == 0 || height == 0 {
+            return Err(format!("{first}: empty image"));
+        }
+        let mut count = 1u64;
+        loop {
+            let path = image_sequence_path(pattern, count);
+            if !osb_core::io::is_file(&path) {
+                break;
+            }
+            count += 1;
+        }
+        Ok(Self {
+            pattern: pattern.to_string(),
+            fps,
+            count,
+            width,
+            height,
+        })
+    }
+
+    pub(crate) fn width(&self) -> u32 {
+        self.width
+    }
+
+    pub(crate) fn height(&self) -> u32 {
+        self.height
+    }
+}
+
+impl FrameSource for ImageSequenceFrames {
+    fn fps(&self) -> f64 {
+        self.fps
+    }
+
+    fn frame_count(&self) -> u64 {
+        self.count
+    }
+
+    fn render(&self, index: u64) -> Vec<u8> {
+        let path = image_sequence_path(&self.pattern, index);
+        let Ok(bytes) = osb_core::io::read(&path) else {
+            return vec![0u8; (self.width * self.height * 4) as usize];
+        };
+        let Ok(image) = image::load_from_memory(&bytes) else {
+            return vec![0u8; (self.width * self.height * 4) as usize];
+        };
+        let rgba = image.to_rgba8();
+        if rgba.dimensions() != (self.width, self.height) {
+            return vec![0u8; (self.width * self.height * 4) as usize];
+        }
+        rgba.into_raw()
+    }
+}
+
+fn image_sequence_path(pattern: &str, index: u64) -> String {
+    let Some(start) = pattern.find('%') else {
+        return pattern.to_string();
+    };
+    let rest = &pattern[start + 1..];
+    let mut digits = 0usize;
+    let mut end = 0usize;
+    while end < rest.len() && rest.as_bytes()[end].is_ascii_digit() {
+        digits = digits * 10 + usize::from(rest.as_bytes()[end] - b'0');
+        end += 1;
+    }
+    if end >= rest.len() || rest.as_bytes()[end] != b'd' {
+        return pattern.to_string();
+    }
+    let number = if digits > 0 {
+        format!("{index:0width$}", width = digits)
+    } else {
+        index.to_string()
+    };
+    format!("{}{}{}", &pattern[..start], number, &rest[end + 1..])
+}
+
 pub(crate) fn export(
     request: &StoryboardVideoRequest,
     frames: &StoryboardFrames,
 ) -> Result<MediaInfo, String> {
+    let audio = native_audio::mix_soundtrack(frames, request)?;
+    export_frames(request, frames, audio)
+}
+
+pub(crate) fn export_frames(
+    request: &StoryboardVideoRequest,
+    frames: &dyn FrameSource,
+    audio: Option<NativeAudioTrack>,
+) -> Result<MediaInfo, String> {
     let container = container_kind(&request.output)
         .ok_or_else(|| format!("unsupported video output path: {}", request.output))?;
-    let audio = native_audio::mix_soundtrack(frames, request)?;
     match container {
         ContainerKind::Mp4 | ContainerKind::Mov => {
             export_isobmff(request, frames, container, audio)
@@ -599,12 +745,273 @@ fn metadata_entries(metadata: &VideoMetadata) -> Vec<(String, String)> {
     } else {
         &metadata.artist
     };
-    push("cnam", title);
-    push("cart", artist);
-    push("ccmt", &metadata.version);
-    push("cdes", &metadata.source);
-    push("cprf", &metadata.creator);
+    push("©nam", title);
+    push("©ART", artist);
+    push("©TUN", &metadata.title_unicode);
+    push("©AUN", &metadata.artist_unicode);
+    push("©wrt", &metadata.creator);
+    if !metadata.version.is_empty() {
+        let comment = if metadata.creator.is_empty() {
+            metadata.version.clone()
+        } else {
+            format!("{} ({})", metadata.creator, metadata.version)
+        };
+        push("©cmt", &comment);
+        push("©ver", &metadata.version);
+    }
+    push("©des", &metadata.source);
+    push("©tag", &metadata.tags);
+    if metadata.beatmap_id != 0 {
+        push("©bmi", &metadata.beatmap_id.to_string());
+    }
+    if metadata.beatmap_set_id != 0 {
+        push("©bsi", &metadata.beatmap_set_id.to_string());
+    }
     entries
+}
+
+fn mp4_box(kind: &[u8; 4], payload: &[u8]) -> Result<Vec<u8>, String> {
+    let size = 8usize
+        .checked_add(payload.len())
+        .and_then(|size| u32::try_from(size).ok())
+        .ok_or_else(|| "mp4 box exceeds 4 GiB".to_string())?;
+    let mut out = Vec::with_capacity(size as usize);
+    out.extend_from_slice(&size.to_be_bytes());
+    out.extend_from_slice(kind);
+    out.extend_from_slice(payload);
+    Ok(out)
+}
+
+/// Embeds `thumbnail` as an iTunes-style `covr` item inside `moov/udta/meta/ilst`.
+///
+/// The progressive writer puts `moov` at the end of the file, so growing it does not move any
+/// sample data (`stco`/`co64` offsets stay valid).
+fn embed_mp4_cover_art(bytes: &mut Vec<u8>, thumbnail: &[u8]) -> Result<(), String> {
+    use craft_media::isobmff::boxes::boxes;
+    let moov = boxes(bytes)
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|error| format!("mp4 boxes: {error}"))?
+        .into_iter()
+        .find(|b| b.kind == b"moov")
+        .ok_or_else(|| "mp4: missing moov".to_string())?;
+    if moov.end() != bytes.len() {
+        return Err("mp4: moov is not the last box".to_string());
+    }
+    let mut hdlr_payload = Vec::new();
+    hdlr_payload.extend_from_slice(&[0u8; 4]);
+    hdlr_payload.extend_from_slice(&[0u8; 4]);
+    hdlr_payload.extend_from_slice(b"mdir");
+    hdlr_payload.extend_from_slice(b"appl");
+    hdlr_payload.extend_from_slice(&[0u8; 8]);
+    hdlr_payload.push(0);
+    let hdlr = mp4_box(b"hdlr", &hdlr_payload)?;
+    // 13 = JPEG, 14 = PNG: not 0/1, so text metadata readers skip the binary payload.
+    let data_type: u32 = if thumbnail.starts_with(&[0xFF, 0xD8]) {
+        13
+    } else {
+        14
+    };
+    let mut data_payload = Vec::with_capacity(8 + thumbnail.len());
+    data_payload.extend_from_slice(&data_type.to_be_bytes());
+    data_payload.extend_from_slice(&[0u8; 4]);
+    data_payload.extend_from_slice(thumbnail);
+    let data = mp4_box(b"data", &data_payload)?;
+    let covr = mp4_box(b"covr", &data)?;
+    let ilst = mp4_box(b"ilst", &covr)?;
+    let mut meta_payload = vec![0u8; 4];
+    meta_payload.extend_from_slice(&hdlr);
+    meta_payload.extend_from_slice(&ilst);
+    let meta = mp4_box(b"meta", &meta_payload)?;
+
+    let mut children = Vec::new();
+    let mut found_udta = false;
+    for child in boxes(moov.payload) {
+        let child = child.map_err(|error| format!("mp4 moov: {error}"))?;
+        if child.kind == b"udta" {
+            found_udta = true;
+            let mut payload = child.payload.to_vec();
+            payload.extend_from_slice(&meta);
+            children.extend_from_slice(&mp4_box(b"udta", &payload)?);
+        } else {
+            children.extend_from_slice(&moov.payload[child.range()]);
+        }
+    }
+    if !found_udta {
+        children.extend_from_slice(&mp4_box(b"udta", &meta)?);
+    }
+    let new_moov = mp4_box(b"moov", &children)?;
+    bytes.truncate(moov.offset);
+    bytes.extend_from_slice(&new_moov);
+    Ok(())
+}
+
+fn ebml_size(bytes: &[u8], pos: usize) -> Result<(u64, usize), String> {
+    let len = bytes
+        .get(pos)
+        .and_then(|&b| craft_media::matroska::ebml::vint_len(b))
+        .ok_or_else(|| "matroska: invalid EBML size".to_string())?;
+    let slice = bytes
+        .get(pos..pos + len)
+        .ok_or_else(|| "matroska: truncated EBML size".to_string())?;
+    let (size, used, unknown) = craft_media::matroska::ebml::read_vint(slice)
+        .ok_or_else(|| "matroska: invalid EBML size".to_string())?;
+    if unknown {
+        return Err("matroska: unknown-size segment".to_string());
+    }
+    Ok((size, used))
+}
+
+fn ebml_element(id: u32, payload: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(payload.len() + 12);
+    craft_media::matroska::ebml::write_id(&mut out, id);
+    craft_media::matroska::ebml::write_size(&mut out, payload.len() as u64, 1);
+    out.extend_from_slice(payload);
+    out
+}
+
+fn ebml_uint(id: u32, value: u64) -> Vec<u8> {
+    let bytes = value.to_be_bytes();
+    let first = bytes.iter().position(|&b| b != 0).unwrap_or(7);
+    ebml_element(id, &bytes[first..])
+}
+
+fn ebml_string(id: u32, value: &str) -> Vec<u8> {
+    ebml_element(id, value.as_bytes())
+}
+
+fn matroska_tags(metadata: &VideoMetadata) -> Vec<u8> {
+    use craft_media::matroska::element_ids::{
+        SIMPLE_TAG, TAG, TAG_DEFAULT, TAG_LANGUAGE, TAG_NAME, TAG_STRING, TAGS, TARGETS,
+        TARGET_TYPE_VALUE,
+    };
+    let mut simple = Vec::new();
+    let mut push = |name: &str, value: &str| {
+        if value.is_empty() {
+            return;
+        }
+        let mut tag = Vec::new();
+        tag.extend_from_slice(&ebml_string(TAG_NAME, name));
+        tag.extend_from_slice(&ebml_string(TAG_LANGUAGE, "und"));
+        tag.extend_from_slice(&ebml_uint(TAG_DEFAULT, 1));
+        tag.extend_from_slice(&ebml_string(TAG_STRING, value));
+        simple.extend_from_slice(&ebml_element(SIMPLE_TAG, &tag));
+    };
+    let title = if metadata.title.is_empty() {
+        &metadata.title_unicode
+    } else {
+        &metadata.title
+    };
+    let artist = if metadata.artist.is_empty() {
+        &metadata.artist_unicode
+    } else {
+        &metadata.artist
+    };
+    push("TITLE", title);
+    push("ARTIST", artist);
+    push("TITLE_UNICODE", &metadata.title_unicode);
+    push("ARTIST_UNICODE", &metadata.artist_unicode);
+    push("COMPOSER", &metadata.creator);
+    push("DESCRIPTION", &metadata.source);
+    push("SOURCE", &metadata.source);
+    push("VERSION", &metadata.version);
+    push("TAGS", &metadata.tags);
+    if !metadata.version.is_empty() {
+        let comment = if metadata.creator.is_empty() {
+            metadata.version.clone()
+        } else {
+            format!("{} ({})", metadata.creator, metadata.version)
+        };
+        push("COMMENT", &comment);
+    }
+    if metadata.beatmap_id != 0 {
+        push("BEATMAP_ID", &metadata.beatmap_id.to_string());
+    }
+    if metadata.beatmap_set_id != 0 {
+        push("BEATMAP_SET_ID", &metadata.beatmap_set_id.to_string());
+    }
+    let mut tag = Vec::new();
+    tag.extend_from_slice(&ebml_element(
+        TARGETS,
+        &ebml_uint(TARGET_TYPE_VALUE, 50),
+    ));
+    tag.extend_from_slice(&simple);
+    ebml_element(TAGS, &ebml_element(TAG, &tag))
+}
+
+fn matroska_cover_attachment(thumbnail: &[u8], mime: Option<&str>) -> Vec<u8> {
+    use craft_media::matroska::element_ids::{
+        ATTACHED_FILE, ATTACHMENTS, FILE_DATA, FILE_DESCRIPTION, FILE_MEDIA_TYPE, FILE_NAME,
+        FILE_UID,
+    };
+    let mime = mime
+        .filter(|mime| !mime.trim().is_empty())
+        .unwrap_or_else(|| {
+            if thumbnail.starts_with(&[0xFF, 0xD8]) {
+                "image/jpeg"
+            } else if thumbnail.starts_with(b"GIF8") {
+                "image/gif"
+            } else {
+                "image/png"
+            }
+        });
+    let extension = match mime {
+        "image/jpeg" => "jpg",
+        "image/gif" => "gif",
+        "image/bmp" => "bmp",
+        _ => "png",
+    };
+    let mut file = Vec::new();
+    file.extend_from_slice(&ebml_string(FILE_NAME, &format!("cover.{extension}")));
+    file.extend_from_slice(&ebml_string(FILE_MEDIA_TYPE, mime));
+    file.extend_from_slice(&ebml_string(FILE_DESCRIPTION, "Cover art"));
+    file.extend_from_slice(&ebml_element(FILE_DATA, thumbnail));
+    file.extend_from_slice(&ebml_uint(FILE_UID, 1));
+    let attached = ebml_element(ATTACHED_FILE, &file);
+    ebml_element(ATTACHMENTS, &attached)
+}
+
+fn append_matroska_metadata(
+    bytes: &mut Vec<u8>,
+    metadata: Option<&VideoMetadata>,
+    thumbnail: Option<&[u8]>,
+    mime: Option<&str>,
+) -> Result<(), String> {
+    use craft_media::matroska::ebml::write_size;
+    let mut append = Vec::new();
+    if let Some(metadata) = metadata {
+        append.extend_from_slice(&matroska_tags(metadata));
+    }
+    if let Some(thumbnail) = thumbnail {
+        append.extend_from_slice(&matroska_cover_attachment(thumbnail, mime));
+    }
+    if append.is_empty() {
+        return Ok(());
+    }
+    if bytes.get(..4) != Some(&[0x1A, 0x45, 0xDF, 0xA3][..]) {
+        return Err("matroska: missing EBML header".to_string());
+    }
+    let mut pos = 4usize;
+    let (header_size, used) = ebml_size(bytes, pos)?;
+    pos = pos
+        .checked_add(used)
+        .and_then(|pos| pos.checked_add(header_size as usize))
+        .ok_or_else(|| "matroska: EBML header overflows".to_string())?;
+    if bytes.get(pos..pos + 4) != Some(&[0x18, 0x53, 0x80, 0x67][..]) {
+        return Err("matroska: missing Segment".to_string());
+    }
+    pos += 4;
+    let size_field_start = pos;
+    let (_segment_size, size_len) = ebml_size(bytes, pos)?;
+    let data_start = pos + size_len;
+    bytes.extend_from_slice(&append);
+    let new_size = (bytes.len() - data_start) as u64;
+    let mut size_bytes = Vec::new();
+    write_size(&mut size_bytes, new_size, size_len);
+    if size_bytes.len() != size_len {
+        return Err("matroska: Segment size width changed".to_string());
+    }
+    bytes[size_field_start..size_field_start + size_len].copy_from_slice(&size_bytes);
+    Ok(())
 }
 
 fn trim_audio_packets(mut encoded: EncodedAudio, audio: &NativeAudioTrack) -> Vec<(Vec<u8>, u32)> {
@@ -633,7 +1040,7 @@ fn trim_audio_packets(mut encoded: EncodedAudio, audio: &NativeAudioTrack) -> Ve
 
 fn export_isobmff(
     request: &StoryboardVideoRequest,
-    frames: &StoryboardFrames,
+    frames: &dyn FrameSource,
     container: ContainerKind,
     audio: Option<NativeAudioTrack>,
 ) -> Result<MediaInfo, String> {
@@ -649,7 +1056,7 @@ fn export_isobmff(
     };
     let mut options = WriterOptions::new(brand);
     options.movie_timescale = fps_num.max(1);
-    if let Some(metadata) = &frames.metadata {
+    if let Some(metadata) = frames.metadata() {
         options.metadata = metadata_entries(metadata);
     }
     let mut mux = Mp4Writer::new(Cursor::new(Vec::new()), options)
@@ -809,10 +1216,15 @@ fn export_isobmff(
             audio_cursor += 1;
         }
     }
-    let bytes = mux
+    let mut bytes = mux
         .finish()
         .map_err(|error| format!("mp4: {error}"))?
         .into_inner();
+    if let Some(path) = frames.thumbnail() {
+        let thumbnail = osb_core::io::read(path)
+            .map_err(|error| format!("thumbnail {path}: {error}"))?;
+        embed_mp4_cover_art(&mut bytes, &thumbnail)?;
+    }
     if let Some(parent) = Path::new(&request.output).parent() {
         if !parent.as_os_str().is_empty() {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
@@ -841,7 +1253,7 @@ fn export_isobmff(
 
 fn export_matroska(
     request: &StoryboardVideoRequest,
-    frames: &StoryboardFrames,
+    frames: &dyn FrameSource,
     container: ContainerKind,
     audio: Option<NativeAudioTrack>,
 ) -> Result<MediaInfo, String> {
@@ -885,7 +1297,7 @@ fn export_matroska(
         writing_app: format!("osbTK {}", env!("CARGO_PKG_VERSION")),
         ..Default::default()
     };
-    if let Some(metadata) = &frames.metadata {
+    if let Some(metadata) = frames.metadata() {
         if !metadata.title.is_empty() {
             options.title = Some(metadata.title.clone());
         } else if !metadata.title_unicode.is_empty() {
@@ -957,10 +1369,26 @@ fn export_matroska(
         }
         audio_cursor += 1;
     }
-    let bytes = mux
+    let mut bytes = mux
         .finish()
         .map_err(|error| format!("matroska: {error}"))?
         .into_inner();
+    let metadata = frames.metadata();
+    let thumbnail = match frames.thumbnail() {
+        Some(path) => Some(
+            osb_core::io::read(path)
+                .map_err(|error| format!("thumbnail {path}: {error}"))?,
+        ),
+        None => None,
+    };
+    if metadata.is_some() || thumbnail.is_some() {
+        append_matroska_metadata(
+            &mut bytes,
+            metadata,
+            thumbnail.as_deref(),
+            frames.thumbnail_mime_type(),
+        )?;
+    }
     if let Some(parent) = Path::new(&request.output).parent() {
         if !parent.as_os_str().is_empty() {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;

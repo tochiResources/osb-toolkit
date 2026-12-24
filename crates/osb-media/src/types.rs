@@ -100,7 +100,7 @@ impl VideoMetadata {
     }
 }
 
-/// A video export's settings, resolved for a WebCodecs (Mediabunny) encoder.
+/// A video export's settings, resolved for legacy/browser codec helpers.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WebVideoSettings {
@@ -140,6 +140,6 @@ pub struct WebVideoSettings {
     /// A temporary WAV of the beatmap hitsounds already aligned to the video.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hitsound_path: Option<String>,
-    /// WebCodecs `hardwareAcceleration` hint (`prefer-hardware` or `prefer-software`).
+    /// Optional hardware-acceleration hint (`prefer-hardware` or `prefer-software`).
     pub hardware_acceleration: String,
 }
