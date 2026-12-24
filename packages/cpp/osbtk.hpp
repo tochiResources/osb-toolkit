@@ -76,6 +76,10 @@ public:
         }
         version_ = reinterpret_cast<VersionFn>(symbol("osbtk_version"));
         exec_ = reinterpret_cast<CharFn>(symbol("osbtk_exec"));
+        exec_binary_ = reinterpret_cast<BinaryFn>(symbol("osbtk_exec_binary"));
+        call_open_ = reinterpret_cast<BinaryFn>(symbol("osbtk_call_open"));
+        call_next_ = reinterpret_cast<SessionFn>(symbol("osbtk_call_next"));
+        call_close_ = reinterpret_cast<SessionFn>(symbol("osbtk_call_close"));
         exec_blob_ = reinterpret_cast<ExecBlobFn>(symbol("osbtk_exec_blob"));
         bytes_free_ = reinterpret_cast<BytesFreeFn>(symbol("osbtk_bytes_free"));
         string_free_ = reinterpret_cast<FreeFn>(symbol("osbtk_string_free"));
@@ -95,6 +99,27 @@ public:
     std::string exec(const std::string& request) const {
         const std::string prepared = with_filesystem_context(request);
         return take(exec_(prepared.c_str()));
+    }
+
+    /// Runs a binary wire request against the native bridge and returns raw
+    /// response frames.
+    std::vector<std::uint8_t> exec_binary(const std::vector<std::uint8_t>& request) const {
+        return run_binary(exec_binary_, request);
+    }
+
+    /// Opens a raw pull session for a binary wire request.
+    std::vector<std::uint8_t> call_open(const std::vector<std::uint8_t>& request) const {
+        return run_binary(call_open_, request);
+    }
+
+    /// Pulls the next frame from a raw session.
+    std::vector<std::uint8_t> call_next(std::uint32_t session) const {
+        return run_session(call_next_, session);
+    }
+
+    /// Releases a raw session slot.
+    std::vector<std::uint8_t> call_close(std::uint32_t session) const {
+        return run_session(call_close_, session);
     }
 
     /// Runs a byte-carrying IO request over the raw in-process transport.
@@ -131,6 +156,12 @@ public:
 private:
     using VersionFn = char* (*)();
     using CharFn = char* (*)(const char*);
+    using BinaryFn = int (*)(
+        const std::uint8_t*,
+        std::size_t,
+        std::uint8_t**,
+        std::size_t*);
+    using SessionFn = int (*)(std::uint32_t, std::uint8_t**, std::size_t*);
     using ExecBlobFn = int (*)(
         const char*,
         const std::uint8_t*,
@@ -147,6 +178,10 @@ private:
     void* handle_ = nullptr;
     VersionFn version_ = nullptr;
     CharFn exec_ = nullptr;
+    BinaryFn exec_binary_ = nullptr;
+    BinaryFn call_open_ = nullptr;
+    SessionFn call_next_ = nullptr;
+    SessionFn call_close_ = nullptr;
     ExecBlobFn exec_blob_ = nullptr;
     BytesFreeFn bytes_free_ = nullptr;
     FreeFn string_free_ = nullptr;
@@ -200,6 +235,34 @@ private:
         std::string result(value);
         string_free_(value);
         return result;
+    }
+
+    std::vector<std::uint8_t> take_bytes(std::uint8_t* data, std::size_t length) const {
+        if (data == nullptr || length == 0) {
+            return {};
+        }
+        std::vector<std::uint8_t> result(data, data + length);
+        bytes_free_(data, length);
+        return result;
+    }
+
+    std::vector<std::uint8_t> run_binary(
+        BinaryFn function, const std::vector<std::uint8_t>& request) const {
+        std::uint8_t* out_data = nullptr;
+        std::size_t out_len = 0;
+        function(
+            request.empty() ? nullptr : request.data(),
+            request.size(),
+            &out_data,
+            &out_len);
+        return take_bytes(out_data, out_len);
+    }
+
+    std::vector<std::uint8_t> run_session(SessionFn function, std::uint32_t session) const {
+        std::uint8_t* out_data = nullptr;
+        std::size_t out_len = 0;
+        function(session, &out_data, &out_len);
+        return take_bytes(out_data, out_len);
     }
 };
 

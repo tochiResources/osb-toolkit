@@ -4,6 +4,7 @@
 #include <string>
 
 #include "osbtk.hpp"
+#include "osbtk/sdk/wire.hpp"
 
 namespace fs = std::filesystem;
 
@@ -81,6 +82,67 @@ int main() {
         + ",\"sprite\":" + std::to_string(sprite) + ",\"time\":500}");
     if (state.find("\"x\":50") == std::string::npos) {
         return fail("runtime state: " + state);
+    }
+
+    auto hex = [](const std::vector<std::uint8_t>& bytes) {
+        static const char* digits = "0123456789abcdef";
+        std::string out;
+        for (const std::uint8_t byte : bytes) {
+            out.push_back(digits[byte >> 4]);
+            out.push_back(digits[byte & 0x0f]);
+        }
+        return out;
+    };
+    using namespace osbtk::sdk;
+    Json vector_value{Json::Object{
+        {"a", Json{Json::Array{
+            Json{1.0}, Json{"x"}, Json{true}, Json{nullptr}}}},
+        {"b", Json{-2.0}},
+        {"c", Json{1.5}},
+    }};
+    const std::string expected_vector =
+        "0903000000010000006108040000000301000000000000000601000000780200010000006203feffffffffffffff010000006305000000000000f83f";
+    if (hex(wire::encode(vector_value)) != expected_vector) {
+        return fail("wire conformance vector");
+    }
+
+    RawClient raw(lib);
+    Json version_request{Json::Object{{"op", Json{"Engine.version"}}}};
+    Json version_result = raw.result(version_request);
+    if (version_result.find("version") == nullptr) {
+        return fail("raw binary Engine.version");
+    }
+    int frame_count = 0;
+    {
+        RawGenerator generator = raw.open(version_request);
+        while (generator.has_next()) {
+            generator.next();
+            ++frame_count;
+        }
+    }
+    if (frame_count == 0) {
+        return fail("raw generator yielded no frames");
+    }
+
+    Json pack_request{Json::Object{
+        {"op", Json{"Project.pack"}},
+        {"entries", Json{Json::Array{Json{Json::Object{
+            {"path", Json{"a.txt"}},
+            {"bytes", Json{Json::Array{Json{1.0}, Json{2.0}, Json{3.0}}}},
+        }}}}},
+    }};
+    Json packed = raw.result(pack_request);
+    const Json* packed_bytes = packed.find("bytes");
+    if (packed_bytes == nullptr || !packed_bytes->is_array() || packed_bytes->array().empty()) {
+        return fail("binary Project.pack bytes");
+    }
+    Json list_request{Json::Object{
+        {"op", Json{"Project.list"}},
+        {"bytes", *packed_bytes},
+    }};
+    Json listed = raw.result(list_request);
+    if (listed.find("entries") == nullptr) {
+        return fail("binary Project.list bytes");
     }
 
     std::cout << "ok\n";

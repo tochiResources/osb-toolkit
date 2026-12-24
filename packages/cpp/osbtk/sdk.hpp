@@ -7,6 +7,7 @@
 
 #include "osbtk/sdk/json.hpp"
 #include "osbtk/sdk/types.hpp"
+#include "osbtk/sdk/wire.hpp"
 #include "osbtk/sdk/libraries/storyboarding.hpp"
 #include "osbtk/sdk/libraries/scene3d.hpp"
 #include "osbtk/sdk/libraries/curve.hpp"
