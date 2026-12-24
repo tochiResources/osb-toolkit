@@ -1,42 +1,58 @@
 #[allow(unused_imports)]
 use super::*;
+use osb_api::TextRequest;
+use super::parse_request;
 
 pub(super) fn parse_osu_op(value: &Value) -> String {
-    let Some(text) = value.get("text").and_then(Value::as_str) else {
-        return error_json("Parsing.parseOsu requires `text`");
-    };
+    match parse_request::<TextRequest>(value) {
+        Ok(request) => parse_osu_typed(&request.text),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn parse_osu_typed(text: &str) -> String {
     match parse_osu(text) {
         Ok(beatmap) => to_json(&Beatmap::from(&beatmap)),
         Err(error) => error_json(&error.to_string()),
     }
 }
 
-pub(super) fn io_import_osu_op(value: &Value) -> String {
-    let request: PathRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn io_import_osu_typed(request: PathRequest) -> String {
     match osb_runtime::mapset::parse_osu_file(&request.path) {
         Ok(beatmap) => to_json(&Beatmap::from(&beatmap)),
         Err(error) => error_json(&error.to_string()),
     }
 }
 
-pub(super) fn io_import_osb_op(value: &Value) -> String {
-    let request: PathRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn io_import_osu_op(value: &Value) -> String {
+    match parse_request::<PathRequest>(value) {
+        Ok(request) => io_import_osu_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn io_import_osb_typed(request: PathRequest) -> String {
     match osb_runtime::storyboarding::import_osb_file(&request.path) {
         Ok(storyboard) => to_json(&osb_api::Storyboard::from(&storyboard)),
         Err(error) => error_json(&error.to_string()),
     }
 }
 
+pub(super) fn io_import_osb_op(value: &Value) -> String {
+    match parse_request::<PathRequest>(value) {
+        Ok(request) => io_import_osb_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
 pub(super) fn parse_osb_op(value: &Value) -> String {
-    let Some(text) = value.get("text").and_then(Value::as_str) else {
-        return error_json("Parsing.parseOsb requires `text`");
-    };
+    match parse_request::<TextRequest>(value) {
+        Ok(request) => parse_osb_typed(&request.text),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn parse_osb_typed(text: &str) -> String {
     let mut storyboard = Storyboard::new();
     osb_runtime::storyboarding::import_osb(&mut storyboard, text);
     to_json(&ParseOsbResult {
@@ -46,19 +62,19 @@ pub(super) fn parse_osb_op(value: &Value) -> String {
 }
 
 pub(super) fn parse_storyboard_op(value: &Value) -> String {
-    let Some(text) = value.get("text").and_then(Value::as_str) else {
-        return error_json("Parsing.parseStoryboard requires `text`");
-    };
+    match parse_request::<TextRequest>(value) {
+        Ok(request) => parse_storyboard_typed(&request.text),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn parse_storyboard_typed(text: &str) -> String {
     let mut storyboard = Storyboard::new();
     osb_runtime::storyboarding::import_osb(&mut storyboard, text);
     to_json(&osb_api::Storyboard::from(&storyboard))
 }
 
-pub(super) fn inject_osu_events_op(value: &Value) -> String {
-    let request: osb_api::InjectOsuEventsRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn inject_osu_events_typed(request: osb_api::InjectOsuEventsRequest) -> String {
     let export = request
         .export_settings
         .as_ref()
@@ -72,35 +88,51 @@ pub(super) fn inject_osu_events_op(value: &Value) -> String {
     })
 }
 
-pub(super) fn export_osu_op(value: &Value) -> String {
-    let request: ExportOsuRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn inject_osu_events_op(value: &Value) -> String {
+    match parse_request::<osb_api::InjectOsuEventsRequest>(value) {
+        Ok(request) => inject_osu_events_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn export_osu_typed(request: ExportOsuRequest) -> String {
     let runtime = request.beatmap.to_runtime();
     to_json(&ExportOsuResult {
         text: osb_runtime::mapset::export_osu(&runtime),
     })
 }
 
-pub(super) fn import_osz_op(value: &Value) -> String {
-    let request: OszImportRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn export_osu_op(value: &Value) -> String {
+    match parse_request::<ExportOsuRequest>(value) {
+        Ok(request) => export_osu_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn import_osz_typed(request: OszImportRequest) -> String {
     match osb_runtime::mapset::import_osz(&request.path, &request.output_dir) {
         Ok(manifest) => to_json(&manifest),
         Err(error) => error_json(&error),
     }
 }
 
-pub(super) fn export_osz_op(value: &Value) -> String {
-    let request: OszExportRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn import_osz_op(value: &Value) -> String {
+    match parse_request::<OszImportRequest>(value) {
+        Ok(request) => import_osz_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn export_osz_typed(request: OszExportRequest) -> String {
     match osb_runtime::mapset::export_osz(&request.output, &request.files) {
         Ok(manifest) => to_json(&manifest),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn export_osz_op(value: &Value) -> String {
+    match parse_request::<OszExportRequest>(value) {
+        Ok(request) => export_osz_typed(request),
         Err(error) => error_json(&error),
     }
 }

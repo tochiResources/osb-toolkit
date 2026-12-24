@@ -1,10 +1,7 @@
 #[allow(unused_imports)]
 use super::*;
 
-pub(super) fn diagnose_osb_op(value: &Value) -> String {
-    let Some(text) = value.get("text").and_then(Value::as_str) else {
-        return error_json("diagnoseOsb requires `text`");
-    };
+pub(super) fn diagnose_osb_typed(text: &str) -> String {
     let mut storyboard = Storyboard::new();
     osb_runtime::storyboarding::import_osb(&mut storyboard, text);
     let mut diagnostics = osb_runtime::diagnostics::diagnose_storyboard(&storyboard);
@@ -12,10 +9,14 @@ pub(super) fn diagnose_osb_op(value: &Value) -> String {
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
 }
 
-pub(super) fn diagnose_osu_op(value: &Value) -> String {
-    let Some(text) = value.get("text").and_then(Value::as_str) else {
-        return error_json("diagnoseOsu requires `text`");
-    };
+pub(super) fn diagnose_osb_op(value: &Value) -> String {
+    match parse_request::<osb_api::TextRequest>(value) {
+        Ok(request) => diagnose_osb_typed(&request.text),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn diagnose_osu_typed(text: &str) -> String {
     match parse_osu(text) {
         Ok(beatmap) => {
             let diagnostics = osb_runtime::diagnostics::diagnose_beatmap(&beatmap);
@@ -25,21 +26,31 @@ pub(super) fn diagnose_osu_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn diagnose_storyboard_model_op(value: &Value) -> String {
-    let request: osb_api::runtime_classes::DiagnoseStoryboardRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn diagnose_osu_op(value: &Value) -> String {
+    match parse_request::<osb_api::TextRequest>(value) {
+        Ok(request) => diagnose_osu_typed(&request.text),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn diagnose_storyboard_model_typed(
+    request: osb_api::runtime_classes::DiagnoseStoryboardRequest,
+) -> String {
     let storyboard = request.storyboard.to_runtime();
     let diagnostics = osb_runtime::diagnostics::diagnose_storyboard(&storyboard);
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
 }
 
-pub(super) fn frame_stats_op(value: &Value) -> String {
-    let request: osb_api::runtime_classes::FrameStatsRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn diagnose_storyboard_model_op(value: &Value) -> String {
+    match parse_request::<osb_api::runtime_classes::DiagnoseStoryboardRequest>(value) {
+        Ok(request) => diagnose_storyboard_model_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn frame_stats_typed(
+    request: osb_api::runtime_classes::FrameStatsRequest,
+) -> String {
     let storyboard = request.storyboard.to_runtime();
     let options = request.options.unwrap_or_default();
     let report = osb_runtime::diagnostics::analyze_frames(&storyboard, &options);
@@ -51,12 +62,24 @@ pub(super) fn frame_stats_op(value: &Value) -> String {
     })
 }
 
-pub(super) fn diagnose_beatmap_model_op(value: &Value) -> String {
-    let request: osb_api::runtime_classes::DiagnoseBeatmapRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn frame_stats_op(value: &Value) -> String {
+    match parse_request::<osb_api::runtime_classes::FrameStatsRequest>(value) {
+        Ok(request) => frame_stats_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn diagnose_beatmap_model_typed(
+    request: osb_api::runtime_classes::DiagnoseBeatmapRequest,
+) -> String {
     let beatmap = request.beatmap.to_runtime();
     let diagnostics = osb_runtime::diagnostics::diagnose_beatmap(&beatmap);
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
+}
+
+pub(super) fn diagnose_beatmap_model_op(value: &Value) -> String {
+    match parse_request::<osb_api::runtime_classes::DiagnoseBeatmapRequest>(value) {
+        Ok(request) => diagnose_beatmap_model_typed(request),
+        Err(error) => error_json(&error),
+    }
 }

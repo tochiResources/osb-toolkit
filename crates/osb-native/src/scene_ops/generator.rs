@@ -1,8 +1,7 @@
 #[allow(unused_imports)]
 use super::*;
 
-pub(super) fn node3d_sprite(value: &Value) -> Result<Node3d, String> {
-    let request: Sprite3dCreateRequest = parse(value)?;
+pub(super) fn node3d_sprite_typed(request: Sprite3dCreateRequest) -> Result<Node3d, String> {
     let mut node = empty_node3d();
     node.name = request.name;
     node.kind = Some(osb_api::storyboarding3d::Node3dKind::Sprite);
@@ -28,12 +27,15 @@ pub(super) fn node3d_sprite(value: &Value) -> Result<Node3d, String> {
     Ok(node)
 }
 
-pub fn scene2d_create_sprite(value: &Value) -> String {
-    let request: Sprite2dCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    to_json(&osb_api::storyboarding2d::Node2d {
+pub(super) fn node3d_sprite(value: &Value) -> Result<Node3d, String> {
+    let request = parse::<Sprite3dCreateRequest>(value)?;
+    node3d_sprite_typed(request)
+}
+
+pub(super) fn scene2d_sprite_node(
+    request: Sprite2dCreateRequest,
+) -> osb_api::storyboarding2d::Node2d {
+    osb_api::storyboarding2d::Node2d {
         name: request.name,
         sprite: Some(osb_api::storyboarding2d::Sprite2d {
             texture_path: request.texture_path,
@@ -51,7 +53,18 @@ pub fn scene2d_create_sprite(value: &Value) -> String {
         dof_sprites: request.dof_sprites,
         lod_sprites: request.lod_sprites,
         ..Default::default()
-    })
+    }
+}
+
+pub fn scene2d_create_sprite_typed(request: Sprite2dCreateRequest) -> String {
+    to_json(&scene2d_sprite_node(request))
+}
+
+pub fn scene2d_create_sprite(value: &Value) -> String {
+    match parse::<Sprite2dCreateRequest>(value) {
+        Ok(request) => scene2d_create_sprite_typed(request),
+        Err(error) => error_json(&error),
+    }
 }
 
 pub fn scene3d_create_sprite(value: &Value) -> String {
@@ -61,11 +74,7 @@ pub fn scene3d_create_sprite(value: &Value) -> String {
     }
 }
 
-pub fn generator_create_scene2d(value: &Value) -> String {
-    let request: SceneCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn generator_create_scene2d_typed(request: SceneCreateRequest) -> String {
     let mut scene = osb_api::storyboarding2d::Scene2d {
         name: request.name,
         index: request.index,
@@ -75,11 +84,14 @@ pub fn generator_create_scene2d(value: &Value) -> String {
     to_json(&scene)
 }
 
-pub fn generator_create_scene3d(value: &Value) -> String {
-    let request: SceneCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn generator_create_scene2d(value: &Value) -> String {
+    match parse::<SceneCreateRequest>(value) {
+        Ok(request) => generator_create_scene2d_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn generator_create_scene3d_typed(request: SceneCreateRequest) -> String {
     let mut scene = Scene3d {
         name: request.name,
         index: request.index,
@@ -89,11 +101,14 @@ pub fn generator_create_scene3d(value: &Value) -> String {
     to_json(&scene)
 }
 
-pub fn generator_generate_scene(value: &Value) -> String {
-    let request: SceneGenerateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn generator_create_scene3d(value: &Value) -> String {
+    match parse::<SceneCreateRequest>(value) {
+        Ok(request) => generator_create_scene3d_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn generator_generate_scene_typed(request: SceneGenerateRequest) -> String {
     let options = request.resolve();
     let sampling = crate::generate::bake_sampling(&osb_api::CommandSampling::default(), &options);
     let baked = if let Some(scene) = request.scene.scene2d {
@@ -115,6 +130,13 @@ pub fn generator_generate_scene(value: &Value) -> String {
             crate::generate::apply_easing_bake_to_storyboard(&mut storyboard, &sampling, &options);
             to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
         }
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn generator_generate_scene(value: &Value) -> String {
+    match parse::<SceneGenerateRequest>(value) {
+        Ok(request) => generator_generate_scene_typed(request),
         Err(error) => error_json(&error),
     }
 }
@@ -167,8 +189,9 @@ pub(crate) fn bake_scene3d(
     Ok(world.bake(&options, &scene2d_options(sampling)))
 }
 
-pub fn generator_node2d_value(value: &Value) -> Result<osb_api::storyboarding2d::Node2d, String> {
-    let request: Node2dCreateRequest = parse(value)?;
+pub fn generator_node2d_value_typed(
+    request: Node2dCreateRequest,
+) -> Result<osb_api::storyboarding2d::Node2d, String> {
     Ok(osb_api::storyboarding2d::Node2d {
         name: request.name,
         layer: request.layer,
@@ -176,8 +199,12 @@ pub fn generator_node2d_value(value: &Value) -> Result<osb_api::storyboarding2d:
     })
 }
 
-pub fn generator_node3d_value(value: &Value) -> Result<Node3d, String> {
-    let request: Node3dCreateRequest = parse(value)?;
+pub fn generator_node2d_value(value: &Value) -> Result<osb_api::storyboarding2d::Node2d, String> {
+    let request = parse::<Node2dCreateRequest>(value)?;
+    generator_node2d_value_typed(request)
+}
+
+pub fn generator_node3d_value_typed(request: Node3dCreateRequest) -> Result<Node3d, String> {
     Ok(Node3d {
         kind: Some(osb_api::storyboarding3d::Node3dKind::Group),
         name: request.name,
@@ -186,8 +213,27 @@ pub fn generator_node3d_value(value: &Value) -> Result<Node3d, String> {
     })
 }
 
+pub fn generator_node3d_value(value: &Value) -> Result<Node3d, String> {
+    let request = parse::<Node3dCreateRequest>(value)?;
+    generator_node3d_value_typed(request)
+}
+
+pub fn generator_create_node2d_typed(request: Node2dCreateRequest) -> String {
+    match generator_node2d_value_typed(request) {
+        Ok(node) => to_json(&node),
+        Err(error) => error_json(&error),
+    }
+}
+
 pub fn generator_create_node2d(value: &Value) -> String {
     match generator_node2d_value(value) {
+        Ok(node) => to_json(&node),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn generator_create_node3d_typed(request: Node3dCreateRequest) -> String {
+    match generator_node3d_value_typed(request) {
         Ok(node) => to_json(&node),
         Err(error) => error_json(&error),
     }
@@ -271,10 +317,9 @@ pub(crate) fn empty_node3d() -> Node3d {
     }
 }
 
-pub fn generator_camera2d_value(
-    value: &Value,
+pub fn generator_camera2d_value_typed(
+    request: GeneratorCamera2dCreateRequest,
 ) -> Result<osb_api::storyboarding2d::Camera2d, String> {
-    let request: GeneratorCamera2dCreateRequest = parse(value)?;
     Ok(osb_api::storyboarding2d::Camera2d {
         name: request.name,
         index: request.index,
@@ -282,8 +327,16 @@ pub fn generator_camera2d_value(
     })
 }
 
-pub fn generator_camera3d_value(value: &Value) -> Result<Camera3d, String> {
-    let request: GeneratorCamera3dCreateRequest = parse(value)?;
+pub fn generator_camera2d_value(
+    value: &Value,
+) -> Result<osb_api::storyboarding2d::Camera2d, String> {
+    let request = parse::<GeneratorCamera2dCreateRequest>(value)?;
+    generator_camera2d_value_typed(request)
+}
+
+pub fn generator_camera3d_value_typed(
+    request: GeneratorCamera3dCreateRequest,
+) -> Result<Camera3d, String> {
     Ok(Camera3d {
         name: request.name,
         index: request.index,
@@ -293,8 +346,27 @@ pub fn generator_camera3d_value(value: &Value) -> Result<Camera3d, String> {
     })
 }
 
+pub fn generator_camera3d_value(value: &Value) -> Result<Camera3d, String> {
+    let request = parse::<GeneratorCamera3dCreateRequest>(value)?;
+    generator_camera3d_value_typed(request)
+}
+
+pub fn generator_create_camera2d_typed(request: GeneratorCamera2dCreateRequest) -> String {
+    match generator_camera2d_value_typed(request) {
+        Ok(camera) => to_json(&camera),
+        Err(error) => error_json(&error),
+    }
+}
+
 pub fn generator_create_camera2d(value: &Value) -> String {
     match generator_camera2d_value(value) {
+        Ok(camera) => to_json(&camera),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn generator_create_camera3d_typed(request: GeneratorCamera3dCreateRequest) -> String {
+    match generator_camera3d_value_typed(request) {
         Ok(camera) => to_json(&camera),
         Err(error) => error_json(&error),
     }

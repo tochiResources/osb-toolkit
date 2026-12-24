@@ -7,11 +7,7 @@ pub(super) fn camera3d_from_api(input: &Camera3d) -> Result<RuntimeCamera3d, Str
     Ok(osb_runtime::storyboarding3d::build_camera(&runtime))
 }
 
-pub fn camera3d_state_at(value: &Value) -> String {
-    let request: Camera3dStateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn camera3d_state_at_typed(request: Camera3dStateRequest) -> String {
     let camera = match camera3d_from_api(&request.camera) {
         Ok(camera) => camera,
         Err(error) => return error_json(&error),
@@ -34,11 +30,14 @@ pub fn camera3d_state_at(value: &Value) -> String {
     })
 }
 
-pub fn object3d_state_at(value: &Value) -> String {
-    let request: Object3dStateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn camera3d_state_at(value: &Value) -> String {
+    match parse::<Camera3dStateRequest>(value) {
+        Ok(request) => camera3d_state_at_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn object3d_state_at_typed(request: Object3dStateRequest) -> String {
     let node_json = match serde_json::to_value(request.node) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
@@ -78,11 +77,14 @@ pub fn object3d_state_at(value: &Value) -> String {
     })
 }
 
-pub fn object3d_rotation_flip(value: &Value) -> String {
-    let request: Object3dRotationFlipRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn object3d_state_at(value: &Value) -> String {
+    match parse::<Object3dStateRequest>(value) {
+        Ok(request) => object3d_state_at_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn object3d_rotation_flip_typed(request: Object3dRotationFlipRequest) -> String {
     let mut state = request.state;
     if request.flip.unwrap_or(false) {
         state.rotation_xyz = -state.rotation_xyz;
@@ -90,11 +92,14 @@ pub fn object3d_rotation_flip(value: &Value) -> String {
     to_json(&state)
 }
 
-pub fn camera3d_to_screen_space(value: &Value) -> String {
-    let request: Camera3dToScreenSpaceRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn object3d_rotation_flip(value: &Value) -> String {
+    match parse::<Object3dRotationFlipRequest>(value) {
+        Ok(request) => object3d_rotation_flip_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn camera3d_to_screen_space_typed(request: Camera3dToScreenSpaceRequest) -> String {
     let transformed = request
         .transform
         .transform_vec4(osb_runtime::math::Vec4::new(
@@ -124,22 +129,28 @@ pub fn camera3d_to_screen_space(value: &Value) -> String {
     ))
 }
 
-pub fn camera3d_linearize_z(value: &Value) -> String {
-    let request: Camera3dLinearizeZRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn camera3d_to_screen_space(value: &Value) -> String {
+    match parse::<Camera3dToScreenSpaceRequest>(value) {
+        Ok(request) => camera3d_to_screen_space_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn camera3d_linearize_z_typed(request: Camera3dLinearizeZRequest) -> String {
     let camera = request.camera;
     let z = (2.0 * camera.near_clip)
         / (camera.far_clip + camera.near_clip - request.z * (camera.far_clip - camera.near_clip));
     to_json(&osb_api::response::ScalarResult { value: z })
 }
 
-pub fn node2d_add_child(value: &Value) -> String {
-    let request: Node2dAddChildRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn camera3d_linearize_z(value: &Value) -> String {
+    match parse::<Camera3dLinearizeZRequest>(value) {
+        Ok(request) => camera3d_linearize_z_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn node2d_add_child_typed(request: Node2dAddChildRequest) -> String {
     let mut node = request.node;
     node.reindex_children();
     let mut child = osb_api::convert_node2d_child(request.child);
@@ -148,11 +159,14 @@ pub fn node2d_add_child(value: &Value) -> String {
     to_json(&node)
 }
 
-pub fn node2d_add_children(value: &Value) -> String {
-    let request: Node2dAddChildrenRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn node2d_add_child(value: &Value) -> String {
+    match parse::<Node2dAddChildRequest>(value) {
+        Ok(request) => node2d_add_child_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn node2d_add_children_typed(request: Node2dAddChildrenRequest) -> String {
     let mut node = request.node;
     node.reindex_children();
     for child in request.children {
@@ -164,11 +178,14 @@ pub fn node2d_add_children(value: &Value) -> String {
     to_json(&node)
 }
 
-pub fn node2d_time_range(value: &Value) -> String {
-    let request: Node2dTimeRangeRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn node2d_add_children(value: &Value) -> String {
+    match parse::<Node2dAddChildrenRequest>(value) {
+        Ok(request) => node2d_add_children_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn node2d_time_range_typed(request: Node2dTimeRangeRequest) -> String {
     let node_value = match serde_json::to_value(request.node) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
@@ -184,11 +201,14 @@ pub fn node2d_time_range(value: &Value) -> String {
     to_json(&TimeRangeResult { start, end })
 }
 
-pub fn object2d_state_at(value: &Value) -> String {
-    let request: Object2dStateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn node2d_time_range(value: &Value) -> String {
+    match parse::<Node2dTimeRangeRequest>(value) {
+        Ok(request) => node2d_time_range_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn object2d_state_at_typed(request: Object2dStateRequest) -> String {
     let node_value = match serde_json::to_value(request.node) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
@@ -213,11 +233,14 @@ pub fn object2d_state_at(value: &Value) -> String {
     })
 }
 
-pub fn camera2d_state_at(value: &Value) -> String {
-    let request: Camera2dStateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn object2d_state_at(value: &Value) -> String {
+    match parse::<Object2dStateRequest>(value) {
+        Ok(request) => object2d_state_at_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn camera2d_state_at_typed(request: Camera2dStateRequest) -> String {
     let camera_value = match serde_json::to_value(request.camera) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
@@ -242,4 +265,11 @@ pub fn camera2d_state_at(value: &Value) -> String {
             .vec2_at(time)
             .unwrap_or(osb_runtime::math::Vec2::ONE),
     })
+}
+
+pub fn camera2d_state_at(value: &Value) -> String {
+    match parse::<Camera2dStateRequest>(value) {
+        Ok(request) => camera2d_state_at_typed(request),
+        Err(error) => error_json(&error),
+    }
 }

@@ -64,8 +64,13 @@ pub(super) fn project_json<T: serde::Serialize>(result: osb_project::ProjectResu
 }
 
 pub(super) fn project_pack(value: &Value) -> String {
-    use osb_api::project::{ProjectArchive, ProjectPackRequest};
+    use osb_api::project::ProjectPackRequest;
     let request: ProjectPackRequest = request!(value);
+    project_pack_typed(request)
+}
+
+pub(crate) fn project_pack_typed(request: osb_api::project::ProjectPackRequest) -> String {
+    use osb_api::project::ProjectArchive;
     project_json(
         osb_project::container::pack(&request.entries, request.level)
             .map(|bytes| ProjectArchive { bytes, path: None }),
@@ -73,8 +78,12 @@ pub(super) fn project_pack(value: &Value) -> String {
 }
 
 pub(super) fn project_unpack(value: &Value) -> String {
-    use osb_api::project::{ProjectArchiveEntries, ProjectBytesRequest};
-    let request: ProjectBytesRequest = request!(value);
+    let request: osb_api::project::ProjectBytesRequest = request!(value);
+    project_unpack_typed(request)
+}
+
+pub(crate) fn project_unpack_typed(request: osb_api::project::ProjectBytesRequest) -> String {
+    use osb_api::project::ProjectArchiveEntries;
     project_json(
         osb_project::container::unpack(&request.bytes)
             .map(|entries| ProjectArchiveEntries { entries }),
@@ -82,8 +91,12 @@ pub(super) fn project_unpack(value: &Value) -> String {
 }
 
 pub(super) fn project_list(value: &Value) -> String {
-    use osb_api::project::{ProjectArchiveListing, ProjectBytesRequest};
-    let request: ProjectBytesRequest = request!(value);
+    let request: osb_api::project::ProjectBytesRequest = request!(value);
+    project_list_typed(request)
+}
+
+pub(crate) fn project_list_typed(request: osb_api::project::ProjectBytesRequest) -> String {
+    use osb_api::project::ProjectArchiveListing;
     project_json(
         osb_project::container::list(&request.bytes)
             .map(|entries| ProjectArchiveListing { entries }),
@@ -91,8 +104,14 @@ pub(super) fn project_list(value: &Value) -> String {
 }
 
 pub(super) fn project_pack_folder(value: &Value) -> String {
-    use osb_api::project::{ProjectArchive, ProjectPackFolderRequest};
-    let request: ProjectPackFolderRequest = request!(value);
+    let request: osb_api::project::ProjectPackFolderRequest = request!(value);
+    project_pack_folder_typed(request)
+}
+
+pub(crate) fn project_pack_folder_typed(
+    request: osb_api::project::ProjectPackFolderRequest,
+) -> String {
+    use osb_api::project::ProjectArchive;
     let packed = osb_project::package::pack(
         std::path::Path::new(&request.root),
         request.manifest_file.as_deref(),
@@ -128,6 +147,12 @@ fn output_parent(output: &str) -> Option<&str> {
 
 pub(super) fn project_unpack_folder(value: &Value) -> String {
     let request: osb_api::project::ProjectUnpackFolderRequest = request!(value);
+    project_unpack_folder_typed(request)
+}
+
+pub(crate) fn project_unpack_folder_typed(
+    request: osb_api::project::ProjectUnpackFolderRequest,
+) -> String {
     let bytes = match &request.path {
         Some(path) => match osb_core::io::read(path) {
             Ok(bytes) => bytes,

@@ -21,6 +21,8 @@ fn probes_and_extracts_media() {
             "lavfi",
             "-i",
             "testsrc=duration=1:size=32x32:rate=10",
+            "-pix_fmt",
+            "yuv420p",
             clip.to_str().unwrap(),
         ])
         .status()

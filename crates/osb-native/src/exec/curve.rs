@@ -1,52 +1,47 @@
 #[allow(unused_imports)]
 use super::*;
 
-pub(super) fn easing_value(value: &Value) -> String {
-    let t = value.get("t").and_then(Value::as_f64).unwrap_or(0.0) as f32;
+pub(super) fn apply_easing_typed(request: osb_api::ApplyEasingRequest) -> String {
     to_json(&EasingResult {
-        value: crate::json::easing_value(value).apply(t) as f64,
+        value: request.easing.apply(request.t as f32) as f64,
     })
 }
 
-pub(super) fn fft_op(value: &Value) -> String {
-    let Some(path) = value.get("path").and_then(Value::as_str) else {
-        return error_json("fft requires `path`");
-    };
-    let time = value.get("time").and_then(Value::as_f64).unwrap_or(0.0);
-    let magnitudes = value
-        .get("magnitudes")
-        .and_then(Value::as_u64)
-        .unwrap_or(64) as usize;
-    let easing = crate::json::easing(value);
-    let cutoff = value.get("cutoff").and_then(Value::as_f64).unwrap_or(0.0);
-    let frequency_cutoff = value.get("frequencyCutoff").and_then(Value::as_f64);
-    let split_channels = value.get("splitChannels").and_then(Value::as_bool);
-    let stretch = value.get("stretch").and_then(Value::as_f64);
-    let floating_point_values = value
-        .get("floatingPointValues")
-        .and_then(Value::as_u64)
-        .map(|count| count as usize);
-    let length_multiplier = value
-        .get("lengthMultiplier")
-        .and_then(Value::as_u64)
-        .map(|count| count as usize);
-    let advanced = frequency_cutoff.is_some()
-        || split_channels.is_some()
-        || stretch.is_some()
-        || floating_point_values.is_some()
-        || length_multiplier.is_some();
-    match AudioBuffer::from_wav_file(path) {
+pub(super) fn easing_value_typed(request: osb_api::EasingValueRequest) -> String {
+    to_json(&EasingResult {
+        value: request.easing.apply(request.t as f32) as f64,
+    })
+}
+
+pub(super) fn easing_value(value: &Value) -> String {
+    match parse_request::<osb_api::EasingValueRequest>(value) {
+        Ok(request) => easing_value_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn fft_typed(request: osb_api::FftRequest) -> String {
+    let time = request.time.unwrap_or(0.0);
+    let magnitudes = request.magnitudes.unwrap_or(64);
+    let easing = request.easing.unwrap_or_default();
+    let cutoff = request.cutoff.unwrap_or(0.0);
+    let advanced = request.frequency_cutoff.is_some()
+        || request.split_channels.is_some()
+        || request.stretch.is_some()
+        || request.floating_point_values.is_some()
+        || request.length_multiplier.is_some();
+    match AudioBuffer::from_wav_file(&request.path) {
         Ok(audio) => {
             let magnitudes = if advanced {
                 audio.get_fft_advanced(
                     time,
                     magnitudes,
                     easing,
-                    frequency_cutoff.unwrap_or(0.0),
-                    split_channels.unwrap_or(false),
-                    stretch.unwrap_or(1.0),
-                    floating_point_values.unwrap_or(1024),
-                    length_multiplier.unwrap_or(10),
+                    request.frequency_cutoff.unwrap_or(0.0),
+                    request.split_channels.unwrap_or(false),
+                    request.stretch.unwrap_or(1.0),
+                    request.floating_point_values.unwrap_or(1024),
+                    request.length_multiplier.unwrap_or(10),
                 )
             } else {
                 audio.get_fft(time, magnitudes, easing, cutoff)
@@ -54,6 +49,13 @@ pub(super) fn fft_op(value: &Value) -> String {
             to_json(&FftResult { magnitudes })
         }
         Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn fft_op(value: &Value) -> String {
+    match parse_request::<osb_api::FftRequest>(value) {
+        Ok(request) => fft_typed(request),
+        Err(error) => error_json(&error),
     }
 }
 
@@ -104,11 +106,7 @@ pub(super) fn parse_request<T: serde::de::DeserializeOwned>(value: &Value) -> Re
     <T as serde::Deserialize>::deserialize(value).map_err(|error| error.to_string())
 }
 
-pub(super) fn curve_length_op(value: &Value) -> String {
-    let request: CurveRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_length_typed(request: CurveRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&ScalarResult {
             value: curve.length(),
@@ -117,11 +115,14 @@ pub(super) fn curve_length_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn curve_flatten_op(value: &Value) -> String {
-    let request: CurveRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_length_op(value: &Value) -> String {
+    match parse_request::<CurveRequest>(value) {
+        Ok(request) => curve_length_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_flatten_typed(request: CurveRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&PointListResult {
             points: curve.flatten(),
@@ -130,22 +131,28 @@ pub(super) fn curve_flatten_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn curve_bounding_box_op(value: &Value) -> String {
-    let request: CurveRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_flatten_op(value: &Value) -> String {
+    match parse_request::<CurveRequest>(value) {
+        Ok(request) => curve_flatten_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_bounding_box_typed(request: CurveRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&curve.bounding_box()),
         Err(error) => error_json(&error),
     }
 }
 
-pub(super) fn curve_point_op(value: &Value) -> String {
-    let request: CurvePointRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_bounding_box_op(value: &Value) -> String {
+    match parse_request::<CurveRequest>(value) {
+        Ok(request) => curve_bounding_box_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_point_typed(request: CurvePointRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => {
             let point = if request.by_arc_length.unwrap_or(false) {
@@ -159,22 +166,28 @@ pub(super) fn curve_point_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn curve_tangent_op(value: &Value) -> String {
-    let request: CurvePointRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_point_op(value: &Value) -> String {
+    match parse_request::<CurvePointRequest>(value) {
+        Ok(request) => curve_point_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_tangent_typed(request: CurvePointRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&curve.tangent_at(request.t)),
         Err(error) => error_json(&error),
     }
 }
 
-pub(super) fn curve_sample_op(value: &Value) -> String {
-    let request: CurveSampleRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_tangent_op(value: &Value) -> String {
+    match parse_request::<CurvePointRequest>(value) {
+        Ok(request) => curve_tangent_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_sample_typed(request: CurveSampleRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => {
             let points: Vec<osb_api::math::Vector2> = curve
@@ -187,11 +200,14 @@ pub(super) fn curve_sample_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn simplify_op(value: &Value) -> String {
-    let request: SimplifyRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_sample_op(value: &Value) -> String {
+    match parse_request::<CurveSampleRequest>(value) {
+        Ok(request) => curve_sample_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn simplify_typed(request: SimplifyRequest) -> String {
     let points: Vec<Vec2> = request.points.iter().map(|p| Vec2::new(p.x, p.y)).collect();
     let points: Vec<osb_api::math::Vector2> = osb_core::curve::simplify(&points, request.tolerance)
         .into_iter()
@@ -199,22 +215,28 @@ pub(super) fn simplify_op(value: &Value) -> String {
     to_json(&PointListResult { points })
 }
 
-pub(super) fn curve_normal_op(value: &Value) -> String {
-    let request: CurvePointRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn simplify_op(value: &Value) -> String {
+    match parse_request::<SimplifyRequest>(value) {
+        Ok(request) => simplify_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_normal_typed(request: CurvePointRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&curve.normal_at(request.t)),
         Err(error) => error_json(&error),
     }
 }
 
-pub(super) fn curve_curvature_op(value: &Value) -> String {
-    let request: CurvePointRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_normal_op(value: &Value) -> String {
+    match parse_request::<CurvePointRequest>(value) {
+        Ok(request) => curve_normal_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_curvature_typed(request: CurvePointRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&ScalarResult {
             value: curve.curvature_at(request.t),
@@ -223,11 +245,14 @@ pub(super) fn curve_curvature_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn curve_distance_to_op(value: &Value) -> String {
-    let request: CurveDistanceRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_curvature_op(value: &Value) -> String {
+    match parse_request::<CurvePointRequest>(value) {
+        Ok(request) => curve_curvature_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_distance_to_typed(request: CurveDistanceRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&ScalarResult {
             value: curve.distance_to_point(Vec2::new(request.point.x, request.point.y)),
@@ -236,11 +261,14 @@ pub(super) fn curve_distance_to_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn curve_offset_op(value: &Value) -> String {
-    let request: CurveOffsetRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_distance_to_op(value: &Value) -> String {
+    match parse_request::<CurveDistanceRequest>(value) {
+        Ok(request) => curve_distance_to_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_offset_typed(request: CurveOffsetRequest) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => {
             let points: Vec<osb_api::math::Vector2> =
@@ -251,11 +279,14 @@ pub(super) fn curve_offset_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn curve_arc_op(value: &Value) -> String {
-    let request: ArcRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_offset_op(value: &Value) -> String {
+    match parse_request::<CurveOffsetRequest>(value) {
+        Ok(request) => curve_offset_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_arc_typed(request: ArcRequest) -> String {
     let points: Vec<osb_api::math::Vector2> = osb_core::curve::arc_points(
         Vec2::new(request.center.x, request.center.y),
         request.radius,
@@ -268,11 +299,14 @@ pub(super) fn curve_arc_op(value: &Value) -> String {
     to_json(&PointListResult { points })
 }
 
-pub(super) fn curve_ellipse_op(value: &Value) -> String {
-    let request: EllipseRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_arc_op(value: &Value) -> String {
+    match parse_request::<ArcRequest>(value) {
+        Ok(request) => curve_arc_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_ellipse_typed(request: EllipseRequest) -> String {
     let points: Vec<osb_api::math::Vector2> = osb_core::curve::ellipse_points(
         Vec2::new(request.center.x, request.center.y),
         request.radius_x,
@@ -284,11 +318,14 @@ pub(super) fn curve_ellipse_op(value: &Value) -> String {
     to_json(&PointListResult { points })
 }
 
-pub(super) fn curve_fit_op(value: &Value) -> String {
-    let request: FitRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_ellipse_op(value: &Value) -> String {
+    match parse_request::<EllipseRequest>(value) {
+        Ok(request) => curve_ellipse_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_fit_typed(request: FitRequest) -> String {
     let points: Vec<Vec2> = request
         .points
         .iter()
@@ -306,11 +343,14 @@ pub(super) fn curve_fit_op(value: &Value) -> String {
     to_json(&FitResult { curves })
 }
 
-pub(super) fn curve_stroke_op(value: &Value) -> String {
-    let request: StrokeRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_fit_op(value: &Value) -> String {
+    match parse_request::<FitRequest>(value) {
+        Ok(request) => curve_fit_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_stroke_typed(request: StrokeRequest) -> String {
     let points: Vec<Vec2> = request
         .points
         .iter()
@@ -323,11 +363,14 @@ pub(super) fn curve_stroke_op(value: &Value) -> String {
     to_json(&PointListResult { points: outline })
 }
 
-pub(super) fn curve_boolean_op(value: &Value) -> String {
-    let request: BooleanRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_stroke_op(value: &Value) -> String {
+    match parse_request::<StrokeRequest>(value) {
+        Ok(request) => curve_stroke_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn curve_boolean_typed(request: BooleanRequest) -> String {
     let subject: Vec<Vec2> = request
         .subject
         .iter()
@@ -342,11 +385,14 @@ pub(super) fn curve_boolean_op(value: &Value) -> String {
     to_json(&ContourListResult { contours })
 }
 
-pub(super) fn line_intersect_op(value: &Value) -> String {
-    let request: LineIntersectRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn curve_boolean_op(value: &Value) -> String {
+    match parse_request::<BooleanRequest>(value) {
+        Ok(request) => curve_boolean_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn line_intersect_typed(request: LineIntersectRequest) -> String {
     let point = osb_core::curve::line_intersection(
         Vec2::new(request.a1.x, request.a1.y),
         Vec2::new(request.a2.x, request.a2.y),
@@ -354,4 +400,11 @@ pub(super) fn line_intersect_op(value: &Value) -> String {
         Vec2::new(request.b2.x, request.b2.y),
     );
     to_json(&OptionalPointResult { point })
+}
+
+pub(super) fn line_intersect_op(value: &Value) -> String {
+    match parse_request::<LineIntersectRequest>(value) {
+        Ok(request) => line_intersect_typed(request),
+        Err(error) => error_json(&error),
+    }
 }

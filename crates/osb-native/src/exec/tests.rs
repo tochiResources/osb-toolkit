@@ -528,9 +528,15 @@ fn every_openapi_operation_is_dispatched() {
             }
         }
     }
+    const INTERNAL_PROTOCOL_OPS: [&str; 4] = [
+        "Engine.wireProtocol",
+        "call.open",
+        "call.next",
+        "call.close",
+    ];
     let missing_from_openapi: Vec<_> = dispatched
         .iter()
-        .filter(|op| !openapi_ops.contains(*op))
+        .filter(|op| !INTERNAL_PROTOCOL_OPS.contains(&op.as_str()) && !openapi_ops.contains(*op))
         .cloned()
         .collect();
     assert!(
@@ -1410,3 +1416,387 @@ fn lists_gpu_adapters_for_processing_options() {
     let value: Value = serde_json::from_str(&exec(r#"{"op":"Media.gpuAdapters"}"#)).unwrap();
     assert!(value["adapters"].is_array(), "{value}");
 }
+
+fn split_wire_frame(frame: &[u8]) -> (u8, &[u8]) {
+    let len = u32::from_le_bytes(frame[1..5].try_into().unwrap()) as usize;
+    (frame[0], &frame[5..5 + len])
+}
+
+#[test]
+fn raw_sessions_stream_frames_and_release_slots() {
+    let request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Engine.version"),
+        "filesystem": "memory",
+    }))
+    .unwrap();
+    let opened = crate::call_open(&request);
+    let (kind, payload) = split_wire_frame(&opened);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let decoded = crate::wire_de::from_wire_bytes::<serde_json::Value>(payload).unwrap();
+    let session = decoded["session"].as_u64().unwrap() as u32;
+
+    loop {
+        let next = crate::call_next(session);
+        let (kind, payload) = split_wire_frame(&next);
+        if kind == crate::wire::FRAME_PROGRESS {
+            continue;
+        }
+        assert_eq!(kind, crate::wire::FRAME_RESULT);
+        let version = crate::wire_de::from_wire_bytes::<VersionResult>(payload).unwrap();
+        assert_eq!(version.version, env!("CARGO_PKG_VERSION"));
+        break;
+    }
+
+    let end = crate::call_next(session);
+    let (kind, payload) = split_wire_frame(&end);
+    assert_eq!(kind, crate::wire::FRAME_END);
+    assert_eq!(payload, [crate::wire::TAG_NULL]);
+
+    let closed = crate::call_close(session);
+    let (kind, payload) = split_wire_frame(&closed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    assert_eq!(
+        crate::wire_de::from_wire_bytes::<serde_json::Value>(payload).unwrap()["closed"],
+        true
+    );
+
+    let missing = crate::call_next(session);
+    let (kind, _) = split_wire_frame(&missing);
+    assert_eq!(kind, crate::wire::FRAME_ERROR);
+}
+
+#[test]
+fn call_open_next_close_ride_the_binary_request_surface() {
+    let inner = serde_json::json!({ "opId": crate::op_ids::op_id("Engine.version") });
+    let open_request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "op": "call.open",
+        "request": inner,
+    }))
+    .unwrap();
+    let opened = exec_binary(&open_request);
+    let (kind, payload) = split_wire_frame(&opened);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let session = crate::wire_de::from_wire_bytes::<serde_json::Value>(payload).unwrap()["session"]
+        .as_u64()
+        .unwrap() as u32;
+
+    let next_request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "op": "call.next",
+        "session": session,
+    }))
+    .unwrap();
+    loop {
+        let next = exec_binary(&next_request);
+        let (kind, payload) = split_wire_frame(&next);
+        if kind == crate::wire::FRAME_PROGRESS {
+            continue;
+        }
+        assert_eq!(kind, crate::wire::FRAME_RESULT);
+        let version = crate::wire_de::from_wire_bytes::<VersionResult>(payload).unwrap();
+        assert_eq!(version.version, env!("CARGO_PKG_VERSION"));
+        break;
+    }
+
+    let end = exec_binary(&next_request);
+    let (kind, _) = split_wire_frame(&end);
+    assert_eq!(kind, crate::wire::FRAME_END);
+
+    let close_request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "op": "call.close",
+        "session": session,
+    }))
+    .unwrap();
+    let closed = exec_binary(&close_request);
+    let (kind, payload) = split_wire_frame(&closed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    assert_eq!(
+        crate::wire_de::from_wire_bytes::<serde_json::Value>(payload).unwrap()["closed"],
+        true
+    );
+}
+
+#[test]
+fn binary_dispatch_covers_easing_and_command_factories() {
+    let apply = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Easing.applyEasing"),
+        "easing": "InQuad",
+        "t": 0.5,
+    }))
+    .unwrap();
+    let framed = exec_binary(&apply);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let result = crate::wire_de::from_wire_bytes::<osb_api::EasingResult>(payload).unwrap();
+    assert!((result.value - 0.25).abs() < 1e-6, "{result:?}");
+
+    let stretch = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Easing.stretchEasing"),
+        "easing": "InQuad",
+        "t": 50.0,
+        "from": 0.0,
+        "to": 100.0,
+    }))
+    .unwrap();
+    let framed = exec_binary(&stretch);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let stretched = crate::wire_de::from_wire_bytes::<osb_api::EasingResult>(payload).unwrap();
+    assert!((stretched.value - 0.25).abs() < 1e-6, "{stretched:?}");
+
+    let origin = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Origin.getOriginVector"),
+        "origin": "Centre",
+        "width": 100.0,
+        "height": 100.0,
+    }))
+    .unwrap();
+    let framed = exec_binary(&origin);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let resolved = crate::wire_de::from_wire_bytes::<osb_api::helper::Vector2Result>(payload)
+        .unwrap();
+    assert!((resolved.value.x - 50.0).abs() < 1e-6, "{resolved:?}");
+
+    let move_command = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Command.createMove"),
+        "startTime": 100,
+        "endTime": 200,
+        "easing": "InQuad",
+        "start": [0, 0],
+        "end": [640, 480],
+    }))
+    .unwrap();
+    let framed = exec_binary(&move_command);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let command =
+        crate::wire_de::from_wire_bytes::<osb_api::StoryboardCommand>(payload).unwrap();
+    assert_eq!(command.kind, osb_api::StoryboardCommandKind::Move);
+    assert_eq!(command.start_time, 100.0);
+    assert_eq!(command.end_time, 200.0);
+}
+
+#[test]
+fn binary_dispatch_handles_layer_create_and_object_child_alias() {
+    let create = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Layer2d.createSprite"),
+        "layer": { "layer": 1, "name": "Foreground", "osbLayer": "Foreground" },
+        "texturePath": "sb/dot.png",
+        "origin": "Centre",
+    }))
+    .unwrap();
+    let framed = exec_binary(&create);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let node = crate::wire_de::from_wire_bytes::<osb_api::Node2d>(payload).unwrap();
+    assert_eq!(node.layer, Some(osb_api::OsbLayer::Foreground));
+    assert_eq!(
+        node.sprite.as_ref().map(|sprite| sprite.texture_path.as_str()),
+        Some("sb/dot.png")
+    );
+
+    let add_children = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Object2d.addChildren"),
+        "object": {},
+        "children": [],
+    }))
+    .unwrap();
+    let framed = exec_binary(&add_children);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let node = crate::wire_de::from_wire_bytes::<osb_api::Node2d>(payload).unwrap();
+    assert!(node.children.is_empty());
+}
+
+#[test]
+fn binary_dispatch_covers_timeline_helpers() {
+    let request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Timeline.shift"),
+        "timeline": {
+            "clips": [{
+                "start": 100.0,
+                "channel": { "keys": [{ "time": 0.0, "value": [1.0] }] }
+            }]
+        },
+        "delta": 50.0,
+    }))
+    .unwrap();
+    let framed = exec_binary(&request);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let shifted =
+        crate::wire_de::from_wire_bytes::<osb_api::helper::TimelineResult>(payload).unwrap();
+    assert_eq!(shifted.value.clips.len(), 1);
+    assert_eq!(shifted.value.clips[0].start, 150.0);
+
+    let duration = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Timeline.duration"),
+        "timeline": shifted.value,
+    }))
+    .unwrap();
+    let framed = exec_binary(&duration);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let duration = crate::wire_de::from_wire_bytes::<osb_api::ScalarResult>(payload).unwrap();
+    assert_eq!(duration.value, 150.0);
+}
+
+#[test]
+fn binary_dispatch_covers_color_helpers() {
+    let lighten = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Color.lighten"),
+        "color": { "r": 0.5, "g": 0.5, "b": 0.5, "a": 1.0 },
+        "amount": 0.1,
+    }))
+    .unwrap();
+    let framed = exec_binary(&lighten);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let lightened =
+        crate::wire_de::from_wire_bytes::<osb_api::helper::ColorResult>(payload).unwrap();
+    assert!(lightened.value.r > 0.5, "{lightened:?}");
+
+    let gradient = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Color.gradientChannel"),
+        "stops": [
+            { "offset": 0.0, "color": { "r": 1.0, "g": 0.0, "b": 0.0, "a": 1.0 } },
+            { "offset": 1.0, "color": { "r": 0.0, "g": 0.0, "b": 1.0, "a": 1.0 } }
+        ],
+        "count": 3,
+        "start": 0.0,
+        "end": 100.0,
+    }))
+    .unwrap();
+    let framed = exec_binary(&gradient);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let channel =
+        crate::wire_de::from_wire_bytes::<osb_api::helper::ChannelResult>(payload).unwrap();
+    assert_eq!(channel.value.keys.len(), 3);
+}
+
+#[test]
+fn binary_dispatch_covers_command_helpers() {
+    let command = osb_api::StoryboardCommand {
+        kind: osb_api::StoryboardCommandKind::MoveX,
+        start_time: 0.0,
+        end_time: 100.0,
+        easing: osb_api::EasingValue::OsbEasing(osb_api::OsbEasing::None),
+        start: osb_api::CommandValue::Scalar(0.0),
+        end: osb_api::CommandValue::Scalar(1.0),
+    };
+    let request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Command.shiftCommands"),
+        "commands": [command],
+        "delta": 50.0,
+    }))
+    .unwrap();
+    let framed = exec_binary(&request);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let shifted =
+        crate::wire_de::from_wire_bytes::<osb_api::helper::CommandListResult>(payload).unwrap();
+    assert_eq!(shifted.value.len(), 1);
+    assert_eq!(shifted.value[0].start_time, 50.0);
+    assert_eq!(shifted.value[0].end_time, 150.0);
+}
+
+#[test]
+fn binary_dispatch_covers_keyframe_helpers() {
+    let request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Keyframe.scaleKeyframes"),
+        "channel": { "keys": [
+            { "time": 0.0, "value": [1.0, 2.0] },
+            { "time": 100.0, "value": [3.0, 4.0] }
+        ] },
+        "factor": 2.0,
+    }))
+    .unwrap();
+    let framed = exec_binary(&request);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let transformed = crate::wire_de::from_wire_bytes::<serde_json::Value>(payload).unwrap();
+    assert_eq!(transformed["value"]["keys"][1]["value"][0], 6.0);
+
+    let stagger = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Keyframe.stagger"),
+        "index": 3,
+        "step": 25.0,
+    }))
+    .unwrap();
+    let framed = exec_binary(&stagger);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let scaled = crate::wire_de::from_wire_bytes::<osb_api::ScalarResult>(payload).unwrap();
+    assert_eq!(scaled.value, 75.0);
+}
+
+#[test]
+fn binary_dispatch_covers_effect_factories() {
+    let request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("ThreeDChannelEffects.create3DChannelExtract"),
+        "channel": 2,
+        "clampOutput": true,
+    }))
+    .unwrap();
+    let framed = exec_binary(&request);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let effect = crate::wire_de::from_wire_bytes::<osb_api::Effect>(payload).unwrap();
+    assert_eq!(effect.id, "ec.3d.channelextract");
+    assert_eq!(effect.name, "3D Channel Extract");
+    assert_eq!(
+        effect
+            .params
+            .as_ref()
+            .and_then(|params| params.get("channel"))
+            .and_then(|value| value.as_i64()),
+        Some(2)
+    );
+}
+
+#[test]
+fn binary_dispatch_covers_math_ops() {
+    let request = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Math.clamp"),
+        "value": 10.0,
+        "min": 0.0,
+        "max": 5.0,
+    }))
+    .unwrap();
+    let framed = exec_binary(&request);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let result = crate::wire_de::from_wire_bytes::<osb_api::ScalarResult>(payload).unwrap();
+    assert_eq!(result.value, 5.0);
+
+    let vector = crate::wire::encode_value_bytes(&serde_json::json!({
+        "opId": crate::op_ids::op_id("Vector2.add"),
+        "a": { "x": 1.0, "y": 2.0 },
+        "b": { "x": 3.0, "y": 4.0 },
+    }))
+    .unwrap();
+    let framed = exec_binary(&vector);
+    let (kind, payload) = split_wire_frame(&framed);
+    assert_eq!(kind, crate::wire::FRAME_RESULT);
+    let result = crate::wire_de::from_wire_bytes::<serde_json::Value>(payload).unwrap();
+    assert_eq!(result["value"]["x"], 4.0);
+    assert_eq!(result["value"]["y"], 6.0);
+}
+
+#[test]
+fn binary_responses_keep_byte_fields_as_wire_bytes() {
+    let result = osb_api::after_effects::AeWriteResult {
+        bytes: vec![0, 1, 2, 255],
+        report: Default::default(),
+    };
+    let payload = crate::wire_serde::to_wire_bytes(&result).unwrap();
+    assert!(payload
+        .windows(9)
+        .any(|window| window
+            == [crate::wire::TAG_BYTES, 4, 0, 0, 0, 0, 1, 2, 255]));
+    let decoded: osb_api::after_effects::AeWriteResult =
+        crate::wire_de::from_wire_bytes(&payload).unwrap();
+    assert_eq!(decoded.bytes, vec![0, 1, 2, 255]);
+}
+

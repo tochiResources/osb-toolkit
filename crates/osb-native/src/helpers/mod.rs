@@ -65,6 +65,30 @@ pub fn typed_helper_op(op: &str, value: &Value) -> String {
     }
 }
 
+/// Runs a typed helper request decoded directly from the binary wire.
+pub fn helper_request(request: HelperRequest) -> String {
+    match dispatch(&normalize(&request.name), &request.input) {
+        Ok(result) => to_json(&HelperResult { value: result }),
+        Err(message) => error_json(&message),
+    }
+}
+
+/// Runs a typed helper request scoped to a namespace when `name` is unprefixed.
+pub fn namespace_helper_request(mut request: HelperRequest, prefix: &str) -> String {
+    if !request.name.is_empty() && !request.name.contains('.') {
+        request.name = format!("{prefix}.{}", request.name);
+    }
+    helper_request(request)
+}
+
+/// Runs the legacy storyboard helper: unprefixed names map to `command.*`.
+pub fn storyboard_helper_request(mut request: HelperRequest) -> String {
+    if !request.name.contains('.') {
+        request.name = format!("command.{}", request.name);
+    }
+    helper_request(request)
+}
+
 /// Runs a shared `helper` request.
 pub fn helper(value: &Value) -> String {
     let request: HelperRequest = match serde_json::from_value(value.clone()) {
@@ -273,3 +297,5 @@ mod command;
 use command::*;
 mod timeline;
 use timeline::*;
+mod typed_ops;
+pub(crate) use typed_ops::*;

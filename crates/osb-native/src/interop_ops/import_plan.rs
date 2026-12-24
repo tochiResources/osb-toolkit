@@ -7,12 +7,30 @@ use super::after_effects::bake_ae;
 use super::parse_request;
 use crate::{error_json, to_json};
 
+pub(crate) fn import_plan_create_typed(mut request: osb_api::import_plan::ImportPlanCreateRequest) -> String {
+    let storyboard = request.storyboard.to_runtime();
+    let options = request.options.take().unwrap_or_default();
+    // Drop the API model before planning so large storyboards only hold one
+    // full copy in WASM memory; `plan_owned` moves sprites into the plan.
+    drop(request);
+    let plan = osb_runtime::import::plan_owned(storyboard, &options);
+    to_json(&osb_api::import_plan::ImportPlan::from(&plan))
+}
+
 pub(super) fn import_plan_create(value: &Value) -> String {
     let request: osb_api::import_plan::ImportPlanCreateRequest = request!(value);
-    let storyboard = request.storyboard.to_runtime();
-    let options = request.options.unwrap_or_default();
-    let plan = osb_runtime::import::plan(&storyboard, &options);
-    to_json(&osb_api::import_plan::ImportPlan::from(&plan))
+    import_plan_create_typed(request)
+}
+
+/// Parses the large storyboard request directly from JSON, avoiding a generic
+/// `serde_json::Value` copy before planning.
+pub(crate) fn import_plan_create_request(request: &str) -> String {
+    let request: osb_api::import_plan::ImportPlanCreateRequest = match serde_json::from_str(request)
+    {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    import_plan_create_typed(request)
 }
 
 fn import_plan_layer_message(layer: &osb_api::import_plan::ImportPlanLayer) -> String {
@@ -46,8 +64,14 @@ fn import_plan_layer_message(layer: &osb_api::import_plan::ImportPlanLayer) -> S
 }
 
 pub(super) fn import_plan_estimate(value: &Value) -> String {
-    use osb_runtime::import::{count_commands, estimate, EstimateLayer};
     let request: osb_api::import_plan::ImportPlanEstimateRequest = request!(value);
+    import_plan_estimate_typed(request)
+}
+
+pub(crate) fn import_plan_estimate_typed(
+    request: osb_api::import_plan::ImportPlanEstimateRequest,
+) -> String {
+    use osb_runtime::import::{count_commands, estimate, EstimateLayer};
     let tracking = osb_core::progress::active();
     let total_layers = request.plan.layers.len();
     if tracking {

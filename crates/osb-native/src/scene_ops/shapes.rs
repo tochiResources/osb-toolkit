@@ -1,22 +1,28 @@
 #[allow(unused_imports)]
 use super::*;
 
-pub fn node3d_create(value: &Value) -> String {
-    let normalized = normalized_node_value(value);
-    let request: Node3dCreateRequest = match parse(&normalized) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn node3d_create_typed(request: Node3dCreateRequest) -> String {
     let mut object = serde_json::Map::new();
     object.insert("index".to_string(), json!(0));
     object.insert("kind".to_string(), json!("group"));
     if let Some(name) = request.name {
         object.insert("name".to_string(), json!(name));
     }
-    if let Some(layer) = request.layer {
+    let layer = request
+        .layer
+        .or_else(|| request.layer_handle.map(|handle| node_layer_from_handle(handle as u64)));
+    if let Some(layer) = layer {
         object.insert("layer".to_string(), json!(layer));
     }
     to_json(&Value::Object(object))
+}
+
+pub fn node3d_create(value: &Value) -> String {
+    let normalized = normalized_node_value(value);
+    match parse::<Node3dCreateRequest>(&normalized) {
+        Ok(request) => node3d_create_typed(request),
+        Err(error) => error_json(&error),
+    }
 }
 
 pub(super) fn validate_node3d_child(child: &Node3d) -> Result<(), String> {
@@ -29,11 +35,7 @@ pub(super) fn validate_node3d_child(child: &Node3d) -> Result<(), String> {
     Ok(())
 }
 
-pub fn node3d_add_child(value: &Value) -> String {
-    let request: Node3dAddChildRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn node3d_add_child_typed(request: Node3dAddChildRequest) -> String {
     let child = osb_api::convert_node3d_child(request.child);
     if let Err(error) = validate_node3d_child(&child) {
         return error_json(&error);
@@ -46,11 +48,14 @@ pub fn node3d_add_child(value: &Value) -> String {
     to_json(&node)
 }
 
-pub fn node3d_add_children(value: &Value) -> String {
-    let request: Node3dAddChildrenRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn node3d_add_child(value: &Value) -> String {
+    match parse::<Node3dAddChildRequest>(value) {
+        Ok(request) => node3d_add_child_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn node3d_add_children_typed(request: Node3dAddChildrenRequest) -> String {
     let mut children = Vec::with_capacity(request.children.len());
     for child in request.children {
         let child = osb_api::convert_node3d_child(child);
@@ -69,11 +74,14 @@ pub fn node3d_add_children(value: &Value) -> String {
     to_json(&node)
 }
 
-pub fn node3d_time_range(value: &Value) -> String {
-    let request: Node3dTimeRangeRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn node3d_add_children(value: &Value) -> String {
+    match parse::<Node3dAddChildrenRequest>(value) {
+        Ok(request) => node3d_add_children_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn node3d_time_range_typed(request: Node3dTimeRangeRequest) -> String {
     let mut times = Vec::new();
     collect_times(
         &serde_json::to_value(request.node).unwrap_or_default(),
@@ -82,12 +90,15 @@ pub fn node3d_time_range(value: &Value) -> String {
     to_json(&time_range(&times))
 }
 
-pub fn line2d_create(value: &Value) -> String {
-    let request: Line2dCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    to_json(&osb_api::storyboarding2d::Node2d {
+pub fn node3d_time_range(value: &Value) -> String {
+    match parse::<Node3dTimeRangeRequest>(value) {
+        Ok(request) => node3d_time_range_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn line2d_node(request: Line2dCreateRequest) -> osb_api::storyboarding2d::Node2d {
+    osb_api::storyboarding2d::Node2d {
         name: request.name,
         line: Some(Line2d {
             texture_path: request.texture_path,
@@ -98,15 +109,22 @@ pub fn line2d_create(value: &Value) -> String {
             bitmap_size: request.bitmap_size,
         }),
         ..Default::default()
-    })
+    }
 }
 
-pub fn triangle2d_create(value: &Value) -> String {
-    let request: Triangle2dCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    to_json(&osb_api::storyboarding2d::Node2d {
+pub fn line2d_create_typed(request: Line2dCreateRequest) -> String {
+    to_json(&line2d_node(request))
+}
+
+pub fn line2d_create(value: &Value) -> String {
+    match parse::<Line2dCreateRequest>(value) {
+        Ok(request) => line2d_create_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn triangle2d_node(request: Triangle2dCreateRequest) -> osb_api::storyboarding2d::Node2d {
+    osb_api::storyboarding2d::Node2d {
         name: request.name,
         triangle: Some(Triangle2d {
             texture_path: request.texture_path,
@@ -115,15 +133,22 @@ pub fn triangle2d_create(value: &Value) -> String {
             bitmap_size: request.bitmap_size,
         }),
         ..Default::default()
-    })
+    }
 }
 
-pub fn mesh2d_create(value: &Value) -> String {
-    let request: Mesh2dCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    to_json(&osb_api::storyboarding2d::Node2d {
+pub fn triangle2d_create_typed(request: Triangle2dCreateRequest) -> String {
+    to_json(&triangle2d_node(request))
+}
+
+pub fn triangle2d_create(value: &Value) -> String {
+    match parse::<Triangle2dCreateRequest>(value) {
+        Ok(request) => triangle2d_create_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn mesh2d_node(request: Mesh2dCreateRequest) -> osb_api::storyboarding2d::Node2d {
+    osb_api::storyboarding2d::Node2d {
         name: request.name,
         mesh: Some(Mesh2d {
             texture_path: request.texture_path.unwrap_or_default(),
@@ -134,11 +159,21 @@ pub fn mesh2d_create(value: &Value) -> String {
             bitmap_size: request.bitmap_size,
         }),
         ..Default::default()
-    })
+    }
 }
 
-pub fn line3d_value(value: &Value) -> Result<Node3d, String> {
-    let request: Line3dCreateRequest = parse(value)?;
+pub fn mesh2d_create_typed(request: Mesh2dCreateRequest) -> String {
+    to_json(&mesh2d_node(request))
+}
+
+pub fn mesh2d_create(value: &Value) -> String {
+    match parse::<Mesh2dCreateRequest>(value) {
+        Ok(request) => mesh2d_create_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn line3d_value_typed(request: Line3dCreateRequest) -> Result<Node3d, String> {
     let mut extra = json!({
         "sprite": request.texture_path,
         "origin": request.origin.unwrap_or(4),
@@ -152,6 +187,11 @@ pub fn line3d_value(value: &Value) -> Result<Node3d, String> {
     parse(&node_json("line", extra))
 }
 
+pub fn line3d_value(value: &Value) -> Result<Node3d, String> {
+    let request = parse::<Line3dCreateRequest>(value)?;
+    line3d_value_typed(request)
+}
+
 pub fn line3d_create(value: &Value) -> String {
     match line3d_value(value) {
         Ok(node) => to_json(&node),
@@ -159,11 +199,7 @@ pub fn line3d_create(value: &Value) -> String {
     }
 }
 
-pub fn line3d_ex_create(value: &Value) -> String {
-    let request: Line3dExCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn line3d_ex_create_typed(request: Line3dExCreateRequest) -> String {
     let mut extra = json!({
         "sprite": request.texture_path,
         "origin": request.origin.unwrap_or(4),
@@ -204,8 +240,14 @@ pub fn line3d_ex_create(value: &Value) -> String {
     }
 }
 
-pub fn triangle3d_value(value: &Value) -> Result<Node3d, String> {
-    let request: Triangle3dCreateRequest = parse(value)?;
+pub fn line3d_ex_create(value: &Value) -> String {
+    match parse::<Line3dExCreateRequest>(value) {
+        Ok(request) => line3d_ex_create_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn triangle3d_value_typed(request: Triangle3dCreateRequest) -> Result<Node3d, String> {
     let mut extra = json!({
         "sprite": request.texture_path,
         "origin": request.origin.unwrap_or(4),
@@ -219,6 +261,11 @@ pub fn triangle3d_value(value: &Value) -> Result<Node3d, String> {
     parse(&node_json("triangle", extra))
 }
 
+pub fn triangle3d_value(value: &Value) -> Result<Node3d, String> {
+    let request = parse::<Triangle3dCreateRequest>(value)?;
+    triangle3d_value_typed(request)
+}
+
 pub fn triangle3d_create(value: &Value) -> String {
     match triangle3d_value(value) {
         Ok(node) => to_json(&node),
@@ -226,13 +273,17 @@ pub fn triangle3d_create(value: &Value) -> String {
     }
 }
 
-pub fn mesh3d_value(value: &Value) -> Result<Node3d, String> {
-    let request: Mesh3dCreateRequest = parse(value)?;
+pub fn mesh3d_value_typed(request: Mesh3dCreateRequest) -> Result<Node3d, String> {
     let mut extra = json!({});
     if let Some(name) = request.name {
         extra["name"] = json!(name);
     }
     parse(&node_json("mesh", extra))
+}
+
+pub fn mesh3d_value(value: &Value) -> Result<Node3d, String> {
+    let request = parse::<Mesh3dCreateRequest>(value)?;
+    mesh3d_value_typed(request)
 }
 
 pub fn mesh3d_create(value: &Value) -> String {

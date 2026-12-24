@@ -110,11 +110,49 @@ pub unsafe extern "C" fn osbtk_exec_blob(
     1
 }
 
-/// Releases raw bytes returned by [`osbtk_exec_blob`].
+/// Runs a binary wire request and returns the framed response bytes. The out
+/// buffer must be released with [`osbtk_bytes_free`].
 ///
 /// # Safety
 ///
-/// `ptr` must be a pointer returned by [`osbtk_exec_blob`] with the same
+/// `request` must point to `request_len` readable bytes (or be null when the
+/// length is zero); `out_data` and `out_len` must be valid writable pointers.
+#[no_mangle]
+pub unsafe extern "C" fn osbtk_exec_binary(
+    request: *const u8,
+    request_len: usize,
+    out_data: *mut *mut u8,
+    out_len: *mut usize,
+) -> i32 {
+    if !out_data.is_null() {
+        *out_data = std::ptr::null_mut();
+    }
+    if !out_len.is_null() {
+        *out_len = 0;
+    }
+    let bytes = if request_len == 0 || request.is_null() {
+        &[][..]
+    } else {
+        std::slice::from_raw_parts(request, request_len)
+    };
+    let result = catch_unwind(AssertUnwindSafe(|| crate::exec_binary(bytes)))
+        .unwrap_or_else(|_| crate::exec_binary(b""));
+    if !out_data.is_null() && !out_len.is_null() {
+        let len = result.len();
+        if len > 0 {
+            *out_data = Box::into_raw(result.into_boxed_slice()).cast::<u8>();
+        }
+        *out_len = len;
+    }
+    1
+}
+
+/// Releases raw bytes returned by [`osbtk_exec_blob`], [`osbtk_exec_binary`],
+/// [`osbtk_call_open`], [`osbtk_call_next`] or [`osbtk_call_close`].
+///
+/// # Safety
+///
+/// `ptr` must be a pointer returned by one of those functions with the same
 /// `len`, or null; it must not be freed twice.
 #[no_mangle]
 pub unsafe extern "C" fn osbtk_bytes_free(ptr: *mut u8, len: usize) {
@@ -122,6 +160,84 @@ pub unsafe extern "C" fn osbtk_bytes_free(ptr: *mut u8, len: usize) {
         let slice = std::ptr::slice_from_raw_parts_mut(ptr, len);
         drop(Box::from_raw(slice));
     }
+}
+
+unsafe fn write_byte_result(
+    result: Vec<u8>,
+    out_data: *mut *mut u8,
+    out_len: *mut usize,
+) -> i32 {
+    if !out_data.is_null() {
+        *out_data = std::ptr::null_mut();
+    }
+    if !out_len.is_null() {
+        *out_len = 0;
+    }
+    if !out_data.is_null() && !out_len.is_null() {
+        let len = result.len();
+        if len > 0 {
+            *out_data = Box::into_raw(result.into_boxed_slice()).cast::<u8>();
+        }
+        *out_len = len;
+    }
+    1
+}
+
+/// Opens a raw pull session for a binary wire request. The returned result
+/// frame carries `{ "session": id }`.
+///
+/// # Safety
+///
+/// `request` must point to `request_len` readable bytes (or be null when the
+/// length is zero); `out_data` and `out_len` must be valid writable pointers.
+#[no_mangle]
+pub unsafe extern "C" fn osbtk_call_open(
+    request: *const u8,
+    request_len: usize,
+    out_data: *mut *mut u8,
+    out_len: *mut usize,
+) -> i32 {
+    let bytes = if request_len == 0 || request.is_null() {
+        &[][..]
+    } else {
+        std::slice::from_raw_parts(request, request_len)
+    };
+    let result = catch_unwind(AssertUnwindSafe(|| crate::call_open(bytes)))
+        .unwrap_or_else(|_| crate::call_open(b""));
+    write_byte_result(result, out_data, out_len)
+}
+
+/// Pulls the next frame from a raw session. Exhausted sessions return a
+/// `FRAME_END` frame.
+///
+/// # Safety
+///
+/// `out_data` and `out_len` must be valid writable pointers.
+#[no_mangle]
+pub unsafe extern "C" fn osbtk_call_next(
+    session: u32,
+    out_data: *mut *mut u8,
+    out_len: *mut usize,
+) -> i32 {
+    let result = catch_unwind(AssertUnwindSafe(|| crate::call_next(session)))
+        .unwrap_or_else(|_| crate::call_next(session));
+    write_byte_result(result, out_data, out_len)
+}
+
+/// Releases a raw session slot.
+///
+/// # Safety
+///
+/// `out_data` and `out_len` must be valid writable pointers.
+#[no_mangle]
+pub unsafe extern "C" fn osbtk_call_close(
+    session: u32,
+    out_data: *mut *mut u8,
+    out_len: *mut usize,
+) -> i32 {
+    let result = catch_unwind(AssertUnwindSafe(|| crate::call_close(session)))
+        .unwrap_or_else(|_| crate::call_close(session));
+    write_byte_result(result, out_data, out_len)
 }
 
 /// Releases a string returned by any `osbtk_*` function.

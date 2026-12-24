@@ -69,34 +69,43 @@ fn mesh_json(mesh: &osb_runtime::storyboarding3d::MeshData, sprite_path: &str) -
     }))
 }
 
-pub fn parse_obj_op(value: &Value) -> String {
-    let request: ParseObjRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn parse_obj_typed(request: ParseObjRequest) -> String {
     let options = parse_options(&request.parse_options);
     let mesh = parse_obj(&request.text, &options).into_mesh(&options);
     mesh_json(&mesh, &options.sprite_path)
 }
 
-pub fn parse_stl_op(value: &Value) -> String {
-    let request: ParseBytesRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn parse_obj_op(value: &Value) -> String {
+    match parse::<ParseObjRequest>(value) {
+        Ok(request) => parse_obj_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn parse_stl_typed(request: ParseBytesRequest) -> String {
     let options = parse_options(&request.parse_options);
     let mesh = parse_stl(&request.bytes, &options).into_mesh(&options);
     mesh_json(&mesh, &options.sprite_path)
 }
 
-pub fn parse_gltf_op(value: &Value) -> String {
-    let request: ParseBytesRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn parse_stl_op(value: &Value) -> String {
+    match parse::<ParseBytesRequest>(value) {
+        Ok(request) => parse_stl_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn parse_gltf_typed(request: ParseBytesRequest) -> String {
     let options = parse_options(&request.parse_options);
     let mesh = parse_gltf(&request.bytes, &options).into_mesh(&options);
     mesh_json(&mesh, &options.sprite_path)
+}
+
+pub fn parse_gltf_op(value: &Value) -> String {
+    match parse::<ParseBytesRequest>(value) {
+        Ok(request) => parse_gltf_typed(request),
+        Err(error) => error_json(&error),
+    }
 }
 
 fn camera_state(input: &Camera3dState) -> CameraState {
@@ -202,11 +211,7 @@ fn orientation(input: ApiSpriteOrientation) -> SpriteOrientation {
         },
     }
 }
-pub fn orientation_resolve(value: &Value) -> String {
-    let request: OrientationResolveRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn orientation_resolve_typed(request: OrientationResolveRequest) -> String {
     let resolved = resolve(orientation(request.orientation), &context(&request.context));
     to_json(&ResolvedSpriteOutput {
         rotation: resolved.rotation,
@@ -214,11 +219,14 @@ pub fn orientation_resolve(value: &Value) -> String {
     })
 }
 
-pub fn loop_detect(value: &Value) -> String {
-    let request: LoopDetectRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn orientation_resolve(value: &Value) -> String {
+    match parse::<OrientationResolveRequest>(value) {
+        Ok(request) => orientation_resolve_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn loop_detect_typed(request: LoopDetectRequest) -> String {
     let samples: Vec<(f64, f64)> = request
         .samples
         .iter()
@@ -238,11 +246,14 @@ pub fn loop_detect(value: &Value) -> String {
     to_json(&LoopDetectResult { detection })
 }
 
-pub fn subdivision_sprite(value: &Value) -> String {
-    let request: SubdivisionRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn loop_detect(value: &Value) -> String {
+    match parse::<LoopDetectRequest>(value) {
+        Ok(request) => loop_detect_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn subdivision_sprite_typed(request: SubdivisionRequest) -> String {
     let result = subdivide(
         &context(&request.context),
         (request.anchor[0], request.anchor[1]),
@@ -268,11 +279,14 @@ pub fn subdivision_sprite(value: &Value) -> String {
     })
 }
 
-pub fn procedural_generate(value: &Value) -> String {
-    let request: SpriteGenerateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn subdivision_sprite(value: &Value) -> String {
+    match parse::<SubdivisionRequest>(value) {
+        Ok(request) => subdivision_sprite_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn procedural_generate_typed(request: SpriteGenerateRequest) -> String {
     let options = osb_runtime::storyboarding3d::SpriteGenOptions {
         out_dir: PathBuf::from(request.out_dir),
         anchor: (request.anchor[0], request.anchor[1]),
@@ -302,6 +316,13 @@ pub fn procedural_generate(value: &Value) -> String {
                 .collect(),
         }),
         Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub fn procedural_generate(value: &Value) -> String {
+    match parse::<SpriteGenerateRequest>(value) {
+        Ok(request) => procedural_generate_typed(request),
+        Err(error) => error_json(&error),
     }
 }
 
@@ -373,19 +394,18 @@ fn glyphs_json(request: &TextLayoutRequest) -> VectorGlyphs {
 
 type VectorGlyphs = TextLayoutResult;
 
-pub fn text_layout(value: &Value) -> String {
-    let request: TextLayoutRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn text_layout_typed(request: TextLayoutRequest) -> String {
     to_json(&glyphs_json(&request))
 }
 
-pub fn text_plane(value: &Value) -> String {
-    let request: TextLayoutRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn text_layout(value: &Value) -> String {
+    match parse::<TextLayoutRequest>(value) {
+        Ok(request) => text_layout_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn text_plane_typed(request: TextLayoutRequest) -> String {
     let atlas = atlas(&request.atlas);
     let options = text_options(&request.layout_options);
     let origin = options.origin.unwrap_or(OsbOrigin::TopLeft);
@@ -409,4 +429,11 @@ pub fn text_plane(value: &Value) -> String {
         "name": "text",
         "children": children,
     }))
+}
+
+pub fn text_plane(value: &Value) -> String {
+    match parse::<TextLayoutRequest>(value) {
+        Ok(request) => text_plane_typed(request),
+        Err(error) => error_json(&error),
+    }
 }

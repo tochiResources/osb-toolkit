@@ -649,7 +649,11 @@ pub(crate) fn call<T: DeserializeOwned>(mut request: Value) -> Result<T, Error> 
         }
         return Ok(serde_json::from_value(response)?);
     }
-    parse(&osb_native::exec(&request.to_string()))
+    let response = crate::bridge::exec_value_binary(&request).map_err(Error::Bridge)?;
+    if let Some(error) = response.get("error").and_then(Value::as_str) {
+        return Err(Error::Bridge(error.to_string()));
+    }
+    Ok(serde_json::from_value(response)?)
 }
 
 /// Selects the filesystem context from a generated context option.

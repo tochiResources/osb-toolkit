@@ -3,11 +3,10 @@
 //! Built as a regular shared library (`.dll`/`.so`/`.dylib`), not a `.node`
 //! extension; the JavaScript loader opens it with `process.dlopen`.
 //!
-//! The surface is intentionally tiny: `exec`/`version` for the stateless
-//! engine and a `Runtime` handle (`createRuntime`/`runtimeExec`/`runtimeFree`)
-//! for the storyboard runtime. The addon forwards the same JSON requests the
-//! generated SDK already produces, so there is no second implementation to
-//! maintain and native filesystem requests stay entirely inside Rust.
+//! The surface is intentionally tiny: `version`, the binary stateless bridge
+//! (`execBinary`, `execBinaryWithProgress`, `callOpen`/`callNext`/`callClose`)
+//! and a `Runtime` handle (`createRuntime`/`runtimeExec`/`runtimeFree`) for the
+//! storyboard runtime. The live runtime handle retains the JSON request ABI.
 
 #![allow(non_camel_case_types)]
 
@@ -68,7 +67,6 @@ extern "C" {
         result_data: *mut *mut c_void,
         result: *mut napi_value,
     ) -> i32;
-    fn napi_create_object(env: napi_env, result: *mut napi_value) -> i32;
     fn napi_create_function(
         env: napi_env,
         name: *const c_char,
@@ -289,14 +287,6 @@ unsafe extern "C" fn js_version(env: napi_env, _info: napi_callback_info) -> nap
     })
 }
 
-unsafe extern "C" fn js_exec(env: napi_env, info: napi_callback_info) -> napi_value {
-    guarded(env, || {
-        let argv = callback_args::<1>(env, info)?;
-        let request = get_string(env, argv[0])?;
-        Ok(make_string(env, &osb_sdk::bridge::exec(&request)))
-    })
-}
-
 fn call_progress(env: napi_env, callback: napi_value, event_json: &str) {
     unsafe {
         let mut undefined = ptr::null_mut();
@@ -310,38 +300,70 @@ fn call_progress(env: napi_env, callback: napi_value, event_json: &str) {
     }
 }
 
-unsafe extern "C" fn js_exec_with_progress(env: napi_env, info: napi_callback_info) -> napi_value {
+fn call_progress_bytes(env: napi_env, callback: napi_value, frame: &[u8]) {
+    unsafe {
+        let mut undefined = ptr::null_mut();
+        if napi_get_undefined(env, &mut undefined) != 0 {
+            return;
+        }
+        let Ok(argument) = make_bytes(env, frame) else {
+            return;
+        };
+        let args = [argument];
+        let mut result = ptr::null_mut();
+        let _ = napi_call_function(env, undefined, callback, 1, args.as_ptr(), &mut result);
+    }
+}
+
+unsafe extern "C" fn js_exec_binary(env: napi_env, info: napi_callback_info) -> napi_value {
     guarded(env, || {
-        let argv = callback_args::<2>(env, info)?;
-        let request = get_string(env, argv[0])?;
-        let callback = argv[1];
-        let env_ptr = env;
-        let callback_ptr = callback;
-        let result = osb_sdk::bridge::exec_with_progress(&request, move |event| {
-            call_progress(env_ptr, callback_ptr, event);
-        });
-        Ok(make_string(env, &result))
+        let argv = callback_args::<1>(env, info)?;
+        let request = get_bytes(env, argv[0])?;
+        let response = osb_sdk::bridge::exec_binary(&request);
+        make_bytes(env, &response)
     })
 }
 
-unsafe extern "C" fn js_exec_blob(env: napi_env, info: napi_callback_info) -> napi_value {
+unsafe extern "C" fn js_exec_binary_with_progress(
+    env: napi_env,
+    info: napi_callback_info,
+) -> napi_value {
     guarded(env, || {
         let argv = callback_args::<2>(env, info)?;
-        let request = get_string(env, argv[0])?;
-        let input = get_bytes(env, argv[1])?;
-        let result = osb_sdk::bridge::exec_blob(&request, &input);
-        let mut object = ptr::null_mut();
-        check(napi_create_object(env, &mut object))?;
-        let meta = make_string(env, &result.meta);
-        let bytes = make_bytes(env, &result.bytes)?;
-        check(napi_set_named_property(env, object, c"meta".as_ptr(), meta))?;
-        check(napi_set_named_property(
-            env,
-            object,
-            c"bytes".as_ptr(),
-            bytes,
-        ))?;
-        Ok(object)
+        let request = get_bytes(env, argv[0])?;
+        let callback = argv[1];
+        let env_ptr = env;
+        let response = osb_sdk::bridge::exec_binary_with_progress(&request, move |frame| {
+            call_progress_bytes(env_ptr, callback, frame);
+        });
+        make_bytes(env, &response)
+    })
+}
+
+unsafe extern "C" fn js_call_open(env: napi_env, info: napi_callback_info) -> napi_value {
+    guarded(env, || {
+        let argv = callback_args::<1>(env, info)?;
+        let request = get_bytes(env, argv[0])?;
+        let response = osb_sdk::bridge::call_open(&request);
+        make_bytes(env, &response)
+    })
+}
+
+unsafe extern "C" fn js_call_next(env: napi_env, info: napi_callback_info) -> napi_value {
+    guarded(env, || {
+        let argv = callback_args::<1>(env, info)?;
+        let session = get_number(env, argv[0])? as u32;
+        let response = osb_sdk::bridge::call_next(session);
+        make_bytes(env, &response)
+    })
+}
+
+unsafe extern "C" fn js_call_close(env: napi_env, info: napi_callback_info) -> napi_value {
+    guarded(env, || {
+        let argv = callback_args::<1>(env, info)?;
+        let session = get_number(env, argv[0])? as u32;
+        let response = osb_sdk::bridge::call_close(session);
+        make_bytes(env, &response)
     })
 }
 
@@ -426,11 +448,16 @@ unsafe extern "C" fn finalize_runtime(_env: napi_env, data: *mut c_void, _hint: 
 }
 
 fn register(env: napi_env, exports: napi_value) -> Result<(), String> {
-    let functions: [(&[u8], napi_callback); 8] = [
+    let functions: [(&[u8], napi_callback); 10] = [
         (b"version\0", Some(js_version)),
-        (b"exec\0", Some(js_exec)),
-        (b"execWithProgress\0", Some(js_exec_with_progress)),
-        (b"execBlob\0", Some(js_exec_blob)),
+        (b"execBinary\0", Some(js_exec_binary)),
+        (
+            b"execBinaryWithProgress\0",
+            Some(js_exec_binary_with_progress),
+        ),
+        (b"callOpen\0", Some(js_call_open)),
+        (b"callNext\0", Some(js_call_next)),
+        (b"callClose\0", Some(js_call_close)),
         (b"createRuntime\0", Some(js_create_runtime)),
         (b"runtimeExec\0", Some(js_runtime_exec)),
         (

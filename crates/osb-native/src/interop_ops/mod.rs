@@ -3,6 +3,7 @@
 
 use serde_json::Value;
 
+use crate::error_json;
 use crate::to_json;
 
 pub(super) fn parse_request<T: serde::de::DeserializeOwned>(value: &Value) -> Result<T, String> {
@@ -25,6 +26,197 @@ mod import_plan;
 mod mask;
 mod project;
 mod scriptgen;
+
+/// Dispatch a large interop request straight from its JSON string, avoiding a
+/// generic `Value` tree copy before the typed request is deserialized.
+pub(crate) fn dispatch_direct(op: &str, request: &str) -> Option<String> {
+    Some(match op {
+        "ImportPlan.create" => import_plan::import_plan_create_request(request),
+        "AfterEffects.buildAep" => after_effects::build_aep_request_str(request),
+        "AfterEffects.writeAep" => after_effects::write_aep_request(request),
+        "AfterEffects.writeAepx" => after_effects::write_aepx_request(request),
+        "AfterEffects.parseDocument" => after_effects::parse_document_request(request),
+        _ => return None,
+    })
+}
+
+/// Dispatch an interop or project operation straight from binary wire bytes,
+/// deserializing the typed request without building a `serde_json::Value` tree.
+pub(crate) fn dispatch_binary(operation_id: u32, request: &[u8]) -> Option<String> {
+    use crate::op_ids::*;
+
+    fn decode<T: serde::de::DeserializeOwned>(request: &[u8]) -> Result<T, String> {
+        crate::wire_de::decode_value_bytes(request)
+    }
+    fn invalid(error: String) -> String {
+        error_json(&format!("invalid wire request: {error}"))
+    }
+    fn typed_dispatch<T: serde::de::DeserializeOwned + serde::Serialize>(
+        request: &[u8],
+        op: &str,
+    ) -> String {
+        match decode::<T>(request) {
+            Ok(decoded) => match serde_json::to_value(&decoded) {
+                Ok(value) => dispatch(op, &value)
+                    .unwrap_or_else(|| error_json(&format!("unknown op: {op}"))),
+                Err(error) => invalid(error.to_string()),
+            },
+            Err(error) => invalid(error),
+        }
+    }
+    Some(match operation_id {
+        OP_AFTER_EFFECTS_PARSE_AEP => match decode(request) {
+            Ok(request) => after_effects::parse_aep_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_AFTER_EFFECTS_PARSE_AEPX => match decode(request) {
+            Ok(request) => after_effects::parse_aepx_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_AFTER_EFFECTS_PARSE_LIVE => match decode(request) {
+            Ok(request) => after_effects::parse_live_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_AFTER_EFFECTS_PARSE_DOCUMENT => match decode(request) {
+            Ok(request) => after_effects::parse_document_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_AFTER_EFFECTS_BUILD_AEP => match decode(request) {
+            Ok(request) => match aep_build::build_aep_typed(request) {
+                Ok(document) => to_json(&after_effects::file_to_wire(document.file())),
+                Err(error) => error_json(&error),
+            },
+            Err(error) => invalid(error),
+        },
+        OP_AFTER_EFFECTS_WRITE_AEP => match decode(request) {
+            Ok(request) => after_effects::write_aep_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_AFTER_EFFECTS_WRITE_AEPX => match decode(request) {
+            Ok(request) => after_effects::write_aepx_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_IMPORT_PLAN_CREATE => match decode(request) {
+            Ok(request) => import_plan::import_plan_create_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_IMPORT_PLAN_ESTIMATE => match decode(request) {
+            Ok(request) => import_plan::import_plan_estimate_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_PROJECT_PACK => match decode(request) {
+            Ok(request) => project::project_pack_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_PROJECT_UNPACK => match decode(request) {
+            Ok(request) => project::project_unpack_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_PROJECT_LIST => match decode(request) {
+            Ok(request) => project::project_list_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_PROJECT_PACK_FOLDER => match decode(request) {
+            Ok(request) => project::project_pack_folder_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_PROJECT_UNPACK_FOLDER => match decode(request) {
+            Ok(request) => project::project_unpack_folder_typed(request),
+            Err(error) => invalid(error),
+        },
+        OP_AFTER_EFFECTS_CLEAR_CACHE => after_effects::clear_cache(),
+        OP_ADAPTER_LIST => to_json(&osb_api::project::AdapterList {
+            adapters: osb_project::adapter::list(),
+        }),
+        OP_ADAPTER_GET => typed_dispatch::<osb_api::project::AdapterIdRequest>(
+            request,
+            "Adapter.get",
+        ),
+        OP_ADAPTER_REGISTER => typed_dispatch::<osb_api::project::AdapterRegisterRequest>(
+            request,
+            "Adapter.register",
+        ),
+        OP_ADAPTER_UNREGISTER => typed_dispatch::<osb_api::project::AdapterIdRequest>(
+            request,
+            "Adapter.unregister",
+        ),
+        OP_ASSETS_MANIFEST => typed_dispatch::<osb_api::assets::AssetManifestRequest>(
+            request,
+            "Assets.manifest",
+        ),
+        OP_ASSETS_COPY_PLAN => typed_dispatch::<osb_api::assets::AssetCopyPlanRequest>(
+            request,
+            "Assets.copyPlan",
+        ),
+        OP_ASSETS_COPY => typed_dispatch::<osb_api::assets::AssetCopyRequest>(
+            request,
+            "Assets.copy",
+        ),
+        OP_IMPORT_PLAN_BASE_NAME => typed_dispatch::<osb_api::import_plan::ImportPlanBaseNameRequest>(
+            request,
+            "ImportPlan.baseName",
+        ),
+        OP_IMPORT_PLAN_FROM_AE_PROJECT => {
+            typed_dispatch::<osb_api::import_plan::ImportPlanFromAeProjectRequest>(
+                request,
+                "ImportPlan.fromAeProject",
+            )
+        }
+        OP_IMPORT_PLAN_BAKE_AE_PROJECT => {
+            typed_dispatch::<osb_api::import_plan::ImportPlanFromAeProjectRequest>(
+                request,
+                "ImportPlan.bakeAeProject",
+            )
+        }
+        OP_PROJECT_OPEN => typed_dispatch::<osb_api::project::ProjectFolderRequest>(
+            request,
+            "Project.open",
+        ),
+        OP_PROJECT_PARSE_MANIFEST => {
+            typed_dispatch::<osb_api::TextRequest>(request, "Project.parseManifest")
+        }
+        OP_PROJECT_WRITE_MANIFEST => {
+            typed_dispatch::<osb_api::project::ProjectManifestRequest>(
+                request,
+                "Project.writeManifest",
+            )
+        }
+        OP_PROJECT_SET_EXTENSION => {
+            typed_dispatch::<osb_api::project::ProjectSetExtensionRequest>(
+                request,
+                "Project.setExtension",
+            )
+        }
+        OP_PROJECT_SNAPSHOT_AE => {
+            typed_dispatch::<osb_api::project::ProjectFolderRequest>(request, "Project.snapshotAe")
+        }
+        OP_SCRIPTGEN_STORYBREW => {
+            typed_dispatch::<osb_api::scriptgen::ScriptgenStorybrewRequest>(
+                request,
+                "Scriptgen.storybrew",
+            )
+        }
+        OP_SCRIPTGEN_AEBREW => typed_dispatch::<osb_api::scriptgen::ScriptgenAeBrewRequest>(
+            request,
+            "Scriptgen.aebrew",
+        ),
+        OP_SCRIPTGEN_SDK => typed_dispatch::<osb_api::scriptgen::ScriptgenSdkRequest>(
+            request,
+            "Scriptgen.sdk",
+        ),
+        OP_MASK_SPRITE => {
+            typed_dispatch::<osb_api::mask::MaskSpriteRequest>(request, "Mask.sprite")
+        }
+        OP_MASK_LAYER => {
+            typed_dispatch::<osb_api::mask::MaskLayerRequest>(request, "Mask.layer")
+        }
+        OP_RENDER_PLAN_BAKES => typed_dispatch::<osb_api::mask::RenderPlanBakesRequest>(
+            request,
+            "Render.planBakes",
+        ),
+        _ => return None,
+    })
+}
 
 /// Dispatch an interop or project operation, or `None` when `op` is not one.
 pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {

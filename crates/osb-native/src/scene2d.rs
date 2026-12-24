@@ -5,6 +5,31 @@ use serde_json::{json, Value};
 use crate::to_json;
 
 /// `Scene2d.createNode`: an empty group node.
+pub fn create_node_typed(request: osb_api::Scene2dCreateNodeRequest) -> String {
+    let mut node = serde_json::Map::new();
+    node.insert("index".to_string(), json!(0));
+    if let Some(name) = request.name {
+        node.insert("name".to_string(), json!(name));
+    }
+    let layer = request.layer.or_else(|| {
+        request.layer_handle.map(|handle| match handle {
+            0 => osb_api::OsbLayer::Background,
+            1 => osb_api::OsbLayer::Fail,
+            2 => osb_api::OsbLayer::Pass,
+            4 => osb_api::OsbLayer::Overlay,
+            _ => osb_api::OsbLayer::Foreground,
+        })
+    });
+    if let Some(layer) = layer {
+        node.insert(
+            "layer".to_string(),
+            serde_json::to_value(layer).unwrap_or(Value::Null),
+        );
+    }
+    to_json(&Value::Object(node))
+}
+
+/// `Scene2d.createNode`: an empty group node.
 pub fn create_node(value: &Value) -> String {
     let mut node = serde_json::Map::new();
     node.insert("index".to_string(), json!(0));

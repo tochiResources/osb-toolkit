@@ -143,26 +143,314 @@ pub fn exec_with_progress(request: &str, mut callback: impl FnMut(&str) + 'stati
     )
 }
 
+fn direct_interop_request(request: &str) -> Option<String> {
+    if ![
+        "ImportPlan.create",
+        "AfterEffects.buildAep",
+        "AfterEffects.writeAep",
+        "AfterEffects.writeAepx",
+        "AfterEffects.parseDocument",
+    ]
+    .iter()
+    .any(|operation| request.contains(operation))
+    {
+        return None;
+    }
+    let head: OperationHead = serde_json::from_str(request).ok()?;
+    let context = match head.filesystem.as_deref() {
+        Some(name) => match osb_core::io::FilesystemContext::from_name(name) {
+            Some(context) => context,
+            None => return Some(error_json(&format!("unknown filesystem context: {name}"))),
+        },
+        None => osb_core::io::FilesystemContext::Native,
+    };
+    let _filesystem = osb_core::io::with_filesystem(context);
+    crate::interop_ops::dispatch_direct(&head.op, request)
+}
+
 pub fn exec(request: &str) -> String {
     if let Some(result) = export_storyboard_direct(request) {
+        return result;
+    }
+    if let Some(result) = direct_interop_request(request) {
         return result;
     }
     let value: Value = match serde_json::from_str(request) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
     };
+    exec_value(value)
+}
+
+fn resolve_operation(value: &Value) -> String {
+    if let Some(name) = value
+        .get("op")
+        .and_then(Value::as_str)
+        .filter(|name| !name.is_empty())
+    {
+        return name.to_string();
+    }
+    value
+        .get("opId")
+        .and_then(Value::as_u64)
+        .and_then(|id| u32::try_from(id).ok())
+        .and_then(crate::op_ids::op_name)
+        .unwrap_or("")
+        .to_string()
+}
+
+fn binary_result_frame(result_json: &str, captured: Option<Vec<u8>>) -> Vec<u8> {
+    if let Some(payload) = captured.filter(|bytes| !bytes.is_empty()) {
+        return crate::wire::encode_frame_payload(crate::wire::FRAME_RESULT, &payload)
+            .unwrap_or_else(|error| binary_error_frame(&error));
+    }
+    let value = serde_json::from_str::<Value>(result_json).unwrap_or_else(|error| {
+        serde_json::json!({ "error": format!("invalid bridge response: {error}") })
+    });
+    let mut out = Vec::new();
+    let _ = crate::wire::push_frame(&mut out, crate::wire::FRAME_RESULT, &value);
+    out
+}
+
+fn binary_error_frame(message: &str) -> Vec<u8> {
+    let value = serde_json::json!({ "error": message });
+    let mut out = Vec::new();
+    let _ = crate::wire::push_frame(&mut out, crate::wire::FRAME_RESULT, &value);
+    out
+}
+
+fn normalized_operation(operation: String) -> String {
+    if operation.starts_with("IO.") && operation.ends_with("Sync") {
+        operation[..operation.len() - "Sync".len()].to_string()
+    } else {
+        operation
+    }
+}
+
+fn binary_filesystem_context(
+    head: &crate::wire_de::RequestHead,
+) -> Result<osb_core::io::FilesystemContext, String> {
+    match head.filesystem.as_deref() {
+        Some(name) => osb_core::io::FilesystemContext::from_name(name)
+            .ok_or_else(|| format!("unknown filesystem context: {name}")),
+        None => Ok(osb_core::io::FilesystemContext::Native),
+    }
+}
+
+fn operation_id(head: &crate::wire_de::RequestHead) -> Option<u32> {
+    if let Some(id) = head.op_id {
+        if let Some(name) = crate::op_ids::op_name(id) {
+            if name.starts_with("IO.") && name.ends_with("Sync") {
+                let normalized = normalized_operation(name.to_string());
+                return Some(crate::op_ids::op_id(&normalized));
+            }
+            return Some(id);
+        }
+    }
+    let op = head
+        .op
+        .as_deref()
+        .filter(|op| !op.is_empty())
+        .map(str::to_string)?;
+    let normalized = normalized_operation(op);
+    Some(crate::op_ids::op_id(&normalized))
+}
+
+fn binary_dispatch_once(request: &[u8], op_id: Option<u32>) -> (String, Option<Vec<u8>>) {
+    if let Some(op_id) = op_id {
+        let (result, captured) = crate::with_wire_sink(|| typed::dispatch(op_id, request));
+        if let Some(result) = result {
+            return (result, captured);
+        }
+        let name = crate::op_ids::op_name(op_id).unwrap_or("unknown");
+        return (error_json(&format!("unknown op: {name}")), None);
+    }
+    (error_json("binary request has no operation id"), None)
+}
+
+fn run_binary_collect(
+    request: &[u8],
+    operation: &str,
+    op_id: Option<u32>,
+    mut on_frame: Option<Box<dyn FnMut(&[u8]) + 'static>>,
+) -> Vec<Vec<u8>> {
+    let collected = std::rc::Rc::new(std::cell::RefCell::new(Vec::<Vec<u8>>::new()));
+    let sink_collected = collected.clone();
+    let progress_operation = operation.to_string();
+    let (result, captured) = osb_core::progress::with_progress(
+        &progress_operation,
+        move |event| {
+            let Ok(payload) = crate::wire_serde::to_wire_bytes(event) else {
+                return;
+            };
+            let Ok(frame) =
+                crate::wire::encode_frame_payload(crate::wire::FRAME_PROGRESS, &payload)
+            else {
+                return;
+            };
+            if let Some(callback) = on_frame.as_mut() {
+                callback(&frame);
+            }
+            sink_collected.borrow_mut().push(frame);
+        },
+        move || {
+            osb_core::progress::report("start", 0.0, Some(1.0));
+            let (result, captured) = binary_dispatch_once(request, op_id);
+            osb_core::progress::report("complete", 1.0, Some(1.0));
+            (result, captured)
+        },
+    );
+    let mut frames = std::rc::Rc::try_unwrap(collected)
+        .ok()
+        .map(|cell| cell.into_inner())
+        .unwrap_or_default();
+    frames.push(binary_result_frame(&result, captured));
+    frames
+}
+
+fn join_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
+    let total: usize = frames.iter().map(Vec::len).sum();
+    let mut out = Vec::with_capacity(total);
+    for frame in frames {
+        out.extend_from_slice(&frame);
+    }
+    out
+}
+
+fn binary_error_kind_frame(message: &str) -> Vec<u8> {
+    let payload = crate::wire_serde::to_wire_bytes(&serde_json::json!({ "error": message }))
+        .unwrap_or_else(|_| vec![crate::wire::TAG_NULL]);
+    crate::wire::encode_frame_payload(crate::wire::FRAME_ERROR, &payload).unwrap_or_default()
+}
+
+fn binary_payload_frame<T: serde::Serialize>(kind: u8, value: &T) -> Vec<u8> {
+    match crate::wire_serde::to_wire_bytes(value) {
+        Ok(payload) => crate::wire::encode_frame_payload(kind, &payload)
+            .unwrap_or_else(|error| binary_error_frame(&error)),
+        Err(error) => binary_error_frame(&error),
+    }
+}
+
+/// Opens a raw pull session for a binary wire request: the operation runs once
+/// and its progress/result frames are buffered for `call_next` to pull.
+pub fn call_open(request: &[u8]) -> Vec<u8> {
+    let head = match crate::wire_de::request_head(request) {
+        Ok(head) => head,
+        Err(error) => return binary_error_kind_frame(&error),
+    };
+    let operation = normalized_operation(head.operation().unwrap_or_default());
+    let context = match binary_filesystem_context(&head) {
+        Ok(context) => context,
+        Err(error) => return binary_error_kind_frame(&error),
+    };
+    let _filesystem = osb_core::io::with_filesystem(context);
+    let op_id = operation_id(&head);
+    let frames = run_binary_collect(request, &operation, op_id, None);
+    let session = crate::session::open(frames);
+    binary_payload_frame(
+        crate::wire::FRAME_RESULT,
+        &crate::session::SessionOpened { session },
+    )
+}
+
+/// Pulls the next buffered frame from a raw session, or an end frame.
+pub fn call_next(session: u32) -> Vec<u8> {
+    match crate::session::next(session) {
+        Ok(Some(frame)) => frame,
+        Ok(None) => crate::wire::encode_frame_payload(
+            crate::wire::FRAME_END,
+            &[crate::wire::TAG_NULL],
+        )
+        .unwrap_or_default(),
+        Err(error) => binary_error_kind_frame(&error),
+    }
+}
+
+/// Releases a raw session slot.
+pub fn call_close(session: u32) -> Vec<u8> {
+    let closed = crate::session::close(session);
+    binary_payload_frame(
+        crate::wire::FRAME_RESULT,
+        &crate::session::SessionClosed { closed },
+    )
+}
+
+fn run_binary(
+    request: &[u8],
+    on_frame: Option<Box<dyn FnMut(&[u8]) + 'static>>,
+) -> Vec<u8> {
+    let head = match crate::wire_de::request_head(request) {
+        Ok(head) => head,
+        Err(error) => return binary_error_frame(&error),
+    };
+    // Raw session protocol operations ride the same binary request map.
+    match head.op.as_deref() {
+        Some("call.open") => {
+            let inner = match crate::wire_de::raw_field(request, "request") {
+                Ok(Some(inner)) => inner,
+                Ok(None) => return binary_error_kind_frame("call.open requires `request`"),
+                Err(error) => return binary_error_kind_frame(&error),
+            };
+            return call_open(inner);
+        }
+        Some("call.next") => {
+            let session = match crate::wire_de::field_u32(request, "session") {
+                Ok(Some(session)) => session,
+                Ok(None) => return binary_error_kind_frame("call.next requires `session`"),
+                Err(error) => return binary_error_kind_frame(&error),
+            };
+            return call_next(session);
+        }
+        Some("call.close") => {
+            let session = match crate::wire_de::field_u32(request, "session") {
+                Ok(Some(session)) => session,
+                Ok(None) => return binary_error_kind_frame("call.close requires `session`"),
+                Err(error) => return binary_error_kind_frame(&error),
+            };
+            return call_close(session);
+        }
+        _ => {}
+    }
+    let operation = normalized_operation(head.operation().unwrap_or_default());
+    let op_id = operation_id(&head);
+    let context = match binary_filesystem_context(&head) {
+        Ok(context) => context,
+        Err(error) => return binary_error_frame(&error),
+    };
+    let _filesystem = osb_core::io::with_filesystem(context);
+    if on_frame.is_some() {
+        return join_frames(run_binary_collect(request, &operation, op_id, on_frame));
+    }
+    let (result, captured) = binary_dispatch_once(request, op_id);
+    binary_result_frame(&result, captured)
+}
+
+/// Runs a binary wire request and returns framed binary response bytes.
+pub fn exec_binary(request: &[u8]) -> Vec<u8> {
+    run_binary(request, None)
+}
+
+/// Runs a binary wire request while forwarding binary progress frames.
+pub fn exec_binary_with_progress(
+    request: &[u8],
+    on_frame: impl FnMut(&[u8]) + 'static,
+) -> Vec<u8> {
+    run_binary(request, Some(Box::new(on_frame)))
+}
+
+pub fn exec_value(value: Value) -> String {
     let _filesystem = match request_filesystem(&value) {
         Ok(context) => osb_core::io::with_filesystem(context),
         Err(error) => return error_json(&error),
     };
-    let operation = value.get("op").and_then(Value::as_str).unwrap_or("");
+    let operation_name = resolve_operation(&value);
     // `IO.*Sync` operations are the synchronous variants of the async-default
     // IO surface. They run the same native implementation; the suffix exists so
     // every SDK exposes the Node-style async/sync split.
-    let operation = if operation.starts_with("IO.") && operation.ends_with("Sync") {
-        &operation[..operation.len() - "Sync".len()]
+    let operation = if operation_name.starts_with("IO.") && operation_name.ends_with("Sync") {
+        &operation_name[..operation_name.len() - "Sync".len()]
     } else {
-        operation
+        operation_name.as_str()
     };
     if let Some(result) = crate::runtime_object_ops::dispatch(operation, &value) {
         return result;
@@ -178,6 +466,7 @@ pub fn exec(request: &str) -> String {
         "Engine.version" => to_json(&VersionResult {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
+        "Engine.wireProtocol" => to_json(&crate::wire::WireProtocolInfo::current()),
         "StoryboardField.getSizeCompact" => {
             to_json(&osb_runtime::common::StoryboardField::SIZE_COMPACT)
         }
@@ -705,3 +994,6 @@ mod optimize;
 use optimize::*;
 mod media;
 use media::*;
+mod typed;
+mod effect_typed;
+mod runtime_typed;

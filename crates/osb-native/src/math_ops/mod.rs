@@ -8,7 +8,25 @@ use osb_runtime::math::{
 };
 use serde_json::{json, Value};
 
-use crate::error_json;
+use crate::{error_json, to_json};
+
+/// Runs a typed math request closure through the shared dispatch and serializes
+/// the `{ "value": ... }` response through the active wire sink.
+pub(crate) fn typed_math<T: serde::de::DeserializeOwned>(
+    request: T,
+    name: &str,
+    args: impl FnOnce(&T) -> Vec<Value>,
+) -> String {
+    match dispatch(name, &args(&request)) {
+        Ok(result) => to_json(&json!({ "value": result })),
+        Err(message) => error_json(&message),
+    }
+}
+
+/// Runs a typed binary math request by operation id, if it is a math op.
+pub(crate) fn typed_dispatch(op_id: u32, request: &[u8]) -> Option<String> {
+    typed::dispatch(op_id, request)
+}
 
 /// Runs a stateless `Math.<name>` request, returning its JSON result.
 pub fn math_op(op_name: &str, value: &Value) -> String {
@@ -429,3 +447,4 @@ mod args;
 use args::*;
 mod dispatch;
 use dispatch::*;
+mod typed;

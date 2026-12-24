@@ -1,13 +1,10 @@
-//! `wasm-bindgen` surface over the osbTK JSON runtime bridge. It mirrors
-//! `crates/osb-native` - `version`, `exec` and a `Runtime` class - so
-//! the same engine drives JavaScript/TypeScript in the browser and Node.
-//!
-//! Stateless operations (including the `IO.*` filesystem operations) are
-//! dispatched through [`exec_bridge_js`] and exposed to TypeScript by the
-//! generated stateless WASM API in `@tochii/osb-sdk-wasm/runtime`.
+//! `wasm-bindgen` surface over the osbTK binary bridge. Stateless calls use
+//! the binary wire transport (`execBinary`, `execBinaryWithProgress`,
+//! `callOpen`, `callNext`, `callClose`); the live `Runtime` class retains the
+//! runtime-handle JSON ABI.
 
-use js_sys::{Function, Object, Reflect, Uint8Array};
-use osb_native::{exec as exec_bridge, runtime_exec, OsbTKRuntime};
+use js_sys::{Function, Uint8Array};
+use osb_native::{runtime_exec, OsbTKRuntime};
 use wasm_bindgen::prelude::*;
 
 /// The runtime version string.
@@ -16,39 +13,39 @@ pub fn version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
 }
 
-/// Runs a JSON request (`{"op": "...", ...}`) against the whole runtime.
-#[wasm_bindgen(js_name = exec)]
-pub fn exec_bridge_js(request_json: &str) -> String {
-    exec_bridge(request_json)
+/// Runs a binary wire request and returns framed binary response bytes.
+#[wasm_bindgen(js_name = execBinary)]
+pub fn exec_binary_js(request: Vec<u8>) -> Vec<u8> {
+    osb_native::exec_binary(&request)
 }
 
-/// Runs a JSON request and forwards progress events as JSON strings.
-#[wasm_bindgen(js_name = execWithProgress)]
-pub fn exec_bridge_with_progress_js(request_json: &str, callback: &Function) -> String {
+/// Runs a binary wire request and forwards binary progress frames.
+#[wasm_bindgen(js_name = execBinaryWithProgress)]
+pub fn exec_binary_with_progress_js(request: Vec<u8>, callback: &Function) -> Vec<u8> {
     let callback = callback.clone();
-    osb_native::exec_with_progress(request_json, move |event| {
-        let _ = callback.call1(&JsValue::NULL, &JsValue::from_str(event));
+    osb_native::exec_binary_with_progress(&request, move |frame| {
+        let value = Uint8Array::from(frame);
+        let _ = callback.call1(&JsValue::NULL, &value.into());
     })
 }
 
-/// Runs a byte-carrying IO request and returns `{ meta, bytes }`.
-#[wasm_bindgen(js_name = execBlob)]
-pub fn exec_blob_js(request_json: &str, input: Vec<u8>) -> Result<JsValue, JsError> {
-    let (meta, bytes) = osb_native::exec_blob(request_json, &input);
-    let object = Object::new();
-    Reflect::set(
-        &object,
-        &JsValue::from_str("meta"),
-        &JsValue::from_str(&meta),
-    )
-    .map_err(|error| JsError::new(&format!("{error:?}")))?;
-    Reflect::set(
-        &object,
-        &JsValue::from_str("bytes"),
-        &Uint8Array::from(bytes.as_slice()).into(),
-    )
-    .map_err(|error| JsError::new(&format!("{error:?}")))?;
-    Ok(object.into())
+/// Opens a pull session for a binary wire request; returns a result frame
+/// carrying `{ session }`.
+#[wasm_bindgen(js_name = callOpen)]
+pub fn call_open_js(request: Vec<u8>) -> Vec<u8> {
+    osb_native::call_open(&request)
+}
+
+/// Pulls the next frame from a raw session (or an end/error frame).
+#[wasm_bindgen(js_name = callNext)]
+pub fn call_next_js(session: u32) -> Vec<u8> {
+    osb_native::call_next(session)
+}
+
+/// Releases a raw session slot; returns a result frame carrying `{ closed }`.
+#[wasm_bindgen(js_name = callClose)]
+pub fn call_close_js(session: u32) -> Vec<u8> {
+    osb_native::call_close(session)
 }
 
 /// A live runtime (storyboard + context) - the storyboard API.
@@ -82,9 +79,9 @@ impl Runtime {
     }
 }
 
-/// A storyboard being exported to video. WASM cannot start `ffmpeg`, so the
-/// JavaScript host encodes the frames this renders: Mediabunny in the browser,
-/// the system `ffmpeg` on Node.
+/// A storyboard being exported to video by the pure-Rust media encoders.
+/// An explicit Node ffmpeg host remains an opt-in fallback for unsupported
+/// combinations.
 #[wasm_bindgen]
 pub struct StoryboardVideo {
     frames: osb_media::StoryboardFrames,

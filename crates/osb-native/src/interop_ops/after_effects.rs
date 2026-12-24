@@ -31,8 +31,12 @@ pub(super) fn clear_cache() -> String {
 }
 
 pub(super) fn parse_aep(value: &Value) -> String {
-    osb_core::progress::report("parse", 0.0, Some(1.0));
     let request: osb_api::after_effects::AeParseAepRequest = request!(value);
+    parse_aep_typed(request)
+}
+
+pub(crate) fn parse_aep_typed(request: osb_api::after_effects::AeParseAepRequest) -> String {
+    osb_core::progress::report("parse", 0.0, Some(1.0));
     let options = request.options.unwrap_or_default();
     if !request.bytes.is_empty() {
         let result = ae_document_json(osb_ae::AeDocument::parse_aep(&request.bytes), &options);
@@ -61,6 +65,10 @@ pub(super) fn parse_aep(value: &Value) -> String {
 
 pub(super) fn parse_aepx(value: &Value) -> String {
     let request: osb_api::after_effects::AeParseAepxRequest = request!(value);
+    parse_aepx_typed(request)
+}
+
+pub(crate) fn parse_aepx_typed(request: osb_api::after_effects::AeParseAepxRequest) -> String {
     let options = request.options.unwrap_or_default();
     if let Some(text) = request.text {
         return ae_document_json(osb_ae::AeDocument::parse_aepx_text(&text), &options);
@@ -84,8 +92,12 @@ pub(super) fn parse_aepx(value: &Value) -> String {
 }
 
 pub(super) fn parse_live(value: &Value) -> String {
-    osb_core::progress::report("parse", 0.0, Some(1.0));
     let request: osb_api::after_effects::AeParseLiveRequest = request!(value);
+    parse_live_typed(request)
+}
+
+pub(crate) fn parse_live_typed(request: osb_api::after_effects::AeParseLiveRequest) -> String {
+    osb_core::progress::report("parse", 0.0, Some(1.0));
     let options = request.options.unwrap_or_default();
     let project = match &request.enrichment {
         Some(enrichment) => osb_api::after_effects::AeProject::from_live_enriched(
@@ -322,7 +334,7 @@ fn chunk_to_wire(chunk: &Chunk) -> AeDocumentChunk {
     }
 }
 
-pub(super) fn file_to_wire(file: &AepFile) -> WireDocument {
+pub(crate) fn file_to_wire(file: &AepFile) -> WireDocument {
     WireDocument {
         chunks: file.chunks.iter().map(chunk_to_wire).collect(),
         trailer: file.trailer.clone(),
@@ -365,8 +377,7 @@ fn infer_format(path: Option<&str>, bytes: &[u8]) -> AeDocumentFormat {
     }
 }
 
-pub(super) fn parse_document(value: &Value) -> String {
-    let request: AeDocumentParseRequest = request!(value);
+pub(crate) fn parse_document_typed(request: AeDocumentParseRequest) -> String {
     let (bytes, path) = if !request.bytes.is_empty() {
         (request.bytes, request.path)
     } else if let Some(path) = &request.path {
@@ -388,6 +399,19 @@ pub(super) fn parse_document(value: &Value) -> String {
         Ok(document) => to_json(&file_to_wire(document.file())),
         Err(error) => error_json(&error.to_string()),
     }
+}
+
+pub(super) fn parse_document(value: &Value) -> String {
+    let request: AeDocumentParseRequest = request!(value);
+    parse_document_typed(request)
+}
+
+pub(crate) fn parse_document_request(request: &str) -> String {
+    let request: AeDocumentParseRequest = match serde_json::from_str(request) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    parse_document_typed(request)
 }
 
 fn write_document_result(bytes: Vec<u8>, report: osb_ae::AeReport, path: Option<String>) -> String {
@@ -412,8 +436,14 @@ pub(super) fn build_aep(value: &Value) -> String {
     }
 }
 
-pub(super) fn write_aep(value: &Value) -> String {
-    let request: AeWriteDocumentRequest = request!(value);
+pub(crate) fn build_aep_request_str(request: &str) -> String {
+    match super::aep_build::build_aep_request_str(request) {
+        Ok(document) => to_json(&file_to_wire(document.file())),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(crate) fn write_aep_typed(request: AeWriteDocumentRequest) -> String {
     let file = match wire_to_file(&request.document) {
         Ok(file) => file,
         Err(error) => return error_json(&error),
@@ -429,8 +459,33 @@ pub(super) fn write_aep(value: &Value) -> String {
     }
 }
 
+pub(super) fn write_aep(value: &Value) -> String {
+    let request: AeWriteDocumentRequest = request!(value);
+    write_aep_typed(request)
+}
+
+pub(crate) fn write_aep_request(request: &str) -> String {
+    let request: AeWriteDocumentRequest = match serde_json::from_str(request) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    write_aep_typed(request)
+}
+
 pub(super) fn write_aepx(value: &Value) -> String {
     let request: AeWriteDocumentRequest = request!(value);
+    write_aepx_typed(request)
+}
+
+pub(crate) fn write_aepx_request(request: &str) -> String {
+    let request: AeWriteDocumentRequest = match serde_json::from_str(request) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    write_aepx_typed(request)
+}
+
+pub(crate) fn write_aepx_typed(request: AeWriteDocumentRequest) -> String {
     let file = match wire_to_file(&request.document) {
         Ok(file) => file,
         Err(error) => return error_json(&error),

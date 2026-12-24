@@ -3,8 +3,27 @@ use super::*;
 
 use std::path::PathBuf;
 
-pub(super) fn io_path_request(value: &Value) -> Result<PathRequest, String> {
-    parse_request(value)
+macro_rules! typed_op {
+    ($typed:ident, $legacy:ident, $ty:ty, |$req:ident| $body:block) => {
+        pub(super) fn $typed($req: $ty) -> String $body
+        pub(super) fn $legacy(value: &Value) -> String {
+            match parse_request::<$ty>(value) {
+                Ok(request) => $typed(request),
+                Err(error) => error_json(&error),
+            }
+        }
+    };
+}
+
+fn ok_or_error<T>(result: Result<T, String>) -> String {
+    match result {
+        Ok(_) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn ok_wasm(result: osb_core::io_wasm::Result<()>) -> String {
+    ok_or_error(result.map_err(|error| error.to_string()))
 }
 
 pub(super) fn io_environment_op() -> String {
@@ -21,33 +40,21 @@ pub(super) fn io_install_global_host_op() -> String {
     })
 }
 
-pub(super) fn io_read_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_read_typed, io_read_op, PathRequest, |request| {
     match osb_core::io_wasm::read(&request.path) {
         Ok(content) => to_json(&IoReadResult { content }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_read_string_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_read_string_typed, io_read_string_op, PathRequest, |request| {
     match osb_core::io_wasm::read_string(&request.path) {
         Ok(value) => to_json(&StringResult { value }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_write_op(value: &Value) -> String {
-    let request: IoWriteRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_write_typed, io_write_op, IoWriteRequest, |request| {
     match osb_core::io::write_result(&request.path, &request.content) {
         Ok(result) => to_json(&IoWriteResult {
             written: result.written,
@@ -56,13 +63,9 @@ pub(super) fn io_write_op(value: &Value) -> String {
         }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_write_string_op(value: &Value) -> String {
-    let request: IoWriteTextRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_write_string_typed, io_write_string_op, IoWriteTextRequest, |request| {
     match osb_core::io::write_string_result(&request.path, &request.content) {
         Ok(result) => to_json(&IoWriteTextResult {
             written: result.written,
@@ -71,116 +74,61 @@ pub(super) fn io_write_string_op(value: &Value) -> String {
         }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_exists_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_exists_typed, io_exists_op, PathRequest, |request| {
     to_json(&BoolResult {
         value: osb_core::io_wasm::exists(&request.path),
     })
-}
+});
 
-pub(super) fn io_is_file_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_is_file_typed, io_is_file_op, PathRequest, |request| {
     to_json(&BoolResult {
         value: osb_core::io_wasm::is_file(&request.path),
     })
-}
+});
 
-pub(super) fn io_is_dir_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_is_dir_typed, io_is_dir_op, PathRequest, |request| {
     to_json(&BoolResult {
         value: osb_core::io_wasm::is_dir(&request.path),
     })
-}
+});
 
-pub(super) fn io_file_size_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_file_size_typed, io_file_size_op, PathRequest, |request| {
     match osb_core::io_wasm::file_size(&request.path) {
         Ok(value) => to_json(&ScalarResult {
             value: value as f64,
         }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_list_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_list_typed, io_list_op, PathRequest, |request| {
     match osb_core::io_wasm::list(&request.path) {
         Ok(entries) => to_json(&IoListResult { entries }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_create_dir_all_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    match osb_core::io_wasm::create_dir_all(&request.path) {
-        Ok(()) => to_json(&OkResult { ok: true }),
-        Err(error) => error_json(&error.to_string()),
-    }
-}
+typed_op!(io_create_dir_all_typed, io_create_dir_all_op, PathRequest, |request| {
+    ok_wasm(osb_core::io_wasm::create_dir_all(&request.path))
+});
 
-pub(super) fn io_copy_op(value: &Value) -> String {
-    let request: IoTransferRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    match osb_core::io_wasm::copy(&request.from, &request.to) {
-        Ok(()) => to_json(&OkResult { ok: true }),
-        Err(error) => error_json(&error.to_string()),
-    }
-}
+typed_op!(io_copy_typed, io_copy_op, IoTransferRequest, |request| {
+    ok_wasm(osb_core::io_wasm::copy(&request.from, &request.to))
+});
 
-pub(super) fn io_rename_op(value: &Value) -> String {
-    let request: IoTransferRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    match osb_core::io_wasm::rename(&request.from, &request.to) {
-        Ok(()) => to_json(&OkResult { ok: true }),
-        Err(error) => error_json(&error.to_string()),
-    }
-}
+typed_op!(io_rename_typed, io_rename_op, IoTransferRequest, |request| {
+    ok_wasm(osb_core::io_wasm::rename(&request.from, &request.to))
+});
 
-pub(super) fn io_remove_file_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    match osb_core::io_wasm::remove_file(&request.path) {
-        Ok(()) => to_json(&OkResult { ok: true }),
-        Err(error) => error_json(&error.to_string()),
-    }
-}
+typed_op!(io_remove_file_typed, io_remove_file_op, PathRequest, |request| {
+    ok_wasm(osb_core::io_wasm::remove_file(&request.path))
+});
 
-pub(super) fn io_remove_dir_all_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    match osb_core::io_wasm::remove_dir_all(&request.path) {
-        Ok(()) => to_json(&OkResult { ok: true }),
-        Err(error) => error_json(&error.to_string()),
-    }
-}
+typed_op!(io_remove_dir_all_typed, io_remove_dir_all_op, PathRequest, |request| {
+    ok_wasm(osb_core::io_wasm::remove_dir_all(&request.path))
+});
 
 fn io_stat(stat: osb_core::io::Stat) -> IoStat {
     IoStat {
@@ -195,56 +143,30 @@ fn io_stat(stat: osb_core::io::Stat) -> IoStat {
     }
 }
 
-fn ok_or_error(result: osb_core::io_wasm::Result<()>) -> String {
-    match result {
-        Ok(()) => to_json(&OkResult { ok: true }),
-        Err(error) => error_json(&error.to_string()),
-    }
-}
-
-pub(super) fn io_stat_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_stat_typed, io_stat_op, PathRequest, |request| {
     match osb_core::io_wasm::stat(&request.path) {
         Ok(stat) => to_json(&io_stat(stat)),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_modified_time_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_modified_time_typed, io_modified_time_op, PathRequest, |request| {
     match osb_core::io_wasm::modified_ms(&request.path) {
         Ok(value) => to_json(&ScalarResult { value }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_set_modified_time_op(value: &Value) -> String {
-    let request: IoSetModifiedRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_set_modified_time_typed, io_set_modified_time_op, IoSetModifiedRequest, |request| {
     let ms = request.modified_ms.unwrap_or_else(osb_core::io::now_ms);
-    ok_or_error(osb_core::io_wasm::set_modified_ms(&request.path, ms))
-}
+    ok_wasm(osb_core::io_wasm::set_modified_ms(&request.path, ms))
+});
 
-pub(super) fn io_touch_op(value: &Value) -> String {
-    match io_path_request(value) {
-        Ok(request) => ok_or_error(osb_core::io_wasm::touch(&request.path)),
-        Err(error) => error_json(&error),
-    }
-}
+typed_op!(io_touch_typed, io_touch_op, PathRequest, |request| {
+    ok_wasm(osb_core::io_wasm::touch(&request.path))
+});
 
-pub(super) fn io_list_entries_op(value: &Value) -> String {
-    let request: IoListEntriesRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_list_entries_typed, io_list_entries_op, IoListEntriesRequest, |request| {
     match osb_core::io_wasm::list_entries(&request.path, request.recursive.unwrap_or(false)) {
         Ok(entries) => to_json(&IoListEntriesResult {
             entries: entries
@@ -258,42 +180,29 @@ pub(super) fn io_list_entries_op(value: &Value) -> String {
         }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_append_op(value: &Value) -> String {
-    match parse_request::<IoWriteRequest>(value) {
-        Ok(request) => ok_or_error(osb_core::io_wasm::append(&request.path, &request.content)),
-        Err(error) => error_json(&error),
-    }
-}
+typed_op!(io_append_typed, io_append_op, IoWriteRequest, |request| {
+    ok_wasm(osb_core::io_wasm::append(&request.path, &request.content))
+});
 
-pub(super) fn io_append_string_op(value: &Value) -> String {
-    match parse_request::<IoWriteTextRequest>(value) {
-        Ok(request) => ok_or_error(osb_core::io_wasm::append(
-            &request.path,
-            request.content.as_bytes(),
-        )),
-        Err(error) => error_json(&error),
-    }
-}
+typed_op!(io_append_string_typed, io_append_string_op, IoWriteTextRequest, |request| {
+    ok_wasm(osb_core::io_wasm::append(
+        &request.path,
+        request.content.as_bytes(),
+    ))
+});
 
-pub(super) fn io_remove_dir_op(value: &Value) -> String {
-    match io_path_request(value) {
-        Ok(request) => ok_or_error(osb_core::io_wasm::remove_dir(&request.path)),
-        Err(error) => error_json(&error),
-    }
-}
+typed_op!(io_remove_dir_typed, io_remove_dir_op, PathRequest, |request| {
+    ok_wasm(osb_core::io_wasm::remove_dir(&request.path))
+});
 
-pub(super) fn io_absolute_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_absolute_typed, io_absolute_op, PathRequest, |request| {
     match osb_core::io_wasm::absolute(&request.path) {
         Ok(value) => to_json(&StringResult { value }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
 fn write_result_json(result: osb_core::io::WriteResult, path: &str) -> String {
     to_json(&IoWriteResult {
@@ -303,40 +212,28 @@ fn write_result_json(result: osb_core::io::WriteResult, path: &str) -> String {
     })
 }
 
-pub(super) fn io_read_buffer_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_read_buffer_typed, io_read_buffer_op, PathRequest, |request| {
     match osb_core::io_wasm::read_buffer(&request.path) {
         Ok(buffer) => to_json(&IoBuffer {
             content: buffer.into_vec(),
         }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_write_buffer_op(value: &Value) -> String {
-    let request: IoWriteBufferRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_write_buffer_typed, io_write_buffer_op, IoWriteBufferRequest, |request| {
     match osb_core::io_wasm::write_buffer(&request.path, request.buffer.content) {
         Ok(result) => write_result_json(result, &request.path),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_append_buffer_op(value: &Value) -> String {
-    let request: IoWriteBufferRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    ok_or_error(osb_core::io_wasm::append_buffer(
+typed_op!(io_append_buffer_typed, io_append_buffer_op, IoWriteBufferRequest, |request| {
+    ok_wasm(osb_core::io_wasm::append_buffer(
         &request.path,
         request.buffer.content,
     ))
-}
+});
 
 fn core_blob(blob: IoBlob) -> osb_core::io::Blob {
     osb_core::io::Blob {
@@ -345,11 +242,7 @@ fn core_blob(blob: IoBlob) -> osb_core::io::Blob {
     }
 }
 
-pub(super) fn io_read_blob_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_read_blob_typed, io_read_blob_op, PathRequest, |request| {
     match osb_core::io_wasm::read_blob(&request.path) {
         Ok(blob) => to_json(&IoBlob {
             content: blob.content,
@@ -357,46 +250,30 @@ pub(super) fn io_read_blob_op(value: &Value) -> String {
         }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_write_blob_op(value: &Value) -> String {
-    let request: IoWriteBlobRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_write_blob_typed, io_write_blob_op, IoWriteBlobRequest, |request| {
     match osb_core::io_wasm::write_blob(&request.path, core_blob(request.blob)) {
         Ok(result) => write_result_json(result, &request.path),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_append_blob_op(value: &Value) -> String {
-    let request: IoWriteBlobRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    ok_or_error(osb_core::io_wasm::append_blob(
+typed_op!(io_append_blob_typed, io_append_blob_op, IoWriteBlobRequest, |request| {
+    ok_wasm(osb_core::io_wasm::append_blob(
         &request.path,
         core_blob(request.blob),
     ))
-}
+});
 
-pub(super) fn io_open_read_stream_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_open_read_stream_typed, io_open_read_stream_op, PathRequest, |request| {
     match osb_core::io_wasm::open_read_stream(&request.path) {
         Ok(handle) => to_json(&IoStreamHandle { id: handle.id }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_read_stream_chunk_op(value: &Value) -> String {
-    let request: IoReadStreamChunkRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_read_stream_chunk_typed, io_read_stream_chunk_op, IoReadStreamChunkRequest, |request| {
     let max_bytes = request
         .max_bytes
         .filter(|value| value.is_finite() && *value > 0.0)
@@ -408,43 +285,27 @@ pub(super) fn io_read_stream_chunk_op(value: &Value) -> String {
         }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_close_read_stream_op(value: &Value) -> String {
-    let request: IoStreamIdRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    ok_or_error(osb_core::io_wasm::close_read_stream(&request.id))
-}
+typed_op!(io_close_read_stream_typed, io_close_read_stream_op, IoStreamIdRequest, |request| {
+    ok_wasm(osb_core::io_wasm::close_read_stream(&request.id))
+});
 
-pub(super) fn io_open_write_stream_op(value: &Value) -> String {
-    let request = match io_path_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_open_write_stream_typed, io_open_write_stream_op, PathRequest, |request| {
     match osb_core::io_wasm::open_write_stream(&request.path) {
         Ok(handle) => to_json(&IoStreamHandle { id: handle.id }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_write_stream_chunk_op(value: &Value) -> String {
-    let request: IoWriteStreamChunkRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    ok_or_error(osb_core::io_wasm::write_stream_chunk(
+typed_op!(io_write_stream_chunk_typed, io_write_stream_chunk_op, IoWriteStreamChunkRequest, |request| {
+    ok_wasm(osb_core::io_wasm::write_stream_chunk(
         &request.id,
         &request.content,
     ))
-}
+});
 
-pub(super) fn io_close_write_stream_op(value: &Value) -> String {
-    let request: IoStreamIdRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_close_write_stream_typed, io_close_write_stream_op, IoStreamIdRequest, |request| {
     match osb_core::io_wasm::close_write_stream(&request.id) {
         Ok(result) => {
             let path = result.filepath.clone();
@@ -452,15 +313,11 @@ pub(super) fn io_close_write_stream_op(value: &Value) -> String {
         }
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
-pub(super) fn io_cancel_stream_op(value: &Value) -> String {
-    let request: IoStreamIdRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    ok_or_error(osb_core::io_wasm::cancel_stream(&request.id))
-}
+typed_op!(io_cancel_stream_typed, io_cancel_stream_op, IoStreamIdRequest, |request| {
+    ok_wasm(osb_core::io_wasm::cancel_stream(&request.id))
+});
 
 pub(super) fn io_temp_dir_op() -> String {
     to_json(&StringResult {
@@ -468,24 +325,16 @@ pub(super) fn io_temp_dir_op() -> String {
     })
 }
 
-pub(super) fn io_temp_path_op(value: &Value) -> String {
-    let request: IoTempPathRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_temp_path_typed, io_temp_path_op, IoTempPathRequest, |request| {
     let prefix = request.prefix.as_deref().unwrap_or("osbtk");
     to_json(&StringResult {
         value: osb_core::io_wasm::temp_path(prefix)
             .map(|path| path.to_string_lossy().into_owned())
             .unwrap_or_default(),
     })
-}
+});
 
-pub(super) fn io_create_temp_dir_op(value: &Value) -> String {
-    let request: IoCreateTempDirRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+typed_op!(io_create_temp_dir_typed, io_create_temp_dir_op, IoCreateTempDirRequest, |request| {
     let prefix = request.prefix.as_deref().unwrap_or("osbtk");
     match osb_core::io_wasm::temp_dir_create(prefix) {
         Ok(path) => to_json(&StringResult {
@@ -493,7 +342,7 @@ pub(super) fn io_create_temp_dir_op(value: &Value) -> String {
         }),
         Err(error) => error_json(&error.to_string()),
     }
-}
+});
 
 fn picker_options(request: IoPickerRequest) -> osb_core::io::PickerOptions {
     osb_core::io::PickerOptions {
@@ -523,50 +372,36 @@ fn picker_result(result: osb_core::io::PickerResult<Vec<PathBuf>>) -> String {
     }
 }
 
-fn picker_request(value: &Value) -> Result<osb_core::io::PickerOptions, String> {
-    let request: IoPickerRequest = parse_request(value)?;
-    Ok(picker_options(request))
+macro_rules! picker_op {
+    ($typed:ident, $legacy:ident, |$options:ident| $body:expr) => {
+        pub(super) fn $typed(request: IoPickerRequest) -> String {
+            let $options = picker_options(request);
+            picker_result($body)
+        }
+        pub(super) fn $legacy(value: &Value) -> String {
+            match parse_request::<IoPickerRequest>(value) {
+                Ok(request) => $typed(request),
+                Err(error) => error_json(&error),
+            }
+        }
+    };
 }
 
-pub(super) fn io_pick_file_op(value: &Value) -> String {
-    let options = match picker_request(value) {
-        Ok(options) => options,
-        Err(error) => return error_json(&error),
-    };
-    picker_result(osb_core::io::pick_file(&options).map(|path| path.into_iter().collect()))
-}
-
-pub(super) fn io_pick_files_op(value: &Value) -> String {
-    let options = match picker_request(value) {
-        Ok(options) => options,
-        Err(error) => return error_json(&error),
-    };
-    picker_result(osb_core::io::pick_files(&options))
-}
-
-pub(super) fn io_pick_folder_op(value: &Value) -> String {
-    let options = match picker_request(value) {
-        Ok(options) => options,
-        Err(error) => return error_json(&error),
-    };
-    picker_result(osb_core::io::pick_folder(&options).map(|path| path.into_iter().collect()))
-}
-
-pub(super) fn io_pick_folders_op(value: &Value) -> String {
-    let options = match picker_request(value) {
-        Ok(options) => options,
-        Err(error) => return error_json(&error),
-    };
-    picker_result(osb_core::io::pick_folders(&options))
-}
-
-pub(super) fn io_save_file_op(value: &Value) -> String {
-    let options = match picker_request(value) {
-        Ok(options) => options,
-        Err(error) => return error_json(&error),
-    };
-    picker_result(osb_core::io::save_file(&options).map(|path| path.into_iter().collect()))
-}
+picker_op!(io_pick_file_typed, io_pick_file_op, |options| {
+    osb_core::io::pick_file(&options).map(|path| path.into_iter().collect())
+});
+picker_op!(io_pick_files_typed, io_pick_files_op, |options| {
+    osb_core::io::pick_files(&options)
+});
+picker_op!(io_pick_folder_typed, io_pick_folder_op, |options| {
+    osb_core::io::pick_folder(&options).map(|path| path.into_iter().collect())
+});
+picker_op!(io_pick_folders_typed, io_pick_folders_op, |options| {
+    osb_core::io::pick_folders(&options)
+});
+picker_op!(io_save_file_typed, io_save_file_op, |options| {
+    osb_core::io::save_file(&options).map(|path| path.into_iter().collect())
+});
 
 fn raw_path(value: &Value) -> Result<&str, String> {
     value

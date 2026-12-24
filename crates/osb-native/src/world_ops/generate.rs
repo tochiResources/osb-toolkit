@@ -242,11 +242,7 @@ pub(crate) fn bake_scene_input(
     Ok(())
 }
 
-pub fn world_generate(value: &Value) -> String {
-    let request: WorldGenerateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_generate_typed(request: WorldGenerateRequest) -> String {
     let world = &request.world;
     let mut storyboard = RuntimeStoryboard::new();
     let time = request.options.start_time;
@@ -305,4 +301,11 @@ pub fn world_generate(value: &Value) -> String {
         }
     }
     to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
+}
+
+pub fn world_generate(value: &Value) -> String {
+    match parse::<WorldGenerateRequest>(value) {
+        Ok(request) => world_generate_typed(request),
+        Err(error) => error_json(&error),
+    }
 }

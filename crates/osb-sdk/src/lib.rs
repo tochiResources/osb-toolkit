@@ -22,6 +22,7 @@ mod runtime;
 
 pub mod osb_client;
 
+pub use bridge::{RawClient, RawFrame, RawGenerator};
 pub use client::Client;
 pub use error::Error;
 pub use generator::{run, Generate, Generator, IntoObjectLookup, ObjectLookup};

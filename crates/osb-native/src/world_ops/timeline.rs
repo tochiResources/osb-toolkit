@@ -191,11 +191,24 @@ pub(super) fn select_difficulty(
     true
 }
 
+pub fn scene2d_add_timeline_typed(request: Scene2dAddTimelineRequest) -> String {
+    if let Err(error) = validate_timeline(&request.timeline) {
+        return error_json(&error);
+    }
+    let mut scene = request.scene;
+    scene.timelines.push(request.timeline);
+    scene.reindex_nodes();
+    to_json(&scene)
+}
+
 pub fn scene2d_add_timeline(value: &Value) -> String {
-    let request: Scene2dAddTimelineRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+    match parse::<Scene2dAddTimelineRequest>(value) {
+        Ok(request) => scene2d_add_timeline_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn scene3d_add_timeline_typed(request: Scene3dAddTimelineRequest) -> String {
     if let Err(error) = validate_timeline(&request.timeline) {
         return error_json(&error);
     }
@@ -206,24 +219,13 @@ pub fn scene2d_add_timeline(value: &Value) -> String {
 }
 
 pub fn scene3d_add_timeline(value: &Value) -> String {
-    let request: Scene3dAddTimelineRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    if let Err(error) = validate_timeline(&request.timeline) {
-        return error_json(&error);
+    match parse::<Scene3dAddTimelineRequest>(value) {
+        Ok(request) => scene3d_add_timeline_typed(request),
+        Err(error) => error_json(&error),
     }
-    let mut scene = request.scene;
-    scene.timelines.push(request.timeline);
-    scene.reindex_nodes();
-    to_json(&scene)
 }
 
-pub fn timeline_create(value: &Value) -> String {
-    let request: TimelineContextCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn timeline_create_typed(request: TimelineContextCreateRequest) -> String {
     let mut timeline = TimelineContext {
         name: request.name,
         index: request.index,
@@ -235,11 +237,14 @@ pub fn timeline_create(value: &Value) -> String {
     to_json(&timeline)
 }
 
-pub fn timeline_add_scene(value: &Value) -> String {
-    let request: TimelineContextAddSceneRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn timeline_create(value: &Value) -> String {
+    match parse::<TimelineContextCreateRequest>(value) {
+        Ok(request) => timeline_create_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn timeline_add_scene_typed(request: TimelineContextAddSceneRequest) -> String {
     if let Err(error) = validate_scene(&request.scene) {
         return error_json(&error);
     }
@@ -251,11 +256,14 @@ pub fn timeline_add_scene(value: &Value) -> String {
     to_json(&timeline)
 }
 
-pub fn timeline_assign_mapset(value: &Value) -> String {
-    let request: TimelineContextAssignMapsetRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn timeline_add_scene(value: &Value) -> String {
+    match parse::<TimelineContextAddSceneRequest>(value) {
+        Ok(request) => timeline_add_scene_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn timeline_assign_mapset_typed(request: TimelineContextAssignMapsetRequest) -> String {
     let mut timeline = request.timeline;
     assign_mapset(
         &mut timeline,
@@ -265,11 +273,16 @@ pub fn timeline_assign_mapset(value: &Value) -> String {
     to_json(&timeline)
 }
 
-pub fn timeline_assign_difficulty(value: &Value) -> String {
-    let request: TimelineContextAssignDifficultyRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn timeline_assign_mapset(value: &Value) -> String {
+    match parse::<TimelineContextAssignMapsetRequest>(value) {
+        Ok(request) => timeline_assign_mapset_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn timeline_assign_difficulty_typed(
+    request: TimelineContextAssignDifficultyRequest,
+) -> String {
     let mut timeline = request.timeline;
     assign_difficulty(
         &mut timeline,
@@ -280,21 +293,29 @@ pub fn timeline_assign_difficulty(value: &Value) -> String {
     to_json(&timeline)
 }
 
-pub fn timeline_select_mapset(value: &Value) -> String {
-    let request: TimelineContextSelectMapsetRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn timeline_assign_difficulty(value: &Value) -> String {
+    match parse::<TimelineContextAssignDifficultyRequest>(value) {
+        Ok(request) => timeline_assign_difficulty_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn timeline_select_mapset_typed(request: TimelineContextSelectMapsetRequest) -> String {
     let mut timeline = request.timeline;
     select_mapset(&mut timeline, &request.name);
     to_json(&timeline)
 }
 
-pub fn timeline_select_difficulty(value: &Value) -> String {
-    let request: TimelineContextSelectDifficultyRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn timeline_select_mapset(value: &Value) -> String {
+    match parse::<TimelineContextSelectMapsetRequest>(value) {
+        Ok(request) => timeline_select_mapset_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn timeline_select_difficulty_typed(
+    request: TimelineContextSelectDifficultyRequest,
+) -> String {
     let mut timeline = request.timeline;
     select_difficulty(
         &mut timeline,
@@ -304,22 +325,35 @@ pub fn timeline_select_difficulty(value: &Value) -> String {
     to_json(&timeline)
 }
 
-pub fn timeline_active_beatmap_op(value: &Value) -> String {
-    let request: TimelineContextRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn timeline_select_difficulty(value: &Value) -> String {
+    match parse::<TimelineContextSelectDifficultyRequest>(value) {
+        Ok(request) => timeline_select_difficulty_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn timeline_active_beatmap_typed(request: TimelineContextRequest) -> String {
     to_json(&OptionalBeatmapResult {
         beatmap: timeline_active_beatmap(&request.timeline),
     })
 }
 
-pub fn timeline_context_info_op(value: &Value) -> String {
-    let request: TimelineContextTimeRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn timeline_active_beatmap_op(value: &Value) -> String {
+    match parse::<TimelineContextRequest>(value) {
+        Ok(request) => timeline_active_beatmap_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn timeline_context_info_typed(request: TimelineContextTimeRequest) -> String {
     to_json(&timeline_context_info_at(&request.timeline, request.time))
+}
+
+pub fn timeline_context_info_op(value: &Value) -> String {
+    match parse::<TimelineContextTimeRequest>(value) {
+        Ok(request) => timeline_context_info_typed(request),
+        Err(error) => error_json(&error),
+    }
 }
 
 // -- generator runtime helpers (stateless value side) ------------------------

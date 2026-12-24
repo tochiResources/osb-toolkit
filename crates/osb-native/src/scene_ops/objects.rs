@@ -32,6 +32,10 @@ pub fn layer_object_value(op: &str, value: &Value, osb_layer: osb_api::OsbLayer)
         "Layer3d.createMesh" => mesh3d_create(value),
         _ => return error_json(&format!("unsupported layer factory: {op}")),
     };
+    attach_osb_layer(response, osb_layer)
+}
+
+fn attach_osb_layer(response: String, osb_layer: osb_api::OsbLayer) -> String {
     let mut object: Value = match serde_json::from_str(&response) {
         Ok(object) => object,
         Err(error) => return error_json(&error.to_string()),
@@ -46,6 +50,114 @@ pub fn layer_object_value(op: &str, value: &Value, osb_layer: osb_api::OsbLayer)
         );
     }
     to_json(&object)
+}
+
+fn layer3d_node_result(result: Result<Node3d, String>, layer: osb_api::OsbLayer) -> String {
+    match result {
+        Ok(mut node) => {
+            node.layer = Some(layer);
+            to_json(&node)
+        }
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn layer2d_create_sprite_typed(
+    request: osb_api::layers::Layer2dSpriteCreateRequest,
+) -> String {
+    let layer = request.layer.osb_layer;
+    let mut node = scene2d_sprite_node(request.options);
+    node.layer = Some(layer);
+    to_json(&node)
+}
+
+pub fn layer2d_create_line_typed(request: osb_api::layers::Layer2dLineCreateRequest) -> String {
+    let layer = request.layer.osb_layer;
+    let mut node = line2d_node(request.options);
+    node.layer = Some(layer);
+    to_json(&node)
+}
+
+pub fn layer2d_create_triangle_typed(
+    request: osb_api::layers::Layer2dTriangleCreateRequest,
+) -> String {
+    let layer = request.layer.osb_layer;
+    let mut node = triangle2d_node(request.options);
+    node.layer = Some(layer);
+    to_json(&node)
+}
+
+pub fn layer2d_create_mesh_typed(request: osb_api::layers::Layer2dMeshCreateRequest) -> String {
+    let layer = request.layer.osb_layer;
+    let mut node = mesh2d_node(request.options);
+    node.layer = Some(layer);
+    to_json(&node)
+}
+
+pub fn layer3d_create_sprite_typed(
+    request: osb_api::layers::Layer3dSpriteCreateRequest,
+) -> String {
+    let layer = request.layer.osb_layer;
+    layer3d_node_result(node3d_sprite_typed(request.options), layer)
+}
+
+pub fn layer3d_create_line_typed(request: osb_api::layers::Layer3dLineCreateRequest) -> String {
+    let layer = request.layer.osb_layer;
+    layer3d_node_result(line3d_value_typed(request.options), layer)
+}
+
+pub fn layer3d_create_line_ex_typed(
+    request: osb_api::layers::Layer3dLineExCreateRequest,
+) -> String {
+    let layer = request.layer.osb_layer;
+    let mut extra = json!({
+        "sprite": request.options.texture_path,
+        "origin": request.options.origin.unwrap_or(4),
+    });
+    if let Some(size) = request.options.bitmap_size {
+        extra["bitmapSize"] = json!(size);
+    }
+    if let Some(edge) = request.options.edge_sprite {
+        extra["edgeSprite"] = json!(edge);
+    }
+    if let Some(cap) = request.options.cap_sprite {
+        extra["capSprite"] = json!(cap);
+    }
+    if let Some(oriented) = request.options.oriented_caps {
+        extra["orientedCaps"] = json!(oriented);
+    }
+    if let Some(overlap) = request.options.edge_overlap {
+        extra["edgeOverlap"] = json!(overlap);
+    }
+    if let Some(overlap) = request.options.cap_overlap {
+        extra["capOverlap"] = json!(overlap);
+    }
+    if let Some(enable) = request.options.enable_start_cap {
+        extra["enableStartCap"] = json!(enable);
+    }
+    if let Some(enable) = request.options.enable_end_cap {
+        extra["enableEndCap"] = json!(enable);
+    }
+    if let Some(value) = request.options.start_thickness {
+        extra["startThickness"] = json!([{ "time": 0.0, "value": value }]);
+    }
+    if let Some(value) = request.options.end_thickness {
+        extra["endThickness"] = json!([{ "time": 0.0, "value": value }]);
+    }
+    let result = parse::<Node3d>(&node_json("lineEx", extra));
+    layer3d_node_result(result, layer)
+}
+
+pub fn layer3d_create_triangle_typed(
+    request: osb_api::layers::Layer3dTriangleCreateRequest,
+) -> String {
+    let layer = request.layer.osb_layer;
+    layer3d_node_result(triangle3d_value_typed(request.options), layer)
+}
+
+pub fn layer3d_create_mesh_typed(request: osb_api::layers::Layer3dMeshCreateRequest) -> String {
+    let layer = request.layer.osb_layer;
+    layer3d_node_result(mesh3d_value_typed(request.options), layer)
 }
 
 /// The osu! layer carried by a bound `Layer2d`/`Layer3d` value.

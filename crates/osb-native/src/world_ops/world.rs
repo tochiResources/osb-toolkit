@@ -186,25 +186,28 @@ pub(super) fn active_world_timeline(world: &World, time: Option<f64>) -> ActiveI
     pick_active("timeline", time, entries)
 }
 
+pub fn world_create_typed(request: WorldCreateRequest) -> String {
+    to_json(&world_from_create(request, None))
+}
+
 pub fn world_create(value: &Value) -> String {
     world_create_with(value, None)
 }
 
 /// `World2d.create` / `World3d.create`: a world with an initial empty scene of
 /// the class dimension.
-pub fn world_create_with(value: &Value, kind: Option<DimensionKind>) -> String {
-    let request: WorldCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_create_with_typed(request: WorldCreateRequest, kind: Option<DimensionKind>) -> String {
     to_json(&world_from_create(request, kind))
 }
 
-pub fn world_add_scene(value: &Value) -> String {
-    let request: WorldAddSceneRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_create_with(value: &Value, kind: Option<DimensionKind>) -> String {
+    match parse::<WorldCreateRequest>(value) {
+        Ok(request) => world_create_with_typed(request, kind),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn world_add_scene_typed(request: WorldAddSceneRequest) -> String {
     if let Err(error) = validate_scene(&request.scene) {
         return error_json(&error);
     }
@@ -216,11 +219,14 @@ pub fn world_add_scene(value: &Value) -> String {
     to_json(&world)
 }
 
-pub fn world_add_camera(value: &Value) -> String {
-    let request: WorldAddCameraRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_add_scene(value: &Value) -> String {
+    match parse::<WorldAddSceneRequest>(value) {
+        Ok(request) => world_add_scene_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn world_add_camera_typed(request: WorldAddCameraRequest) -> String {
     let mut world = request.world;
     let mut camera = request.camera;
     camera.reindex_nodes();
@@ -232,11 +238,14 @@ pub fn world_add_camera(value: &Value) -> String {
     to_json(&world)
 }
 
-pub fn world_add_timeline(value: &Value) -> String {
-    let request: WorldAddTimelineRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_add_camera(value: &Value) -> String {
+    match parse::<WorldAddCameraRequest>(value) {
+        Ok(request) => world_add_camera_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn world_add_timeline_typed(request: WorldAddTimelineRequest) -> String {
     if let Err(error) = validate_timeline(&request.timeline) {
         return error_json(&error);
     }
@@ -246,44 +255,59 @@ pub fn world_add_timeline(value: &Value) -> String {
     to_json(&world)
 }
 
-pub fn world_active_camera(value: &Value) -> String {
-    let request: WorldTimeRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_add_timeline(value: &Value) -> String {
+    match parse::<WorldAddTimelineRequest>(value) {
+        Ok(request) => world_add_timeline_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn world_active_camera_typed(request: WorldTimeRequest) -> String {
     to_json(&active_world_camera(&request.world, request.time))
 }
 
-pub fn world_active_scene(value: &Value) -> String {
-    let request: WorldTimeRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_active_camera(value: &Value) -> String {
+    match parse::<WorldTimeRequest>(value) {
+        Ok(request) => world_active_camera_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn world_active_scene_typed(request: WorldTimeRequest) -> String {
     to_json(&active_world_scene(&request.world, request.time))
 }
 
-pub fn world_active_timeline(value: &Value) -> String {
-    let request: WorldTimeRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_active_scene(value: &Value) -> String {
+    match parse::<WorldTimeRequest>(value) {
+        Ok(request) => world_active_scene_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn world_active_timeline_typed(request: WorldTimeRequest) -> String {
     to_json(&active_world_timeline(&request.world, request.time))
 }
 
-pub fn world_space(value: &Value) -> String {
-    let request: osb_api::world::WorldRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_active_timeline(value: &Value) -> String {
+    match parse::<WorldTimeRequest>(value) {
+        Ok(request) => world_active_timeline_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn world_space_typed(request: osb_api::world::WorldRequest) -> String {
     let space = runtime_world_space_for_world(&request.world);
     to_json(&world_space_result(&space))
 }
 
-pub fn camera2d_dof_at(value: &Value) -> String {
-    let request: osb_api::runtime_objects::Camera2dDistanceRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_space(value: &Value) -> String {
+    match parse::<osb_api::world::WorldRequest>(value) {
+        Ok(request) => world_space_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn camera2d_dof_at_typed(request: osb_api::runtime_objects::Camera2dDistanceRequest) -> String {
     let _ = request.distance;
     to_json(&WorldDofResult {
         opacity: 1.0,
@@ -291,11 +315,14 @@ pub fn camera2d_dof_at(value: &Value) -> String {
     })
 }
 
-pub fn camera2d_lod_at(value: &Value) -> String {
-    let request: osb_api::runtime_objects::Camera2dDistanceRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn camera2d_dof_at(value: &Value) -> String {
+    match parse::<osb_api::runtime_objects::Camera2dDistanceRequest>(value) {
+        Ok(request) => camera2d_dof_at_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn camera2d_lod_at_typed(request: osb_api::runtime_objects::Camera2dDistanceRequest) -> String {
     let sample = osb_runtime::storyboarding3d::lod_at_distance(request.distance, 1.0);
     to_json(&LodSampleResult {
         level: sample.level,
@@ -306,11 +333,14 @@ pub fn camera2d_lod_at(value: &Value) -> String {
     })
 }
 
-pub fn camera3d_dof_at(value: &Value) -> String {
-    let request: osb_api::runtime_objects::Camera3dDistanceRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn camera2d_lod_at(value: &Value) -> String {
+    match parse::<osb_api::runtime_objects::Camera2dDistanceRequest>(value) {
+        Ok(request) => camera2d_lod_at_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn camera3d_dof_at_typed(request: osb_api::runtime_objects::Camera3dDistanceRequest) -> String {
     let json = match serde_json::to_value(&request.camera) {
         Ok(json) => json,
         Err(error) => return error_json(&error.to_string()),
@@ -329,11 +359,14 @@ pub fn camera3d_dof_at(value: &Value) -> String {
     })
 }
 
-pub fn camera3d_lod_at(value: &Value) -> String {
-    let request: osb_api::runtime_objects::Camera3dDistanceRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn camera3d_dof_at(value: &Value) -> String {
+    match parse::<osb_api::runtime_objects::Camera3dDistanceRequest>(value) {
+        Ok(request) => camera3d_dof_at_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub fn camera3d_lod_at_typed(request: osb_api::runtime_objects::Camera3dDistanceRequest) -> String {
     let json = match serde_json::to_value(&request.camera) {
         Ok(json) => json,
         Err(error) => return error_json(&error.to_string()),
@@ -354,6 +387,13 @@ pub fn camera3d_lod_at(value: &Value) -> String {
         detail_scale: sample.detail_scale,
         distance_to_next: sample.distance_to_next,
     })
+}
+
+pub fn camera3d_lod_at(value: &Value) -> String {
+    match parse::<osb_api::runtime_objects::Camera3dDistanceRequest>(value) {
+        Ok(request) => camera3d_lod_at_typed(request),
+        Err(error) => error_json(&error),
+    }
 }
 
 pub(super) fn world_time_range(world: &World) -> Option<(f64, f64)> {
@@ -385,14 +425,17 @@ pub(super) fn world_time_range(world: &World) -> Option<(f64, f64)> {
     Some((start, end))
 }
 
-pub fn world_time_range_op(value: &Value) -> String {
-    let request: osb_api::world::WorldRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub fn world_time_range_op_typed(request: osb_api::world::WorldRequest) -> String {
     let range = world_time_range(&request.world);
     to_json(&osb_api::scene_ops::TimeRangeResult {
         start: range.map(|(start, _)| start),
         end: range.map(|(_, end)| end),
     })
+}
+
+pub fn world_time_range_op(value: &Value) -> String {
+    match parse::<osb_api::world::WorldRequest>(value) {
+        Ok(request) => world_time_range_op_typed(request),
+        Err(error) => error_json(&error),
+    }
 }

@@ -6,6 +6,10 @@ pub(super) fn optimize_osb_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    optimize_osb_typed(request)
+}
+
+pub(super) fn optimize_osb_typed(request: OptimizeRequest) -> String {
     let export = request
         .export_settings
         .as_ref()
@@ -24,6 +28,10 @@ pub(super) fn optimize_storyboard_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    optimize_storyboard_typed(request)
+}
+
+pub(super) fn optimize_storyboard_typed(request: OptimizeStoryboardRequest) -> String {
     let export = request
         .export_settings
         .as_ref()
@@ -82,10 +90,15 @@ fn bake_keyframe_request_easings(
 }
 
 pub(super) fn reduce_keyframes_op(value: &Value) -> String {
-    let request: osb_api::OptimizeReduceKeyframesRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+    match parse_request::<osb_api::OptimizeReduceKeyframesRequest>(value) {
+        Ok(request) => reduce_keyframes_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn reduce_keyframes_typed(
+    request: osb_api::OptimizeReduceKeyframesRequest,
+) -> String {
     let sampling_wire = request.sampling.clone().unwrap_or_default();
     let bake = request
         .easing_bake
@@ -103,10 +116,15 @@ pub(super) fn reduce_keyframes_op(value: &Value) -> String {
 }
 
 pub(super) fn smooth_keyframes_op(value: &Value) -> String {
-    let request: osb_api::OptimizeSmoothKeyframesRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+    match parse_request::<osb_api::OptimizeSmoothKeyframesRequest>(value) {
+        Ok(request) => smooth_keyframes_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn smooth_keyframes_typed(
+    request: osb_api::OptimizeSmoothKeyframesRequest,
+) -> String {
     let keys = bake_keyframe_request_easings(
         wire_keyframes(request.keyframes),
         request.easing_bake.as_ref(),
@@ -119,10 +137,15 @@ pub(super) fn smooth_keyframes_op(value: &Value) -> String {
 }
 
 pub(super) fn reduce_commands_op(value: &Value) -> String {
-    let request: osb_api::OptimizeReduceCommandsRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+    match parse_request::<osb_api::OptimizeReduceCommandsRequest>(value) {
+        Ok(request) => reduce_commands_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn reduce_commands_typed(
+    request: osb_api::OptimizeReduceCommandsRequest,
+) -> String {
     let mut sampling = request.sampling.clone().unwrap_or_default();
     if let Some(bake) = request.easing_bake.clone() {
         sampling.easing_bake = Some(bake);
@@ -159,6 +182,10 @@ pub(super) fn export_osb_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    export_osb_typed(request)
+}
+
+pub(super) fn export_osb_typed(request: ExportOsbRequest) -> String {
     let export = request
         .export_settings
         .as_ref()
@@ -212,6 +239,10 @@ pub(super) fn optimize_osu_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    optimize_osu_typed(request)
+}
+
+pub(super) fn optimize_osu_typed(request: OptimizeOsuRequest) -> String {
     match osb_runtime::mapset::optimize_osu(&request.text) {
         Ok((text, before, after)) => to_json(&OptimizeOsuResult {
             text,

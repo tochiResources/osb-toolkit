@@ -24,11 +24,7 @@ pub(super) fn sqlite_version_op() -> String {
     })
 }
 
-pub(super) fn sqlite_open_op(value: &Value) -> String {
-    let request: SqliteOpenRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn sqlite_open_typed(request: SqliteOpenRequest) -> String {
     let options = osb_sqlite::OpenOptions {
         readonly: request.readonly.unwrap_or(false),
         create: request.create.unwrap_or(true),
@@ -41,76 +37,99 @@ pub(super) fn sqlite_open_op(value: &Value) -> String {
     )
 }
 
-pub(super) fn sqlite_execute_op(value: &Value) -> String {
-    match parse_request::<SqliteStatementRequest>(value) {
-        Ok(request) => respond(
-            osb_sqlite::execute(request.handle.into(), &request.sql, request.params.as_ref()),
-            |execution| SqliteExecuteResult {
-                changes: execution.changes as f64,
-                last_insert_rowid: execution.last_insert_rowid as f64,
-            },
-        ),
+pub(super) fn sqlite_open_op(value: &Value) -> String {
+    match parse_request::<SqliteOpenRequest>(value) {
+        Ok(request) => sqlite_open_typed(request),
         Err(error) => error_json(&error),
     }
+}
+
+pub(super) fn sqlite_execute_typed(request: SqliteStatementRequest) -> String {
+    respond(
+        osb_sqlite::execute(request.handle.into(), &request.sql, request.params.as_ref()),
+        |execution| SqliteExecuteResult {
+            changes: execution.changes as f64,
+            last_insert_rowid: execution.last_insert_rowid as f64,
+        },
+    )
+}
+
+pub(super) fn sqlite_execute_op(value: &Value) -> String {
+    match parse_request::<SqliteStatementRequest>(value) {
+        Ok(request) => sqlite_execute_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn sqlite_execute_batch_typed(request: SqliteBatchRequest) -> String {
+    respond(
+        osb_sqlite::execute_batch(request.handle.into(), &request.sql),
+        |()| ok(),
+    )
 }
 
 pub(super) fn sqlite_execute_batch_op(value: &Value) -> String {
     match parse_request::<SqliteBatchRequest>(value) {
-        Ok(request) => respond(
-            osb_sqlite::execute_batch(request.handle.into(), &request.sql),
-            |()| ok(),
-        ),
+        Ok(request) => sqlite_execute_batch_typed(request),
         Err(error) => error_json(&error),
     }
+}
+
+pub(super) fn sqlite_query_typed(request: SqliteStatementRequest) -> String {
+    respond(
+        osb_sqlite::query(request.handle.into(), &request.sql, request.params.as_ref()),
+        |rows| SqliteQueryResult {
+            columns: rows.columns,
+            rows: rows.rows,
+        },
+    )
 }
 
 pub(super) fn sqlite_query_op(value: &Value) -> String {
     match parse_request::<SqliteStatementRequest>(value) {
-        Ok(request) => respond(
-            osb_sqlite::query(request.handle.into(), &request.sql, request.params.as_ref()),
-            |rows| SqliteQueryResult {
-                columns: rows.columns,
-                rows: rows.rows,
-            },
-        ),
+        Ok(request) => sqlite_query_typed(request),
         Err(error) => error_json(&error),
     }
 }
 
-fn with_handle(value: &Value, action: impl FnOnce(u64) -> String) -> String {
-    match parse_request::<SqliteHandleRequest>(value) {
-        Ok(request) => action(request.handle.into()),
-        Err(error) => error_json(&error),
-    }
-}
-
-pub(super) fn sqlite_save_op(value: &Value) -> String {
-    with_handle(value, |handle| {
-        respond(osb_sqlite::save(handle), |saved| BoolResult {
-            value: saved,
-        })
+pub(super) fn sqlite_save_typed(request: SqliteHandleRequest) -> String {
+    respond(osb_sqlite::save(request.handle.into()), |saved| BoolResult {
+        value: saved,
     })
 }
 
+pub(super) fn sqlite_save_op(value: &Value) -> String {
+    match parse_request::<SqliteHandleRequest>(value) {
+        Ok(request) => sqlite_save_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn sqlite_close_typed(request: SqliteHandleRequest) -> String {
+    respond(osb_sqlite::close(request.handle.into()), |()| ok())
+}
+
 pub(super) fn sqlite_close_op(value: &Value) -> String {
-    with_handle(value, |handle| {
-        respond(osb_sqlite::close(handle), |()| ok())
+    match parse_request::<SqliteHandleRequest>(value) {
+        Ok(request) => sqlite_close_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn sqlite_serialize_typed(request: SqliteHandleRequest) -> String {
+    respond(osb_sqlite::serialize(request.handle.into()), |content| {
+        IoReadResult { content }
     })
 }
 
 pub(super) fn sqlite_serialize_op(value: &Value) -> String {
-    with_handle(value, |handle| {
-        respond(osb_sqlite::serialize(handle), |content| IoReadResult {
-            content,
-        })
-    })
+    match parse_request::<SqliteHandleRequest>(value) {
+        Ok(request) => sqlite_serialize_typed(request),
+        Err(error) => error_json(&error),
+    }
 }
 
-pub(super) fn sqlite_migrate_op(value: &Value) -> String {
-    let request: SqliteMigrateRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn sqlite_migrate_typed(request: SqliteMigrateRequest) -> String {
     let migrations: Vec<osb_sqlite::Migration> = request
         .migrations
         .into_iter()
@@ -127,6 +146,13 @@ pub(super) fn sqlite_migrate_op(value: &Value) -> String {
             applied: migrated.applied,
         },
     )
+}
+
+pub(super) fn sqlite_migrate_op(value: &Value) -> String {
+    match parse_request::<SqliteMigrateRequest>(value) {
+        Ok(request) => sqlite_migrate_typed(request),
+        Err(error) => error_json(&error),
+    }
 }
 
 /// `table` and `columns` over `base`: each given name replaces its default.
@@ -160,16 +186,18 @@ fn defaults_json(defaults: osb_sqlite::Defaults) -> SqliteDefaults {
     }
 }
 
+pub(super) fn sqlite_mount_typed(request: SqliteMountRequest) -> String {
+    let layout = file_table(
+        osb_sqlite::defaults().file_table,
+        request.table,
+        request.columns,
+    );
+    respond(osb_sqlite::mount(request.handle.into(), layout), |()| ok())
+}
+
 pub(super) fn sqlite_mount_op(value: &Value) -> String {
     match parse_request::<SqliteMountRequest>(value) {
-        Ok(request) => {
-            let layout = file_table(
-                osb_sqlite::defaults().file_table,
-                request.table,
-                request.columns,
-            );
-            respond(osb_sqlite::mount(request.handle.into(), layout), |()| ok())
-        }
+        Ok(request) => sqlite_mount_typed(request),
         Err(error) => error_json(&error),
     }
 }
@@ -178,11 +206,7 @@ pub(super) fn sqlite_defaults_op() -> String {
     to_json(&defaults_json(osb_sqlite::defaults()))
 }
 
-pub(super) fn sqlite_set_defaults_op(value: &Value) -> String {
-    let request: SqliteSetDefaultsRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
+pub(super) fn sqlite_set_defaults_typed(request: SqliteSetDefaultsRequest) -> String {
     let current = osb_sqlite::defaults();
     let next = osb_sqlite::Defaults {
         path: request.path.unwrap_or(current.path),
@@ -198,6 +222,13 @@ pub(super) fn sqlite_set_defaults_op(value: &Value) -> String {
     })
 }
 
+pub(super) fn sqlite_set_defaults_op(value: &Value) -> String {
+    match parse_request::<SqliteSetDefaultsRequest>(value) {
+        Ok(request) => sqlite_set_defaults_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
 pub(super) fn sqlite_reset_defaults_op() -> String {
     let defaults = osb_sqlite::Defaults::default();
     respond(osb_sqlite::set_defaults(defaults.clone()), |()| {
@@ -205,20 +236,31 @@ pub(super) fn sqlite_reset_defaults_op() -> String {
     })
 }
 
-pub(super) fn sqlite_user_version_op(value: &Value) -> String {
-    with_handle(value, |handle| {
-        respond(osb_sqlite::user_version(handle), |version| ScalarResult {
+pub(super) fn sqlite_user_version_typed(request: SqliteHandleRequest) -> String {
+    respond(osb_sqlite::user_version(request.handle.into()), |version| {
+        ScalarResult {
             value: version as f64,
-        })
+        }
     })
+}
+
+pub(super) fn sqlite_user_version_op(value: &Value) -> String {
+    match parse_request::<SqliteHandleRequest>(value) {
+        Ok(request) => sqlite_user_version_typed(request),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn sqlite_set_user_version_typed(request: SqliteUserVersionRequest) -> String {
+    respond(
+        osb_sqlite::set_user_version(request.handle.into(), request.version),
+        |()| ok(),
+    )
 }
 
 pub(super) fn sqlite_set_user_version_op(value: &Value) -> String {
     match parse_request::<SqliteUserVersionRequest>(value) {
-        Ok(request) => respond(
-            osb_sqlite::set_user_version(request.handle.into(), request.version),
-            |()| ok(),
-        ),
+        Ok(request) => sqlite_set_user_version_typed(request),
         Err(error) => error_json(&error),
     }
 }
