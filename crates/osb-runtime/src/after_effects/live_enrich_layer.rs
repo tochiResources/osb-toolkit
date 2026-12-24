@@ -757,6 +757,32 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
         .collect()
 }
 
+fn sequence_base_name(sequence: &typed::SequenceInfo) -> Option<String> {
+    let suffix = if !sequence.suffix.is_empty() {
+        sequence.suffix.clone()
+    } else {
+        let first = sequence.files.first()?;
+        first
+            .rsplit_once('.')
+            .map(|(_, extension)| format!(".{extension}"))
+            .unwrap_or_default()
+    };
+    let prefix = if !sequence.prefix.is_empty() {
+        sequence.prefix.clone()
+    } else {
+        let first = sequence.files.first()?;
+        let stem = first.strip_suffix(&suffix).unwrap_or(first);
+        let width = usize::try_from(sequence.digits.min(16)).unwrap_or(0);
+        let number = if width > 0 {
+            format!("{:0width$}", sequence.start, width = width)
+        } else {
+            sequence.start.to_string()
+        };
+        stem.strip_suffix(&number)?.to_string()
+    };
+    Some(format!("{prefix}{suffix}"))
+}
+
 pub(super) fn layer_meta_of(
     view: &typed::Project<'_, '_>,
     layer: &typed::Layer<'_, '_>,
@@ -773,8 +799,9 @@ pub(super) fn layer_meta_of(
         if let Some(sequence) = source.sequence_info() {
             meta.sequence = true;
             if !sequence.suffix.is_empty() {
-                meta.sequence_suffix = Some(sequence.suffix);
+                meta.sequence_suffix = Some(sequence.suffix.clone());
             }
+            meta.sequence_base_name = sequence_base_name(&sequence);
             meta.frame_rate = source.conform_frame_rate().map(f64::from).or_else(|| {
                 source
                     .footage()

@@ -306,6 +306,119 @@ fn builds_an_executable_aep_from_storyboard_and_plan() {
 }
 
 #[test]
+fn builds_aep_with_top_to_bottom_layers_and_resolved_footage_paths() {
+    let osb = r#"[Events]
+Sprite,Background,Centre,"img\back.png",100,100
+Sprite,Background,Centre,"img\front.png",100,100
+Sprite,Fail,Centre,"fail.png",100,100
+Sprite,Pass,Centre,"pass.png",100,100
+Sprite,Foreground,Centre,"fg.png",100,100
+Animation,Foreground,Centre,"seq\anim.png",100,100,2,100,LoopForever
+ F,0,0,200,1,1
+Sprite,Overlay,Centre,"ov.png",100,100
+Sample,0,0,"hits\hit.wav",100
+"#;
+    let mapset = r"D:\osu!\Songs\2608562 Test";
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "storyboard": parse(osb),
+        "options": {
+            "fps": 30,
+            "mapsetPath": mapset,
+            "planOptions": {
+                "composition": "Order",
+                "includeAudio": true,
+                "audioPath": "song.mp3",
+                "width": 640,
+                "height": 480
+            }
+        }
+    }));
+    assert!(document.get("error").is_none(), "{document}");
+    let output =
+        std::env::temp_dir().join(format!("osbtk-aep-build-order-{}.aep", std::process::id()));
+    let output_text = output.to_string_lossy().into_owned();
+    let written = call(json!({
+        "op": "AfterEffects.writeAep",
+        "document": document,
+        "path": output_text
+    }));
+    assert!(written.get("error").is_none(), "{written}");
+    let bytes = std::fs::read(&output).unwrap();
+    let _ = std::fs::remove_file(&output);
+
+    let parsed = osb_ae::AeDocument::parse_aep(&bytes).unwrap();
+    let view = parsed.view().unwrap();
+    let items = view.all_items();
+    let layer_names = |name: &str| -> Vec<String> {
+        items
+            .iter()
+            .copied()
+            .find(|item| item.name().as_deref() == Some(name))
+            .and_then(|item| item.comp())
+            .map(|comp| comp.layers().filter_map(|layer| layer.name()).collect())
+            .unwrap_or_default()
+    };
+    assert_eq!(
+        layer_names("(Main) Order"),
+        [
+            "(Samples) Order",
+            "(Overlay) Order",
+            "(Foreground) Order",
+            "(Pass) Order",
+            "(Fail) Order",
+            "(Background) Order",
+            "song.mp3",
+        ]
+    );
+    assert_eq!(
+        layer_names("(Background) Order"),
+        ["front", "back", "song.mp3"]
+    );
+    assert_eq!(
+        layer_names("(Foreground) Order"),
+        ["anim", "fg", "song.mp3"]
+    );
+
+    let footage = |name: &str| {
+        items
+            .iter()
+            .copied()
+            .find(|item| item.name().as_deref() == Some(name))
+            .and_then(|item| item.footage())
+            .unwrap_or_else(|| panic!("missing footage {name}"))
+    };
+    let expected = |relative: &str| format!("{mapset}\\{relative}");
+    assert_eq!(
+        footage("back.png").path.as_deref(),
+        Some(expected(r"img\back.png").as_str())
+    );
+    assert_eq!(
+        footage("front.png").path.as_deref(),
+        Some(expected(r"img\front.png").as_str())
+    );
+    assert_eq!(
+        footage("anim0.png").path.as_deref(),
+        Some(expected(r"seq\anim0.png").as_str())
+    );
+    assert_eq!(
+        footage("song.mp3").path.as_deref(),
+        Some(expected("song.mp3").as_str())
+    );
+    assert_eq!(
+        footage("hit.wav").path.as_deref(),
+        Some(expected(r"hits\hit.wav").as_str())
+    );
+    let sequence = items
+        .iter()
+        .copied()
+        .find(|item| item.name().as_deref() == Some("anim0.png"))
+        .and_then(|item| item.sequence_info())
+        .expect("sequence info");
+    assert_eq!(sequence.files, ["anim0.png", "anim1.png"]);
+}
+
+#[test]
 fn round_trips_animation_sequences_and_trigger_markers_through_aep() {
     let osb = "[Events]\nAnimation,Foreground,Centre,\"sb/anim.png\",100,100,4,100,LoopForever\n F,0,0,400,1,1\n T,hit,0,400\n  S,0,0,100,1,2\n";
     let storyboard = parse(osb);

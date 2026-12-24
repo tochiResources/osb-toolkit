@@ -62,7 +62,6 @@ impl<'a> Assembler<'a> {
     }
 
     fn resolved_path(&self, path: &str) -> String {
-        let path = path.replace('\\', "/");
         let Some(root) = self
             .options
             .mapset_path
@@ -70,17 +69,39 @@ impl<'a> Assembler<'a> {
             .map(str::trim)
             .filter(|root| !root.is_empty())
         else {
-            return path;
+            return path.to_string();
         };
-        if path.starts_with('/') || path.starts_with("//") || path.as_bytes().get(1) == Some(&b':')
-        {
+        // After Effects stores Windows `fullpath` aliases with backslashes;
+        // forward slashes are reported as missing footage on Windows. Match
+        // the mapset root's native separator instead of normalising to `/`.
+        let windows =
+            root.contains('\\') || (root.len() >= 2 && root.as_bytes().get(1) == Some(&b':'));
+        let separator = if windows { '\\' } else { '/' };
+        let normalize = |value: &str| {
+            if windows {
+                value.replace('/', "\\")
+            } else {
+                value.replace('\\', "/")
+            }
+        };
+        let path = normalize(path);
+        let is_absolute =
+            path.starts_with(separator) || (windows && path.as_bytes().get(1) == Some(&b':'));
+        if is_absolute {
             return path;
         }
-        format!(
-            "{}/{}",
-            root.replace('\\', "/").trim_end_matches('/'),
-            path.trim_start_matches('/')
-        )
+        let root = normalize(root);
+        let root = root.trim_end_matches(separator);
+        let relative = path.trim_start_matches(separator);
+        if root.is_empty() {
+            if windows {
+                relative.to_string()
+            } else {
+                format!("{separator}{relative}")
+            }
+        } else {
+            format!("{root}{separator}{relative}")
+        }
     }
 
     fn display_name(&self, path: &str) -> String {
@@ -100,14 +121,9 @@ impl<'a> Assembler<'a> {
         } else {
             sprite.texture_path.clone()
         };
-        // An image sequence is stored with the storyboard's animation base
-        // path (frame numbers are inserted before the extension), while the
-        // first frame is only used to read the texture dimensions.
-        let asset_path = if animation.is_some() {
-            sprite.texture_path.clone()
-        } else {
-            base_path.clone()
-        };
+        // An image sequence is named in the storyboard by its base path
+        // (`anim.png`); its footage alias points at the first frame
+        // (`anim0.png`) so After Effects can resolve it.
         let key = if let Some(animation) = animation {
             format!(
                 "seq:{}:{}:{}:{}",
@@ -127,7 +143,7 @@ impl<'a> Assembler<'a> {
             return (*id, width, height);
         }
         let id = self.id();
-        let resolved = self.resolved_path(&asset_path);
+        let resolved = self.resolved_path(&base_path);
         let name = self.display_name(&base_path);
         let mut footage = FootageSpec::image(resolved, width, height);
         footage.file_type = media_file_type(&base_path, true);
@@ -625,11 +641,14 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
             "build",
             format!("composition {} · {} layers", group.name, group.layers.len()),
         );
-        let group_layers: Vec<&ImportPlanLayer> = group
+        let mut group_layers: Vec<&ImportPlanLayer> = group
             .layers
             .iter()
             .filter_map(|index| find_layer(plan, *index))
             .collect();
+        // Plan layers are in draw order (back to front). After Effects layer
+        // lists render top to bottom, so store the front-most layer first.
+        group_layers.reverse();
         let group_id = assembler.id();
         let chunks: Vec<Vec<&ImportPlanLayer>> =
             if max_layers > 0 && group_layers.len() > max_layers {
@@ -733,14 +752,15 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
 
     let main_id = assembler.id();
     let mut main_layers = Vec::new();
-    for (name, comp_id) in &group_comps {
-        let mut reference = assembler.layer_reference(name, *comp_id);
-        reference.audio_enabled = false;
-        main_layers.push(reference);
-    }
+    // Top to bottom: samples, osu! layers front to back, then the audio bed.
     if let Some(samples_id) = samples_comp_id {
         let name = plan.structure.samples_name.clone();
         let reference = assembler.layer_reference(&name, samples_id);
+        main_layers.push(reference);
+    }
+    for (name, comp_id) in group_comps.iter().rev() {
+        let mut reference = assembler.layer_reference(name, *comp_id);
+        reference.audio_enabled = false;
         main_layers.push(reference);
     }
     if let Some(audio) = &plan.audio {
