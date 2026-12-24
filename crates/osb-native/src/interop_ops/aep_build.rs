@@ -839,13 +839,23 @@ fn build_visual_layers(
 
 pub(super) fn build_aep_request(value: &serde_json::Value) -> Result<AeDocument, String> {
     let request: AeBuildAepRequest = super::parse_request(value)?;
+    build_aep_typed(request)
+}
+
+pub(crate) fn build_aep_request_str(request: &str) -> Result<AeDocument, String> {
+    let request: AeBuildAepRequest =
+        serde_json::from_str(request).map_err(|error| error.to_string())?;
+    build_aep_typed(request)
+}
+
+pub(crate) fn build_aep_typed(request: AeBuildAepRequest) -> Result<AeDocument, String> {
     let options = request.options.unwrap_or_default();
     let plan = match (request.plan, request.storyboard) {
         (Some(plan), _) => plan,
         (None, Some(storyboard)) => {
             let runtime = storyboard.to_runtime();
             let plan_options = options.plan_options.clone().unwrap_or_default();
-            let planned = osb_runtime::import::plan(&runtime, &plan_options);
+            let planned = osb_runtime::import::plan_owned(runtime, &plan_options);
             ImportPlan::from(&planned)
         }
         (None, None) => {

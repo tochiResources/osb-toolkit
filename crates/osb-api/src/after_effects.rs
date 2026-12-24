@@ -26,6 +26,7 @@ pub struct AeParseAepRequest {
     pub path: Option<String>,
     /// The `.aep` file bytes.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(with = "crate::binary")]
     pub bytes: Vec<u8>,
     /// How keyframes are parsed (custom easing intensity, ...).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -81,6 +82,7 @@ pub struct AeDocumentParseRequest {
     pub path: Option<String>,
     /// The file bytes.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(with = "crate::binary")]
     pub bytes: Vec<u8>,
     /// The format; inferred from the path extension or content when absent.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -95,6 +97,7 @@ pub struct AeDocumentChunk {
     pub id: String,
     /// Raw body bytes of a data chunk, or bytes after a list type of an opaque list.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(with = "crate::binary")]
     pub data: Vec<u8>,
     /// The `LIST` list type, when this is a parsed or opaque list.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -122,6 +125,7 @@ pub struct AeDocument {
     pub chunks: Vec<AeDocumentChunk>,
     /// Bytes after the declared container end (usually the XMP packet).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(with = "crate::binary")]
     pub trailer: Vec<u8>,
 }
 
@@ -216,6 +220,7 @@ pub struct AeWriteDocumentRequest {
 pub struct AeWriteResult {
     /// The written bytes.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(with = "crate::binary")]
     pub bytes: Vec<u8>,
     /// What the write changed, dropped or could not represent.
     pub report: AeReport,

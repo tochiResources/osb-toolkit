@@ -548,6 +548,109 @@ fn builds_project_tree_footage_layers_content_and_roundtrips() {
 }
 
 #[test]
+fn builder_produces_the_repaired_ae_skeleton_and_view_layers() {
+    let builder = sample_builder();
+    let document = builder.build().unwrap();
+    let chunks = document.chunks();
+    let label = |chunk: &Chunk| -> String {
+        if chunk.id == *b"LIST" {
+            String::from_utf8_lossy(&chunk.list_type().unwrap_or(*b"LIST")).into_owned()
+        } else {
+            String::from_utf8_lossy(&chunk.id).into_owned()
+        }
+    };
+    let labels: Vec<String> = chunks.iter().map(label).collect();
+    for required in [
+        "svap", "head", "nhed", "nnhd", "adfr", "qtlg", "mrid", "acer", "cpid", "dwga",
+        "pcms", "PwCs", "pdvc", "ExEn", "wsns", "wsnm", "fcid", "oacc", "LSIf", "LRdr",
+    ] {
+        assert!(labels.iter().any(|id| id == required), "missing {required}: {labels:?}");
+    }
+    assert_eq!(labels.first().map(String::as_str), Some("svap"));
+    let fold = labels.iter().position(|id| id == "Fold").unwrap();
+    let exen = labels.iter().position(|id| id == "ExEn").unwrap();
+    let wsns = labels.iter().position(|id| id == "wsns").unwrap();
+    assert!(exen < fold && fold < wsns);
+
+    let text = |id: &[u8; 4]| -> String {
+        let chunk = chunks
+            .iter()
+            .find(|chunk| &chunk.id == id)
+            .unwrap_or_else(|| panic!("missing {}", String::from_utf8_lossy(id)));
+        String::from_utf8_lossy(chunk.bytes().unwrap_or_default()).into_owned()
+    };
+    let _ = text;
+    let chunk = |name: &[u8; 4]| {
+        chunks
+            .iter()
+            .find(|chunk| &chunk.id == name)
+            .unwrap_or_else(|| panic!("missing {}", String::from_utf8_lossy(name)))
+    };
+    let head = chunk(b"head").bytes().unwrap();
+    assert_eq!(head.len(), 20);
+    assert_ne!(head[1], 0);
+    assert_eq!(head[8], 0x80);
+    assert!(u32::from_be_bytes(head[12..16].try_into().unwrap()) >= 0x1c);
+    assert_eq!(&head[16..20], &1u32.to_be_bytes());
+    assert_eq!(&chunk(b"svap").bytes().unwrap()[..3], &[0x0f, 0x10, 0x06]);
+    assert_eq!(chunk(b"nhed").bytes().unwrap().len(), 32);
+    assert_eq!(chunk(b"nnhd").bytes().unwrap().len(), 40);
+    assert_eq!(chunk(b"adfr").bytes().unwrap().len(), 8);
+
+    let fold_chunk = chunks.iter().find(|chunk| chunk.list_type() == Some(*b"Fold")).unwrap();
+    assert_eq!(fold_chunk.children()[0].id, *b"fdta");
+    assert_eq!(fold_chunk.children()[0].bytes().unwrap().len(), 14);
+
+    let comp = document
+        .file()
+        .chunks
+        .iter()
+        .filter(|chunk| chunk.id == *b"LIST")
+        .flat_map(|chunk| chunk.children())
+        .find(|item| {
+            item.list_type() == Some(*b"Item")
+                && item.children().iter().any(|child| {
+                    child.id == *b"idta"
+                        && child.bytes().is_some_and(|bytes| {
+                            bytes.len() >= 2 && u16::from_be_bytes([bytes[0], bytes[1]]) == 4
+                        })
+                })
+        })
+        .expect("composition item");
+    let comp_children: Vec<String> = comp.children().iter().map(label).collect();
+    assert_eq!(&comp_children[..8], [
+        "iide", "idpc", "idta", "Utf8", "dats", "cdta", "cdrp", "comr"
+    ]);
+    let comp_lists: Vec<String> = comp
+        .children()
+        .iter()
+        .filter_map(|child| child.list_type())
+        .map(|kind| String::from_utf8_lossy(&kind).into_owned())
+        .collect();
+    assert!(comp_lists.iter().any(|kind| kind == "PRin"));
+    for view in ["DLay", "SLay", "CLay", "SecL", "Gide"] {
+        assert!(comp_lists.iter().any(|kind| kind == view), "missing {view}");
+    }
+    let view_count = comp
+        .children()
+        .iter()
+        .filter(|child| {
+            matches!(
+                child.list_type(),
+                Some(kind) if matches!(&kind, b"DLay" | b"SLay" | b"CLay" | b"SecL")
+            )
+        })
+        .count();
+    assert_eq!(view_count, 11);
+    let ewst_count = comp
+        .children()
+        .iter()
+        .filter(|child| child.list_type() == Some(*b"Ewst"))
+        .count();
+    assert!(ewst_count >= 11, "expected Ewst per layer and viewer layer");
+}
+
+#[test]
 fn builds_animated_multiaxis_transform_keyframes() {
     let timebase = Timebase::from_frame_rate(30.0).unwrap();
     let mut layer = LayerSpec::new(10, "animated");
