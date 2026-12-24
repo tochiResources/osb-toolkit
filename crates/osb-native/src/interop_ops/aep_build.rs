@@ -145,18 +145,17 @@ impl<'a> Assembler<'a> {
         let id = self.id();
         let resolved = self.resolved_path(&base_path);
         let name = self.display_name(&base_path);
-        let mut footage = FootageSpec::image(resolved, width, height);
+        let mut footage = FootageSpec::image(resolved.clone(), width, height);
         footage.file_type = media_file_type(&base_path, true);
         footage.name = Some(name.clone());
         footage.bits_per_pixel = 32;
         if let Some(animation) = animation {
             let count = animation.frame_count.max(0) as u32;
             let frame_delay = animation.frame_delay.max(1.0);
-            footage.duration = Some((
-                (f64::from(count) * frame_delay).round().max(1.0) as u32,
-                1000,
-            ));
-            footage.conform_frame_rate = Some((1000.0 / frame_delay).round().max(1.0) as u32);
+            let frame_rate = (1000.0 / frame_delay).round().max(1.0) as u32;
+            footage.duration = Some((count.max(1), frame_rate));
+            footage.native_frame_rate = frame_rate;
+            footage.conform_frame_rate = None;
             let files: Vec<String> = (0..count)
                 .map(|frame| {
                     self.display_name(&animation_frame_path(&sprite.texture_path, frame as usize))
@@ -173,19 +172,107 @@ impl<'a> Assembler<'a> {
                 &prefix[..prefix.len() - suffix.len()]
             };
             footage.name = Some(self.display_name(&animation_frame_path(&sprite.texture_path, 0)));
+            footage.file_size = (0..count)
+                .map(|frame| {
+                    osb_core::io::file_size(&self.resolved_path(&animation_frame_path(
+                        &sprite.texture_path,
+                        frame as usize,
+                    )))
+                    .unwrap_or(0)
+                })
+                .fold(0u64, u64::saturating_add)
+                .min(u64::from(u32::MAX)) as u32;
             footage.sequence = Some(SequenceSpec {
                 prefix: base.to_string(),
                 suffix,
                 start: 0,
                 end: count.saturating_sub(1),
-                digits: 0,
+                digits: 1,
                 files,
             });
+        } else {
+            footage.file_size = osb_core::io::file_size(&resolved)
+                .ok()
+                .and_then(|size| u32::try_from(size).ok())
+                .unwrap_or(0);
         }
         let _ = layer;
         self.footage.push(ProjectItem::footage(id, name, footage));
         self.footage_ids.insert(key, id);
         (id, width, height)
+    }
+
+    fn audio_playable_path(&self, resolved: &str) -> String {
+        let extension = resolved
+            .rsplit(['/', '\\'])
+            .next()
+            .and_then(|name| name.rsplit_once('.'))
+            .map(|(_, extension)| extension.to_ascii_lowercase())
+            .unwrap_or_default();
+        if matches!(extension.as_str(), "mp3" | "wav" | "aif" | "aiff") {
+            return resolved.to_string();
+        }
+        let Some(root) = self
+            .options
+            .mapset_path
+            .as_deref()
+            .map(str::trim)
+            .filter(|root| !root.is_empty())
+        else {
+            return resolved.to_string();
+        };
+        let windows =
+            root.contains('\\') || (root.len() >= 2 && root.as_bytes().get(1) == Some(&b':'));
+        let separator = if windows { '\\' } else { '/' };
+        let normalize = |value: &str| {
+            if windows {
+                value.replace('/', "\\")
+            } else {
+                value.replace('\\', "/")
+            }
+        };
+        let root = normalize(root);
+        let root = root.trim_end_matches(separator);
+        let resolved = normalize(resolved);
+        let relative = resolved
+            .strip_prefix(&format!("{root}{separator}"))
+            .unwrap_or_else(|| {
+                resolved
+                    .rsplit(separator)
+                    .next()
+                    .unwrap_or(resolved.as_str())
+            });
+        let mut parts: Vec<String> = relative
+            .split(separator)
+            .filter(|part| !part.is_empty() && *part != "." && *part != "..")
+            .map(str::to_string)
+            .collect();
+        if parts.is_empty() {
+            parts.push("audio.wav".to_string());
+        } else if let Some(last) = parts.last_mut() {
+            *last = match last.rsplit_once('.') {
+                Some((stem, _)) => format!("{stem}.wav"),
+                None => format!("{last}.wav"),
+            };
+        }
+        let cache_relative = parts.join(&separator.to_string());
+        let prefix = if root.is_empty() {
+            format!(".aetoosb{separator}ae-audio")
+        } else {
+            format!("{root}{separator}.aetoosb{separator}ae-audio")
+        };
+        let output = format!("{prefix}{separator}{cache_relative}");
+        if osb_media::extract_audio(&osb_api::media::ExtractAudioRequest {
+            input: resolved.clone(),
+            output: output.clone(),
+            ffmpeg_path: None,
+        })
+        .is_ok()
+        {
+            output
+        } else {
+            resolved
+        }
     }
 
     fn audio_footage(&mut self, path: &str) -> u32 {
@@ -194,12 +281,44 @@ impl<'a> Assembler<'a> {
         if let Some(id) = self.footage_ids.get(&key) {
             return *id;
         }
+        let playable = self.audio_playable_path(&resolved);
         let id = self.id();
         let name = self.display_name(path);
-        let mut footage = FootageSpec::image(resolved, 0, 0);
-        footage.file_type = media_file_type(path, false);
+        let extension = playable
+            .rsplit(['/', '\\'])
+            .next()
+            .and_then(|name| name.rsplit_once('.'))
+            .map(|(_, extension)| extension.to_ascii_lowercase())
+            .unwrap_or_default();
+        let file_type = match extension.as_str() {
+            "mp3" => "MP3A",
+            "wav" => "WAVE",
+            "aif" | "aiff" => "AIFF",
+            _ => "WAVE",
+        };
+        let mut footage = FootageSpec::image(playable.clone(), 0, 0);
+        footage.file_type = file_type.to_string();
         footage.name = Some(name.clone());
         footage.bits_per_pixel = 0;
+        let probe = osb_media::audio_probe_path(&playable).ok();
+        let sample_rate = probe
+            .map(|info| info.sample_rate)
+            .filter(|rate| *rate > 0)
+            .unwrap_or(44_100);
+        let frames = probe.map(|info| info.frames).unwrap_or(0);
+        let frames = if frames > 0 {
+            frames.min(u64::from(u32::MAX)) as u32
+        } else {
+            ((self.duration_ms / 1000.0).max(0.001) * f64::from(sample_rate))
+                .round()
+                .clamp(1.0, f64::from(u32::MAX)) as u32
+        };
+        footage.audio_sample_rate = Some(f64::from(sample_rate));
+        footage.duration = Some((frames.max(1), sample_rate));
+        footage.file_size = osb_core::io::file_size(&playable)
+            .ok()
+            .and_then(|size| u32::try_from(size).ok())
+            .unwrap_or(0);
         self.footage.push(ProjectItem::footage(id, name, footage));
         self.footage_ids.insert(key, id);
         id

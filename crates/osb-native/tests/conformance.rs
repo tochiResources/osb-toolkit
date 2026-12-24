@@ -415,7 +415,80 @@ Sample,0,0,"hits\hit.wav",100
         .find(|item| item.name().as_deref() == Some("anim0.png"))
         .and_then(|item| item.sequence_info())
         .expect("sequence info");
-    assert_eq!(sequence.files, ["anim0.png", "anim1.png"]);
+    assert_eq!(sequence.prefix, "anim");
+    assert_eq!(sequence.suffix, ".png");
+    assert_eq!((sequence.start, sequence.end, sequence.digits), (0, 1, 1));
+    assert_eq!(sequence.file_name(1), "anim1.png");
+    assert!(sequence.files.is_empty());
+}
+
+#[test]
+fn builds_audio_footage_with_decoder_metadata() {
+    let dir = std::env::temp_dir().join(format!("osbtk-aep-audio-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let wav_path = dir.join("hit.wav");
+    let frames = 80u32;
+    let rate = 8_000u32;
+    let data_len = frames * 2;
+    let mut wav = Vec::new();
+    wav.extend_from_slice(b"RIFF");
+    wav.extend_from_slice(&(36 + data_len).to_le_bytes());
+    wav.extend_from_slice(b"WAVEfmt ");
+    wav.extend_from_slice(&16u32.to_le_bytes());
+    wav.extend_from_slice(&1u16.to_le_bytes());
+    wav.extend_from_slice(&1u16.to_le_bytes());
+    wav.extend_from_slice(&rate.to_le_bytes());
+    wav.extend_from_slice(&(rate * 2).to_le_bytes());
+    wav.extend_from_slice(&2u16.to_le_bytes());
+    wav.extend_from_slice(&16u16.to_le_bytes());
+    wav.extend_from_slice(b"data");
+    wav.extend_from_slice(&data_len.to_le_bytes());
+    wav.extend(std::iter::repeat_n(0u8, data_len as usize));
+    std::fs::write(&wav_path, &wav).unwrap();
+    let mapset = dir.to_string_lossy().into_owned();
+    let osb = "[Events]\nSample,0,0,\"hit.wav\",100\n";
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "storyboard": parse(osb),
+        "options": {
+            "fps": 30,
+            "mapsetPath": mapset,
+            "planOptions": {
+                "composition": "Audio",
+                "includeAudio": true,
+                "audioPath": "hit.wav",
+                "width": 640,
+                "height": 480
+            }
+        }
+    }));
+    assert!(document.get("error").is_none(), "{document}");
+    let output = dir.join("audio.aep");
+    let written = call(json!({
+        "op": "AfterEffects.writeAep",
+        "document": document,
+        "path": output.to_string_lossy()
+    }));
+    assert!(written.get("error").is_none(), "{written}");
+    let bytes = std::fs::read(&output).unwrap();
+    let parsed = osb_ae::AeDocument::parse_aep(&bytes).unwrap();
+    let view = parsed.view().unwrap();
+    let items = view.all_items();
+    let footage = items
+        .iter()
+        .copied()
+        .find(|item| item.name().as_deref() == Some("hit.wav"))
+        .and_then(|item| item.footage())
+        .expect("audio footage");
+    assert_eq!(footage.file_type, "WAVE");
+    assert_eq!(footage.width, 0);
+    assert_eq!(footage.height, 0);
+    assert_eq!(footage.audio_sample_rate, Some(f64::from(rate)));
+    let duration = footage.duration.expect("audio duration");
+    assert_eq!(duration.num, i64::from(frames));
+    assert_eq!(duration.den, i64::from(rate));
+    assert_eq!(footage.file_size, wav.len() as u32);
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]

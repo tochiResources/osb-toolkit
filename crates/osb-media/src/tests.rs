@@ -98,6 +98,22 @@ fn extracts_audio_natively_without_ffmpeg() {
     assert!(info.audio_codec.is_some());
 }
 
+#[test]
+fn parses_windows_paths_under_posix_targets() {
+    assert_eq!(path_extension(r"D:\songs\mapset\audio.ogg"), Some("ogg"));
+    assert_eq!(path_extension("D:/songs/mapset/audio.mp3"), Some("mp3"));
+    assert_eq!(path_extension(r"D:\songs\mapset\noextension"), None);
+    assert_eq!(
+        parent_directory(r"D:\songs\mapset\.aetoosb\ae-audio\Cheer.wav"),
+        Some(r"D:\songs\mapset\.aetoosb\ae-audio")
+    );
+    assert_eq!(
+        parent_directory("D:/songs/mapset/.aetoosb/Cheer.wav"),
+        Some("D:/songs/mapset/.aetoosb")
+    );
+    assert_eq!(parent_directory(r"D:\file.wav"), None);
+}
+
 fn write_sequence_frames(directory: &Path, count: usize) -> String {
     let frames = directory.join("frames");
     std::fs::create_dir_all(&frames).unwrap();

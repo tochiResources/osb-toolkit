@@ -248,6 +248,19 @@ impl FootageSpec {
         self.solid_argb.is_some()
     }
 
+    fn is_audio(&self) -> bool {
+        self.width == 0
+            && (self.audio_sample_rate.is_some()
+                || matches!(
+                    self.file_type.as_str(),
+                    "MP3A" | "WAVE" | "AIFF" | "AIFC" | "MPEG" | "MP4A"
+                ))
+    }
+
+    fn is_sequence(&self) -> bool {
+        self.sequence.is_some()
+    }
+
     fn sspc(&self) -> Vec<u8> {
         let mut sspc = vec![0u8; 222];
         let file_type = self.file_type.as_bytes();
@@ -258,7 +271,7 @@ impl FootageSpec {
         let (num, den) = if self.is_solid() {
             (0u32, 1u32)
         } else {
-            self.duration.unwrap_or((1, 1))
+            self.duration.unwrap_or((0, 1))
         };
         sspc[38..42].copy_from_slice(&num.to_be_bytes());
         sspc[42..46].copy_from_slice(&den.to_be_bytes());
@@ -274,19 +287,33 @@ impl FootageSpec {
         if !self.is_solid() {
             sspc[64..66].copy_from_slice(&[1, 1]);
             sspc[79] = 1;
-            sspc[112] = 0x08;
-            if self.sequence.is_none() {
+            if let Some(sequence) = &self.sequence {
+                // Native After Effects image-sequence flags. The item's alias
+                // points at the first frame while the folder is the target.
+                sspc[114] = 0x08;
+                sspc[168..172].copy_from_slice(&2u32.to_be_bytes());
+                sspc[172..176].copy_from_slice(&sequence.start.to_be_bytes());
+                sspc[176..180].copy_from_slice(&sequence.end.to_be_bytes());
+                sspc[180..184].copy_from_slice(&sequence.digits.to_be_bytes());
+                sspc[184..188].copy_from_slice(&[u8::from(sequence.digits > 1), 0, 1, 1]);
+            } else if self.is_audio() {
+                sspc[112] = 0x08;
+                sspc[115] = u8::from(matches!(self.file_type.as_str(), "MP3A" | "MP4A" | "MPEG"));
                 sspc[159] = 0x08;
             }
-            sspc[199] = 1;
-            sspc[200..202].copy_from_slice(&[0x00, 0x02]);
+            if !self.is_sequence() {
+                sspc[199] = 1;
+                sspc[200..202].copy_from_slice(&[0x00, 0x02]);
+            }
         } else {
             sspc[105] = 1;
             sspc[109] = 1;
             sspc[134] = 1;
         }
-        // 3 = no alpha channel interpreted.
-        sspc[73] = 3;
+        if self.is_audio() {
+            // 3 = no alpha channel interpreted for audio footage.
+            sspc[73] = 3;
+        }
         if let Some(rate) = self.audio_sample_rate {
             sspc[96..98].copy_from_slice(&3u16.to_be_bytes());
             sspc[98..100].copy_from_slice(&4u16.to_be_bytes());
@@ -310,11 +337,6 @@ impl FootageSpec {
         sspc[126..130].copy_from_slice(&1u32.to_be_bytes());
         sspc[136..140].copy_from_slice(&1u32.to_be_bytes());
         sspc[140..144].copy_from_slice(&1u32.to_be_bytes());
-        if let Some(sequence) = &self.sequence {
-            sspc[172..176].copy_from_slice(&sequence.start.to_be_bytes());
-            sspc[176..180].copy_from_slice(&sequence.end.to_be_bytes());
-            sspc[180..184].copy_from_slice(&sequence.digits.to_be_bytes());
-        }
         let layer_id = self
             .psd_layer
             .as_ref()
@@ -372,18 +394,24 @@ impl FootageSpec {
             opti[344..344 + len].copy_from_slice(&bytes[..len]);
             return opti;
         }
-        if self.sequence.is_some() {
+        if self.is_audio() {
             let mut code = [b' '; 4];
             let raw = self.file_type.as_bytes();
             for (slot, byte) in raw.iter().take(4).enumerate() {
                 code[slot] = *byte;
             }
-            let importer = if &code == b"MPEO" { *b"MPEG" } else { code };
+            // Adobe's audio importers use MPEG as the importer for MP3/MP4
+            // audio, while the media code stays MP3A/MP4A; wave/AIFF reuse
+            // their own fourcc.
+            let importer = if matches!(&code, b"MP3A" | b"MP4A" | b"MPEO") {
+                *b"MPEG"
+            } else {
+                code
+            };
             let mut block = Vec::with_capacity(16);
             block.extend(importer.iter().rev());
             block.extend_from_slice(&[0xff, 0xff, 0xff, 0xff]);
-            block.extend_from_slice(&[0, 0, 0, 0]);
-            block.extend_from_slice(&[1, 0, 0, 0]);
+            block.extend_from_slice(&[0u8; 8]);
             let mut opti = Vec::with_capacity(58);
             opti.extend_from_slice(&code);
             opti.extend_from_slice(&[0x00, 0x05]);
@@ -394,6 +422,32 @@ impl FootageSpec {
             opti.extend_from_slice(&[0u8; 11]);
             return opti;
         }
+        if self.is_sequence() {
+            // Native image-sequence option block (`png!`-style, 322 bytes).
+            let mut opti = vec![0u8; 322];
+            let file_type = self.file_type.as_bytes();
+            let len = file_type.len().min(4);
+            opti[0..len].copy_from_slice(&file_type[..len]);
+            opti[5] = 1;
+            opti[8..10].copy_from_slice(&322u16.to_be_bytes());
+            opti[10] = 1;
+            opti[17] = 1;
+            opti[20..22].copy_from_slice(&(self.width.min(0xffff) as u16).to_be_bytes());
+            opti[24..26].copy_from_slice(&(self.height.min(0xffff) as u16).to_be_bytes());
+            opti[29] = 8;
+            opti[37] = 6;
+            opti[49] = 4;
+            let row_bytes = self.width.saturating_mul(4).min(0xffff) as u16;
+            opti[52..54].copy_from_slice(&row_bytes.to_be_bytes());
+            if let Some(name) = &self.name {
+                let bytes = name.as_bytes();
+                let len = bytes.len().min(322 - 58);
+                opti[58..58 + len].copy_from_slice(&bytes[..len]);
+            }
+            return opti;
+        }
+        // Still images do not need an option block; After Effects resolves
+        // their metadata from the source file itself.
         Vec::new()
     }
 
@@ -421,19 +475,10 @@ impl FootageSpec {
             let alias = alias_json(&self.path, self.sequence.is_some());
             children.push(list(b"Als2", vec![data(b"alas", alias.into_bytes())]));
             if let Some(sequence) = &self.sequence {
-                if sequence.files.is_empty() {
-                    children.push(text(b"Utf8", &sequence.prefix));
-                    children.push(text(b"Utf8", &sequence.suffix));
-                } else {
-                    let mut files = vec![data(
-                        b"StVS",
-                        (sequence.files.len() as u32).to_le_bytes().to_vec(),
-                    )];
-                    for file in &sequence.files {
-                        files.push(text(b"Utf8", file));
-                    }
-                    children.push(list(b"StVc", files));
-                }
+                // After Effects stores the sequence affixes as two plain
+                // strings after the alias; a `StVc` file list is ignored.
+                children.push(text(b"Utf8", &sequence.prefix));
+                children.push(text(b"Utf8", &sequence.suffix));
             }
         }
         children.push(data(b"opti", self.opti()));
@@ -472,8 +517,9 @@ impl FootageSpec {
 
 fn alias_json(path: &str, sequence: bool) -> String {
     let escaped = path.replace('\\', "\\\\").replace('"', "\\\"");
+    let ascend = if sequence { 0 } else { 1 };
     format!(
-        "{{\"ascendcount_base\":1,\"ascendcount_target\":1,\"fullpath\":\"{escaped}\",\"platform\":1,\"server_name\":\"\",\"server_volume_name\":\"\",\"target_is_folder\":{sequence}}}"
+        "{{\"ascendcount_base\":{ascend},\"ascendcount_target\":{ascend},\"fullpath\":\"{escaped}\",\"platform\":1,\"server_name\":\"\",\"server_volume_name\":\"\",\"target_is_folder\":{sequence}}}"
     )
 }
 
@@ -698,18 +744,15 @@ impl DocumentBuilder {
                 Ok((chunk, view))
             }
             ItemContent::Footage(footage) => {
-                let flags =
-                    0x20 | if footage.is_solid() {
-                        0
-                    } else if footage.sequence.is_none() {
+                let flags = if footage.is_audio() {
+                    0x04
+                } else {
+                    0x20 | if !footage.is_solid() && footage.sequence.is_none() {
                         0x10
                     } else {
                         0
-                    } | if footage.audio_sample_rate.is_some() && footage.width == 0 {
-                        0x04
-                    } else {
-                        0
-                    };
+                    }
+                };
                 let mut children = Self::id_prefix(item.id);
                 children.push(data(
                     b"idta",

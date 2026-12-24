@@ -28,13 +28,35 @@ use osb_api::media::{
 };
 
 pub use frames::{export_storyboard_frames, export_storyboard_gif};
-pub use probe::{probe_bytes, probe_path};
+pub use probe::{audio_probe_path, probe_bytes, probe_path, AudioProbeInfo};
 pub use tools::{reset_tools, resolved, set_tools, FFMPEG_DOWNLOAD};
 pub use types::WebVideoSettings;
 pub use video::{export_storyboard_video, StoryboardFrames};
 
 use std::path::Path;
 use std::process::Command;
+
+/// Extension of a path using both Windows and POSIX separators.
+///
+/// WASM targets use POSIX path parsing even when the host is Windows, so a
+/// backslash path such as `D:\songs\a.mp3` would otherwise be treated as one
+/// filename component. CEP on Windows passes such paths to the WASM runtime.
+pub(crate) fn path_extension(path: &str) -> Option<&str> {
+    let name = path.rsplit(['/', '\\']).next()?;
+    let (_, extension) = name.rsplit_once('.')?;
+    (!extension.is_empty()).then_some(extension)
+}
+
+/// Parent directory of a path using both Windows and POSIX separators.
+pub(crate) fn parent_directory(path: &str) -> Option<&str> {
+    let index = path.rfind(['/', '\\'])?;
+    let parent = &path[..index];
+    if parent.is_empty() || (parent.len() == 2 && parent.as_bytes().get(1) == Some(&b':')) {
+        None
+    } else {
+        Some(parent)
+    }
+}
 
 /// The error returned where no media process can be started and no native
 /// codec covers an operation: use a supported format, or opt in to ffmpeg on a
@@ -330,21 +352,15 @@ pub fn encode_video(request: &EncodeVideoRequest) -> Result<MediaInfo, String> {
 /// handle the common output formats without spawning `ffmpeg`; `ffmpeg` remains
 /// the fallback for unsupported containers/codecs or an explicit `ffmpegPath`.
 pub fn extract_audio(request: &ExtractAudioRequest) -> Result<(), String> {
-    if let Some(parent) = Path::new(&request.output).parent() {
-        if !parent.as_os_str().is_empty() {
-            osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
-        }
+    if let Some(parent) = parent_directory(&request.output) {
+        osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
     }
     if request.ffmpeg_path.is_none() {
-        if let Some(format) = Path::new(&request.output)
-            .extension()
-            .and_then(|value| value.to_str())
-            .and_then(craft_audio::encode_format_for)
+        if let Some(format) =
+            path_extension(&request.output).and_then(craft_audio::encode_format_for)
         {
             if let Ok(bytes) = osb_core::io::read(&request.input) {
-                let extension = Path::new(&request.input)
-                    .extension()
-                    .and_then(|value| value.to_str());
+                let extension = path_extension(&request.input);
                 if let Ok((_info, buffer)) = craft_audio::decode(&bytes, extension) {
                     let options = craft_audio::EncodeOptions::new(format);
                     if let Ok(encoded) = craft_audio::encode(&buffer, &options) {

@@ -307,6 +307,129 @@ fn sample_builder() -> DocumentBuilder {
     builder
 }
 
+fn collect_pin_children<'a>(
+    chunks: &'a [crate::tree::Chunk],
+    out: &mut Vec<&'a [crate::tree::Chunk]>,
+) {
+    for chunk in chunks {
+        if chunk.list_type() == Some(*b"Pin ") {
+            out.push(chunk.children());
+        }
+        collect_pin_children(chunk.children(), out);
+    }
+}
+
+#[test]
+fn sequence_and_audio_footage_use_after_effects_native_blocks() {
+    let mut builder = DocumentBuilder::new();
+    let mut sequence = FootageSpec::image("assets/frame_0001.png", 320, 180);
+    sequence.file_type = "png!".to_string();
+    sequence.name = Some("frame_0001.png".to_string());
+    sequence.native_frame_rate = 24;
+    sequence.duration = Some((3, 24));
+    sequence.file_size = 12345;
+    sequence.sequence = Some(SequenceSpec {
+        prefix: "frame_".to_string(),
+        suffix: ".png".to_string(),
+        start: 1,
+        end: 3,
+        digits: 4,
+        files: vec![
+            "frame_0001.png".to_string(),
+            "frame_0002.png".to_string(),
+            "frame_0003.png".to_string(),
+        ],
+    });
+    let mut audio = FootageSpec::image("assets/audio.mp3", 0, 0);
+    audio.file_type = "MP3A".to_string();
+    audio.name = Some("audio.mp3".to_string());
+    audio.bits_per_pixel = 0;
+    audio.audio_sample_rate = Some(44100.0);
+    audio.duration = Some((100, 44100));
+    audio.file_size = 4321;
+    builder.add_footage(10, "frame_0001.png", sequence);
+    builder.add_footage(11, "audio.mp3", audio);
+
+    let bytes = builder.build().unwrap().write_aep().unwrap();
+    let file = crate::tree::parse(&bytes).unwrap();
+    let mut pins = Vec::new();
+    collect_pin_children(&file.chunks, &mut pins);
+
+    let sequence_pin = pins
+        .iter()
+        .find(|children| {
+            children
+                .iter()
+                .find(|c| c.id == *b"sspc")
+                .and_then(|c| match &c.body {
+                    crate::tree::Body::Data(data) => data.get(22..26),
+                    _ => None,
+                })
+                == Some(b"png!")
+        })
+        .expect("sequence pin");
+    let sspc = match &sequence_pin.iter().find(|c| c.id == *b"sspc").unwrap().body {
+        crate::tree::Body::Data(data) => data,
+        _ => panic!("sspc"),
+    };
+    assert_eq!(int_be(sspc, 168), 2);
+    assert_eq!(int_be(sspc, 172), 1);
+    assert_eq!(int_be(sspc, 176), 3);
+    assert_eq!(int_be(sspc, 180), 4);
+    assert_eq!(&sspc[184..188], &[1, 0, 1, 1]);
+    assert_eq!(sspc[114], 0x08);
+    assert_eq!(&sspc[196..204], &[0; 8]);
+    let opti = match &sequence_pin.iter().find(|c| c.id == *b"opti").unwrap().body {
+        crate::tree::Body::Data(data) => data,
+        _ => panic!("opti"),
+    };
+    assert_eq!(opti.len(), 322);
+    assert_eq!(&opti[0..4], b"png!");
+    assert_eq!(u16::from_be_bytes([opti[8], opti[9]]), 322);
+    assert_eq!(u16::from_be_bytes([opti[20], opti[21]]), 320);
+    assert_eq!(u16::from_be_bytes([opti[24], opti[25]]), 180);
+    assert_eq!(u16::from_be_bytes([opti[52], opti[53]]), 1280);
+    assert_eq!(&opti[58..72], b"frame_0001.png");
+    assert!(!sequence_pin.iter().any(|c| c.list_type() == Some(*b"StVc")));
+
+    let audio_pin = pins
+        .iter()
+        .find(|children| {
+            children
+                .iter()
+                .find(|c| c.id == *b"sspc")
+                .and_then(|c| match &c.body {
+                    crate::tree::Body::Data(data) => data.get(22..26),
+                    _ => None,
+                })
+                == Some(b"MP3A")
+        })
+        .expect("audio pin");
+    let sspc = match &audio_pin.iter().find(|c| c.id == *b"sspc").unwrap().body {
+        crate::tree::Body::Data(data) => data,
+        _ => panic!("audio sspc"),
+    };
+    assert_eq!(sspc[112], 0x08);
+    assert_eq!(sspc[115], 1);
+    assert_eq!(sspc[159], 0x08);
+    assert_eq!(sspc[199], 1);
+    assert_eq!(int_be(sspc, 208), 4321);
+    let opti = match &audio_pin.iter().find(|c| c.id == *b"opti").unwrap().body {
+        crate::tree::Body::Data(data) => data,
+        _ => panic!("audio opti"),
+    };
+    assert_eq!(opti.len(), 58);
+    assert_eq!(&opti[0..4], b"MP3A");
+    assert_eq!(&opti[30..34], b"GEPM");
+    assert_eq!(&opti[34..42], &[0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0]);
+    assert_eq!(opti[42], 0);
+    assert_eq!(opti[46], 1);
+}
+
+fn int_be(bytes: &[u8], offset: usize) -> u32 {
+    u32::from_be_bytes(bytes[offset..offset + 4].try_into().unwrap())
+}
+
 #[test]
 fn builds_project_tree_footage_layers_content_and_roundtrips() {
     let builder = sample_builder();

@@ -5,18 +5,50 @@
 //! MP3, ADTS, Ogg, MP4 audio). `ffprobe` remains an explicit fallback when a format is not
 //! recognized or the request names a `ffprobePath`.
 
-use std::io::Cursor;
-use std::path::Path;
-
 use osb_api::media::MediaInfo;
+use std::io::Cursor;
 
 use craft_audio::{CodecId, Container};
 
 /// Probes `path` with the native container/codec readers.
 pub fn probe_path(path: &str) -> Result<MediaInfo, String> {
     let bytes = osb_core::io::read(path).map_err(|error| format!("{path}: {error}"))?;
-    let extension = Path::new(path).extension().and_then(|value| value.to_str());
+    let extension = crate::path_extension(path);
     probe_bytes(&bytes, extension)
+}
+
+/// Stream metadata read without decoding the audio samples.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct AudioProbeInfo {
+    /// The decoded sample rate in hertz.
+    pub sample_rate: u32,
+    /// The channel count.
+    pub channels: u16,
+    /// The number of frames (samples per channel).
+    pub frames: u64,
+}
+
+impl AudioProbeInfo {
+    /// Duration in seconds.
+    pub fn duration_secs(&self) -> f64 {
+        if self.sample_rate == 0 {
+            0.0
+        } else {
+            self.frames as f64 / f64::from(self.sample_rate)
+        }
+    }
+}
+
+/// Reads an audio file's stream metadata through the native decoders.
+pub fn audio_probe_path(path: &str) -> Result<AudioProbeInfo, String> {
+    let bytes = osb_core::io::read(path).map_err(|error| format!("{path}: {error}"))?;
+    let extension = crate::path_extension(path);
+    let info = craft_audio::probe(&bytes, extension).map_err(|error| error.to_string())?;
+    Ok(AudioProbeInfo {
+        sample_rate: info.sample_rate,
+        channels: info.channels,
+        frames: info.frames,
+    })
 }
 
 /// Probes `bytes` with the native container/codec readers; `extension` is a hint only.
