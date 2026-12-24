@@ -114,6 +114,21 @@ fn plans_shifts_and_structures_layers() {
 }
 
 #[test]
+fn owned_plan_matches_borrowed_plan() {
+    let storyboard = storyboard();
+    let options = ImportPlanOptions {
+        composition: Some("Map".into()),
+        include_audio: true,
+        audio_path: Some("audio.mp3".into()),
+        reuse_sprites: true,
+        ..Default::default()
+    };
+    let borrowed = plan(&storyboard, &options);
+    let owned = plan_owned(storyboard, &options);
+    assert_eq!(owned, borrowed);
+}
+
+#[test]
 fn reuses_sprites_with_non_overlapping_windows() {
     let plan = plan(
         &storyboard(),

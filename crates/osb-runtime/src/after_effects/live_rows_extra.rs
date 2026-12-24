@@ -227,6 +227,7 @@ pub struct AeLiveEnrichment {
     pub path: Option<String>,
     /// The static project bytes.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(with = "osb_core::binary")]
     pub bytes: Vec<u8>,
     /// The format; inferred from the path or content when absent.
     #[serde(default, skip_serializing_if = "Option::is_none")]

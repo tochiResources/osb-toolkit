@@ -66,18 +66,31 @@ impl Storyboard {
         }
     }
 
+    /// Whether any ancestor group of this sprite has a non-identity transform.
+    pub fn sprite_has_active_group_transform(&self, handle: SpriteHandle) -> bool {
+        self.group_chain(handle.layer).iter().any(|&id| {
+            self.layers[id]
+                .transform()
+                .is_some_and(|transform| !is_identity_transform(transform))
+        })
+    }
+
+    /// Whether any group on the storyboard has a non-identity transform.
+    pub fn has_active_group_transforms(&self) -> bool {
+        self.layers.iter().any(|layer| {
+            layer
+                .transform()
+                .is_some_and(|transform| !is_identity_transform(transform))
+        })
+    }
+
     /// Returns a sprite with all ancestor group transforms baked into its
     /// initial state and command timelines. Sprites outside transformed groups
     /// are returned unchanged so existing exact command exports are preserved.
     pub fn resolve_sprite(&self, handle: SpriteHandle) -> OsbSprite {
         let source = self.sprite(handle);
         let chain = self.group_chain(handle.layer);
-        let active = chain.iter().any(|&id| {
-            self.layers[id]
-                .transform()
-                .is_some_and(|transform| !is_identity_transform(transform))
-        });
-        if !active {
+        if !self.sprite_has_active_group_transform(handle) {
             return source.clone();
         }
 

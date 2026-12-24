@@ -266,6 +266,21 @@ impl Layer {
         std::mem::take(&mut self.sprites)
     }
 
+    /// Removes and returns the layer's ordered child entries (draw order).
+    pub(crate) fn take_ordered_entries(&mut self) -> Vec<Entry> {
+        let entries = std::mem::take(&mut self.entries);
+        if self.reverse_depth {
+            entries.into_iter().rev().collect()
+        } else {
+            entries
+        }
+    }
+
+    /// Removes and returns the layer's sound samples, leaving sprites/groups.
+    pub(crate) fn take_samples(&mut self) -> Vec<OsbSample> {
+        std::mem::take(&mut self.samples)
+    }
+
     /// Mutable access to a sprite by index (`create_sprite` order), used by the
     /// `.osb` importer to add commands without holding a long-lived borrow.
     pub fn sprite_mut(&mut self, index: usize) -> Option<&mut OsbSprite> {

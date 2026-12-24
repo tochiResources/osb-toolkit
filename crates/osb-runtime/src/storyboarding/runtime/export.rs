@@ -1,6 +1,23 @@
 #[allow(unused_imports)]
 use super::*;
 
+use std::borrow::Cow;
+
+/// One resolved export unit, borrowing unchanged sprites/samples and owning
+/// only sprites whose ancestor group transforms had to be baked in.
+pub enum ResolvedExportItem<'a> {
+    /// A sprite on an osu! layer.
+    Sprite {
+        layer: OsbLayer,
+        sprite: Cow<'a, OsbSprite>,
+    },
+    /// A sound sample on an osu! layer.
+    Sample {
+        layer: OsbLayer,
+        sample: &'a OsbSample,
+    },
+}
+
 // export
 impl Storyboard {
     // -- iteration ----------------------------------------------------------
@@ -175,17 +192,21 @@ impl Storyboard {
         }
     }
 
-    /// The export units with group transforms resolved into owned sprite
-    /// timelines, in draw order.
-    pub fn resolved_export_items(&self) -> Vec<ExportItemOwned> {
+    /// The export units with group transforms resolved, borrowing unchanged
+    /// sprites/samples, in draw order.
+    pub fn resolved_export_items_cow(&self) -> Vec<ResolvedExportItem<'_>> {
         let mut out = Vec::new();
         for &root in &self.roots {
-            self.collect_resolved_export(root, &mut out);
+            self.collect_resolved_export_cow(root, &mut out);
         }
         out
     }
 
-    pub(super) fn collect_resolved_export(&self, id: usize, out: &mut Vec<ExportItemOwned>) {
+    pub(super) fn collect_resolved_export_cow<'a>(
+        &'a self,
+        id: usize,
+        out: &mut Vec<ResolvedExportItem<'a>>,
+    ) {
         let container = &self.layers[id];
         for entry in container.ordered_entries() {
             match entry {
@@ -196,22 +217,96 @@ impl Storyboard {
                             layer: id,
                             sprite: index,
                         };
-                        out.push(ExportItemOwned::Sprite {
+                        let sprite = if self.sprite_has_active_group_transform(handle) {
+                            Cow::Owned(self.resolve_sprite(handle))
+                        } else {
+                            Cow::Borrowed(sprite)
+                        };
+                        out.push(ResolvedExportItem::Sprite {
                             layer: container.osb_layer(),
-                            sprite: Box::new(self.resolve_sprite(handle)),
+                            sprite,
                         });
                     }
                 }
                 Entry::Sample(index) => {
                     let sample = &container.samples()[index];
                     if !sample.exclude {
-                        out.push(ExportItemOwned::Sample {
+                        out.push(ResolvedExportItem::Sample {
                             layer: container.osb_layer(),
-                            sample: sample.clone(),
+                            sample,
                         });
                     }
                 }
-                Entry::Group(child) => self.collect_resolved_export(child, out),
+                Entry::Group(child) => self.collect_resolved_export_cow(child, out),
+            }
+        }
+    }
+
+    /// The export units with group transforms resolved into owned sprite
+    /// timelines, in draw order.
+    pub fn resolved_export_items(&self) -> Vec<ExportItemOwned> {
+        self.resolved_export_items_cow()
+            .into_iter()
+            .map(|item| match item {
+                ResolvedExportItem::Sprite { layer, sprite } => ExportItemOwned::Sprite {
+                    layer,
+                    sprite: Box::new(sprite.into_owned()),
+                },
+                ResolvedExportItem::Sample { layer, sample } => ExportItemOwned::Sample {
+                    layer,
+                    sample: sample.clone(),
+                },
+            })
+            .collect()
+    }
+
+    /// Moves all export units out of an owned storyboard without cloning
+    /// sprites or command timelines, in draw order. Only valid when no active
+    /// group transforms need baking; callers check
+    /// [`has_active_group_transforms`](Self::has_active_group_transforms).
+    pub fn into_export_items(mut self) -> Vec<ExportItemOwned> {
+        let mut out = Vec::new();
+        let roots = std::mem::take(&mut self.roots);
+        for root in roots {
+            Self::collect_owned_export(&mut self.layers, root, &mut out);
+        }
+        out
+    }
+
+    fn collect_owned_export(layers: &mut [Layer], id: usize, out: &mut Vec<ExportItemOwned>) {
+        let (osb_layer, entries, mut sprites, mut samples) = {
+            let container = &mut layers[id];
+            let osb_layer = container.osb_layer();
+            let entries = container.take_ordered_entries();
+            let sprites: Vec<Option<OsbSprite>> =
+                container.take_sprites().into_iter().map(Some).collect();
+            let samples: Vec<Option<OsbSample>> =
+                container.take_samples().into_iter().map(Some).collect();
+            (osb_layer, entries, sprites, samples)
+        };
+        for entry in entries {
+            match entry {
+                Entry::Sprite(index) => {
+                    if let Some(sprite) = sprites.get_mut(index).and_then(Option::take) {
+                        if !sprite.exclude {
+                            out.push(ExportItemOwned::Sprite {
+                                layer: osb_layer,
+                                sprite: Box::new(sprite),
+                            });
+                        }
+                    }
+                }
+                Entry::Sample(index) => {
+                    if let Some(sample) = samples.get_mut(index).and_then(Option::take) {
+                        if !sample.exclude {
+                            out.push(ExportItemOwned::Sample {
+                                layer: osb_layer,
+                                sample,
+                            });
+                        }
+                    }
+                }
+                Entry::Group(child) => Self::collect_owned_export(layers, child, out),
             }
         }
     }

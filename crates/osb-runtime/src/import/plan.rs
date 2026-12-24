@@ -1,6 +1,9 @@
 #[allow(unused_imports)]
 use super::*;
 
+use std::cmp::{Ordering, Reverse};
+use std::collections::BinaryHeap;
+
 /// The asset base name: the file name without directory or extension.
 pub fn asset_name(path: &str) -> String {
     let base = path.rsplit(['/', '\\']).next().unwrap_or(path);
@@ -76,19 +79,16 @@ pub fn visibility(sprite: &OsbSprite) -> VisibilityWindow {
 /// same-start commands, and order each channel by time.
 pub(super) fn normalize(commands: &mut HashMap<CommandType, Vec<Command>>) {
     for list in commands.values_mut() {
-        let mut unique: Vec<Command> = Vec::with_capacity(list.len());
-        for command in list.drain(..) {
-            if !unique.contains(&command) {
-                unique.push(command);
-            }
-        }
-        unique.sort_by(|a, b| {
+        // Sorting by start/end makes same-start commands adjacent and preserves
+        // the original relative order for ties (stable sort), replacing the
+        // former quadratic exact-duplicate scan.
+        list.sort_by(|a, b| {
             a.start_time
                 .total_cmp(&b.start_time)
                 .then(a.end_time.total_cmp(&b.end_time))
         });
-        let mut out: Vec<Command> = Vec::with_capacity(unique.len());
-        for command in unique {
+        let mut out: Vec<Command> = Vec::with_capacity(list.len());
+        for command in list.drain(..) {
             if let Some(last) = out.last_mut() {
                 if last.start_time == command.start_time {
                     if command.end_time >= last.end_time {
@@ -239,6 +239,35 @@ pub(super) fn merge_bucket(mut bucket: Vec<ImportLayer>) -> ImportLayer {
     first
 }
 
+/// Bucket end key for the interval-partitioning heap in [`merge_reusable`].
+#[derive(Debug, Clone, Copy)]
+struct BucketEnd {
+    end: f64,
+    index: usize,
+}
+
+impl PartialEq for BucketEnd {
+    fn eq(&self, other: &Self) -> bool {
+        self.cmp(other) == Ordering::Equal
+    }
+}
+
+impl Eq for BucketEnd {}
+
+impl PartialOrd for BucketEnd {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for BucketEnd {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.end
+            .total_cmp(&other.end)
+            .then_with(|| self.index.cmp(&other.index))
+    }
+}
+
 /// Merge non-overlapping same-sprite layers into single layers.
 pub(super) fn merge_reusable(layers: Vec<ImportLayer>) -> Vec<ImportLayer> {
     let mut order: Vec<String> = Vec::new();
@@ -263,14 +292,29 @@ pub(super) fn merge_reusable(layers: Vec<ImportLayer>) -> Vec<ImportLayer> {
             .partition(|layer| layer.sprite.as_ref().is_some_and(has_commands));
         timed.sort_by(|a, b| a.visibility.start.total_cmp(&b.visibility.start));
         let mut buckets: Vec<Vec<ImportLayer>> = Vec::new();
+        let mut available: BinaryHeap<Reverse<BucketEnd>> = BinaryHeap::new();
         for layer in timed {
-            match buckets
-                .iter_mut()
-                .find(|bucket| bucket.last().unwrap().visibility.end <= layer.visibility.start)
-            {
-                Some(bucket) => bucket.push(layer),
-                None => buckets.push(vec![layer]),
+            let mut chosen = None;
+            while let Some(Reverse(candidate)) = available.peek().copied() {
+                if candidate.end <= layer.visibility.start {
+                    available.pop();
+                    chosen = Some(candidate.index);
+                    break;
+                }
+                // The heap root has the earliest end; no other bucket fits.
+                break;
             }
+            let index = match chosen {
+                Some(index) => index,
+                None => {
+                    let index = buckets.len();
+                    buckets.push(Vec::new());
+                    index
+                }
+            };
+            let end = layer.visibility.end;
+            buckets[index].push(layer);
+            available.push(Reverse(BucketEnd { end, index }));
         }
         for bucket in buckets {
             merged.push(if bucket.len() == 1 {
@@ -327,9 +371,24 @@ fn kind_label(kind: ImportLayerKind) -> &'static str {
     }
 }
 
-/// Build an import plan from a storyboard.
+/// Build an import plan from a borrowed storyboard.
 pub fn plan(storyboard: &Storyboard, options: &ImportPlanOptions) -> ImportPlan {
-    let items = storyboard.resolved_export_items();
+    plan_items(storyboard.resolved_export_items(), options)
+}
+
+/// Build an import plan from an owned storyboard.
+///
+/// When the storyboard has no active group transforms (the common case), its
+/// sprites and samples are moved into the plan instead of cloned, avoiding a
+/// full second copy of a large storyboard in WASM memory.
+pub fn plan_owned(storyboard: Storyboard, options: &ImportPlanOptions) -> ImportPlan {
+    if storyboard.has_active_group_transforms() {
+        return plan(&storyboard, options);
+    }
+    plan_items(storyboard.into_export_items(), options)
+}
+
+fn plan_items(items: Vec<ExportItemOwned>, options: &ImportPlanOptions) -> ImportPlan {
     let total_items = items.len();
     let tracking = osb_core::progress::active();
     if tracking {

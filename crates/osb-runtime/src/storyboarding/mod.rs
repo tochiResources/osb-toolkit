@@ -35,7 +35,8 @@ pub use import::{import_osb, import_osb_file};
 pub use layer::{Layer, OsbSample};
 pub use origin::{in_screen_bounds, origin_vector, resolve_anchor, resolve_anchor_3d};
 pub use runtime::{
-    Effect, ExportItem, ExportItemOwned, LayerKey, Runtime, SpriteTarget, Storyboard,
+    Effect, ExportItem, ExportItemOwned, LayerKey, ResolvedExportItem, Runtime, SpriteTarget,
+    Storyboard,
 };
 pub use scene::{
     Affine2, Camera2d, Line2d, Mesh2d, MeshFace2d, Node2d, Object2d, ResolvedChannels2d,

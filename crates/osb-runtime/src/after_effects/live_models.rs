@@ -403,6 +403,7 @@ pub struct AeMeshWarp {
     /// The number of grid rows (vertices - 1).
     pub rows: u32,
     /// The stored tail bytes.
+    #[serde(with = "osb_core::binary")]
     pub tail: Vec<u8>,
     /// Per-vertex position and four tangents.
     pub vertices: Vec<AeMeshVertex>,

@@ -81,6 +81,7 @@ pub struct OcclusionOptions {
     /// Overrides for 2D content.
     #[serde(
         rename = "2d",
+        alias = "_2d",
         alias = "dimension2d",
         alias = "twoD",
         alias = "2D",
@@ -92,6 +93,7 @@ pub struct OcclusionOptions {
     /// Overrides for 3D content.
     #[serde(
         rename = "3d",
+        alias = "_3d",
         alias = "dimension3d",
         alias = "threeD",
         alias = "3D",

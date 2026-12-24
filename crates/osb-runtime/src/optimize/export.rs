@@ -15,13 +15,13 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
     };
     let formatter = Formatter::new(settings);
     let mut out = String::from("osu file format v14\n\n[Events]\n");
-    let items = storyboard.resolved_export_items();
+    let items = storyboard.resolved_export_items_cow();
     let total = items.len();
     let tracking = osb_core::progress::active();
     osb_core::progress::report("export", 0.0, Some(total as f64));
     for (index, item) in items.into_iter().enumerate() {
         match item {
-            ExportItemOwned::Sprite { layer, sprite } => {
+            crate::storyboarding::ResolvedExportItem::Sprite { layer, sprite } => {
                 if tracking {
                     osb_core::progress::report_with_message(
                         "export",
@@ -45,7 +45,7 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
                     &formatter,
                 ));
             }
-            ExportItemOwned::Sample { layer, sample } => {
+            crate::storyboarding::ResolvedExportItem::Sample { layer, sample } => {
                 if tracking {
                     osb_core::progress::report_with_message(
                         "export",
@@ -58,7 +58,7 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
                         )),
                     );
                 }
-                out.push_str(&export_sample_text(layer.name(), &sample, &formatter));
+                out.push_str(&export_sample_text(layer.name(), sample, &formatter));
             }
         }
     }
@@ -76,17 +76,21 @@ pub fn export_osu_events(
     let formatter = Formatter::new(settings);
     let selected = |layer: &OsbLayer| layers.is_none_or(|layers| layers.contains(layer));
     let mut out = String::new();
-    for item in storyboard.resolved_export_items() {
+    for item in storyboard.resolved_export_items_cow() {
         match item {
-            ExportItemOwned::Sprite { layer, sprite } if selected(&layer) => {
+            crate::storyboarding::ResolvedExportItem::Sprite { layer, sprite }
+                if selected(&layer) =>
+            {
                 out.push_str(&export_sprite_text(
                     layer.name(),
                     sprite.as_ref(),
                     &formatter,
                 ));
             }
-            ExportItemOwned::Sample { layer, sample } if selected(&layer) => {
-                out.push_str(&export_sample_text(layer.name(), &sample, &formatter));
+            crate::storyboarding::ResolvedExportItem::Sample { layer, sample }
+                if selected(&layer) =>
+            {
+                out.push_str(&export_sample_text(layer.name(), sample, &formatter));
             }
             _ => {}
         }

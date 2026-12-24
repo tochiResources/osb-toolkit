@@ -435,6 +435,7 @@ mod resolve;
 mod objects;
 
 mod export;
+pub use export::ResolvedExportItem;
 use export::*;
 
 mod retime;

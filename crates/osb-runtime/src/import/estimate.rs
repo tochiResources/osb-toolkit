@@ -56,17 +56,22 @@ pub fn count_commands(sprite: &OsbSprite) -> usize {
     total
 }
 
-pub(super) const BASE_SECONDS: f64 = 2.0;
+// Measured toolkit processing + After Effects host import work (seconds):
+// fixed setup, command application (batched keyframes), per visual layer,
+// quadratic layer insertion per composition, distinct asset imports and a
+// composition setup charge. Calibrated from the toolkit phase timings and
+// headless host import measurements.
+pub(super) const BASE_SECONDS: f64 = 0.5;
 
-pub(super) const PER_COMMAND_SECONDS: f64 = 0.0025;
+pub(super) const PER_COMMAND_SECONDS: f64 = 0.00125;
 
-pub(super) const PER_LAYER_SECONDS: f64 = 0.02;
+pub(super) const PER_LAYER_SECONDS: f64 = 0.007;
 
 pub(super) const PER_INSERT_SECONDS: f64 = 0.00015;
 
-pub(super) const PER_ASSET_SECONDS: f64 = 0.03;
+pub(super) const PER_ASSET_SECONDS: f64 = 0.02;
 
-pub(super) const PER_COMPOSITION_SECONDS: f64 = 0.05;
+pub(super) const PER_COMPOSITION_SECONDS: f64 = 0.01;
 
 /// One layer's estimate input.
 #[derive(Debug, Clone, Copy)]
