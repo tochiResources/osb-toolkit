@@ -189,6 +189,27 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Returns the binary wire encoding of the object
+        /// </summary>
+        /// <returns>Binary wire bytes</returns>
+        public byte[] ToWire()
+        {
+            return global::tochiRes.osbTK.WireCodec.EncodeObject(this);
+        }
+
+        /// <summary>
+        /// Creates an instance from binary wire bytes
+        /// </summary>
+        /// <param name="data">Binary wire bytes</param>
+        /// <returns>An instance of ExtractFramesRequest</returns>
+        public static ExtractFramesRequest FromWire(byte[] data)
+        {
+            int offset = 0;
+            object value = global::tochiRes.osbTK.WireCodec.DecodeValue(data, ref offset);
+            return global::tochiRes.osbTK.WireCodec.ToJToken(value).ToObject<ExtractFramesRequest>();
+        }
+
+        /// <summary>
         /// To validate all properties of the instance
         /// </summary>
         /// <param name="validationContext">Validation context</param>

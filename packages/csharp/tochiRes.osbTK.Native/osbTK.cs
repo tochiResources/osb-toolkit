@@ -17,6 +17,18 @@ public static class osb
     /// </summary>
     public static string Exec(string requestJson) => NativeMethods.Exec(requestJson);
 
+    /// <summary>Runs a binary wire request and returns its framed response bytes.</summary>
+    public static byte[] ExecBinary(byte[] request) => NativeMethods.ExecBinary(request);
+
+    /// <summary>Opens a raw pull session for a binary request.</summary>
+    public static byte[] CallOpen(byte[] request) => NativeMethods.CallOpen(request);
+
+    /// <summary>Pulls the next frame from a raw session.</summary>
+    public static byte[] CallNext(uint session) => NativeMethods.CallNext(session);
+
+    /// <summary>Releases a raw session.</summary>
+    public static byte[] CallClose(uint session) => NativeMethods.CallClose(session);
+
     /// <summary>Runs a byte-carrying IO request over the raw transport.</summary>
     public static BlobResult ExecBlob(string requestJson, byte[] input) =>
         NativeMethods.ExecBlob(requestJson, input);

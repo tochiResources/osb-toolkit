@@ -10,7 +10,6 @@ using Newtonsoft.Json.Serialization;
 
 using tochiRes.osbTK.Client;
 
-using BlobResult = global::tochiRes.osbTK.Native.BlobResult;
 using NativeFacade = global::tochiRes.osbTK.Native.osb;
 using NativeRuntime = global::tochiRes.osbTK.Native.Runtime;
 
@@ -25,17 +24,6 @@ namespace tochiRes.osbTK;
 /// </summary>
 internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
 {
-    private static readonly HashSet<string> RawIoOps = new HashSet<string>
-    {
-        "IO.read", "IO.readSync", "IO.readBuffer", "IO.readBufferSync",
-        "IO.readBlob", "IO.readBlobSync", "IO.write", "IO.writeSync",
-        "IO.writeBuffer", "IO.writeBufferSync", "IO.writeBlob", "IO.writeBlobSync",
-        "IO.append", "IO.appendSync", "IO.appendBuffer", "IO.appendBufferSync",
-        "IO.appendBlob", "IO.appendBlobSync", "IO.readStreamChunk",
-        "IO.readStreamChunkSync", "IO.writeStreamChunk", "IO.writeStreamChunkSync",
-        "IO.closeWriteStream", "IO.closeWriteStreamSync",
-    };
-
     internal static string FilesystemContext { get; set; } = "native";
 
     private readonly NativeRuntime? _sb;
@@ -153,6 +141,28 @@ internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
         }
     );
 
+    private static JToken DecodeBinaryResponse(byte[] responseBytes)
+    {
+        List<RawFrame> frames = WireCodec.DecodeFrames(responseBytes);
+        foreach (RawFrame frame in frames)
+        {
+            if (frame.Kind == WireCodec.FrameError)
+            {
+                string message = frame.Value is Dictionary<string, object?> map
+                    && map.TryGetValue("error", out object? error)
+                    && error is string text
+                    ? text
+                    : "binary bridge operation failed";
+                throw new osbTKException(message);
+            }
+            if (frame.Kind == WireCodec.FrameResult)
+            {
+                return WireCodec.ToJToken(frame.Value);
+            }
+        }
+        throw new osbTKException("binary bridge operation returned no result frame");
+    }
+
     private ApiResponse<T> Execute<T>(string path, RequestOptions options)
     {
         string op = path.TrimEnd('/').Split('/')[^1];
@@ -166,73 +176,20 @@ internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
             request["filesystem"] = FilesystemContext;
         }
         string responseJson;
-        if (RawIoOps.Contains(op))
+        JToken token;
+        if (_sb is null)
         {
-            var input = new List<byte>();
-            void AppendBytes(JToken content)
-            {
-                if (content is JArray array)
-                {
-                    foreach (JToken item in array)
-                    {
-                        input.Add((byte)item.Value<int>());
-                    }
-                }
-            }
-            if (request.TryGetValue("content", out JToken? content))
-            {
-                AppendBytes(content);
-                request.Remove("content");
-            }
-            if (request.TryGetValue("buffer", out JToken? buffer) && buffer is JObject bufferObject)
-            {
-                if (bufferObject.TryGetValue("content", out JToken? bufferContent))
-                {
-                    AppendBytes(bufferContent);
-                }
-                request.Remove("buffer");
-            }
-            if (request.TryGetValue("blob", out JToken? blob) && blob is JObject blobObject)
-            {
-                if (blobObject.TryGetValue("content", out JToken? blobContent))
-                {
-                    AppendBytes(blobContent);
-                }
-                if (!request.ContainsKey("mimeType") && blobObject.TryGetValue("mimeType", out JToken? mime))
-                {
-                    request["mimeType"] = mime.DeepClone();
-                }
-                request.Remove("blob");
-            }
-            string metaJson = request.ToString(Formatting.None);
-            BlobResult result = _sb is null
-                ? NativeFacade.ExecBlob(metaJson, input.ToArray())
-                : _sb.ExecBlob(metaJson, input.ToArray());
-            JObject meta = string.IsNullOrWhiteSpace(result.Meta)
-                ? new JObject()
-                : JObject.Parse(result.Meta);
-            if (
-                op.IndexOf("read", StringComparison.Ordinal) >= 0
-                || op.IndexOf("write", StringComparison.Ordinal) >= 0
-                || op.StartsWith("IO.closeWriteStream", StringComparison.Ordinal)
-            )
-            {
-                JArray bytes = new JArray();
-                foreach (byte value in result.Bytes)
-                {
-                    bytes.Add((int)value);
-                }
-                meta["content"] = bytes;
-            }
-            responseJson = meta.ToString(Formatting.None);
+            byte[] responseBytes = NativeFacade.ExecBinary(WireCodec.EncodeObject(request));
+            token = DecodeBinaryResponse(responseBytes);
+            responseJson = token.ToString(Formatting.None);
         }
         else
         {
             string requestJson = request.ToString(Formatting.None);
-            responseJson = _sb is null ? NativeFacade.Exec(requestJson) : _sb.Exec(requestJson);
+            responseJson = _sb.Exec(requestJson);
+            token = JToken.Parse(responseJson);
         }
 
-        JToken token = JToken.Parse(responseJson);
         if (token is JObject error && error.TryGetValue("error", out JToken? message))
         {
             throw new osbTKException(message.Value<string>() ?? "unknown native error");

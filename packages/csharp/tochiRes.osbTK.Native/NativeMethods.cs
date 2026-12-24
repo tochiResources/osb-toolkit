@@ -19,6 +19,10 @@ internal static unsafe class NativeMethods
     private static readonly delegate* unmanaged[Cdecl]<IntPtr> VersionFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr> ExecFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, byte*, nuint, IntPtr*, IntPtr*, nuint*, int> ExecBlobFn;
+    private static readonly delegate* unmanaged[Cdecl]<byte*, nuint, IntPtr*, nuint*, int> ExecBinaryFn;
+    private static readonly delegate* unmanaged[Cdecl]<byte*, nuint, IntPtr*, nuint*, int> CallOpenFn;
+    private static readonly delegate* unmanaged[Cdecl]<uint, IntPtr*, nuint*, int> CallNextFn;
+    private static readonly delegate* unmanaged[Cdecl]<uint, IntPtr*, nuint*, int> CallCloseFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, nuint, void> BytesFreeFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> StringFreeFn;
     private static readonly delegate* unmanaged[Cdecl]<double, double, IntPtr> RuntimeNewFn;
@@ -31,6 +35,10 @@ internal static unsafe class NativeMethods
         VersionFn = (delegate* unmanaged[Cdecl]<IntPtr>)Export(library, "osbtk_version");
         ExecFn = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)Export(library, "osbtk_exec");
         ExecBlobFn = (delegate* unmanaged[Cdecl]<IntPtr, byte*, nuint, IntPtr*, IntPtr*, nuint*, int>)Export(library, "osbtk_exec_blob");
+        ExecBinaryFn = (delegate* unmanaged[Cdecl]<byte*, nuint, IntPtr*, nuint*, int>)Export(library, "osbtk_exec_binary");
+        CallOpenFn = (delegate* unmanaged[Cdecl]<byte*, nuint, IntPtr*, nuint*, int>)Export(library, "osbtk_call_open");
+        CallNextFn = (delegate* unmanaged[Cdecl]<uint, IntPtr*, nuint*, int>)Export(library, "osbtk_call_next");
+        CallCloseFn = (delegate* unmanaged[Cdecl]<uint, IntPtr*, nuint*, int>)Export(library, "osbtk_call_close");
         BytesFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, nuint, void>)Export(library, "osbtk_bytes_free");
         StringFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, void>)Export(library, "osbtk_string_free");
         RuntimeNewFn = (delegate* unmanaged[Cdecl]<double, double, IntPtr>)Export(library, "osbtk_runtime_new");
@@ -85,6 +93,63 @@ internal static unsafe class NativeMethods
         {
             Marshal.FreeHGlobal(requestPtr);
         }
+    }
+
+    public static byte[] ExecBinary(byte[] request) => StatelessBinaryCall(0, request);
+
+    public static byte[] CallOpen(byte[] request) => StatelessBinaryCall(1, request);
+
+    private static byte[] StatelessBinaryCall(int kind, byte[] request)
+    {
+        byte[] payload = request ?? Array.Empty<byte>();
+        fixed (byte* requestPtr = payload)
+        {
+            IntPtr data = IntPtr.Zero;
+            nuint dataLength = 0;
+            if (kind == 0)
+            {
+                ExecBinaryFn(requestPtr, (nuint)payload.Length, &data, &dataLength);
+            }
+            else
+            {
+                CallOpenFn(requestPtr, (nuint)payload.Length, &data, &dataLength);
+            }
+            return TakeBytes(data, dataLength);
+        }
+    }
+
+    public static byte[] CallNext(uint session)
+    {
+        IntPtr data = IntPtr.Zero;
+        nuint dataLength = 0;
+        CallNextFn(session, &data, &dataLength);
+        return TakeBytes(data, dataLength);
+    }
+
+    public static byte[] CallClose(uint session)
+    {
+        IntPtr data = IntPtr.Zero;
+        nuint dataLength = 0;
+        CallCloseFn(session, &data, &dataLength);
+        return TakeBytes(data, dataLength);
+    }
+
+    private static byte[] TakeBytes(IntPtr data, nuint length)
+    {
+        int count = (int)length;
+        byte[] bytes = new byte[count];
+        if (data != IntPtr.Zero && count > 0)
+        {
+            try
+            {
+                Marshal.Copy(data, bytes, 0, count);
+            }
+            finally
+            {
+                BytesFreeFn(data, length);
+            }
+        }
+        return bytes;
     }
 
     public static IntPtr RuntimeNew(double width, double height) => RuntimeNewFn(width, height);
