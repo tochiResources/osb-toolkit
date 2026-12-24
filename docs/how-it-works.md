@@ -31,19 +31,24 @@ generation (`osb-scriptgen`).
 
 ## 3. Native bridge
 
-`crates/osb-native` exposes the C ABI (`osbtk_exec` / `osbtk_runtime_exec`) over
-JSON and `osbtk_exec_blob` for raw byte-carrying IO payloads,
-`crates/osb-native-js` exposes the Node-API native library (`exec` / `execBlob`) for the
-JS/TS native entry point, and `crates/osb-wasm` exposes the standalone
-WebAssembly SDK (`exec` / `execBlob`) to JavaScript and the browser. They ship
-as the surfaces the generated SDKs drive.
+`crates/osb-native` exposes the binary frame C ABI (`osbtk_exec_binary`,
+`osbtk_call_open`/`next`/`close`) and the binary-typed request dispatch used by
+every stateless SDK call, including raw byte-carrying IO payloads (`TAG_BYTES`
+wire fields). The JSON `osbtk_runtime_exec` entry point remains only for the
+live runtime handle ABI. `crates/osb-native-js` exposes the Node-API native
+library (`execBinary` / `execBinaryWithProgress` / `callOpen` / `callNext` /
+`callClose` and the runtime handle exports), and `crates/osb-wasm` exposes the
+matching `execBinary` / `callOpen` / `callNext` / `callClose` exports to
+JavaScript, Node and the browser. They ship as the surfaces the generated SDKs
+drive; stateless JSON bridge fallbacks have been removed.
 
 ## 4. SDK layer
 
 The generated clients install a small interceptor that routes each call to the
-native bridge; file IO bytes travel in a separate raw payload while metadata
-stays JSON. Stateless tags (any tag without an `x-osbtk-runtime` operation) are
-static clients that cannot be instantiated. `Generator` is the
+binary native bridge; requests and results travel as binary wire frames with
+typed model codecs (progress frames stream incrementally, and raw byte fields
+stay `Uint8Array`/`bytes` without base64). Stateless tags (any tag without an
+`x-osbtk-runtime` operation) are static clients that cannot be instantiated. `Generator` is the
 only explicitly initialized runtime client; `Layer`, `Group`, `Sprite`,
 `Animation`, `Sample` and `Audio` are factory-created runtime clients.
 

@@ -835,12 +835,12 @@ MP4/MOV with H.264, HEVC, AV1 or ProRes video and AAC or PCM audio, and
 WebM/Matroska with VP8, VP9 or AV1 video and Opus audio. `Media.info` probes
 media with pure Rust first (ISO BMFF MP4/MOV, Matroska/WebM, Ogg, WAV, AIFF,
 FLAC, MP3, ADTS/AAC and images), and hitsounds are decoded natively too.
-`ffmpeg` and `ffprobe` are explicit fallbacks: requests with an explicit
-`ffmpegPath`/`ffprobePath`, unsupported codec/container combinations, or
-attached video thumbnails use the system tools when available. In the browser,
-storyboard videos fall back to WebCodecs through Mediabunny, and the matching
-`hardwareAcceleration` hint is passed to the browser encoder. `Media.extractFrames`,
-`Media.encodeVideo` and `Media.extractAudio` still use `ffmpeg`.
+`ffmpeg` and `ffprobe` are explicit opt-in fallbacks: only requests with an
+explicit `ffmpegPath`/`ffprobePath` or `Media.setTools` configured, or formats
+outside the native codec set, launch the system tools. Storyboard rendering,
+video encoding, frame extraction, audio extraction and probing all run through
+the native Rust implementation in every host, including WASM; there is no
+host-side Mediabunny, WebCodecs, Canvas or WebAudio fallback.
 
 ## After Effects baking and native storyboard features
 
@@ -871,9 +871,11 @@ with their named easing, cubic-bezier control points and hold segments.
 Export and import operations accept an optional `onProgress(event)` callback
 on their options object (see the JavaScript SDK README for the event shape).
 The Rust core exposes the same sink through
+`osb_native::exec_binary_with_progress(request, frame_callback)`,
 `osb_native::exec_with_progress(request, callback)` and
-`osb_native::runtime_exec_with_progress(runtime, request, callback)`;
-events are JSON strings with `operation`, `phase`, `current`, optional
+`osb_native::runtime_exec_with_progress(runtime, request, callback)`; binary
+requests stream `FRAME_PROGRESS` frames while the JSON entry points emit
+events as strings. Events carry `operation`, `phase`, `current`, optional
 `total`/`fraction`/`percent`/`message` and `done`. When available, `message`
 names the layer, sprite, animation, sample, composition or asset currently being
 processed (for example `composition (Main) Storyboard Import` or

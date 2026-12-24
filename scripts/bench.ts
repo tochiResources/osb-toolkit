@@ -816,7 +816,12 @@ function rawResultsSnapshot(outputs: BenchmarkOutputs): Record<string, unknown> 
         real: scenario.real,
         commands: scenario.commands,
         bytes: scenario.bytes,
-        env: scenario.env,
+        env: Object.fromEntries(
+          Object.entries(scenario.env).map(([key, value]) => [
+            key,
+            value.startsWith(root) ? `~${value.slice(root.length)}` : value,
+          ])
+        ),
         results: Object.fromEntries(results.get(scenario.id)!),
       })),
     skipped: [...skipped],
@@ -843,7 +848,14 @@ function persistProgress(outputs: BenchmarkOutputs, announce = false): void {
     const from = doc.indexOf(start);
     const to = doc.indexOf(end);
     if (from === -1 || to === -1) throw new Error(`${path} has no ${start} / ${end} markers`);
-    const body = `${start}\n\nMeasured on ${outputs.machine}. The ratio beside each figure is against the Rust SDK.\n\n${outputs.docReport}\n\n${end}`;
+    const videoSeconds = process.env.OSBTK_BENCH_VIDEO_SECONDS;
+    const snapshotOptions = [
+      `${runs ?? 'default'} timed ${runs === 1 ? 'run' : 'runs'}`,
+      `${warmups} warm-${warmups === 1 ? 'up' : 'ups'}`,
+      `${number(versionCalls)} version calls`,
+      videoSeconds ? `video clipped to ${videoSeconds}s` : 'full-length video',
+    ].join(', ');
+    const body = `${start}\n\nMeasured on ${outputs.machine}. The ratio beside each figure is against the Rust SDK.\n\nSnapshot options: ${snapshotOptions}.\n\n${outputs.docReport}\n\n${end}`;
     writeFileSync(path, doc.slice(0, from) + body + doc.slice(to + end.length));
     // The same results for the docs charts (docs/.vitepress/theme/benchmarks.ts).
     const dataPath = join(root, 'docs', '.vitepress', 'data', 'benchmarks.json');
