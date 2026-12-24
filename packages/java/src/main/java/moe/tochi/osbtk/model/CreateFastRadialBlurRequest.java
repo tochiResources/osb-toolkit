@@ -265,5 +265,24 @@ public class CreateFastRadialBlurRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of CreateFastRadialBlurRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of CreateFastRadialBlurRequest
+   */
+  public static CreateFastRadialBlurRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, CreateFastRadialBlurRequest.class);
+  }
 }
 

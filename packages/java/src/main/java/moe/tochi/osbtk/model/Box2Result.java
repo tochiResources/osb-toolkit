@@ -214,5 +214,24 @@ public class Box2Result {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Box2Result from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Box2Result
+   */
+  public static Box2Result fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Box2Result.class);
+  }
 }
 

@@ -269,5 +269,24 @@ public class Scene2dCreateNodeRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Scene2dCreateNodeRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Scene2dCreateNodeRequest
+   */
+  public static Scene2dCreateNodeRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Scene2dCreateNodeRequest.class);
+  }
 }
 

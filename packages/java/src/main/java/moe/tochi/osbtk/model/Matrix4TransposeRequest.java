@@ -214,5 +214,24 @@ public class Matrix4TransposeRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Matrix4TransposeRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Matrix4TransposeRequest
+   */
+  public static Matrix4TransposeRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Matrix4TransposeRequest.class);
+  }
 }
 

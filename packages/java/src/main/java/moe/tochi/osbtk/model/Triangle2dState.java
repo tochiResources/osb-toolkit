@@ -385,5 +385,24 @@ public class Triangle2dState extends Sprite2dState {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Triangle2dState from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Triangle2dState
+   */
+  public static Triangle2dState fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Triangle2dState.class);
+  }
 }
 

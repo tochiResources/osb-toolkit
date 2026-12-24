@@ -381,5 +381,24 @@ public class Animation3dState extends Sprite3dState {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Animation3dState from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Animation3dState
+   */
+  public static Animation3dState fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Animation3dState.class);
+  }
 }
 

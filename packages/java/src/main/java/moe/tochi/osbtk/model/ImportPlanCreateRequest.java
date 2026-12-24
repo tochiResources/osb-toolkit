@@ -257,5 +257,24 @@ public class ImportPlanCreateRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of ImportPlanCreateRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of ImportPlanCreateRequest
+   */
+  public static ImportPlanCreateRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, ImportPlanCreateRequest.class);
+  }
 }
 

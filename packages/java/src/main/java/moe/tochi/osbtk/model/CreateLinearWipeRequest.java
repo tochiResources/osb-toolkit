@@ -260,5 +260,24 @@ public class CreateLinearWipeRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of CreateLinearWipeRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of CreateLinearWipeRequest
+   */
+  public static CreateLinearWipeRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, CreateLinearWipeRequest.class);
+  }
 }
 

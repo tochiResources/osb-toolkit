@@ -282,5 +282,24 @@ public class Layer3dObjectRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Layer3dObjectRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Layer3dObjectRequest
+   */
+  public static Layer3dObjectRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Layer3dObjectRequest.class);
+  }
 }
 

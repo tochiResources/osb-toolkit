@@ -252,5 +252,24 @@ public class Mesh2dRotationFlipRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Mesh2dRotationFlipRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Mesh2dRotationFlipRequest
+   */
+  public static Mesh2dRotationFlipRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Mesh2dRotationFlipRequest.class);
+  }
 }
 

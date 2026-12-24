@@ -297,5 +297,24 @@ public class BakedValueVector2 {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of BakedValueVector2 from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of BakedValueVector2
+   */
+  public static BakedValueVector2 fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, BakedValueVector2.class);
+  }
 }
 

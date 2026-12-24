@@ -801,5 +801,24 @@ public class Camera3dConfigureRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Camera3dConfigureRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Camera3dConfigureRequest
+   */
+  public static Camera3dConfigureRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Camera3dConfigureRequest.class);
+  }
 }
 

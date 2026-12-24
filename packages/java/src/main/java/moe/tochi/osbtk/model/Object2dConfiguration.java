@@ -598,5 +598,24 @@ public class Object2dConfiguration {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Object2dConfiguration from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Object2dConfiguration
+   */
+  public static Object2dConfiguration fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Object2dConfiguration.class);
+  }
 }
 

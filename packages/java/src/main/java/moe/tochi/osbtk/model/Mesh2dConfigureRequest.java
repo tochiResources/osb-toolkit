@@ -910,5 +910,24 @@ public class Mesh2dConfigureRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Mesh2dConfigureRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Mesh2dConfigureRequest
+   */
+  public static Mesh2dConfigureRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Mesh2dConfigureRequest.class);
+  }
 }
 

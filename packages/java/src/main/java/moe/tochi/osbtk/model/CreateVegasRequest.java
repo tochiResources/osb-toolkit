@@ -864,5 +864,24 @@ public class CreateVegasRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of CreateVegasRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of CreateVegasRequest
+   */
+  public static CreateVegasRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, CreateVegasRequest.class);
+  }
 }
 

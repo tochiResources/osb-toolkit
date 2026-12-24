@@ -279,5 +279,24 @@ public class AeSolid {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of AeSolid from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of AeSolid
+   */
+  public static AeSolid fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, AeSolid.class);
+  }
 }
 

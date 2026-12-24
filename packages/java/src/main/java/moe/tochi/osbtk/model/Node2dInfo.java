@@ -570,5 +570,24 @@ public class Node2dInfo extends Object2dInfo {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Node2dInfo from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Node2dInfo
+   */
+  public static Node2dInfo fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Node2dInfo.class);
+  }
 }
 

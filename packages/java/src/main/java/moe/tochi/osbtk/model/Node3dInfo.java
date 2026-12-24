@@ -769,5 +769,24 @@ public class Node3dInfo extends Object3dInfo {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Node3dInfo from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Node3dInfo
+   */
+  public static Node3dInfo fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Node3dInfo.class);
+  }
 }
 

@@ -288,5 +288,24 @@ public class CommandReverseCommandsRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of CommandReverseCommandsRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of CommandReverseCommandsRequest
+   */
+  public static CommandReverseCommandsRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, CommandReverseCommandsRequest.class);
+  }
 }
 

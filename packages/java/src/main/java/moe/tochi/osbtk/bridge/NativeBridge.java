@@ -25,6 +25,10 @@ public final class NativeBridge {
     private static final SymbolLookup LOOKUP;
     private static final MethodHandle VERSION;
     private static final MethodHandle EXEC;
+    private static final MethodHandle EXEC_BINARY;
+    private static final MethodHandle CALL_OPEN;
+    private static final MethodHandle CALL_NEXT;
+    private static final MethodHandle CALL_CLOSE;
     private static final MethodHandle EXEC_BLOB;
     private static final MethodHandle BYTES_FREE;
     private static final MethodHandle STRING_FREE;
@@ -49,6 +53,40 @@ public final class NativeBridge {
         LOOKUP = SymbolLookup.loaderLookup();
         VERSION = downcall("osbtk_version", FunctionDescriptor.of(ValueLayout.ADDRESS));
         EXEC = downcall("osbtk_exec", FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS));
+        EXEC_BINARY =
+                downcall(
+                        "osbtk_exec_binary",
+                        FunctionDescriptor.of(
+                                ValueLayout.JAVA_INT,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.JAVA_LONG,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS));
+        CALL_OPEN =
+                downcall(
+                        "osbtk_call_open",
+                        FunctionDescriptor.of(
+                                ValueLayout.JAVA_INT,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.JAVA_LONG,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS));
+        CALL_NEXT =
+                downcall(
+                        "osbtk_call_next",
+                        FunctionDescriptor.of(
+                                ValueLayout.JAVA_INT,
+                                ValueLayout.JAVA_INT,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS));
+        CALL_CLOSE =
+                downcall(
+                        "osbtk_call_close",
+                        FunctionDescriptor.of(
+                                ValueLayout.JAVA_INT,
+                                ValueLayout.JAVA_INT,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS));
         EXEC_BLOB =
                 downcall(
                         "osbtk_exec_blob",
@@ -96,6 +134,67 @@ public final class NativeBridge {
         } catch (Throwable error) {
             throw new IllegalStateException(error);
         }
+    }
+
+    /** Runs a stateless binary wire request and returns framed response bytes. */
+    public static byte[] execBinary(byte[] request) {
+        return binaryCall(EXEC_BINARY, request);
+    }
+
+    /** Opens a raw pull session for a binary wire request. */
+    public static byte[] callOpen(byte[] request) {
+        return binaryCall(CALL_OPEN, request);
+    }
+
+    /** Pulls the next frame from a raw session. */
+    public static byte[] callNext(int session) {
+        return sessionCall(CALL_NEXT, session);
+    }
+
+    /** Releases a raw session. */
+    public static byte[] callClose(int session) {
+        return sessionCall(CALL_CLOSE, session);
+    }
+
+    private static byte[] binaryCall(MethodHandle function, byte[] request) {
+        byte[] payload = request == null ? new byte[0] : request;
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment input = arena.allocate(Math.max(payload.length, 1));
+            if (payload.length > 0) {
+                MemorySegment.copy(payload, 0, input, ValueLayout.JAVA_BYTE, 0, payload.length);
+            }
+            MemorySegment outData = arena.allocate(ValueLayout.ADDRESS);
+            MemorySegment outLen = arena.allocate(ValueLayout.JAVA_LONG);
+            function.invoke(input, (long) payload.length, outData, outLen);
+            return takeBytes(outData, outLen);
+        } catch (Throwable error) {
+            throw new IllegalStateException(error);
+        }
+    }
+
+    private static byte[] sessionCall(MethodHandle function, int session) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment outData = arena.allocate(ValueLayout.ADDRESS);
+            MemorySegment outLen = arena.allocate(ValueLayout.JAVA_LONG);
+            function.invoke(session, outData, outLen);
+            return takeBytes(outData, outLen);
+        } catch (Throwable error) {
+            throw new IllegalStateException(error);
+        }
+    }
+
+    private static byte[] takeBytes(MemorySegment outData, MemorySegment outLen) throws Throwable {
+        MemorySegment pointer = outData.get(ValueLayout.ADDRESS, 0);
+        long length = outLen.get(ValueLayout.JAVA_LONG, 0);
+        byte[] bytes = new byte[(int) Math.max(length, 0)];
+        if (pointer != null && !pointer.equals(MemorySegment.NULL) && length > 0) {
+            try {
+                MemorySegment.copy(pointer.reinterpret(length), ValueLayout.JAVA_BYTE, 0, bytes, 0, (int) length);
+            } finally {
+                BYTES_FREE.invoke(pointer, length);
+            }
+        }
+        return bytes;
     }
 
     /** The metadata JSON and raw payload bytes of a byte-carrying request. */

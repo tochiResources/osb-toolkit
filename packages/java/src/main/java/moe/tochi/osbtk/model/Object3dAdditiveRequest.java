@@ -322,5 +322,24 @@ public class Object3dAdditiveRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Object3dAdditiveRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Object3dAdditiveRequest
+   */
+  public static Object3dAdditiveRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Object3dAdditiveRequest.class);
+  }
 }
 

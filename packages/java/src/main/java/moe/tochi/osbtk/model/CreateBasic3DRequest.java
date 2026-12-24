@@ -312,5 +312,24 @@ public class CreateBasic3DRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of CreateBasic3DRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of CreateBasic3DRequest
+   */
+  public static CreateBasic3DRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, CreateBasic3DRequest.class);
+  }
 }
 

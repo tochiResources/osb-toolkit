@@ -20,7 +20,7 @@ public final class ClientSessions {
     /** Returns the shared stateless native bridge configuration. */
     public static synchronized ApiClient statelessConfiguration() {
         if (statelessConfiguration == null) {
-            statelessConfiguration = createApiClient(NativeBridge::exec);
+            statelessConfiguration = createApiClient(NativeBridge::exec, NativeBridge::execBinary);
         }
         return statelessConfiguration;
     }
@@ -30,7 +30,7 @@ public final class ClientSessions {
         if (apiClient != null) {
             return new ClientLease(apiClient, null, false);
         }
-        return new ClientLease(createApiClient(NativeBridge::exec), null, false);
+        return new ClientLease(createApiClient(NativeBridge::exec, NativeBridge::execBinary), null, false);
     }
 
     /**
@@ -69,16 +69,17 @@ public final class ClientSessions {
             }
         };
         ApiClient created =
-                createApiClient(request -> NativeBridge.runtimeExec(handle, request));
+                createApiClient(request -> NativeBridge.runtimeExec(handle, request), null);
         holder[0] = created;
         ClientSession session = new ClientSession(created, handle, remove);
         RUNTIME_SESSIONS.put(created, session);
         return new ClientLease(created, session, true);
     }
 
-    private static ApiClient createApiClient(BridgeInterceptor.Bridge bridge) {
+    private static ApiClient createApiClient(
+            BridgeInterceptor.Bridge bridge, BridgeInterceptor.BinaryBridge binaryBridge) {
         OkHttpClient httpClient =
-                new OkHttpClient.Builder().addInterceptor(new BridgeInterceptor(bridge)).build();
+                new OkHttpClient.Builder().addInterceptor(new BridgeInterceptor(bridge, binaryBridge)).build();
         ApiClient apiClient = new ApiClient(httpClient);
         apiClient.setBasePath("http://osbtk.invalid");
         return apiClient;

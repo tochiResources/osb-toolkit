@@ -232,5 +232,24 @@ public class MeshFacesResult {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of MeshFacesResult from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of MeshFacesResult
+   */
+  public static MeshFacesResult fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, MeshFacesResult.class);
+  }
 }
 

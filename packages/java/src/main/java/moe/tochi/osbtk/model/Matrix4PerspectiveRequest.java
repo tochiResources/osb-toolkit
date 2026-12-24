@@ -295,5 +295,24 @@ public class Matrix4PerspectiveRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Matrix4PerspectiveRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Matrix4PerspectiveRequest
+   */
+  public static Matrix4PerspectiveRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Matrix4PerspectiveRequest.class);
+  }
 }
 

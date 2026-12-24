@@ -51,7 +51,11 @@ import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import moe.tochi.osbtk.auth.Authentication;
+import moe.tochi.osbtk.bridge.BridgeInterceptor;
+import moe.tochi.osbtk.bridge.Wire;
 import moe.tochi.osbtk.auth.HttpBasicAuth;
 import moe.tochi.osbtk.auth.HttpBearerAuth;
 import moe.tochi.osbtk.auth.ApiKeyAuth;
@@ -1304,7 +1308,13 @@ public class ApiClient {
                 reqBody = RequestBody.create("", contentType == null ? null : MediaType.parse(contentType));
             }
         } else {
-            reqBody = serialize(body, contentType);
+            BridgeInterceptor binaryBridge = binaryBridge();
+            String operation = path.substring(path.lastIndexOf('/') + 1);
+            if (binaryBridge != null) {
+                reqBody = buildBinaryRequestBody(operation, body);
+            } else {
+                reqBody = serialize(body, contentType);
+            }
         }
 
         List<Pair> updatedQueryParams = new ArrayList<>(queryParams);
@@ -1665,6 +1675,36 @@ public class ApiClient {
      * @return The string representation of the HTTP request body
      * @throws moe.tochi.osbtk.ApiException If fail to serialize the request body object into a string
      */
+    private BridgeInterceptor binaryBridge() {
+        if (httpClient == null) {
+            return null;
+        }
+        for (Interceptor interceptor : httpClient.interceptors()) {
+            if (interceptor instanceof BridgeInterceptor binary
+                    && binary.supportsBinary()) {
+                return binary;
+            }
+        }
+        return null;
+    }
+
+    private RequestBody buildBinaryRequestBody(String operation, Object body) throws ApiException {
+        final JsonElement tree;
+        try {
+            tree = JSON.getGson().toJsonTree(body);
+        } catch (RuntimeException error) {
+            throw new ApiException(error);
+        }
+        JsonObject request =
+                tree != null && tree.isJsonObject() ? tree.getAsJsonObject() : new JsonObject();
+        request.addProperty("op", operation);
+        if (!request.has("filesystem")) {
+            request.addProperty("filesystem", BridgeInterceptor.filesystemContext());
+        }
+        return RequestBody.create(
+                Wire.encode(request), MediaType.parse("application/x-osbtk-wire"));
+    }
+
     protected String requestBodyToString(RequestBody requestBody) throws ApiException {
         if (requestBody != null) {
             try {

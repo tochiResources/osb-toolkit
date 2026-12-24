@@ -243,5 +243,24 @@ public class EffectLayer2dGetRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of EffectLayer2dGetRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of EffectLayer2dGetRequest
+   */
+  public static EffectLayer2dGetRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, EffectLayer2dGetRequest.class);
+  }
 }
 

@@ -432,5 +432,24 @@ public class ScaleVecSampling {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of ScaleVecSampling from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of ScaleVecSampling
+   */
+  public static ScaleVecSampling fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, ScaleVecSampling.class);
+  }
 }
 

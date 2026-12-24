@@ -242,5 +242,24 @@ public class Camera3dTimeRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Camera3dTimeRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Camera3dTimeRequest
+   */
+  public static Camera3dTimeRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Camera3dTimeRequest.class);
+  }
 }
 

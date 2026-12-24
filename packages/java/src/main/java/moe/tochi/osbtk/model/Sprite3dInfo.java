@@ -484,5 +484,24 @@ public class Sprite3dInfo extends Node3dInfo {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Sprite3dInfo from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Sprite3dInfo
+   */
+  public static Sprite3dInfo fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Sprite3dInfo.class);
+  }
 }
 

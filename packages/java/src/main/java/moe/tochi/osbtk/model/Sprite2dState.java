@@ -377,5 +377,24 @@ public class Sprite2dState extends Node2dState {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Sprite2dState from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Sprite2dState
+   */
+  public static Sprite2dState fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Sprite2dState.class);
+  }
 }
 

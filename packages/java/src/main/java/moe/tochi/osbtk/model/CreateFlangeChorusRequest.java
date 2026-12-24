@@ -416,5 +416,24 @@ public class CreateFlangeChorusRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of CreateFlangeChorusRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of CreateFlangeChorusRequest
+   */
+  public static CreateFlangeChorusRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, CreateFlangeChorusRequest.class);
+  }
 }
 

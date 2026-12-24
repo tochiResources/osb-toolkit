@@ -402,5 +402,24 @@ public class Object3dColorRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Object3dColorRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Object3dColorRequest
+   */
+  public static Object3dColorRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Object3dColorRequest.class);
+  }
 }
 

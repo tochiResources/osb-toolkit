@@ -357,5 +357,24 @@ public class Layer2dLineCreateRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Layer2dLineCreateRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Layer2dLineCreateRequest
+   */
+  public static Layer2dLineCreateRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Layer2dLineCreateRequest.class);
+  }
 }
 

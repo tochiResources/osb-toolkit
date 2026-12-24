@@ -713,5 +713,24 @@ public class CreateSphereWrapRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of CreateSphereWrapRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of CreateSphereWrapRequest
+   */
+  public static CreateSphereWrapRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, CreateSphereWrapRequest.class);
+  }
 }
 

@@ -168,7 +168,7 @@ public final class osb {
     private static ApiClient statelessClient() {
         OkHttpClient httpClient =
                 new OkHttpClient.Builder()
-                        .addInterceptor(new BridgeInterceptor(NativeBridge::exec))
+                        .addInterceptor(new BridgeInterceptor(NativeBridge::exec, NativeBridge::execBinary))
                         .build();
         ApiClient apiClient = new ApiClient(httpClient);
         apiClient.setBasePath("http://osbtk.invalid");

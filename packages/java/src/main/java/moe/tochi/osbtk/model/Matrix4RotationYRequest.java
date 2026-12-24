@@ -211,5 +211,24 @@ public class Matrix4RotationYRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Matrix4RotationYRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Matrix4RotationYRequest
+   */
+  public static Matrix4RotationYRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Matrix4RotationYRequest.class);
+  }
 }
 

@@ -274,5 +274,24 @@ public class AeTextBox {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of AeTextBox from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of AeTextBox
+   */
+  public static AeTextBox fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, AeTextBox.class);
+  }
 }
 

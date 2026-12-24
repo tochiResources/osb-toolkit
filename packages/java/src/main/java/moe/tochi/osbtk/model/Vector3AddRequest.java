@@ -244,5 +244,24 @@ public class Vector3AddRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of Vector3AddRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of Vector3AddRequest
+   */
+  public static Vector3AddRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, Vector3AddRequest.class);
+  }
 }
 

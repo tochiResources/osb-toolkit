@@ -292,5 +292,24 @@ public class AeChannel {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of AeChannel from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of AeChannel
+   */
+  public static AeChannel fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, AeChannel.class);
+  }
 }
 

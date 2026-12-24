@@ -1237,5 +1237,24 @@ public class AeText {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of AeText from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of AeText
+   */
+  public static AeText fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, AeText.class);
+  }
 }
 

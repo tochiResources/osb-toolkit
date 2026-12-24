@@ -348,5 +348,24 @@ public class KeyframeSimplifyKeyframesRequest {
   public String toJson() {
     return JSON.getGson().toJson(this);
   }
+
+  /**
+   * Convert this model to its binary wire request value.
+   *
+   * @return wire-compatible Gson element
+   */
+  public JsonElement toWire() {
+    return JSON.getGson().toJsonTree(this);
+  }
+
+  /**
+   * Create an instance of KeyframeSimplifyKeyframesRequest from a decoded binary wire value.
+   *
+   * @param value decoded wire value
+   * @return an instance of KeyframeSimplifyKeyframesRequest
+   */
+  public static KeyframeSimplifyKeyframesRequest fromWire(JsonElement value) {
+    return JSON.getGson().fromJson(value, KeyframeSimplifyKeyframesRequest.class);
+  }
 }
 

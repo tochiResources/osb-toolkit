@@ -28,21 +28,24 @@ public final class BridgeInterceptor implements Interceptor {
         String exec(String request);
     }
 
+    /** Runs a binary wire request against the native bridge. */
+    public interface BinaryBridge {
+        byte[] exec(byte[] request);
+    }
+
     private static final MediaType JSON = MediaType.get("application/json");
-    private static final java.util.Set<String> RAW_IO_OPS =
-            java.util.Set.of(
-                    "IO.read", "IO.readSync", "IO.readBuffer", "IO.readBufferSync",
-                    "IO.readBlob", "IO.readBlobSync", "IO.write", "IO.writeSync",
-                    "IO.writeBuffer", "IO.writeBufferSync", "IO.writeBlob", "IO.writeBlobSync",
-                    "IO.append", "IO.appendSync", "IO.appendBuffer", "IO.appendBufferSync",
-                    "IO.appendBlob", "IO.appendBlobSync", "IO.readStreamChunk",
-                    "IO.readStreamChunkSync", "IO.writeStreamChunk", "IO.writeStreamChunkSync",
-                    "IO.closeWriteStream", "IO.closeWriteStreamSync");
+    private static final MediaType WIRE = MediaType.get("application/x-osbtk-wire");
     private static volatile String filesystemContext = "native";
     private final Bridge bridge;
+    private final BinaryBridge binaryBridge;
 
     public BridgeInterceptor(Bridge bridge) {
+        this(bridge, null);
+    }
+
+    public BridgeInterceptor(Bridge bridge, BinaryBridge binaryBridge) {
         this.bridge = bridge;
+        this.binaryBridge = binaryBridge;
     }
 
     /** Selects the global filesystem context attached to bridge requests. */
@@ -55,11 +58,33 @@ public final class BridgeInterceptor implements Interceptor {
         return filesystemContext;
     }
 
+    /** Whether this interceptor has a binary frame transport configured. */
+    public boolean supportsBinary() {
+        return binaryBridge != null;
+    }
+
     @Override
     public Response intercept(Chain chain) throws IOException {
         Request request = chain.request();
         String path = request.url().encodedPath();
         String op = path.substring(path.lastIndexOf('/') + 1);
+
+        if (binaryBridge != null
+                && request.body() != null
+                && WIRE.equals(request.body().contentType())) {
+            Buffer wireBuffer = new Buffer();
+            request.body().writeTo(wireBuffer);
+            byte[] framed = binaryBridge.exec(wireBuffer.readByteArray());
+            String responseJson = decodeBinaryResponse(framed).toString();
+            boolean error = isError(responseJson);
+            return new Response.Builder()
+                    .request(request)
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(error ? 400 : 200)
+                    .message(error ? "Bad Request" : "OK")
+                    .body(ResponseBody.create(responseJson, JSON))
+                    .build();
+        }
 
         JsonObject body = new JsonObject();
         if (request.body() != null) {
@@ -79,43 +104,10 @@ public final class BridgeInterceptor implements Interceptor {
         }
 
         String responseJson;
-        if (RAW_IO_OPS.contains(op)) {
-            java.io.ByteArrayOutputStream input = new java.io.ByteArrayOutputStream();
-            JsonElement content = body.remove("content");
-            if (content != null && content.isJsonArray()) {
-                appendBytes(input, content.getAsJsonArray());
-            }
-            JsonElement buffer = body.remove("buffer");
-            if (buffer != null && buffer.isJsonObject()) {
-                JsonObject bufferObject = buffer.getAsJsonObject();
-                JsonElement bufferContent = bufferObject.remove("content");
-                if (bufferContent != null && bufferContent.isJsonArray()) {
-                    appendBytes(input, bufferContent.getAsJsonArray());
-                }
-            }
-            JsonElement blob = body.remove("blob");
-            if (blob != null && blob.isJsonObject()) {
-                JsonObject blobObject = blob.getAsJsonObject();
-                JsonElement blobContent = blobObject.remove("content");
-                if (blobContent != null && blobContent.isJsonArray()) {
-                    appendBytes(input, blobContent.getAsJsonArray());
-                }
-                if (!body.has("mimeType") && blobObject.has("mimeType")) {
-                    body.add("mimeType", blobObject.get("mimeType"));
-                }
-            }
-            NativeBridge.BlobResult result = NativeBridge.execBlob(body.toString(), input.toByteArray());
-            JsonObject meta = JsonParser.parseString(result.meta()).getAsJsonObject();
-            if (op.contains("read")
-                    || op.contains("write")
-                    || op.startsWith("IO.closeWriteStream")) {
-                JsonArray bytes = new JsonArray();
-                for (byte value : result.bytes()) {
-                    bytes.add(value & 0xff);
-                }
-                meta.add("content", bytes);
-            }
-            responseJson = meta.toString();
+        if (binaryBridge != null) {
+            byte[] encoded = Wire.encode(body);
+            byte[] framed = binaryBridge.exec(encoded);
+            responseJson = decodeBinaryResponse(framed).toString();
         } else {
             responseJson = bridge.exec(body.toString());
         }
@@ -130,12 +122,26 @@ public final class BridgeInterceptor implements Interceptor {
                 .build();
     }
 
-    private static void appendBytes(java.io.ByteArrayOutputStream output, JsonArray values) {
-        for (JsonElement value : values) {
-            if (value != null && value.isJsonPrimitive()) {
-                output.write(value.getAsInt() & 0xff);
+    private static JsonElement decodeBinaryResponse(byte[] framed) {
+        for (Wire.RawFrame frame : Wire.decodeFrames(framed)) {
+            if (frame.kind() == Wire.FRAME_ERROR) {
+                JsonObject error = new JsonObject();
+                Object value = frame.value();
+                if (value instanceof java.util.Map<?, ?> map && map.get("error") instanceof String message) {
+                    error.addProperty("error", message);
+                } else {
+                    error.addProperty("error", "binary bridge operation failed");
+                }
+                return error;
+            }
+            if (frame.kind() == Wire.FRAME_RESULT) {
+                JsonElement value = Wire.toJson(frame.value());
+                return value == null || value.isJsonNull() ? new JsonObject() : value;
             }
         }
+        JsonObject error = new JsonObject();
+        error.addProperty("error", "binary bridge operation returned no result frame");
+        return error;
     }
 
     private boolean isError(String responseJson) {
