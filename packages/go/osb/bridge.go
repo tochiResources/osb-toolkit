@@ -2,6 +2,7 @@ package osb
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -39,36 +40,29 @@ func CurrentFilesystemContext() string {
 // JSON response.
 type bridgeExecutor func(request string) (string, error)
 
-// blobExecutor runs a byte-carrying IO request over the raw bridge transport.
-type blobExecutor func(request string, input []byte) (string, []byte, error)
-
-var rawIOOps = map[string]bool{
-	"IO.read": true, "IO.readSync": true,
-	"IO.readBuffer": true, "IO.readBufferSync": true,
-	"IO.readBlob": true, "IO.readBlobSync": true,
-	"IO.write": true, "IO.writeSync": true,
-	"IO.writeBuffer": true, "IO.writeBufferSync": true,
-	"IO.writeBlob": true, "IO.writeBlobSync": true,
-	"IO.append": true, "IO.appendSync": true,
-	"IO.appendBuffer": true, "IO.appendBufferSync": true,
-	"IO.appendBlob": true, "IO.appendBlobSync": true,
-	"IO.readStreamChunk": true, "IO.readStreamChunkSync": true,
-	"IO.writeStreamChunk": true, "IO.writeStreamChunkSync": true,
-	"IO.closeWriteStream": true, "IO.closeWriteStreamSync": true,
-}
-
-func bytesFromJSON(value any) []byte {
-	items, ok := value.([]any)
-	if !ok {
-		return nil
-	}
-	out := make([]byte, 0, len(items))
-	for _, item := range items {
-		if number, ok := item.(float64); ok {
-			out = append(out, byte(number))
+func jsonSafeWireValue(value any) any {
+	switch typed := value.(type) {
+	case []byte:
+		out := make([]int, len(typed))
+		for index, item := range typed {
+			out[index] = int(item)
 		}
+		return out
+	case map[string]any:
+		out := make(map[string]any, len(typed))
+		for key, item := range typed {
+			out[key] = jsonSafeWireValue(item)
+		}
+		return out
+	case []any:
+		out := make([]any, len(typed))
+		for index, item := range typed {
+			out[index] = jsonSafeWireValue(item)
+		}
+		return out
+	default:
+		return value
 	}
-	return out
 }
 
 // bridgeTransport is an http.RoundTripper that routes the generated client's
@@ -76,19 +70,57 @@ func bytesFromJSON(value any) []byte {
 // the last path segment (which is exactly the native `op`); the request body is
 // merged with it. Bridge errors come back as a 400 so the client raises them.
 type bridgeTransport struct {
-	exec     bridgeExecutor
-	execBlob blobExecutor
+	exec       bridgeExecutor
+	execBinary func([]byte) ([]byte, error)
+}
+
+type bridgeBodyContextKey struct{}
+
+func transportSupportsBinary(transport http.RoundTripper) bool {
+	switch typed := transport.(type) {
+	case bridgeTransport:
+		return typed.execBinary != nil
+	case *bridgeTransport:
+		return typed != nil && typed.execBinary != nil
+	}
+	return false
+}
+
+// prepareBridgePostBody keeps the typed request object in context for the
+// binary bridge transport so it never has to serialize JSON text first.
+func prepareBridgePostBody(
+	transport http.RoundTripper,
+	postBody interface{},
+	contentType string,
+) (*bytes.Buffer, interface{}, error) {
+	if transportSupportsBinary(transport) {
+		return nil, postBody, nil
+	}
+	body, err := setBody(postBody, contentType)
+	return body, nil, err
+}
+
+func attachBridgeBody(request *http.Request, body interface{}) *http.Request {
+	return request.WithContext(context.WithValue(request.Context(), bridgeBodyContextKey{}, body))
 }
 
 func (transport bridgeTransport) RoundTrip(request *http.Request) (*http.Response, error) {
 	body := map[string]any{}
-	if request.Body != nil {
+	if typed := request.Context().Value(bridgeBodyContextKey{}); typed != nil {
+		mapped, err := wireObject(typed)
+		if err != nil {
+			return nil, err
+		}
+		body = mapped
+	} else if request.Body != nil {
 		data, err := io.ReadAll(request.Body)
 		if err != nil {
 			return nil, err
 		}
 		if len(bytes.TrimSpace(data)) > 0 {
-			if err := json.Unmarshal(data, &body); err != nil {
+			decoder := json.NewDecoder(bytes.NewReader(data))
+			decoder.UseNumber()
+			if err := decoder.Decode(&body); err != nil {
 				return nil, err
 			}
 		}
@@ -99,53 +131,42 @@ func (transport bridgeTransport) RoundTrip(request *http.Request) (*http.Respons
 		body["filesystem"] = CurrentFilesystemContext()
 	}
 	responseText := ""
-	if rawIOOps[op] && transport.execBlob != nil {
-		var input []byte
-		if content, ok := body["content"]; ok {
-			input = bytesFromJSON(content)
-			delete(body, "content")
-		}
-		if buffer, ok := body["buffer"].(map[string]any); ok {
-			if content, ok := buffer["content"]; ok {
-				input = bytesFromJSON(content)
-			}
-			delete(body, "buffer")
-		}
-		if blob, ok := body["blob"].(map[string]any); ok {
-			if content, ok := blob["content"]; ok {
-				input = bytesFromJSON(content)
-			}
-			if _, ok := body["mimeType"]; !ok {
-				if mime, ok := blob["mimeType"].(string); ok {
-					body["mimeType"] = mime
-				}
-			}
-			delete(body, "blob")
-		}
-		encoded, err := json.Marshal(body)
+	if transport.execBinary != nil {
+		requestBytes, err := EncodeWireValue(body)
 		if err != nil {
 			return nil, err
 		}
-		meta, output, err := transport.execBlob(string(encoded), input)
+		framed, err := transport.execBinary(requestBytes)
 		if err != nil {
 			return nil, err
 		}
-		var response map[string]any
-		if err := json.Unmarshal([]byte(meta), &response); err != nil {
-			response = map[string]any{"error": fmt.Sprintf("invalid bridge response: %v", err)}
-		} else if strings.Contains(op, "read") || strings.Contains(op, "write") || strings.HasPrefix(op, "IO.closeWriteStream") {
-			content := make([]int32, len(output))
-			for index, value := range output {
-				content[index] = int32(value)
-			}
-			response["content"] = content
+		frames, err := DecodeWireFrames(framed)
+		if err != nil {
+			return nil, err
 		}
-		responseBytes, err := json.Marshal(response)
+		var response any
+		found := false
+		for _, frame := range frames {
+			if frame.Kind == WireFrameError {
+				response = map[string]any{"error": wireErrorMessage(frame.Value)}
+				found = true
+				break
+			}
+			if frame.Kind == WireFrameResult {
+				response = frame.Value
+				found = true
+				break
+			}
+		}
+		if !found {
+			return nil, fmt.Errorf("osb: binary bridge operation returned no result frame")
+		}
+		responseBytes, err := json.Marshal(jsonSafeWireValue(response))
 		if err != nil {
 			return nil, err
 		}
 		responseText = string(responseBytes)
-	} else {
+	} else if transport.exec != nil {
 		encoded, err := json.Marshal(body)
 		if err != nil {
 			return nil, err
@@ -154,6 +175,8 @@ func (transport bridgeTransport) RoundTrip(request *http.Request) (*http.Respons
 		if err != nil {
 			return nil, err
 		}
+	} else {
+		return nil, fmt.Errorf("osb: no bridge transport configured")
 	}
 
 	status := http.StatusOK

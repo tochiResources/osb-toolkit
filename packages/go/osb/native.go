@@ -15,14 +15,18 @@ import (
 )
 
 type nativeLibrary struct {
-	version     func() *byte
-	exec        func(*byte) *byte
-	execBlob    func(*byte, *byte, uintptr, **byte, **byte, *uintptr) int32
-	bytesFree   func(*byte, uintptr)
-	stringFree  func(*byte)
-	runtimeNew  func(float64, float64) uintptr
-	runtimeFree func(uintptr)
-	runtimeExec func(uintptr, *byte) *byte
+	version      func() *byte
+	exec         func(*byte) *byte
+	execBlob     func(*byte, *byte, uintptr, **byte, **byte, *uintptr) int32
+	execBinaryFn func(*byte, uintptr, **byte, *uintptr) int32
+	callOpenFn   func(*byte, uintptr, **byte, *uintptr) int32
+	callNextFn   func(uint32, **byte, *uintptr) int32
+	callCloseFn  func(uint32, **byte, *uintptr) int32
+	bytesFree    func(*byte, uintptr)
+	stringFree   func(*byte)
+	runtimeNew   func(float64, float64) uintptr
+	runtimeFree  func(uintptr)
+	runtimeExec  func(uintptr, *byte) *byte
 }
 
 var (
@@ -103,6 +107,10 @@ func loadNative() (*nativeLibrary, error) {
 		purego.RegisterLibFunc(&library.version, handle, "osbtk_version")
 		purego.RegisterLibFunc(&library.exec, handle, "osbtk_exec")
 		purego.RegisterLibFunc(&library.execBlob, handle, "osbtk_exec_blob")
+		purego.RegisterLibFunc(&library.execBinaryFn, handle, "osbtk_exec_binary")
+		purego.RegisterLibFunc(&library.callOpenFn, handle, "osbtk_call_open")
+		purego.RegisterLibFunc(&library.callNextFn, handle, "osbtk_call_next")
+		purego.RegisterLibFunc(&library.callCloseFn, handle, "osbtk_call_close")
 		purego.RegisterLibFunc(&library.bytesFree, handle, "osbtk_bytes_free")
 		purego.RegisterLibFunc(&library.stringFree, handle, "osbtk_string_free")
 		purego.RegisterLibFunc(&library.runtimeNew, handle, "osbtk_runtime_new")
@@ -167,6 +175,54 @@ func (library *nativeLibrary) callExecBlob(request string, input []byte) (string
 		library.bytesFree(outData, outLen)
 	}
 	return meta, output, nil
+}
+
+func (library *nativeLibrary) takeBytes(pointer *byte, length uintptr) []byte {
+	if pointer == nil || length == 0 {
+		return []byte{}
+	}
+	result := make([]byte, int(length))
+	copy(result, unsafe.Slice(pointer, int(length)))
+	library.bytesFree(pointer, length)
+	return result
+}
+
+func (library *nativeLibrary) callExecBinary(request []byte) ([]byte, error) {
+	buffer := request
+	if len(buffer) == 0 {
+		buffer = []byte{0}
+	}
+	var outData *byte
+	var outLen uintptr
+	library.execBinaryFn(&buffer[0], uintptr(len(request)), &outData, &outLen)
+	runtime.KeepAlive(buffer)
+	return library.takeBytes(outData, outLen), nil
+}
+
+func (library *nativeLibrary) binaryOpen(request []byte) ([]byte, error) {
+	buffer := request
+	if len(buffer) == 0 {
+		buffer = []byte{0}
+	}
+	var outData *byte
+	var outLen uintptr
+	library.callOpenFn(&buffer[0], uintptr(len(request)), &outData, &outLen)
+	runtime.KeepAlive(buffer)
+	return library.takeBytes(outData, outLen), nil
+}
+
+func (library *nativeLibrary) binaryNext(session uint32) ([]byte, error) {
+	var outData *byte
+	var outLen uintptr
+	library.callNextFn(session, &outData, &outLen)
+	return library.takeBytes(outData, outLen), nil
+}
+
+func (library *nativeLibrary) binaryClose(session uint32) ([]byte, error) {
+	var outData *byte
+	var outLen uintptr
+	library.callCloseFn(session, &outData, &outLen)
+	return library.takeBytes(outData, outLen), nil
 }
 
 // Version returns the native runtime version string.

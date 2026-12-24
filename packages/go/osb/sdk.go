@@ -11,14 +11,15 @@ import (
 
 // Client builds the generated bridge client, wired to the native bridge.
 func Client() (*ClientAPI, error) {
-	library, err := loadNative()
-	if err != nil {
-		return nil, err
-	}
 	configuration := NewConfiguration()
 	configuration.HTTPClient = &http.Client{Transport: bridgeTransport{
-		exec:     library.callExec,
-		execBlob: library.callExecBlob,
+		execBinary: func(request []byte) ([]byte, error) {
+			library, err := loadNative()
+			if err != nil {
+				return nil, err
+			}
+			return library.callExecBinary(request)
+		},
 	}}
 	return NewClientAPI(configuration), nil
 }

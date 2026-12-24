@@ -624,6 +624,7 @@ func (c *ClientAPI) prepareRequest(
 	formFiles []formFile) (localVarRequest *http.Request, err error) {
 
 	var body *bytes.Buffer
+	var bridgeBody interface{}
 
 	// Detect postBody type and post.
 	if postBody != nil {
@@ -633,7 +634,7 @@ func (c *ClientAPI) prepareRequest(
 			headerParams["Content-Type"] = contentType
 		}
 
-		body, err = setBody(postBody, contentType)
+		body, bridgeBody, err = prepareBridgePostBody(c.cfg.HTTPClient.Transport, postBody, contentType)
 		if err != nil {
 			return nil, err
 		}
@@ -754,6 +755,9 @@ func (c *ClientAPI) prepareRequest(
 
 	for header, value := range c.cfg.DefaultHeader {
 		localVarRequest.Header.Add(header, value)
+	}
+	if bridgeBody != nil {
+		localVarRequest = attachBridgeBody(localVarRequest, bridgeBody)
 	}
 	return localVarRequest, nil
 }
