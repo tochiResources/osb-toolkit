@@ -1,14 +1,15 @@
 // Host-agnostic media export and probing for the WASM SDK.
 //
-// The native library renders storyboard frames and resolves the encoding
-// settings; the JavaScript host does the encoding: Mediabunny (WebCodecs) in
-// the browser, the system ffmpeg on Node.
-import { currentIOContext, createStoryboardVideo, invoke } from '../runtime/wasm.js';
+// The native Rust library renders and encodes/decodes the media; the
+// JavaScript host only supplies the filesystem and, for Node hosts only, an
+// explicit ffmpeg/ffprobe fallback.
+import { currentIOContext, invoke } from '../runtime/wasm.js';
 import { reportHostProgress } from '../runtime/progress.js';
 import type { ProgressCallback } from '../runtime/progress.js';
 import type { IOFileHost } from '../types/index.js';
 import type { Json } from '../types/runtime.js';
 import {
+  configuredMediaTools,
   encodeVideoSync,
   exportStoryboardVideo as exportWithFfmpeg,
   extractAudioSync,
@@ -23,9 +24,7 @@ import type {
   MediaInfo,
   MediaInfoRequest,
   StoryboardVideoExportRequest,
-  WebVideoSettings,
 } from './types.js';
-import { encodeVideo as encodeWebVideo, probe } from './web.js';
 
 export type {
   GameplayElementTogglesRequest,
@@ -38,51 +37,6 @@ export type {
   WebVideoSettings,
 } from './types.js';
 export type { EncodeVideoExportRequest, ExtractAudioExportRequest, ExtractFramesExportRequest };
-
-function mediaHost(): IOFileHost {
-  const host = (globalThis as { __osbtk_io?: IOFileHost }).__osbtk_io;
-  if (!host) {
-    throw new Error(
-      'No IO host is installed; create a BrowserIO/NodeIO (or the JS SDK client) before exporting media.'
-    );
-  }
-  return host;
-}
-
-async function exportInBrowser(
-  request: StoryboardVideoExportRequest,
-  onProgress?: ProgressCallback
-): Promise<MediaInfo> {
-  const frames = createStoryboardVideo(request);
-  try {
-    const settings = JSON.parse(frames.webSettings()) as WebVideoSettings;
-    const host = mediaHost();
-    const audio = settings.audioPath ? host.read(settings.audioPath) : undefined;
-    const thumbnail = settings.thumbnailPath ? host.read(settings.thumbnailPath) : undefined;
-    const hitsounds = settings.hitsoundPath ? host.read(settings.hitsoundPath) : undefined;
-    const { bytes, info } = await encodeWebVideo(
-      frames,
-      settings,
-      audio,
-      thumbnail,
-      hitsounds,
-      onProgress
-    );
-    reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'write', 0, 1);
-    host.write(settings.output, bytes);
-    reportHostProgress(onProgress, 'Media.exportStoryboardVideo', 'complete', 1, 1, undefined, true);
-    return info;
-  } finally {
-    frames.free();
-  }
-}
-
-async function infoInBrowser(request: MediaInfoRequest, onProgress?: ProgressCallback): Promise<MediaInfo> {
-  reportHostProgress(onProgress, 'Media.info', 'probe', 0, 1);
-  const info = await probe(mediaHost().read(request.path));
-  reportHostProgress(onProgress, 'Media.info', 'complete', 1, 1, undefined, true);
-  return info;
-}
 
 function invokeMedia(request: Record<string, unknown>, onProgress?: ProgressCallback): Json {
   const result = invoke(request as Json, onProgress);
@@ -112,13 +66,13 @@ export async function exportStoryboardVideo(
         },
         progress
       ) as unknown as MediaInfo;
-    } catch {
-      // Fall back to the host encoder when the pure-Rust codecs do not cover the request.
+    } catch (error) {
+      if (currentIOContext() !== 'node' || !configuredMediaTools().ffmpeg) throw error;
+      // Node hosts may use an explicitly configured ffmpeg for unsupported codecs.
     }
   }
-  return currentIOContext() === 'node'
-    ? await exportWithFfmpeg(request, progress)
-    : await exportInBrowser(request, progress);
+  requireNodeMediaHost('Media.exportStoryboardVideo');
+  return await exportWithFfmpeg(request, progress);
 }
 
 /** Reads a media file's container, stream and duration metadata. */
@@ -136,17 +90,22 @@ export async function mediaInfo(
         },
         progress
       ) as unknown as MediaInfo;
-    } catch {
-      // Fall back to ffprobe/Mediabunny for formats the native probe does not recognize.
+    } catch (error) {
+      const configured = configuredMediaTools();
+      if (
+        currentIOContext() !== 'node' ||
+        (!configured.ffprobe && !configured.ffmpeg)
+      ) {
+        throw error;
+      }
+      // Node hosts may use an explicitly configured ffprobe for unsupported formats.
     }
   }
-  if (currentIOContext() === 'node') {
-    reportHostProgress(progress, 'Media.info', 'probe', 0, 1);
-    const info = await probeWithFfprobe(request);
-    reportHostProgress(progress, 'Media.info', 'complete', 1, 1, undefined, true);
-    return info;
-  }
-  return await infoInBrowser(request, progress);
+  requireNodeMediaHost('Media.info');
+  reportHostProgress(progress, 'Media.info', 'probe', 0, 1);
+  const info = await probeWithFfprobe(request);
+  reportHostProgress(progress, 'Media.info', 'complete', 1, 1, undefined, true);
+  return info;
 }
 
 function browserMediaHost(): IOFileHost | undefined {
@@ -167,7 +126,7 @@ function browserParentDir(path: string): string | undefined {
   return slash <= 0 ? undefined : normalized.slice(0, slash);
 }
 
-/** Extracts frames with the Node ffmpeg host (`Media.extractFrames`). */
+/** Extracts frames with native Rust decoders, falling back to the Node ffmpeg host. */
 export function extractFrames(
   request: ExtractFramesExportRequest,
   onProgress?: ProgressCallback
@@ -180,6 +139,24 @@ export function extractFrames(
   if (currentIOContext() !== 'node') {
     browserMediaHost()?.createDirAll(request.outputDir);
   }
+  if (!request.ffmpegPath) {
+    try {
+      return invokeMedia(
+        {
+          ...request,
+          op: 'Media.extractFrames',
+        },
+        progress
+      ) as unknown as {
+        count: number;
+        outputDir: string;
+        pattern: string;
+      };
+    } catch (error) {
+      if (currentIOContext() !== 'node' || !configuredMediaTools().ffmpeg) throw error;
+      // Fall back to the Node ffmpeg host for unsupported containers/codecs.
+    }
+  }
   requireNodeMediaHost('Media.extractFrames');
   reportHostProgress(progress, 'Media.extractFrames', 'start', 0, 1);
   const result = extractFramesSync(request);
@@ -187,7 +164,7 @@ export function extractFrames(
   return result;
 }
 
-/** Encodes an image sequence with the Node ffmpeg host (`Media.encodeVideo`). */
+/** Encodes an image sequence with native Rust codecs, falling back to the Node host. */
 export function encodeVideo(
   request: EncodeVideoExportRequest,
   onProgress?: ProgressCallback
@@ -197,6 +174,20 @@ export function encodeVideo(
     const parent = browserParentDir(request.output);
     if (parent) browserMediaHost()?.createDirAll(parent);
   }
+  if (!request.ffmpegPath) {
+    try {
+      return invokeMedia(
+        {
+          ...request,
+          op: 'Media.encodeVideo',
+        },
+        progress
+      ) as unknown as MediaInfo;
+    } catch (error) {
+      if (currentIOContext() !== 'node' || !configuredMediaTools().ffmpeg) throw error;
+      // Fall back to the Node ffmpeg host for unsupported codec/container combinations.
+    }
+  }
   requireNodeMediaHost('Media.encodeVideo');
   reportHostProgress(progress, 'Media.encodeVideo', 'start', 0, 1);
   const result = encodeVideoSync(request);
@@ -204,7 +195,7 @@ export function encodeVideo(
   return result;
 }
 
-/** Extracts audio with the Node ffmpeg host (`Media.extractAudio`). */
+/** Extracts an audio track with native decoding/encoding, falling back to the Node host. */
 export function extractAudio(
   request: ExtractAudioExportRequest,
   onProgress?: ProgressCallback
@@ -213,6 +204,21 @@ export function extractAudio(
   if (currentIOContext() !== 'node') {
     const parent = browserParentDir(request.output);
     if (parent) browserMediaHost()?.createDirAll(parent);
+  }
+  if (!request.ffmpegPath) {
+    try {
+      invokeMedia(
+        {
+          ...request,
+          op: 'Media.extractAudio',
+        },
+        progress
+      );
+      return { ok: true };
+    } catch (error) {
+      if (currentIOContext() !== 'node' || !configuredMediaTools().ffmpeg) throw error;
+      // Fall back to the Node ffmpeg host for formats native decoding does not cover.
+    }
   }
   requireNodeMediaHost('Media.extractAudio');
   reportHostProgress(progress, 'Media.extractAudio', 'start', 0, 1);

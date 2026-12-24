@@ -1,4 +1,4 @@
-// Types shared by the WASM media hosts (browser Mediabunny, Node ffmpeg).
+// Types shared by the WASM media hosts (native Rust codecs, Node ffmpeg opt-in).
 import type { ProgressCallback } from '../runtime/progress.js';
 
 /** A media file's metadata (the `MediaInfo` model). */
@@ -70,13 +70,13 @@ export interface StoryboardVideoFrames {
   free(): void;
 }
 
-/** The export settings, resolved by the native library for Mediabunny. */
+/** The export settings resolved by the native library (legacy browser helper). */
 export interface WebVideoSettings {
   output: string;
   container: 'mp4' | 'mov' | 'webm' | 'mkv';
-  /** A Mediabunny video codec: `avc`, `hevc`, `vp8`, `vp9`, `av1` or `prores`. */
+  /** Codec family: `avc`, `hevc`, `vp8`, `vp9`, `av1` or `prores`. */
   videoCodec: string;
-  /** A Mediabunny audio codec: `aac`, `opus`, `mp3`, `flac` or `pcm-s16`. */
+  /** Audio codec: `aac`, `opus`, `mp3`, `flac` or `pcm-s16`. */
   audioCodec: string;
   /** Bits per second. */
   videoBitrate?: number;
@@ -98,7 +98,7 @@ export interface WebVideoSettings {
   thumbnailMimeType?: string;
   /** A temporary WAV of the beatmap hitsounds aligned to the video. */
   hitsoundPath?: string;
-  /** WebCodecs hardware-acceleration hint. */
+  /** Optional hardware-acceleration hint. */
   hardwareAcceleration?: 'no-preference' | 'prefer-hardware' | 'prefer-software';
 }
 

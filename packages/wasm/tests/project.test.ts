@@ -31,7 +31,7 @@ describe('@tochii/osb-sdk-wasm project folders', () => {
       const archive = Stateless.Project.packFolder({
         root,
         extraEntries: [{ path: 'project.aep', bytes: [1, 2, 3] }],
-      }) as { bytes: number[] };
+      }) as { bytes: Uint8Array };
       const listing = Stateless.Project.list({ bytes: archive.bytes }) as {
         entries: { path: string }[];
       };
@@ -90,8 +90,9 @@ describe('@tochii/osb-sdk-wasm project folders', () => {
       const written = Stateless.Project.packFolder({
         root,
         output: archivePath,
-      }) as { bytes: number[]; path?: string };
-      expect(written.bytes).toEqual([]);
+      }) as { bytes: Uint8Array; path?: string };
+      expect(written.bytes).toEqual(new Uint8Array());
+      expect(written.bytes).toHaveLength(0);
       expect(written.path).toBe(archivePath);
       expect(existsSync(archivePath)).toBe(true);
 

@@ -9,7 +9,19 @@ import type { Disposable, Json } from '../types/runtime.js';
 import { createNativeRuntime } from './wasm.js';
 
 export { nodeRequire } from './require.js';
-export { initializeWasm, invoke, invokeBlob } from './wasm.js';
+export { initializeWasm, invoke, invokeBlob, RawClient, RawGenerator, RawSession, TypedSession } from './wasm.js';
+export {
+  decodeWireFrames,
+  decodeWireValue,
+  encodeWireFrame,
+  encodeWireValue,
+  FRAME_END,
+  FRAME_ERROR,
+  FRAME_PROGRESS,
+  FRAME_RESULT,
+  wireOpId,
+  type RawFrame,
+} from './wire.js';
 export * from './stateless/index.js';
 export { parseProgressEvent, reportHostProgress, reportProgress } from './progress.js';
 export type { ProgressCallback, ProgressEvent } from './progress.js';

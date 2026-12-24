@@ -113,7 +113,7 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
     }) as { chunks: unknown[] };
     expect(aeDocument.chunks.length).toBeGreaterThan(0);
     const aeBinary = Stateless.AfterEffects.writeAep({ document: aeDocument }) as {
-      bytes: number[];
+      bytes: Uint8Array;
       report: { lossless: boolean };
     };
     expect(aeBinary.report.lossless).toBe(true);
@@ -141,7 +141,7 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
 
     const archive = Stateless.Project.pack({
       entries: [{ path: 'osbp.yaml', bytes: [...new TextEncoder().encode('project_name: x\n')] }],
-    }) as { bytes: number[] };
+    }) as { bytes: Uint8Array };
     const listing = Stateless.Project.list({ bytes: archive.bytes }) as {
       entries: { path: string }[];
     };

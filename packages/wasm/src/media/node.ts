@@ -63,6 +63,17 @@ function configuredTools(): MediaTools {
   };
 }
 
+/** The ffmpeg/ffprobe tools configured through `Media.setTools` (no PATH search). */
+export function configuredMediaTools(): MediaTools {
+  const tools = configuredTools();
+  const ffmpeg = nonBlank(tools.ffmpeg);
+  const ffprobe = nonBlank(tools.ffprobe);
+  return {
+    ...(ffmpeg ? { ffmpeg } : {}),
+    ...(ffprobe ? { ffprobe } : {}),
+  };
+}
+
 function nonBlank(value: string | null | undefined): string | undefined {
   if (typeof value !== 'string') return undefined;
   const trimmed = value.trim();

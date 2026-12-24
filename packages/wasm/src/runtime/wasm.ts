@@ -12,8 +12,369 @@ import {
   parseProgressEvent,
   reportHostProgress,
   type ProgressCallback,
+  type ProgressEvent,
 } from './progress.js';
 import { nodeRequire } from './require.js';
+import {
+  decodeWireFrames,
+  encodeWireValue,
+  FRAME_END,
+  FRAME_ERROR,
+  FRAME_PROGRESS,
+  FRAME_RESULT,
+  RawGenerator,
+  WIRE_PROTOCOL_VERSION,
+  WIRE_SCHEMA_HASH,
+  wireOpId,
+  type RawFrame,
+} from './wire.js';
+
+export { RawGenerator, type RawFrame } from './wire.js';
+
+interface WasmBinaryModule {
+  execBinary?(request: Uint8Array): Uint8Array;
+  execBinaryWithProgress?(request: Uint8Array, callback: (frame: Uint8Array) => void): Uint8Array;
+  callOpen?(request: Uint8Array): Uint8Array;
+  callNext?(session: number): Uint8Array;
+  callClose?(session: number): Uint8Array;
+}
+
+let wireProtocolChecked = false;
+
+const RAW_PROTOCOL_OPS = new Set(['call.open', 'call.next', 'call.close']);
+
+function withWireOpId(request: Json): Json {
+  if (typeof request !== 'object' || request === null || Array.isArray(request)) return request;
+  const fields = request as Record<string, unknown>;
+  if (typeof fields.op !== 'string' || fields.op.length === 0 || fields.opId !== undefined) {
+    return request;
+  }
+  if (RAW_PROTOCOL_OPS.has(fields.op)) return request;
+  const { op, ...rest } = fields;
+  return { ...rest, opId: wireOpId(op as string) };
+}
+
+function ensureWireProtocol(module: typeof Wasm & WasmBinaryModule): void {
+  if (wireProtocolChecked) return;
+  const request = encodeWireValue({ op: 'Engine.wireProtocol' });
+  let bytes: Uint8Array;
+  if (typeof module.execBinaryWithProgress === 'function') {
+    bytes = module.execBinaryWithProgress(request, () => {});
+  } else {
+    bytes = module.execBinary!(request);
+  }
+  const frames = decodeWireFrames(bytes);
+  const result = frames.find(frame => frame.kind === FRAME_RESULT)?.value as
+    | { version?: unknown; schemaHash?: unknown; error?: unknown }
+    | undefined;
+  if (!result || result.error) {
+    throw new Error(
+      `Binary bridge handshake failed: ${typeof result?.error === 'string' ? result.error : 'no result'}`
+    );
+  }
+  if (result.version !== WIRE_PROTOCOL_VERSION || result.schemaHash !== WIRE_SCHEMA_HASH) {
+    throw new Error(
+      `Incompatible binary bridge protocol: expected ${WIRE_PROTOCOL_VERSION}/${WIRE_SCHEMA_HASH}, got ${String(result.version)}/${String(result.schemaHash)}`
+    );
+  }
+  wireProtocolChecked = true;
+}
+
+function invokeBinary(prepared: Json, onProgress?: (event: ProgressEvent) => void): Json {
+  const module = wasm() as typeof Wasm & WasmBinaryModule;
+  if (typeof module.execBinary !== 'function') {
+    throw new Error('The loaded WASM runtime does not expose the binary bridge transport.');
+  }
+  ensureWireProtocol(module);
+  const errors: unknown[] = [];
+  const handleProgress = (frameBytes: Uint8Array): void => {
+    for (const frame of decodeWireFrames(frameBytes)) {
+      if (frame.kind !== FRAME_PROGRESS || !onProgress) continue;
+      try {
+        onProgress(frame.value as ProgressEvent);
+      } catch (error) {
+        errors.push(error);
+      }
+    }
+  };
+  const encoded = encodeWireValue(prepared);
+  const resultBytes =
+    onProgress && typeof module.execBinaryWithProgress === 'function'
+      ? module.execBinaryWithProgress(encoded, handleProgress)
+      : module.execBinary(encoded);
+  const frames = decodeWireFrames(resultBytes);
+  if (errors.length > 0) throw errors[0];
+  for (const frame of frames) {
+    if (frame.kind === FRAME_RESULT) return transformBridgeResponse(frame.value as Json);
+    if (frame.kind === FRAME_ERROR) {
+      const value = frame.value as { error?: unknown } | null;
+      throw new Error(
+        typeof value?.error === 'string' ? value.error : 'binary bridge operation failed'
+      );
+    }
+  }
+  throw new Error('binary bridge operation returned no result frame');
+}
+
+/** A pull iterator over one raw session, fetching frames on demand via
+ * `callNext` and releasing the session on completion/return/close. */
+export class RawSession implements IterableIterator<RawFrame> {
+  private done = false;
+  private closed = false;
+  constructor(
+    private readonly sessionId: number,
+    private readonly module: WasmBinaryModule,
+    private readonly onProgress?: (event: ProgressEvent) => void
+  ) {}
+
+  get id(): number {
+    return this.sessionId;
+  }
+
+  next(): IteratorResult<RawFrame> {
+    if (this.done || this.closed) return { done: true, value: undefined };
+    const bytes = this.module.callNext?.(this.sessionId);
+    if (!bytes || bytes.length === 0) {
+      this.finish();
+      return { done: true, value: undefined };
+    }
+    const [frame] = decodeWireFrames(bytes);
+    if (!frame || frame.kind === FRAME_END) {
+      this.finish();
+      return { done: true, value: undefined };
+    }
+    if (frame.kind === FRAME_PROGRESS && this.onProgress) {
+      try {
+        this.onProgress(frame.value as ProgressEvent);
+      } catch (error) {
+        this.finish();
+        throw error;
+      }
+    }
+    if (frame.kind === FRAME_RESULT || frame.kind === FRAME_ERROR) {
+      this.finish();
+    }
+    return { done: false, value: frame };
+  }
+
+  return(): IteratorResult<RawFrame> {
+    this.finish();
+    return { done: true, value: undefined };
+  }
+
+  throw(error?: unknown): IteratorResult<RawFrame> {
+    this.finish();
+    throw error;
+  }
+
+  [Symbol.iterator](): IterableIterator<RawFrame> {
+    return this;
+  }
+
+  /** Releases the native session slot (idempotent). */
+  close(): void {
+    this.finish();
+  }
+
+  private finish(): void {
+    if (this.closed) return;
+    this.closed = true;
+    this.done = true;
+    try {
+      this.module.callClose?.(this.sessionId);
+    } catch {
+      // Session release is best-effort during iterator completion.
+    }
+  }
+}
+
+/** A typed pull stream over one raw session: yields progress events and
+ * exposes the decoded final result, auto-closing the session on completion,
+ * early return, or error. */
+export class TypedSession<T> implements IterableIterator<ProgressEvent> {
+  private finalResult: T | undefined;
+  private hasResult = false;
+  private done = false;
+
+  constructor(
+    private readonly session: RawSession,
+    private readonly decode: (value: unknown) => T
+  ) {}
+
+  /** The decoded result once the result frame has been consumed. */
+  get result(): T | undefined {
+    return this.hasResult ? this.finalResult : undefined;
+  }
+
+  /** Whether the result frame has been consumed. */
+  get completed(): boolean {
+    return this.hasResult;
+  }
+
+  next(): IteratorResult<ProgressEvent> {
+    while (!this.done) {
+      const step = this.session.next();
+      if (step.done || !step.value) {
+        this.done = true;
+        return { done: true, value: undefined };
+      }
+      const frame = step.value;
+      if (frame.kind === FRAME_PROGRESS) {
+        return { done: false, value: frame.value as ProgressEvent };
+      }
+      if (frame.kind === FRAME_RESULT) {
+        this.done = true;
+        this.finalResult = this.decode(frame.value);
+        this.hasResult = true;
+        return { done: true, value: undefined };
+      }
+      if (frame.kind === FRAME_ERROR) {
+        this.done = true;
+        const value = frame.value as { error?: unknown } | null;
+        throw new Error(
+          typeof value?.error === 'string' ? value.error : 'binary bridge operation failed'
+        );
+      }
+    }
+    return { done: true, value: undefined };
+  }
+
+  return(): IteratorResult<ProgressEvent> {
+    this.close();
+    return { done: true, value: undefined };
+  }
+
+  throw(error?: unknown): IteratorResult<ProgressEvent> {
+    this.close();
+    throw error;
+  }
+
+  [Symbol.iterator](): IterableIterator<ProgressEvent> {
+    return this;
+  }
+
+  /** Consumes all remaining frames and returns the decoded result. */
+  finish(): T {
+    while (!this.done) this.next();
+    if (!this.hasResult) {
+      throw new Error('operation stream ended without a result frame');
+    }
+    return this.finalResult as T;
+  }
+
+  /** Releases the underlying session (idempotent). */
+  close(): void {
+    this.done = true;
+    this.session.close();
+  }
+}
+
+/** Raw binary bridge client: operations return frame generators. */
+export class RawClient {
+  constructor(private readonly baseRequest: Json = {}) {}
+
+  /** Opens a raw pull session for a request, returning an on-demand generator. */
+  openRaw(
+    request: Json,
+    onProgress?: (event: ProgressEvent) => void
+  ): RawSession {
+    const module = wasm() as typeof Wasm & WasmBinaryModule;
+    if (
+      typeof module.callOpen !== 'function' ||
+      typeof module.callNext !== 'function' ||
+      typeof module.callClose !== 'function'
+    ) {
+      throw new Error('The loaded WASM runtime does not expose the raw session transport.');
+    }
+    ensureWireProtocol(module);
+    const prepared = prepareBridgeRequest(
+      withWireOpId({
+        ...(typeof this.baseRequest === 'object' && this.baseRequest !== null && !Array.isArray(this.baseRequest)
+          ? (this.baseRequest as Record<string, unknown>)
+          : {}),
+        ...(typeof request === 'object' && request !== null && !Array.isArray(request)
+          ? (request as Record<string, unknown>)
+          : {}),
+      })
+    );
+    const response = module.callOpen(encodeWireValue(prepared));
+    for (const frame of decodeWireFrames(response)) {
+      if (frame.kind === FRAME_ERROR) {
+        const value = frame.value as { error?: unknown } | null;
+        throw new Error(
+          typeof value?.error === 'string' ? value.error : 'raw session open failed'
+        );
+      }
+      if (frame.kind !== FRAME_RESULT) continue;
+      const value = frame.value as { session?: unknown; error?: unknown } | null;
+      if (typeof value?.error === 'string') throw new Error(value.error);
+      if (typeof value?.session !== 'number') {
+        throw new Error('raw session open returned no session id');
+      }
+      return new RawSession(value.session, module, onProgress);
+    }
+    throw new Error('raw session open returned no result frame');
+  }
+
+  /** Opens a typed pull stream: progress events are yielded and the final
+   * result is decoded through `decode` without JSON text. */
+  openTyped<T>(
+    request: Json,
+    decode: (value: unknown) => T,
+    onProgress?: (event: ProgressEvent) => void
+  ): TypedSession<T> {
+    return new TypedSession(this.openRaw(request, onProgress), decode);
+  }
+
+  /** Runs an operation through a typed pull stream and returns its decoded result. */
+  callTyped<T>(
+    request: Json,
+    decode: (value: unknown) => T,
+    onProgress?: ProgressCallback
+  ): T {
+    return this.openTyped(request, decode, onProgress).finish();
+  }
+
+  callRaw(request: Json, onProgress?: ProgressCallback): RawGenerator {
+    const prepared = prepareBridgeRequest(
+      withWireOpId({
+        ...(typeof this.baseRequest === 'object' && this.baseRequest !== null && !Array.isArray(this.baseRequest)
+          ? (this.baseRequest as Record<string, unknown>)
+          : {}),
+        ...(typeof request === 'object' && request !== null && !Array.isArray(request)
+          ? (request as Record<string, unknown>)
+          : {}),
+      })
+    );
+    const module = wasm() as typeof Wasm & WasmBinaryModule;
+    if (typeof module.execBinary !== 'function') {
+      throw new Error('The loaded WASM runtime does not expose the binary bridge transport.');
+    }
+    ensureWireProtocol(module);
+    const frames: RawFrame[] = [];
+    const errors: unknown[] = [];
+    const handleProgress = (frameBytes: Uint8Array): void => {
+      for (const frame of decodeWireFrames(frameBytes)) {
+        frames.push(frame);
+        if (frame.kind === FRAME_PROGRESS && onProgress) {
+          try {
+            onProgress(frame.value as ProgressEvent);
+          } catch (error) {
+            errors.push(error);
+          }
+        }
+      }
+    };
+    const encoded = encodeWireValue(prepared);
+    const resultBytes =
+      onProgress && typeof module.execBinaryWithProgress === 'function'
+        ? module.execBinaryWithProgress(encoded, handleProgress)
+        : module.execBinary(encoded);
+    for (const frame of decodeWireFrames(resultBytes)) frames.push(frame);
+    if (errors.length > 0) throw errors[0];
+    return new RawGenerator(frames);
+  }
+}
 
 interface WasmScope {
   /** A preloaded `osb_wasm.js` module (for bundles that ship it elsewhere). */
@@ -34,14 +395,6 @@ type AsyncWasmModule = typeof Wasm & {
 interface NativeRuntimeHandle {
   exec(request: string, onProgress?: ProgressCallback): string;
   free(): void;
-}
-
-interface WasmBlobModule {
-  execBlob?(request: string, input: Uint8Array): { meta: string; bytes: Uint8Array };
-}
-
-interface WasmProgressModule {
-  execWithProgress?(request: string, callback: (eventJson: string) => void): string;
 }
 
 interface WasmRuntimeHandle {
@@ -328,43 +681,49 @@ export function invoke(request: Json, onProgress?: ProgressCallback): Json {
     }
     return meta;
   }
-  const prepared = prepareBridgeRequest(fields ?? request);
-  const module = wasm() as typeof Wasm & WasmProgressModule;
-  let response: Json;
-  if (progress && typeof module.execWithProgress === 'function') {
-    const errors: unknown[] = [];
-    const handler = (eventJson: string): void => {
-      try {
-        progress(parseProgressEvent(eventJson));
-      } catch (error) {
-        errors.push(error);
-      }
-    };
-    response = JSON.parse(module.execWithProgress(JSON.stringify(prepared), handler)) as Json;
-    if (errors.length > 0) throw errors[0];
-  } else {
-    if (progress) reportHostProgress(progress, op, 'start', 0, 1);
-    response = JSON.parse(module.exec(JSON.stringify(prepared))) as Json;
-    if (progress) reportHostProgress(progress, op, 'complete', 1, 1, undefined, true);
+  const module = wasm() as typeof Wasm & WasmBinaryModule;
+  if (typeof module.execBinary !== 'function') {
+    throw new Error('The loaded WASM runtime does not expose the binary bridge transport.');
   }
-  return transformBridgeResponse(response);
+  return invokeBinary(prepareBridgeRequest(withWireOpId(fields ?? request)), progress);
+}
+
+function binaryRawIoRequest(request: Json, input: Uint8Array): Json {
+  const fields =
+    typeof request === 'object' && request !== null && !Array.isArray(request)
+      ? { ...(request as Record<string, unknown>) }
+      : {};
+  const op = typeof fields.op === 'string' ? fields.op : '';
+  const base = op.endsWith('Sync') ? op.slice(0, -'Sync'.length) : op;
+  if (base === 'IO.write' || base === 'IO.append' || base === 'IO.writeStreamChunk') {
+    fields.content = input;
+  } else if (base === 'IO.writeBuffer' || base === 'IO.appendBuffer') {
+    fields.buffer = { content: input };
+  } else if (base === 'IO.writeBlob' || base === 'IO.appendBlob') {
+    const mimeType = typeof fields.mimeType === 'string' ? fields.mimeType : undefined;
+    delete fields.mimeType;
+    fields.blob = { content: input, ...(mimeType !== undefined ? { mimeType } : {}) };
+  }
+  return fields;
 }
 
 /**
- * Runs a byte-carrying IO request over the raw WASM transport, returning the
- * JSON metadata and the payload bytes separately.
+ * Runs a byte-carrying IO request over the binary wire transport, returning the
+ * result metadata and the payload bytes separately.
  */
 export function invokeBlob(request: Json, input: Uint8Array): { meta: Json; bytes: Uint8Array } {
-  const prepared = prepareBridgeRequest(request);
-  const module = wasm() as typeof Wasm & WasmBlobModule;
-  if (typeof module.execBlob !== 'function') {
-    throw new Error('The loaded WASM runtime does not expose the raw blob transport.');
-  }
-  const result = module.execBlob(JSON.stringify(prepared), input);
-  return {
-    meta: transformBridgeResponse(JSON.parse(result.meta) as Json),
-    bytes: result.bytes,
-  };
+  const response = invokeBinary(prepareBridgeRequest(binaryRawIoRequest(request, input)));
+  const meta =
+    typeof response === 'object' && response !== null && !Array.isArray(response)
+      ? { ...(response as Record<string, unknown>) }
+      : {};
+  const content = meta.content;
+  let bytes: Uint8Array = new Uint8Array();
+  if (content instanceof Uint8Array) bytes = content;
+  else if (Array.isArray(content)) bytes = Uint8Array.from(content as number[]);
+  else if (content instanceof ArrayBuffer) bytes = new Uint8Array(content);
+  delete meta.content;
+  return { meta, bytes };
 }
 
 /** Creates a new live WASM runtime handle. */

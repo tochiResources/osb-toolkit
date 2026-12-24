@@ -2,14 +2,17 @@ import { createRequire } from 'node:module';
 
 import { describe, expect, it } from 'vitest';
 
-import { Runtime } from '../src/runtime/index.js';
+import { Runtime, decodeWireFrames, encodeWireValue, FRAME_RESULT } from '../src/runtime/index.js';
 const require = createRequire(import.meta.url);
 
 describe('@tochii/osb-sdk-wasm runtime', () => {
-  it('defines the wasm exec entry point', () => {
-    const wasm = require('../wasm/osb_wasm.js') as { exec?: (request: string) => string };
-    expect(typeof wasm.exec).toBe('function');
-    expect(JSON.parse(wasm.exec!(JSON.stringify({ op: 'Engine.version' })))).toMatchObject({
+  it('defines the wasm binary exec entry point', () => {
+    const wasm = require('../wasm/osb_wasm.js') as {
+      execBinary?: (request: Uint8Array) => Uint8Array;
+    };
+    expect(typeof wasm.execBinary).toBe('function');
+    const frames = decodeWireFrames(wasm.execBinary!(encodeWireValue({ op: 'Engine.version' })));
+    expect(frames.find(frame => frame.kind === FRAME_RESULT)?.value).toMatchObject({
       version: expect.any(String),
     });
   });
